@@ -116,3 +116,19 @@ export function finishPersonalizedSession(state: PersonalizedState, questions: r
   const result = { finishedAt, total: session.ids.length, correct: session.ids.filter(id => session.answers[id] === byId.get(id)?.answerIndex).length };
   return { session: { ...session, complete: true }, history: [result, ...state.history].slice(0, CMA_PERSONALIZED_HISTORY_LIMIT) };
 }
+
+/** Compare observed practice results, not estimated mastery or official exam scores. */
+export function summarizePersonalizedHistory(history: readonly PersonalizedResult[]) {
+  const chronological = [...history].sort((a, b) => a.finishedAt - b.finishedAt);
+  const total = chronological.reduce((sum, row) => sum + row.total, 0);
+  const correct = chronological.reduce((sum, row) => sum + row.correct, 0);
+  const points = chronological.map(row => ({ ...row, percent: 100 * row.correct / row.total }));
+  const latest = points[points.length - 1];
+  const previous = points[points.length - 2];
+  return {
+    sessions: points.length, total, correct,
+    weightedAccuracy: total ? 100 * correct / total : null,
+    latestChange: latest && previous ? latest.percent - previous.percent : null,
+    points,
+  };
+}
