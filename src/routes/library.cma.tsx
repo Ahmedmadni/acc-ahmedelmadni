@@ -30,6 +30,7 @@ import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
 import { CMA_PART1_BEGINNER_NOTES } from "@/data/cma-part1-beginner-notes";
 import { CMA_DOMAIN_GLOSSARY } from "@/data/cma-learning-glossary";
+import { CMA_DOMAIN_REVISION } from "@/data/cma-domain-revision";
 import { CMA_EDITORIAL_CLARIFICATIONS } from "@/data/cma-editorial-clarifications";
 import {
   CMA_DOMAINS,
@@ -550,6 +551,57 @@ function CmaPage() {
                     {lang === "ar"
                       ? "هذه مصطلحات أساسية في المجال وليست تعريفات لجميع كلمات هذا الدرس."
                       : "These are key terms for the broader domain, not a definition of every term in this lesson."}
+                  </p>
+                </details>
+                <details className="mt-5 rounded-2xl border border-[#A88765]/25 bg-white/80 p-4 sm:p-5" dir={lang === "ar" ? "rtl" : "ltr"}>
+                  <summary className="cursor-pointer text-sm font-bold leading-7 text-[#76543F]">
+                    {lang === "ar" ? "مراجعة سريعة للمجال والأخطاء الشائعة" : "Domain quick review and common mistakes"}
+                  </summary>
+                  <dl className="mt-4 space-y-3">
+                    {([
+                      ["principle", lang === "ar" ? "الفكرة الأساسية" : "Key principle"],
+                      ["rule", lang === "ar" ? "القانون أو القاعدة" : "Formula or rule"],
+                      ["trap", lang === "ar" ? "خطأ شائع في الاختبار" : "Common exam trap"],
+                    ] as const).map(([key, title]) => (
+                      <div key={key} className="rounded-xl border border-[#A88765]/15 bg-[#F5F1EB] p-3 sm:p-4">
+                        <dt className="text-sm font-bold leading-7 text-[#40382F]">{title}</dt>
+                        <dd className="mt-1 text-sm leading-7 text-[#554C44]">
+                          <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain][key][lang]} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
+                    <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "قارن بين المفاهيم" : "Compare the concepts"}</h5>
+                    <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {([CMA_DOMAIN_REVISION[selected.domain].comparison.first, CMA_DOMAIN_REVISION[selected.domain].comparison.second]).map((concept) => (
+                        <div key={concept.title.en} className="min-w-0 rounded-lg bg-[#F5F1EB] p-3">
+                          <dt className="text-sm font-bold leading-7 text-[#40382F]">{concept.title[lang]}</dt>
+                          <dd className="mt-1 text-sm leading-7 text-[#554C44]"><CmaFormulaText text={concept.description[lang]} /></dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-3 text-sm leading-7 text-[#604831]">
+                      <span className="font-bold">{lang === "ar" ? "الفرق الأساسي: " : "Key distinction: "}</span>
+                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].comparison.distinction[lang]} />
+                    </p>
+                  </div>
+                  <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
+                    <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "اختبر فهمك" : "Check your understanding"}</h5>
+                    <p className="mt-2 text-sm leading-7 text-[#554C44]">
+                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].prompt[lang]} />
+                    </p>
+                    <details key={selected.domain + lang} className="mt-3">
+                      <summary className="cursor-pointer text-sm font-bold text-[#76543F]">
+                        {lang === "ar" ? "عرض الحل بعد المحاولة" : "Reveal solution after trying"}
+                      </summary>
+                      <p className="mt-2 text-sm leading-7 text-[#554C44]">
+                        <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].answer[lang]} />
+                      </p>
+                    </details>
+                  </div>
+                  <p className="mt-3 text-xs leading-6 text-[#76543F]">
+                    {lang === "ar" ? "ملخص تعليمي للمجال وليس بديلًا عن دراسة الموضوع كاملًا." : "A domain-level study aid, not a substitute for the full lesson."}
                   </p>
                 </details>
                 {beginnerNote && (

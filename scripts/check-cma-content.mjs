@@ -102,6 +102,7 @@ const { CMA_PART1_FURTHER_WORKED } = readDataFile("cma-part1-further-worked");
 const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
 const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
 const { CMA_ANSWER_WALKTHROUGHS } = readDataFile("cma-answer-walkthroughs");
 const { CMA_PDF_AUDIT_WALKTHROUGHS } = readDataFile("cma-pdf-audit-walkthroughs");
@@ -115,6 +116,50 @@ const newOutlineQuestions = [7, 8, 9, 10, 11, 12, 13, 14].flatMap(
 const ids = new Set(CMA_TOPICS.map((topic) => topic.id));
 const domainSet = new Set(CMA_DOMAINS.map((domain) => domain.id));
 check(domainSet.size === 12, "Expected 12 unique CMA domains");
+check(Object.keys(CMA_DOMAIN_REVISION).length === domainSet.size, "Expected quick reviews for all CMA domains");
+for (const domainId of domainSet) {
+  const revision = CMA_DOMAIN_REVISION[domainId];
+  check(revision && Object.keys(revision).length === 6, "Incomplete domain quick review: "+domainId);
+  for (const field of ["principle", "rule", "trap", "prompt", "answer"]) {
+    const entry = revision[field];
+    check(typeof entry?.ar === "string" && typeof entry?.en === "string" &&
+      entry.ar.trim().length >= 20 && entry.en.trim().length >= 20,
+      "Missing bilingual quick review "+field+" in "+domainId);
+  }
+}
+for (const domainId of domainSet) {
+  const comparison = CMA_DOMAIN_REVISION[domainId].comparison;
+  check(comparison?.first && comparison?.second && comparison?.distinction,
+    "Missing concept comparison: "+domainId);
+  for (const field of [comparison.first.title, comparison.second.title, comparison.first.description, comparison.second.description, comparison.distinction]) {
+    check(typeof field?.ar === "string" && typeof field?.en === "string" &&
+      field.ar.trim().length >= 4 && field.en.trim().length >= 4,
+      "Incomplete bilingual comparison: "+domainId);
+  }
+  check(comparison.first.title.ar !== comparison.second.title.ar &&
+    comparison.first.title.en !== comparison.second.title.en,
+    "Identical compared concepts: "+domainId);
+}
+console.log("Validated 60 bilingual domain quick-review items and 12 concept comparisons");
+const revisionNumericChecks = [
+  ["planning-budgeting", 3000 + 650 - 450, "3,200"],
+  ["performance-mgmt", (950 - 500 * 2) * 12, "−600"],
+  ["cost-mgmt", 36000 / 180 * 25, "5,000"],
+  ["financial-statement-analysis", 45 + 35 - 55, "25"],
+  ["corporate-finance", 0.75 * 12 + 0.25 * 4, "10%"],
+  ["decision-analysis", 50000 / (70 - 45), "2,000"],
+  ["risk-mgmt", 0.05 * 80000, "4,000"],
+  ["investment-decisions", Math.round(23100 / 1.1 - 20000), "1,000"],
+];
+for (const [domain, computed, expected] of revisionNumericChecks) {
+  check(computed === Number(expected.replace(/[, %]/g, "").replace("−", "-")),
+    "Incorrect quick review calculation: "+domain);
+  const answer = CMA_DOMAIN_REVISION[domain].answer;
+  check(answer.ar.includes(expected) && answer.en.includes(expected),
+    "Missing bilingual quick review result: "+domain);
+}
+
+
 check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
