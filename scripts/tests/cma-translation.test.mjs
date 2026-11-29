@@ -1624,3 +1624,23 @@ test("Question file intake rejects oversize input before parsing and cleans up P
   assert.ok(source.includes("page.cleanup()"));
   assert.ok(source.includes("await loadingTask.destroy()"));
 });
+
+test("Workbook import rejects sparse huge ranges and retains normal worksheet text", async () => {
+  const XLSX = await import("xlsx");
+  const { readQuestionImportFile } = await import("../../src/features/exams/importPipeline.ts");
+  const workbookFile = (sheets) => {
+    const workbook = XLSX.utils.book_new();
+    for (const [name, sheet] of sheets) XLSX.utils.book_append_sheet(workbook, sheet, name);
+    return new File([XLSX.write(workbook, { type: "array", bookType: "xlsx" })], "questions.xlsx");
+  };
+  const normal = XLSX.utils.aoa_to_sheet([["Question", "Answer"], ["Assets", "Debit"]]);
+  assert.equal(await readQuestionImportFile(workbookFile([["Questions", normal]])), "Sheet: Questions\nQuestion,Answer\nAssets,Debit");
+  const sparse = { A1: { t: "s", v: "Question" }, "!ref": "A1:Z10000" };
+  await assert.rejects(readQuestionImportFile(workbookFile([["Sparse", sparse]])), /250,000-cell/);
+  const first = { A1: { t: "s", v: "First" }, "!ref": "A1:J13000" };
+  const second = { A1: { t: "s", v: "Second" }, "!ref": "A1:J13000" };
+  // Use a smaller first sheet whose CSV fits the text cap, but whose range leaves insufficient budget.
+  first["!ref"] = "A1:Z4000";
+  second["!ref"] = "A1:Z6000";
+  await assert.rejects(readQuestionImportFile(workbookFile([["First", first], ["Second", second]])), /250,000-cell/);
+});
