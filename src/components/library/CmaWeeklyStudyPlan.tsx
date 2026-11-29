@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CmaStudyTimer } from "@/components/library/CmaStudyTimer";
 import { CMA_DOMAINS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { createWeeklyStudyPlan, localStudyWeek, readWeeklyStudyPlan, DAILY_STUDY_MINUTES, type DailyStudyTask, type WeeklyStudyDay, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
@@ -87,5 +88,6 @@ export function CmaWeeklyStudyPlan({ lang, part, tasks, dailyMinutes, onSelectDo
         </article>)}</div>
       </div>}
     </>}
+    <CmaStudyTimer lang={lang} part={part} plannedMinutes={plan ? total : null} />
   </details>;
 }
