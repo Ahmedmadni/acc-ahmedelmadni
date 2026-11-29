@@ -43,6 +43,7 @@ export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang:
     setProgress(next);
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(next));
+      window.dispatchEvent(new Event("cma-flashcard-progress-changed"));
       setStorageAvailable(true);
     } catch {
       setStorageAvailable(false);
@@ -71,7 +72,7 @@ export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang:
   };
   const control = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]";
   return (
-    <section data-cma-flashcards aria-label={ar ? "بطاقات حفظ القوانين والقواعد" : "Formula and rule flashcards"} className="mt-4 min-w-0 rounded-xl border border-[#A88765]/25 p-3 sm:p-4" dir={ar ? "rtl" : "ltr"}>
+    <section data-cma-flashcards data-domain={domain} aria-label={ar ? "بطاقات حفظ القوانين والقواعد" : "Formula and rule flashcards"} className="mt-4 min-w-0 rounded-xl border border-[#A88765]/25 p-3 sm:p-4" dir={ar ? "rtl" : "ltr"}>
       <h5 className="text-sm font-bold text-[#40382F]">{ar ? "بطاقات حفظ القوانين والقواعد" : "Formula and rule flashcards"}</h5>
       <p className="mt-2 text-xs leading-6 text-[#76543F]">
         {ar ? "حاول استرجاع الإجابة أولًا. علّم البطاقة بعد مراجعتها؛ يُحفظ التقدم على هذا المتصفح." : "Recall the answer first. Mark cards after reviewing them; Progress is saved on this browser."}
