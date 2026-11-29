@@ -1,6 +1,7 @@
 export const MAX_QUESTION_IMPORT_BYTES = 10 * 1024 * 1024;
 export const MAX_QUESTION_IMPORT_PAGES = 200;
 export const MAX_QUESTION_IMPORT_TEXT = 120_000;
+export const MAX_QUESTION_IMPORT_CELLS = 250_000;
 
 function validateImportedText(text: string): string {
   if (text.length > MAX_QUESTION_IMPORT_TEXT) {
@@ -26,10 +27,27 @@ export async function readQuestionImportFile(file: File): Promise<string> {
     const XLSX = await import("xlsx");
     const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
     if (workbook.SheetNames.length > 50) throw new Error("Split the workbook into batches of at most 50 sheets.");
-    return validateImportedText(workbook.SheetNames.map((sheetName) => {
+    const sheets: string[] = [];
+    let cellBudget = MAX_QUESTION_IMPORT_CELLS;
+    let length = 0;
+    for (const sheetName of workbook.SheetNames) {
       const sheet = workbook.Sheets[sheetName];
-      return `Sheet: ${sheetName}\n${XLSX.utils.sheet_to_csv(sheet)}`;
-    }).join("\n\n"));
+      if (sheet["!ref"]) {
+        const range = XLSX.utils.decode_range(sheet["!ref"]);
+        const rows = range.e.r - range.s.r + 1;
+        const columns = range.e.c - range.s.c + 1;
+        const cells = rows * columns;
+        if (!Number.isSafeInteger(cells) || rows <= 0 || columns <= 0 || cells > cellBudget) {
+          throw new Error("Workbook exceeds the 250,000-cell range limit. Split the workbook or remove unused rows and columns.");
+        }
+        cellBudget -= cells;
+      }
+      const text = `Sheet: ${sheetName}\n${XLSX.utils.sheet_to_csv(sheet)}`;
+      length += text.length + (sheets.length ? 2 : 0);
+      if (length > MAX_QUESTION_IMPORT_TEXT) throw new Error("Import exceeds the 120,000-character limit. Split the file.");
+      sheets.push(text);
+    }
+    return sheets.join("\n\n");
   }
   if (name.endsWith(".pdf")) {
     const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
