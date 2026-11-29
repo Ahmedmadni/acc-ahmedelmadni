@@ -537,6 +537,12 @@ function CmaPage() {
                         <dd className="mt-2 text-sm leading-7 text-[#554C44]">
                           {lang === "ar" ? term.meaningAr : term.meaningEn}
                         </dd>
+                        {term.exampleAr && term.exampleEn && (
+                          <dd className="mt-3 border-t border-[#A88765]/20 pt-3 text-xs leading-7 text-[#604831]">
+                            <span className="block font-bold">{lang === "ar" ? "مثال تطبيقي" : "Applied example"}</span>
+                            <CmaFormulaText text={lang === "ar" ? term.exampleAr : term.exampleEn} />
+                          </dd>
+                        )}
                       </div>
                     ))}
                   </dl>

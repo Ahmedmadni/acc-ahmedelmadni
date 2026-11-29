@@ -5,6 +5,8 @@ export interface CmaGlossaryTerm {
   en: string;
   meaningAr: string;
   meaningEn: string;
+  exampleAr?: string;
+  exampleEn?: string;
 }
 /** Concise bilingual vocabulary support for unfamiliar technical language. */
 export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
@@ -55,7 +57,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الإهلاك",
       "en": "Depreciation",
       "meaningAr": "توزيع القيمة القابلة للإهلاك للأصل الملموس بصورة منتظمة على عمره الإنتاجي، وليس قياسًا مباشرًا لانخفاض قيمته السوقية.",
-      "meaningEn": "Systematic allocation of a tangible asset's depreciable amount over its useful life, rather than a direct measurement of market value decline."
+      "meaningEn": "Systematic allocation of a tangible asset's depreciable amount over its useful life, rather than a direct measurement of market value decline.",
+      "exampleAr": "أصل تكلفته 50,000 وقيمته المتبقية 5,000 وعمره 5 سنوات؛ الإهلاك السنوي بالقسط الثابت = (50,000 − 5,000) ÷ 5 = 9,000.",
+      "exampleEn": "An asset costs 50,000, has a residual value of 5,000 and a five-year life. Annual straight-line depreciation = (50,000 − 5,000) ÷ 5 = 9,000."
     }
   ],
   "planning-budgeting": [
@@ -105,7 +109,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة على أساس صفري",
       "en": "Zero-based budgeting",
       "meaningAr": "منهج يتطلب تبرير الأنشطة والموارد المطلوبة للفترة الجديدة دون اعتبار مخصصات الفترة السابقة حقًا مكتسبًا.",
-      "meaningEn": "A budgeting approach requiring activities and resource requests to be justified for the new period rather than automatically carrying forward prior allocations."
+      "meaningEn": "A budgeting approach requiring activities and resource requests to be justified for the new period rather than automatically carrying forward prior allocations.",
+      "exampleAr": "بدلًا من زيادة موازنة التدريب السابقة البالغة 20,000 بنسبة ثابتة، تبرر الإدارة كل دورة مطلوبة وتبني الموازنة من الأنشطة المعتمدة.",
+      "exampleEn": "Rather than increasing last year's 20,000 training budget by a fixed percentage, management justifies each proposed course and budgets approved activities."
     }
   ],
   "performance-mgmt": [
@@ -155,7 +161,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "انحراف سعر المواد المباشرة",
       "en": "Direct materials price variance",
       "meaningAr": "فرق السعر الفعلي عن السعر المعياري مضروبًا في الكمية الفعلية ذات الصلة؛ قد تحسب عند الشراء أو الاستخدام وفق نظام المنشأة.",
-      "meaningEn": "The difference between actual and standard material prices multiplied by the relevant actual quantity, measured at purchase or usage depending on the system."
+      "meaningEn": "The difference between actual and standard material prices multiplied by the relevant actual quantity, measured at purchase or usage depending on the system.",
+      "exampleAr": "اشترت المنشأة 800 وحدة بسعر 6 بدلًا من السعر المعياري 5؛ انحراف سعر الشراء = 800 × (6 − 5) = 800 غير ملائم.",
+      "exampleEn": "A company purchases 800 units at 6 versus a standard of 5. Purchase price variance = 800 × (6 − 5) = 800 unfavorable."
     }
   ],
   "cost-mgmt": [
@@ -205,7 +213,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكاليف المشتركة",
       "en": "Joint costs",
       "meaningAr": "تكاليف عملية إنتاج مشتركة حتى نقطة الانفصال؛ توزيعها على المنتجات لا يجعلها تكاليف تفاضلية لقرار المعالجة اللاحقة.",
-      "meaningEn": "Costs of a common production process up to split-off; allocating them to products does not make them differential costs for a further-processing decision."
+      "meaningEn": "Costs of a common production process up to split-off; allocating them to products does not make them differential costs for a further-processing decision.",
+      "exampleAr": "إذا زادت إيرادات المعالجة اللاحقة بمقدار 12,000 وزادت تكاليفها بمقدار 9,000، فالمنفعة التفاضلية = 3,000؛ التكاليف المشتركة قبل الانفصال لا تتغير بهذا القرار.",
+      "exampleEn": "If further processing adds revenue of 12,000 and costs of 9,000, the incremental benefit is 3,000; pre-split-off joint costs do not change with this decision."
     }
   ],
   "internal-controls": [
@@ -255,7 +265,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "ضوابط الوصول",
       "en": "Access controls",
       "meaningAr": "إجراءات تحدد من يمكنه الاطلاع على الأنظمة والبيانات أو تعديلها وفق الصلاحيات الممنوحة والحاجة الوظيفية.",
-      "meaningEn": "Measures restricting who may view or modify systems and data according to authorized permissions and business need."
+      "meaningEn": "Measures restricting who may view or modify systems and data according to authorized permissions and business need.",
+      "exampleAr": "يستطيع موظف الحسابات إدخال فاتورة، لكن صلاحية اعتماد الدفع منفصلة؛ ويُراجع سجل الصلاحيات عند انتقال الموظفين أو مغادرتهم.",
+      "exampleEn": "An accounts clerk can enter an invoice but cannot approve its payment. Access permissions are reviewed when employees transfer or leave."
     }
   ],
   "technology-analytics": [
@@ -305,7 +317,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحليلات التوجيهية",
       "en": "Prescriptive analytics",
       "meaningAr": "استخدام النماذج والبيانات لتقييم الإجراءات الممكنة واقتراح قرارات في ضوء الأهداف والقيود، دون ضمان النتيجة.",
-      "meaningEn": "Use of models and data to evaluate possible actions and recommend decisions given objectives and constraints, without guaranteeing outcomes."
+      "meaningEn": "Use of models and data to evaluate possible actions and recommend decisions given objectives and constraints, without guaranteeing outcomes.",
+      "exampleAr": "يختار نموذج تخطيط الإنتاج مزيج المنتجات الذي يعظم هامش المساهمة في حدود ساعات الآلات والطلب المتوقع، وتبقى النتيجة مرتبطة بصحة الافتراضات.",
+      "exampleEn": "A production planning model recommends the product mix maximizing contribution margin subject to machine hours and expected demand; the recommendation depends on its assumptions."
     }
   ],
   "financial-statement-analysis": [
@@ -355,7 +369,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "دورة التحويل النقدي",
       "en": "Cash conversion cycle",
       "meaningAr": "متوسط أيام بقاء المخزون زائد متوسط أيام تحصيل الذمم المدينة ناقص متوسط أيام سداد الذمم الدائنة التجارية.",
-      "meaningEn": "Average inventory days plus average receivables days minus average trade payables days."
+      "meaningEn": "Average inventory days plus average receivables days minus average trade payables days.",
+      "exampleAr": "إذا كانت أيام المخزون 50 وأيام التحصيل 30 وأيام سداد الموردين 40، فدورة التحويل النقدي = 50 + 30 − 40 = 40 يومًا.",
+      "exampleEn": "With 50 inventory days, 30 receivables days and 40 trade payables days, the cash conversion cycle = 50 + 30 − 40 = 40 days."
     }
   ],
   "corporate-finance": [
@@ -405,7 +421,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تكلفة حقوق الملكية",
       "en": "Cost of equity",
       "meaningAr": "معدل العائد المطلوب من المستثمرين في حقوق الملكية مقابل المخاطر، وهو تقدير اقتصادي وليس مصروف فوائد تعاقديًا.",
-      "meaningEn": "The return required by equity investors for bearing risk; an economic estimate rather than a contractual interest expense."
+      "meaningEn": "The return required by equity investors for bearing risk; an economic estimate rather than a contractual interest expense.",
+      "exampleAr": "وفق نموذج CAPM، إذا كان العائد الخالي من المخاطر 4% وبيتا 1.2 وعلاوة مخاطر السوق 5%، فإن تكلفة حقوق الملكية المقدرة = 4% + 1.2 × 5% = 10%.",
+      "exampleEn": "Under CAPM, a 4% risk-free rate, beta of 1.2 and 5% market risk premium imply an estimated cost of equity = 4% + 1.2 × 5% = 10%."
     }
   ],
   "decision-analysis": [
@@ -455,7 +473,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "هامش الأمان",
       "en": "Margin of safety",
       "meaningAr": "الفرق بين المبيعات الفعلية أو المتوقعة ومبيعات نقطة التعادل، ويمكن التعبير عنه بالوحدات أو القيمة أو النسبة.",
-      "meaningEn": "The difference between actual or expected sales and break-even sales, expressed in units, revenue or as a percentage."
+      "meaningEn": "The difference between actual or expected sales and break-even sales, expressed in units, revenue or as a percentage.",
+      "exampleAr": "المبيعات 150,000 ومبيعات التعادل 120,000؛ هامش الأمان = 30,000، ونسبته إلى المبيعات الفعلية = 20%.",
+      "exampleEn": "Actual sales are 150,000 and break-even sales are 120,000. Margin of safety = 30,000, or 20% of actual sales."
     }
   ],
   "risk-mgmt": [
@@ -505,7 +525,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "نقل المخاطر",
       "en": "Risk transfer",
       "meaningAr": "إسناد جانب من العواقب المالية للمخاطر إلى طرف آخر، مثل التأمين، دون أن يعني ذلك إزالة جميع المخاطر المتبقية.",
-      "meaningEn": "Shifting some financial consequences of risk to another party, such as through insurance, without necessarily eliminating residual risk."
+      "meaningEn": "Shifting some financial consequences of risk to another party, such as through insurance, without necessarily eliminating residual risk.",
+      "exampleAr": "تشتري المنشأة تأمينًا على الممتلكات؛ ينقل العقد الخسائر المغطاة إلى شركة التأمين، بينما يبقى مبلغ التحمل والاستثناءات على المنشأة.",
+      "exampleEn": "A company purchases property insurance, transferring covered losses to the insurer while retaining deductibles and excluded exposures."
     }
   ],
   "investment-decisions": [
@@ -555,7 +577,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التدفقات النقدية التفاضلية",
       "en": "Incremental cash flows",
       "meaningAr": "التغيرات المتوقعة في التدفقات النقدية الناتجة عن قبول مشروع مقارنة بعدم قبوله، بما فيها الآثار الضريبية ذات الصلة.",
-      "meaningEn": "Expected changes in cash flows caused by accepting a project relative to not accepting it, including relevant tax effects."
+      "meaningEn": "Expected changes in cash flows caused by accepting a project relative to not accepting it, including relevant tax effects.",
+      "exampleAr": "يحقق مشروع إيرادات نقدية إضافية 40,000 وتكاليف تشغيل نقدية إضافية 25,000 سنويًا؛ التدفق التشغيلي التفاضلي قبل الضريبة = 15,000، قبل آثار رأس المال العامل والاستثمار.",
+      "exampleEn": "A project adds annual cash revenue of 40,000 and cash operating costs of 25,000. Incremental pre-tax operating cash flow = 15,000 before working capital and investment effects."
     }
   ],
   "professional-ethics": [
@@ -605,7 +629,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "العناية المهنية الواجبة",
       "en": "Due professional care",
       "meaningAr": "بذل مستوى مناسب من المهارة والاجتهاد والحكم عند أداء العمل المهني مع مراعاة المخاطر والقيود المتاحة.",
-      "meaningEn": "Applying an appropriate level of skill, diligence and judgment in professional work given relevant risks and constraints."
+      "meaningEn": "Applying an appropriate level of skill, diligence and judgment in professional work given relevant risks and constraints.",
+      "exampleAr": "يراجع المحاسب افتراضات تقدير المخزون ويوثق حدود البيانات ويطلب مساعدة مختص عند تجاوز المسألة خبرته، بدلًا من اعتماد تقدير غير مدعوم.",
+      "exampleEn": "An accountant reviews inventory estimate assumptions, documents data limitations and seeks specialist assistance when needed rather than approving an unsupported estimate."
     }
   ]
 };
