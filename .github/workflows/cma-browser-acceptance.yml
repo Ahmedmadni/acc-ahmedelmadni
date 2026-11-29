@@ -13,6 +13,8 @@ on:
       - 'src/lib/study-notebook*'
       - 'src/lib/library-study-language*'
       - 'src/lib/library-language-context.ts'
+      - 'src/lib/cma-practice-progress.shared.ts'
+      - 'src/lib/use-cma-practice-progress.ts'
 permissions:
   contents: read
 jobs:

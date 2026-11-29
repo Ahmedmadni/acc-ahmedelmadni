@@ -40,6 +40,31 @@ function check(condition, message) {
 const { CMA_TOPICS, CMA_DOMAINS } = readDataFile("cma-topics");
 const { CMA_TOPIC_GUIDES, CMA_STUDY_UNIT_CASES } = readDataFile("cma-guides");
 const { CMA_LOCAL_QUESTIONS } = readDataFile("cma-question-bank");
+function readPracticeModule(name) {
+  const filename = path.resolve(root, "src/lib", name + ".ts");
+  const module = { exports: {} };
+  const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  vm.runInNewContext(code, { module, exports: module.exports, require: (specifier) => {
+    if (specifier === "./cma-source-review.shared") return readPracticeModule("cma-source-review.shared");
+    throw new Error("Unexpected practice import: " + specifier);
+  } }, { filename });
+  return module.exports;
+}
+const practice = readPracticeModule("cma-practice-progress.shared");
+const sample = { id: "sample", answerIndex: 1, choices: { en: ["A", "B"], ar: ["أ", "ب"] } };
+const held = { ...sample, id: "held", sourceLayoutReview: true };
+const untried = { ...sample, id: "untried" };
+let practiceRecords = practice.recordPracticeAnswer({}, sample, 0);
+practiceRecords = practice.recordPracticeAnswer(practiceRecords, sample, 1);
+check(practice.recordPracticeAnswer(practiceRecords, held, 1) === practiceRecords, "Provisional question must not enter practice statistics");
+check(practice.recordPracticeAnswer(practiceRecords, sample, 99) === practiceRecords, "Invalid choice must not enter practice statistics");
+const restored = practice.readPracticeProgress(JSON.stringify({ ...practiceRecords, held: { first: 1, latest: 1, attempts: 1 }, untried: { first: 0, latest: 1, attempts: 1 }, unknown: { first: 1, latest: 1, attempts: 1 } }), [sample, held, untried]);
+const practiceSummary = practice.summarizePracticeProgress([sample, held, untried], restored);
+check(Object.keys(restored).length === 1 && restored.sample.attempts === 2, "Reject unknown, held and inconsistent saved records");
+check(practiceSummary.eligible === 2 && practiceSummary.answered === 1 && practiceSummary.attempts === 2 && practiceSummary.firstCorrect === 0 && practiceSummary.latestCorrect === 1 && practiceSummary.needsReview === 0, "Retakes must not inflate unique coverage or first accuracy");
+check(practice.summarizePracticeProgress([sample], practice.recordPracticeAnswer(restored, sample, 0)).needsReview === 1, "Latest wrong answer must return to review");
+console.log("Validated topic practice first/latest accuracy, retry accounting and source-review exclusion");
+
 const { CMA_GLEIM_2025_VOL1_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol1");
 const { CMA_GLEIM_2025_VOL2_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol2");
 
