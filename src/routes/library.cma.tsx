@@ -44,7 +44,7 @@ import {
   type CmaPart,
   type CmaStudyUnit,
 } from "@/data/cma-topics";
-import { useLibLang } from "@/routes/library";
+import { useLibLang } from "@/lib/library-language-context";
 
 const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
 
