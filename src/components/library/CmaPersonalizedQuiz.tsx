@@ -3,6 +3,7 @@ import { CMA_LOCAL_QUESTIONS, type CmaLocalQuestion } from "@/data/cma-question-
 import { CMA_PERSONALIZED_KEY, readPersonalizedState, finishPersonalizedSession, type PersonalizedState } from "@/lib/cma-practice-progress.shared";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
+import { CmaPracticeHistoryTrend } from "@/components/library/CmaPracticeHistoryTrend";
 import { isCmaScorableQuestion } from "@/lib/cma-source-review.shared";
 
 const LIMITS = [5, 10, 20] as const;
@@ -112,6 +113,7 @@ export function CmaPersonalizedQuiz({ lang, mistakes, onAnswer }: {
     {ready && <details data-personalized-history className="mt-4 rounded-lg border border-[#A88765]/25 p-3">
       <summary className="cursor-pointer text-sm font-bold">{ar ? "نتائج التدريبات المكتملة" : "Completed practice history"} ({state.history.length})</summary>
       <p className="mt-2 text-xs leading-6">{ar ? "آخر 30 تدريبًا مكتملًا على هذا المتصفح؛ النتائج محفوظة كما كانت عند الإكمال." : "Last 30 completed practices on this browser; results reflect completion-time scores."}</p>
+      <CmaPracticeHistoryTrend lang={lang} history={state.history} />
       {state.history.length === 0 ? <p className="mt-2 text-sm">{ar ? "لا توجد نتائج سابقة." : "No completed practices yet."}</p> :
         <ul className="mt-2 space-y-2">{state.history.map((result, i) => <li key={result.finishedAt + "-" + i} data-personalized-history-row data-correct={result.correct} data-total={result.total} className="rounded-lg bg-[#F5F1EB] p-3 text-sm">
           <time dateTime={new Date(result.finishedAt).toISOString()}>{new Date(result.finishedAt).toLocaleString(ar ? "ar-SA" : "en-US")}</time>
