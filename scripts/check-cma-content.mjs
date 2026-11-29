@@ -134,7 +134,7 @@ console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 
 
 let glossaryExamples = 0;
 for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
-  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 3, "Missing bilingual applied examples in "+domainId);
+  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 4, "Missing bilingual applied examples in "+domainId);
   for (const term of terms) {
     if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
     check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
@@ -143,7 +143,7 @@ for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
     glossaryExamples++;
   }
 }
-check(glossaryExamples >= 36, "Expected at least thirty-six bilingual glossary examples");
+check(glossaryExamples >= 48, "Expected at least forty-eight bilingual glossary examples");
 console.log("Validated "+glossaryExamples+" bilingual glossary examples");
 
 const glossaryNumericChecks = [
@@ -176,6 +176,18 @@ const glossaryNumericChecks = [
   ["Operating leverage", 120000 / 40000 * 5, "15%"],
   ["Sensitivity analysis", 20000 - 8000, "12,000"],
   ["Payback period", 60000 / 15000, "4"],
+  ["Carrying amount", 80000 - 25000, "55,000"],
+  ["Cash collections", 100000 * 0.7, "70,000"],
+  ["Cash collections", 100000 * 0.3, "30,000"],
+  ["Labor rate variance", 400 * (22 - 20), "800"],
+  ["Variable cost", 7 * 1500, "10,500"],
+  ["Working capital", 250000 - 170000, "80,000"],
+  ["Financial leverage", 90000 - 30000, "60,000"],
+  ["Financial leverage", 90000 / (90000 - 30000), "1.5"],
+  ["Contribution margin", 80 - 50, "30"],
+  ["Contribution margin", (80 - 50) / 80 * 100, "37.5%"],
+  ["Profitability index", 25000 / 20000, "1.25"],
+  ["Profitability index", 25000 - 20000, "5,000"],
 ];
 for (const [name, computed, expected] of glossaryNumericChecks) {
   check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
