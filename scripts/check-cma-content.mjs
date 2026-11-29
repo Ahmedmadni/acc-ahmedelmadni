@@ -70,6 +70,23 @@ const otherWrong = practice.recordPracticeAnswer(practice.recordPracticeAnswer(p
 const rankedMistakes = practice.listPracticeMistakes([sample, untried], practice.recordPracticeAnswer(otherWrong, untried, 0));
 check(rankedMistakes.map(q => q.id).join(",") === "untried,sample", "Mistakes must prioritize higher attempt count without duplicating records");
 console.log("Validated topic practice first/latest accuracy, retry accounting and source-review exclusion");
+const activeSession = { session: { ids: ["sample", "untried"], answers: { sample: 1 }, index: 1, complete: false }, history: [] };
+const resumedSession = practice.readPersonalizedState(JSON.stringify(activeSession), [sample, untried, held]);
+check(resumedSession.session?.index === 1 && resumedSession.session.answers.sample === 1, "Restore frozen deck and previous answers");
+check(practice.readPersonalizedState(JSON.stringify(activeSession), [sample, held]).session === null, "Missing question invalidates saved session");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, ids: ["sample", "held"] } }), [sample, held]).session === null, "Held question invalidates saved session");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, answers: {} } }), [sample, untried]).session === null, "Reject skipped answers");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, answers: { sample: 99 } } }), [sample, untried]).session === null, "Reject invalid answer index");
+check(practice.finishPersonalizedSession(resumedSession, [sample, untried], 1000) === resumedSession, "Cannot complete unanswered deck");
+const answeredSession = { ...resumedSession, session: { ...resumedSession.session, answers: { sample: 1, untried: 0 } } };
+const completedSession = practice.finishPersonalizedSession(answeredSession, [sample, untried], 1000);
+check(completedSession.session.complete && completedSession.history.length === 1 && completedSession.history[0].correct === 1 && completedSession.history[0].total === 2, "Save completed result once");
+check(practice.finishPersonalizedSession(completedSession, [sample, untried], 2000) === completedSession, "Do not duplicate completed results");
+const cappedSession = practice.finishPersonalizedSession({ ...answeredSession, history: Array(30).fill({ finishedAt: 500, total: 2, correct: 1 }) }, [sample, untried], 2000);
+check(cappedSession.history.length === 30 && cappedSession.history[0].finishedAt === 2000, "Bound result history to latest 30");
+check(practice.readPersonalizedState(JSON.stringify(completedSession), [sample, untried]).session.complete, "Restore completed session");
+console.log("Validated personalized session restore, invalid data rejection, completion and bounded history");
+
 
 const { CMA_GLEIM_2025_VOL1_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol1");
 const { CMA_GLEIM_2025_VOL2_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol2");
