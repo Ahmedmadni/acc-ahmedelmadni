@@ -216,8 +216,22 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   }
 
   async function handleFile(file: File) {
-    const text = await readQuestionImportFile(file);
-    setUploadText(text.slice(0, 120_000));
+    if (!isAdmin || loading) return;
+    setLoading(true);
+    setUploadMsg(null);
+    try {
+      const text = await readQuestionImportFile(file);
+      setUploadText(text);
+    } catch (error) {
+      setUploadMsg({
+        kind: "err",
+        text: lang === "ar"
+          ? "تعذر قراءة الملف. تأكد من صيغته وحجمه (10 ميجابايت، 200 صفحة PDF أو 50 ورقة Excel، و120 ألف حرف كحد أقصى)، أو قسّمه إلى دفعات."
+          : error instanceof Error ? error.message : "Unable to read the selected file.",
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function runExtract() {
@@ -717,12 +731,13 @@ export function ExamPrep({ lang }: { lang: Lang }) {
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
+                e.target.value = "";
                 if (f) void handleFile(f);
               }}
             />
             <button
               onClick={() => fileRef.current?.click()}
-              disabled={!isAdmin}
+              disabled={!isAdmin || loading}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#d7aa52]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#f3d28a] hover:bg-[#d7aa52]/10"
             >
               <Upload className="size-3.5" />
