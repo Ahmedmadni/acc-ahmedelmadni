@@ -54,3 +54,65 @@ export function listPracticeMistakes<T extends PracticeQuestion>(questions: read
     return validChoice(question, record?.latest) && record.latest !== question.answerIndex;
   }).sort((a, b) => progress[b.id].attempts - progress[a.id].attempts);
 }
+
+export const CMA_PERSONALIZED_KEY = "cma-personalized-session-v1";
+export const CMA_PERSONALIZED_HISTORY_LIMIT = 30;
+export type PersonalizedSession = {
+  ids: string[];
+  answers: Record<string, number>;
+  index: number;
+  complete: boolean;
+};
+export type PersonalizedResult = { finishedAt: number; total: number; correct: number };
+export type PersonalizedState = { session: PersonalizedSession | null; history: PersonalizedResult[] };
+
+/** Restore IDs and answers, never copied publisher content; reject stale or inconsistent decks. */
+export function readPersonalizedState(raw: string | null, questions: readonly PracticeQuestion[]): PersonalizedState {
+  const value = raw ? JSON.parse(raw) : null;
+  const history: PersonalizedResult[] = [];
+  if (Array.isArray(value?.history)) {
+    for (const row of value.history.slice(0, CMA_PERSONALIZED_HISTORY_LIMIT)) {
+      if (row && Number.isSafeInteger(row.finishedAt) && row.finishedAt > 0 && row.finishedAt <= 8.64e15 &&
+          Number.isInteger(row.total) && row.total >= 1 && row.total <= 20 &&
+          Number.isInteger(row.correct) && row.correct >= 0 && row.correct <= row.total) {
+        history.push({ finishedAt: row.finishedAt, total: row.total, correct: row.correct });
+      }
+    }
+  }
+  const invalid = { session: null, history };
+  const session = value?.session;
+  if (!session || !Array.isArray(session.ids) || session.ids.length < 1 || session.ids.length > 20 ||
+      new Set(session.ids).size !== session.ids.length || !Number.isInteger(session.index) ||
+      session.index < 0 || session.index >= session.ids.length || typeof session.complete !== "boolean" ||
+      !session.answers || typeof session.answers !== "object" || Array.isArray(session.answers)) return invalid;
+  const byId = new Map(questions.filter(isCmaScorableQuestion).map(q => [q.id, q]));
+  const ids: string[] = [];
+  const answers: Record<string, number> = {};
+  for (let i = 0; i < session.ids.length; i++) {
+    const id = session.ids[i];
+    if (typeof id !== "string") return invalid;
+    const question = byId.get(id);
+    if (!question) return invalid;
+    ids.push(id);
+    const hasAnswer = Object.hasOwn(session.answers, id);
+    if (i < session.index && !hasAnswer || i > session.index && hasAnswer) return invalid;
+    if (hasAnswer) {
+      const choice = session.answers[id];
+      if (!validChoice(question, choice)) return invalid;
+      answers[id] = choice;
+    }
+  }
+  if (Object.keys(session.answers).length !== Object.keys(answers).length) return invalid;
+  if (session.complete && (session.index !== ids.length - 1 || Object.keys(answers).length !== ids.length)) return invalid;
+  return { session: { ids, answers, index: session.index, complete: session.complete }, history };
+}
+
+export function finishPersonalizedSession(state: PersonalizedState, questions: readonly PracticeQuestion[], finishedAt: number): PersonalizedState {
+  const session = state.session;
+  if (!session || session.complete || session.index !== session.ids.length - 1 ||
+      session.ids.some(id => !Object.hasOwn(session.answers, id))) return state;
+  const byId = new Map(questions.filter(isCmaScorableQuestion).map(q => [q.id, q]));
+  if (session.ids.some(id => !byId.has(id) || !validChoice(byId.get(id)!, session.answers[id]))) return state;
+  const result = { finishedAt, total: session.ids.length, correct: session.ids.filter(id => session.answers[id] === byId.get(id)?.answerIndex).length };
+  return { session: { ...session, complete: true }, history: [result, ...state.history].slice(0, CMA_PERSONALIZED_HISTORY_LIMIT) };
+}
