@@ -42,6 +42,38 @@ try {
       // Wait for the observable storage write rather than an arbitrary sleep.
       await page.waitForFunction(text => Object.values(localStorage).some(v => v.includes(text)), note);
       await dock.getByRole("button", { name: "Close notebook", exact: true }).click();
+      const mock = page.locator("[data-cma-timed-mock]");
+      await mock.locator(":scope > summary").click();
+      await mock.getByRole("button", { name: "Start mock practice", exact: true }).click();
+      const mockQuestion = mock.locator("[data-mock-question]");
+      await mockQuestion.waitFor();
+      const firstMockId = await mockQuestion.getAttribute("data-mock-question");
+      await mockQuestion.locator('[data-mock-choice="0"]').click();
+      await mock.getByRole("button", { name: "Flag for review", exact: true }).click();
+      await mock.getByRole("button", { name: "Next", exact: true }).click();
+      const secondMockId = await mockQuestion.getAttribute("data-mock-question");
+      assert.notEqual(firstMockId, secondMockId);
+      const deadline = await page.evaluate(() => JSON.parse(localStorage.getItem("cma-timed-mock-v1")).session.deadline);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await main.waitFor({ state: "visible" });
+      await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      await mock.locator(":scope > summary").click();
+      await mockQuestion.waitFor();
+      assert.equal(await mockQuestion.getAttribute("data-mock-question"), secondMockId);
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("cma-timed-mock-v1")).session.deadline), deadline);
+      await mock.locator('[data-mock-nav="0"][data-flagged="true"][data-answered="true"]').click();
+      assert.equal(await mockQuestion.getAttribute("data-mock-question"), firstMockId);
+      assert.equal(await mockQuestion.locator('[data-mock-choice="0"]').getAttribute("aria-pressed"), "true");
+      page.once("dialog", dialog => dialog.accept());
+      await mock.getByRole("button", { name: "Submit mock", exact: true }).click();
+      await mock.locator('[data-mock-result][data-total="20"][data-answered="1"]').waitFor();
+      await mock.locator("[data-mock-history] > summary").click();
+      await mock.locator('[data-mock-history-row][data-total="20"][data-answered="1"]').waitFor();
+      await mock.getByRole("button", { name: "New mock practice", exact: true }).click();
+      assert.equal(await mock.locator("[data-mock-history-row]").count(), 1);
+      await mock.locator(":scope > summary").click();
+      if (await dock.isVisible()) await dock.getByRole("button", { name: "Close notebook", exact: true }).click();
+
       const dashboard = page.locator("[data-cma-review-dashboard]");
       await dashboard.locator("summary").click();
       const domainRow = dashboard.locator('[data-cma-domain-progress="external-reporting"]');
