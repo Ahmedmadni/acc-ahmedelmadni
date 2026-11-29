@@ -134,7 +134,7 @@ console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 
 
 let glossaryExamples = 0;
 for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
-  check(terms.some(t => t.exampleAr && t.exampleEn), "Missing bilingual applied example in "+domainId);
+  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 4, "Missing bilingual applied examples in "+domainId);
   for (const term of terms) {
     if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
     check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
@@ -143,7 +143,7 @@ for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
     glossaryExamples++;
   }
 }
-check(glossaryExamples >= 12, "Expected at least twelve bilingual glossary examples");
+check(glossaryExamples >= 48, "Expected at least forty-eight bilingual glossary examples");
 console.log("Validated "+glossaryExamples+" bilingual glossary examples");
 
 const glossaryNumericChecks = [
@@ -155,6 +155,39 @@ const glossaryNumericChecks = [
   ["Margin of safety", 150000 - 120000, "30,000"],
   ["Margin of safety", (150000 - 120000) / 150000 * 100, "20%"],
   ["Incremental cash flows", 40000 - 25000, "15,000"],
+  ["Net realizable value (NRV)", 115 - 10 - 8, "97"],
+  ["Net realizable value (NRV)", 100 - (115 - 10 - 8), "3"],
+  ["Flexible budget", 6000 + 4 * 2000, "14,000"],
+  ["Return on investment (ROI)", 60000 / 300000 * 100, "20%"],
+  ["Applied overhead", 12 * 500, "6,000"],
+  ["Current ratio", 180000 / 120000, "1.5"],
+  ["Weighted average cost of capital (WACC)", 0.6 * 10 + 0.4 * 5, "8%"],
+  ["Break-even point", 40000 / (50 - 30), "2,000"],
+  ["Expected loss", 0.1 * 50000, "5,000"],
+  ["Net present value (NPV)", Math.round(12100 / 1.1 - 10000), "1,000"],
+  ["Cash budget", 15000 + 40000 - 48000, "7,000"],
+  ["Cash budget", 10000 - (15000 + 40000 - 48000), "3,000"],
+  ["Residual income", 90000 - 500000 * 0.12, "30,000"],
+  ["Activity-based costing (ABC)", 24000 / 120, "200"],
+  ["Activity-based costing (ABC)", 24000 / 120 * 15, "3,000"],
+  ["Regression", 2000 + 3 * 1000, "5,000"],
+  ["Inventory turnover", 360000 / 60000, "6"],
+  ["Operating leverage", 120000 / 40000, "3"],
+  ["Operating leverage", 120000 / 40000 * 5, "15%"],
+  ["Sensitivity analysis", 20000 - 8000, "12,000"],
+  ["Payback period", 60000 / 15000, "4"],
+  ["Carrying amount", 80000 - 25000, "55,000"],
+  ["Cash collections", 100000 * 0.7, "70,000"],
+  ["Cash collections", 100000 * 0.3, "30,000"],
+  ["Labor rate variance", 400 * (22 - 20), "800"],
+  ["Variable cost", 7 * 1500, "10,500"],
+  ["Working capital", 250000 - 170000, "80,000"],
+  ["Financial leverage", 90000 - 30000, "60,000"],
+  ["Financial leverage", 90000 / (90000 - 30000), "1.5"],
+  ["Contribution margin", 80 - 50, "30"],
+  ["Contribution margin", (80 - 50) / 80 * 100, "37.5%"],
+  ["Profitability index", 25000 / 20000, "1.25"],
+  ["Profitability index", 25000 - 20000, "5,000"],
 ];
 for (const [name, computed, expected] of glossaryNumericChecks) {
   check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
