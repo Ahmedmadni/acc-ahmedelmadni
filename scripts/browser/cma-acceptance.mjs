@@ -62,7 +62,15 @@ try {
       assert.equal(await back.count(), 0, "Navigation hides answer");
       await flashcards.getByRole("button", { name: "Previous", exact: true }).click();
       assert.equal(await front.innerText(), firstFront);
+      await flashcards.getByRole("button", { name: "Needs practice", exact: true }).click();
+      await flashcards.getByText("Difficult cards: 1", { exact: true }).waitFor();
+      await flashcards.getByRole("button", { name: "Next", exact: true }).click();
+      await flashcards.getByRole("button", { name: "Review difficult card", exact: true }).click();
+      await flashcards.getByText("Card 1 / 4 · Reviewed 1 / 4", { exact: true }).waitFor();
+      assert.equal(await front.innerText(), firstFront);
+      assert.equal(await back.count(), 0, "Revisiting hides the solution");
       await flashcards.getByRole("button", { name: "Restart review", exact: true }).click();
+      await flashcards.getByText("Difficult cards: 0", { exact: true }).waitFor();
       await flashcards.getByText("Card 1 / 4 · Reviewed 0 / 4", { exact: true }).waitFor();
       await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
