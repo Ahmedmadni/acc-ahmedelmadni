@@ -7,6 +7,11 @@ export interface CmaDomainRevision {
   trap: Bilingual;
   prompt: Bilingual;
   answer: Bilingual;
+  comparison: {
+    first: { title: Bilingual; description: Bilingual };
+    second: { title: Bilingual; description: Bilingual };
+    distinction: Bilingual;
+  };
 }
 
 /** Original domain-level review prompts; not official exam questions. */
@@ -31,6 +36,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "لا. يُسجل التزام عقد، ثم يُعترف بالإيراد عند الوفاء بالتزام الأداء أو مع الوفاء به.",
       "en": "No. Record a contract liability and recognize revenue when or as the performance obligation is satisfied."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "القيمة العادلة",
+          "en": "Fair value"
+        },
+        "description": {
+          "ar": "سعر خروج في معاملة منظمة بين مشاركي السوق في تاريخ القياس.",
+          "en": "Exit price in an orderly transaction between market participants at the measurement date."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "صافي القيمة القابلة للتحقق",
+          "en": "Net realizable value"
+        },
+        "description": {
+          "ar": "سعر البيع المقدر للمخزون ناقص تكاليف الإتمام والبيع المقدرة.",
+          "en": "Estimated inventory selling price less estimated completion and selling costs."
+        }
+      },
+      "distinction": {
+        "ar": "القيمة العادلة تعتمد على افتراضات السوق، وصافي القيمة القابلة للتحقق تقدير خاص بالمنشأة.",
+        "en": "Fair value uses market-participant assumptions; NRV is entity-specific."
+      }
     }
   },
   "planning-budgeting": {
@@ -53,6 +84,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "الإنتاج = 3,000 + 650 − 450 = 3,200 وحدة.",
       "en": "Production = 3,000 + 650 − 450 = 3,200 units."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "الموازنة الثابتة",
+          "en": "Static budget"
+        },
+        "description": {
+          "ar": "تستخدم حجم النشاط المخطط دون تعديله لمستوى النشاط الفعلي.",
+          "en": "Uses planned activity volume without adjusting it to actual activity."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "الموازنة المرنة",
+          "en": "Flexible budget"
+        },
+        "description": {
+          "ar": "تعيد تقدير الإيرادات والتكاليف وفق حجم النشاط الفعلي باستخدام افتراضات الموازنة.",
+          "en": "Recalculates budgeted revenues and costs at actual activity using budget assumptions."
+        }
+      },
+      "distinction": {
+        "ar": "الموازنة المرنة تساعد في عزل أثر اختلاف حجم النشاط عن انحرافات الأداء.",
+        "en": "A flexible budget helps separate activity-volume effects from performance variances."
+      }
     }
   },
   "performance-mgmt": {
@@ -75,6 +132,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "(950 − 1,000) × 12 = −600؛ أي 600 ملائم من حيث التكلفة، مع ضرورة مراجعة الجودة.",
       "en": "(950 − 1,000) × 12 = −600, or 600 favorable in cost terms; quality still requires review."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "انحراف معدل الأجر",
+          "en": "Labor rate variance"
+        },
+        "description": {
+          "ar": "فرق معدل الأجر الفعلي والمعياري مضروبًا في الساعات الفعلية.",
+          "en": "Actual minus standard hourly rate multiplied by actual hours."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "انحراف كفاءة العمل",
+          "en": "Labor efficiency variance"
+        },
+        "description": {
+          "ar": "فرق الساعات الفعلية والمعيارية المسموح بها للإنتاج الفعلي مضروبًا في المعدل المعياري.",
+          "en": "Actual minus standard hours allowed for actual output, multiplied by the standard rate."
+        }
+      },
+      "distinction": {
+        "ar": "استخدم الساعات الفعلية في انحراف المعدل والمعدل المعياري في انحراف الكفاءة.",
+        "en": "Use actual hours for the rate variance and the standard rate for the efficiency variance."
+      }
     }
   },
   "cost-mgmt": {
@@ -97,6 +180,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "معدل النشاط = 200 للعملية؛ التكلفة المحملة = 200 × 25 = 5,000.",
       "en": "Activity rate = 200 per setup; allocated cost = 200 × 25 = 5,000."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "التكاليف الثابتة",
+          "en": "Fixed costs"
+        },
+        "description": {
+          "ar": "تبقى ثابتة إجمالًا ضمن مدى النشاط الملائم والفترة المحددة، وتتغير لكل وحدة مع الحجم.",
+          "en": "Remain constant in total within the relevant range and period, while per-unit cost changes with volume."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "التكاليف المتغيرة",
+          "en": "Variable costs"
+        },
+        "description": {
+          "ar": "تتغير إجمالًا مع النشاط، وتظل تكلفة الوحدة ثابتة تقريبًا وفق الافتراضات الخطية.",
+          "en": "Change in total with activity; unit cost is approximately constant under linear assumptions."
+        }
+      },
+      "distinction": {
+        "ar": "حدد هل المطلوب تكلفة إجمالية أم تكلفة للوحدة قبل تطبيق قاعدة سلوك التكلفة.",
+        "en": "Identify whether total or per-unit cost is requested before applying a cost-behavior rule."
+      }
     }
   },
   "internal-controls": {
@@ -119,6 +228,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "رقابة كاشفة؛ لأنها تحدد الخطأ بعد وقوعه. عكس القيد بعد التحقق إجراء تصحيحي.",
       "en": "Detective control because it identifies an error after occurrence. Reversing the verified duplicate is corrective."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "الرقابة الوقائية",
+          "en": "Preventive control"
+        },
+        "description": {
+          "ar": "تخفض احتمال وقوع الخطأ أو المخالفة قبل حدوثها، مثل اعتماد المعاملة.",
+          "en": "Reduces the likelihood of error or violation before occurrence, such as transaction authorization."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "الرقابة الكاشفة",
+          "en": "Detective control"
+        },
+        "description": {
+          "ar": "تكتشف الأخطاء أو المخالفات التي وقعت، مثل مطابقة الحسابات.",
+          "en": "Identifies errors or violations that occurred, such as account reconciliation."
+        }
+      },
+      "distinction": {
+        "ar": "تصنيف الرقابة يعتمد على هدفها وطريقة عملها، وليس اسم الأداة وحده.",
+        "en": "Control classification depends on its objective and operation, not merely the tool's name."
+      }
     }
   },
   "technology-analytics": {
@@ -141,6 +276,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "لا. قد تؤثر الموسمية أو متغيرات أخرى؛ يتطلب الاستدلال السببي تصميمًا وتحليلًا مناسبين.",
       "en": "No. Seasonality or other factors may affect both; causal inference requires appropriate design and analysis."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "التحليلات التنبؤية",
+          "en": "Predictive analytics"
+        },
+        "description": {
+          "ar": "تقدّر النتائج المحتملة باستخدام البيانات والنماذج.",
+          "en": "Estimates possible outcomes using data and models."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "التحليلات التوجيهية",
+          "en": "Prescriptive analytics"
+        },
+        "description": {
+          "ar": "تقترح إجراءات في ضوء الأهداف والقيود والنتائج المحتملة.",
+          "en": "Recommends actions given objectives, constraints and possible outcomes."
+        }
+      },
+      "distinction": {
+        "ar": "توقع الطلب لا يحدد تلقائيًا الكمية المثلى للشراء؛ يلزم تحليل القرار والقيود.",
+        "en": "A demand forecast does not automatically determine optimal purchasing quantity; decision analysis and constraints are needed."
+      }
     }
   },
   "financial-statement-analysis": {
@@ -163,6 +324,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "45 + 35 − 55 = 25 يومًا؛ تُفسر النتيجة في سياق النشاط وشروط التجارة.",
       "en": "45 + 35 − 55 = 25 days; interpret the result in the business and trade-terms context."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "السيولة",
+          "en": "Liquidity"
+        },
+        "description": {
+          "ar": "القدرة على الوفاء بالالتزامات القريبة عند استحقاقها.",
+          "en": "Ability to meet near-term obligations as they fall due."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "الملاءة",
+          "en": "Solvency"
+        },
+        "description": {
+          "ar": "القدرة على تحمل الالتزامات والاستمرار ماليًا على المدى الطويل.",
+          "en": "Ability to sustain obligations and financial viability over the long term."
+        }
+      },
+      "distinction": {
+        "ar": "قد تكون المنشأة مليئة ماليًا لكنها تواجه أزمة نقدية قصيرة الأجل.",
+        "en": "A solvent company may still face a short-term cash shortage."
+      }
     }
   },
   "corporate-finance": {
@@ -185,6 +372,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "WACC = 0.75 × 12% + 0.25 × 4% = 10%.",
       "en": "WACC = 0.75 × 12% + 0.25 × 4% = 10%."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "الرافعة التشغيلية",
+          "en": "Operating leverage"
+        },
+        "description": {
+          "ar": "تنشأ من التكاليف التشغيلية الثابتة وتؤثر في حساسية الربح التشغيلي للمبيعات.",
+          "en": "Arises from fixed operating costs and affects operating-income sensitivity to sales."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "الرافعة المالية",
+          "en": "Financial leverage"
+        },
+        "description": {
+          "ar": "تنشأ من الالتزامات التمويلية الثابتة وتؤثر في حساسية عائد الملكية لتغير الربح التشغيلي.",
+          "en": "Arises from fixed financing obligations and affects equity-return sensitivity to operating-income changes."
+        }
+      },
+      "distinction": {
+        "ar": "لا تخلط بين التكاليف التشغيلية الثابتة والفوائد التمويلية عند تحليل الرافعة.",
+        "en": "Do not confuse fixed operating costs with financing interest when analyzing leverage."
+      }
     }
   },
   "decision-analysis": {
@@ -207,6 +420,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "هامش المساهمة = 25 للوحدة؛ نقطة التعادل = 50,000 ÷ 25 = 2,000 وحدة.",
       "en": "Unit contribution margin = 25; break-even volume = 50,000 ÷ 25 = 2,000 units."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "التكلفة الغارقة",
+          "en": "Sunk cost"
+        },
+        "description": {
+          "ar": "تكلفة ماضية لا يمكن استردادها ولا تتغير بالقرار الحالي.",
+          "en": "A past unrecoverable cost that cannot be changed by the current decision."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "تكلفة الفرصة البديلة",
+          "en": "Opportunity cost"
+        },
+        "description": {
+          "ar": "المنفعة من أفضل بديل متاح يتم التخلي عنه بسبب الاختيار.",
+          "en": "Benefit forgone from the best available alternative because of a choice."
+        }
+      },
+      "distinction": {
+        "ar": "استبعد التكلفة الغارقة، وأدرج تكلفة الفرصة البديلة ذات الصلة حتى لو لم تُسجل محاسبيًا.",
+        "en": "Exclude sunk costs and include relevant opportunity costs even if they are not recorded in the accounts."
+      }
     }
   },
   "risk-mgmt": {
@@ -229,6 +468,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "0.05 × 80,000 = 4,000؛ وهو متوسط احتمالي وليس أقصى خسارة ممكنة.",
       "en": "0.05 × 80,000 = 4,000, a probability-weighted mean rather than the maximum possible loss."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "الخطر الملازم",
+          "en": "Inherent risk"
+        },
+        "description": {
+          "ar": "التعرض للمخاطر قبل مراعاة أثر الضوابط أو الاستجابات ذات الصلة.",
+          "en": "Risk exposure before considering relevant controls or responses."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "الخطر المتبقي",
+          "en": "Residual risk"
+        },
+        "description": {
+          "ar": "التعرض الذي يبقى بعد مراعاة أثر الضوابط أو الاستجابات.",
+          "en": "Exposure remaining after considering the effects of controls or responses."
+        }
+      },
+      "distinction": {
+        "ar": "لا يعني تنفيذ الضوابط أن الخطر المتبقي يساوي صفرًا؛ يلزم تقييم فعاليتها.",
+        "en": "Implementing controls does not mean residual risk is zero; effectiveness must be assessed."
+      }
     }
   },
   "investment-decisions": {
@@ -251,6 +516,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "صافي القيمة الحالية = 23,100 ÷ 1.10 − 20,000 = 1,000.",
       "en": "NPV = 23,100 ÷ 1.10 − 20,000 = 1,000."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "صافي القيمة الحالية",
+          "en": "Net present value (NPV)"
+        },
+        "description": {
+          "ar": "مقياس نقدي للقيمة الحالية لصافي التدفقات بعد خصم الاستثمار الأولي المنفرد.",
+          "en": "A monetary measure of present value of future net cash flows less a single initial outlay."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "معدل العائد الداخلي",
+          "en": "Internal rate of return (IRR)"
+        },
+        "description": {
+          "ar": "معدل خصم يجعل صافي القيمة الحالية مساويًا للصفر؛ قد توجد معدلات متعددة أو لا يوجد معدل مناسب.",
+          "en": "A discount rate that makes NPV zero; multiple rates or no suitable rate may exist."
+        }
+      },
+      "distinction": {
+        "ar": "عند تعارض ترتيب المشروعات المتنافية، استخدم صافي القيمة الحالية بمعدل ملائم لتعظيم القيمة.",
+        "en": "When mutually exclusive project rankings conflict, use NPV at an appropriate rate to maximize value."
+      }
     }
   },
   "professional-ethics": {
@@ -273,6 +564,32 @@ export const CMA_DOMAIN_REVISION: Record<CmaDomain, CmaDomainRevision> = {
     "answer": {
       "ar": "لا. يجب عدم تقديم معلومات مضللة، مع الإفصاح الملائم واتباع إجراءات التصعيد المهنية عند الحاجة.",
       "en": "No. Avoid misleading reporting, disclose appropriately and follow applicable professional escalation procedures when necessary."
+    },
+    "comparison": {
+      "first": {
+        "title": {
+          "ar": "النزاهة",
+          "en": "Integrity"
+        },
+        "description": {
+          "ar": "التصرف بأمانة وتجنب السلوك المهني غير السليم ومعالجة تعارض المصالح.",
+          "en": "Act honestly, avoid improper professional conduct and address conflicts of interest."
+        }
+      },
+      "second": {
+        "title": {
+          "ar": "المصداقية",
+          "en": "Credibility"
+        },
+        "description": {
+          "ar": "توصيل المعلومات بإنصاف وموضوعية والإفصاح عن المعلومات والقيود الجوهرية.",
+          "en": "Communicate information fairly and objectively and disclose material information and limitations."
+        }
+      },
+      "distinction": {
+        "ar": "الأمانة الشخصية لا تكفي إذا كان التقرير يحجب معلومات جوهرية يحتاجها مستخدموه.",
+        "en": "Personal honesty is insufficient if a report omits material information needed by its users."
+      }
     }
   }
 };
