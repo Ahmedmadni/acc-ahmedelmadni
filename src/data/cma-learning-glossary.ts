@@ -50,6 +50,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Operating cash flows",
       "meaningAr": "التدفقات النقدية المرتبطة بالأنشطة الرئيسية المدرة للإيراد وغيرها مما لا يصنف ضمن الاستثمار أو التمويل وفق الإطار المنطبق.",
       "meaningEn": "Cash flows from principal revenue-producing activities and other activities not classified as investing or financing under the applicable framework."
+    },
+    {
+      "ar": "الإهلاك",
+      "en": "Depreciation",
+      "meaningAr": "توزيع القيمة القابلة للإهلاك للأصل الملموس بصورة منتظمة على عمره الإنتاجي، وليس قياسًا مباشرًا لانخفاض قيمته السوقية.",
+      "meaningEn": "Systematic allocation of a tangible asset's depreciable amount over its useful life, rather than a direct measurement of market value decline."
     }
   ],
   "planning-budgeting": [
@@ -94,6 +100,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Static budget",
       "meaningAr": "موازنة معدة لمستوى نشاط مخطط واحد ولا يعاد احتسابها تبعًا لمستوى النشاط الفعلي عند المقارنة.",
       "meaningEn": "A budget prepared for one planned activity level and not recalculated for actual activity when used as a comparison."
+    },
+    {
+      "ar": "الموازنة على أساس صفري",
+      "en": "Zero-based budgeting",
+      "meaningAr": "منهج يتطلب تبرير الأنشطة والموارد المطلوبة للفترة الجديدة دون اعتبار مخصصات الفترة السابقة حقًا مكتسبًا.",
+      "meaningEn": "A budgeting approach requiring activities and resource requests to be justified for the new period rather than automatically carrying forward prior allocations."
     }
   ],
   "performance-mgmt": [
@@ -138,6 +150,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Labor rate variance",
       "meaningAr": "الفرق بين معدل الأجر الفعلي والمعياري مضروبًا في ساعات العمل الفعلية؛ يحدد اتجاه الملاءمة وفق اصطلاح الإشارة المستخدم.",
       "meaningEn": "Actual hours multiplied by the difference between actual and standard labor rates; favorability depends on the sign convention used."
+    },
+    {
+      "ar": "انحراف سعر المواد المباشرة",
+      "en": "Direct materials price variance",
+      "meaningAr": "فرق السعر الفعلي عن السعر المعياري مضروبًا في الكمية الفعلية ذات الصلة؛ قد تحسب عند الشراء أو الاستخدام وفق نظام المنشأة.",
+      "meaningEn": "The difference between actual and standard material prices multiplied by the relevant actual quantity, measured at purchase or usage depending on the system."
     }
   ],
   "cost-mgmt": [
@@ -182,6 +200,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Relevant range",
       "meaningAr": "نطاق النشاط الذي تظل فيه افتراضات سلوك التكلفة صالحة تقريبًا خلال الفترة المحددة، وقد تتغير خارجه.",
       "meaningEn": "The activity interval over which cost behavior assumptions remain approximately valid during a specified period."
+    },
+    {
+      "ar": "التكاليف المشتركة",
+      "en": "Joint costs",
+      "meaningAr": "تكاليف عملية إنتاج مشتركة حتى نقطة الانفصال؛ توزيعها على المنتجات لا يجعلها تكاليف تفاضلية لقرار المعالجة اللاحقة.",
+      "meaningEn": "Costs of a common production process up to split-off; allocating them to products does not make them differential costs for a further-processing decision."
     }
   ],
   "internal-controls": [
@@ -226,6 +250,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Compensating control",
       "meaningAr": "إجراء رقابي بديل يخفف خطرًا عندما يتعذر تنفيذ الرقابة الأصلية؛ وتقييمه يتطلب النظر إلى فعاليته الفعلية.",
       "meaningEn": "An alternative control that mitigates risk when the original control is impracticable; its actual effectiveness must be assessed."
+    },
+    {
+      "ar": "ضوابط الوصول",
+      "en": "Access controls",
+      "meaningAr": "إجراءات تحدد من يمكنه الاطلاع على الأنظمة والبيانات أو تعديلها وفق الصلاحيات الممنوحة والحاجة الوظيفية.",
+      "meaningEn": "Measures restricting who may view or modify systems and data according to authorized permissions and business need."
     }
   ],
   "technology-analytics": [
@@ -270,6 +300,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Descriptive analytics",
       "meaningAr": "تلخيص البيانات التاريخية أو الحالية لتوضيح ما حدث، دون أن يحدد ذلك وحده السبب أو يتنبأ بالمستقبل.",
       "meaningEn": "Summarizing historical or current data to explain what happened, without by itself establishing why or predicting future outcomes."
+    },
+    {
+      "ar": "التحليلات التوجيهية",
+      "en": "Prescriptive analytics",
+      "meaningAr": "استخدام النماذج والبيانات لتقييم الإجراءات الممكنة واقتراح قرارات في ضوء الأهداف والقيود، دون ضمان النتيجة.",
+      "meaningEn": "Use of models and data to evaluate possible actions and recommend decisions given objectives and constraints, without guaranteeing outcomes."
     }
   ],
   "financial-statement-analysis": [
@@ -314,6 +350,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Current ratio",
       "meaningAr": "الأصول المتداولة مقسومة على الالتزامات المتداولة عندما يكون المقام غير صفري؛ ولا تكفي وحدها للحكم على القدرة على السداد.",
       "meaningEn": "Current assets divided by current liabilities when the denominator is nonzero; the ratio alone does not establish payment capacity."
+    },
+    {
+      "ar": "دورة التحويل النقدي",
+      "en": "Cash conversion cycle",
+      "meaningAr": "متوسط أيام بقاء المخزون زائد متوسط أيام تحصيل الذمم المدينة ناقص متوسط أيام سداد الذمم الدائنة التجارية.",
+      "meaningEn": "Average inventory days plus average receivables days minus average trade payables days."
     }
   ],
   "corporate-finance": [
@@ -358,6 +400,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Operating leverage",
       "meaningAr": "حساسية الربح التشغيلي لتغير المبيعات نتيجة وجود تكاليف تشغيلية ثابتة، مع ثبات الافتراضات الأخرى ذات الصلة.",
       "meaningEn": "Sensitivity of operating income to sales changes arising from fixed operating costs, other relevant assumptions held constant."
+    },
+    {
+      "ar": "تكلفة حقوق الملكية",
+      "en": "Cost of equity",
+      "meaningAr": "معدل العائد المطلوب من المستثمرين في حقوق الملكية مقابل المخاطر، وهو تقدير اقتصادي وليس مصروف فوائد تعاقديًا.",
+      "meaningEn": "The return required by equity investors for bearing risk; an economic estimate rather than a contractual interest expense."
     }
   ],
   "decision-analysis": [
@@ -402,6 +450,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Avoidable cost",
       "meaningAr": "تكلفة يمكن التخلص منها كليًا أو جزئيًا باختيار بديل معين؛ الجزء الذي يستمر ليس قابلًا للتجنب في ذلك القرار.",
       "meaningEn": "A cost that can be eliminated in whole or in part by choosing an alternative; the remaining portion is not avoidable in that decision."
+    },
+    {
+      "ar": "هامش الأمان",
+      "en": "Margin of safety",
+      "meaningAr": "الفرق بين المبيعات الفعلية أو المتوقعة ومبيعات نقطة التعادل، ويمكن التعبير عنه بالوحدات أو القيمة أو النسبة.",
+      "meaningEn": "The difference between actual or expected sales and break-even sales, expressed in units, revenue or as a percentage."
     }
   ],
   "risk-mgmt": [
@@ -446,6 +500,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Risk tolerance",
       "meaningAr": "حدود التباين المقبول في الأداء أو التعرض للمخاطر بالنسبة لهدف محدد، بما يتسق مع شهية المخاطر.",
       "meaningEn": "Acceptable variation in performance or risk exposure for a specific objective, consistent with risk appetite."
+    },
+    {
+      "ar": "نقل المخاطر",
+      "en": "Risk transfer",
+      "meaningAr": "إسناد جانب من العواقب المالية للمخاطر إلى طرف آخر، مثل التأمين، دون أن يعني ذلك إزالة جميع المخاطر المتبقية.",
+      "meaningEn": "Shifting some financial consequences of risk to another party, such as through insurance, without necessarily eliminating residual risk."
     }
   ],
   "investment-decisions": [
@@ -490,6 +550,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Discounted payback period",
       "meaningAr": "المدة اللازمة لتغطية الاستثمار الأولي من صافي التدفقات النقدية بعد خصمها؛ وقد لا يتحقق الاسترداد خلال عمر المشروع.",
       "meaningEn": "Time required to recover the initial outlay from discounted net cash flows; recovery may not occur within the project life."
+    },
+    {
+      "ar": "التدفقات النقدية التفاضلية",
+      "en": "Incremental cash flows",
+      "meaningAr": "التغيرات المتوقعة في التدفقات النقدية الناتجة عن قبول مشروع مقارنة بعدم قبوله، بما فيها الآثار الضريبية ذات الصلة.",
+      "meaningEn": "Expected changes in cash flows caused by accepting a project relative to not accepting it, including relevant tax effects."
     }
   ],
   "professional-ethics": [
@@ -534,6 +600,12 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Professional bias",
       "meaningAr": "ميل يؤثر في تقييم الأدلة أو الحكم المهني وقد يكون غير مقصود؛ ينبغي التعرف عليه والحد من أثره.",
       "meaningEn": "A tendency that affects evidence assessment or professional judgment and may be unconscious; it should be identified and mitigated."
+    },
+    {
+      "ar": "العناية المهنية الواجبة",
+      "en": "Due professional care",
+      "meaningAr": "بذل مستوى مناسب من المهارة والاجتهاد والحكم عند أداء العمل المهني مع مراعاة المخاطر والقيود المتاحة.",
+      "meaningEn": "Applying an appropriate level of skill, diligence and judgment in professional work given relevant risks and constraints."
     }
   ]
 };
