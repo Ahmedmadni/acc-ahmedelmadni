@@ -8,6 +8,7 @@ export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang:
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [reviewed, setReviewed] = useState<string[]>([]);
+  const [difficult, setDifficult] = useState<string[]>([]);
   const card = cards[index];
   const ar = lang === "ar";
   const move = (next: number) => {
@@ -17,6 +18,7 @@ export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang:
   const reset = () => {
     move(0);
     setReviewed([]);
+    setDifficult([]);
   };
   const control = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]";
   return (
@@ -39,6 +41,16 @@ export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang:
         <button type="button" className={control} disabled={!revealed || reviewed.includes(card.id)} onClick={() => setReviewed(v => v.includes(card.id) ? v : [...v, card.id])}>
           {reviewed.includes(card.id) ? (ar ? "تمت مراجعتها" : "Reviewed") : (ar ? "تمت المراجعة" : "Mark reviewed")}
         </button>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" className={control} aria-pressed={difficult.includes(card.id)} onClick={() => setDifficult(v => v.includes(card.id) ? v.filter(id => id !== card.id) : [...v, card.id])}>
+          {ar ? "تحتاج مراجعة" : "Needs practice"}
+        </button>
+        <button type="button" className={control} disabled={difficult.length === 0} onClick={() => {
+          const next = cards.findIndex((item, i) => i > index && difficult.includes(item.id));
+          move(next >= 0 ? next : cards.findIndex(item => difficult.includes(item.id)));
+        }}>{ar ? "راجع بطاقة صعبة" : "Review difficult card"}</button>
+        <span className="text-xs font-semibold text-[#604831]" aria-live="polite">{ar ? "بطاقات صعبة" : "Difficult cards"}: {difficult.length}</span>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" className={control} disabled={index === 0} onClick={() => move(index - 1)}>{ar ? "السابق" : "Previous"}</button>
