@@ -94,6 +94,8 @@ try {
       await history.locator("summary").click();
       await history.locator('[data-personalized-history-row][data-correct="1"][data-total="1"]').waitFor();
       assert.equal(await history.locator("[data-personalized-history-row]").count(), 1);
+      await history.locator('[data-personalized-trend][data-sessions="1"][data-weighted="100.00"]').waitFor();
+      await history.getByText("Complete at least two practices to compare score changes.", { exact: true }).waitFor();
       await personalized.getByRole("button", { name: "New practice", exact: true }).click();
       assert.equal(await personalized.getByRole("button", { name: "Start personalized practice (0)", exact: true }).isDisabled(), true);
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
@@ -147,6 +149,8 @@ try {
       await history.locator("summary").click();
       await history.locator('[data-personalized-history-row][data-correct="1"][data-total="1"]').waitFor();
       assert.equal(await history.locator("[data-personalized-history-row]").count(), 1);
+      await history.locator('[data-personalized-trend][data-sessions="1"][data-weighted="100.00"]').waitFor();
+      await history.getByText("Complete at least two practices to compare score changes.", { exact: true }).waitFor();
       await domainRow.waitFor({ state: "visible" });
       assert.equal(await domainRow.getAttribute("data-reviewed"), "1");
       assert.equal(await domainRow.getAttribute("data-difficult"), "1");
@@ -190,7 +194,7 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
