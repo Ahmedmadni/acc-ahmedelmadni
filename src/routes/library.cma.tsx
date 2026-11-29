@@ -28,6 +28,7 @@ import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
+import { CmaTimedMock } from "@/components/library/CmaTimedMock";
 import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
@@ -255,6 +256,7 @@ function CmaPage() {
           </div>
         </header>
 
+        <CmaTimedMock lang={lang} />
         <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
