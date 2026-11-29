@@ -102,6 +102,7 @@ const { CMA_PART1_FURTHER_WORKED } = readDataFile("cma-part1-further-worked");
 const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
 const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
 const { CMA_ANSWER_WALKTHROUGHS } = readDataFile("cma-answer-walkthroughs");
 const { CMA_PDF_AUDIT_WALKTHROUGHS } = readDataFile("cma-pdf-audit-walkthroughs");
@@ -115,6 +116,19 @@ const newOutlineQuestions = [7, 8, 9, 10, 11, 12, 13, 14].flatMap(
 const ids = new Set(CMA_TOPICS.map((topic) => topic.id));
 const domainSet = new Set(CMA_DOMAINS.map((domain) => domain.id));
 check(domainSet.size === 12, "Expected 12 unique CMA domains");
+check(Object.keys(CMA_DOMAIN_REVISION).length === domainSet.size, "Expected quick reviews for all CMA domains");
+for (const domainId of domainSet) {
+  const revision = CMA_DOMAIN_REVISION[domainId];
+  check(revision && Object.keys(revision).length === 3, "Incomplete domain quick review: "+domainId);
+  for (const field of ["principle", "rule", "trap"]) {
+    const entry = revision[field];
+    check(typeof entry?.ar === "string" && typeof entry?.en === "string" &&
+      entry.ar.trim().length >= 35 && entry.en.trim().length >= 35,
+      "Missing bilingual quick review "+field+" in "+domainId);
+  }
+}
+console.log("Validated 36 bilingual domain quick-review items");
+
 check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
