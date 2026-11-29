@@ -572,6 +572,21 @@ function CmaPage() {
                     ))}
                   </dl>
                   <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
+                    <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "قارن بين المفاهيم" : "Compare the concepts"}</h5>
+                    <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {([CMA_DOMAIN_REVISION[selected.domain].comparison.first, CMA_DOMAIN_REVISION[selected.domain].comparison.second]).map((concept) => (
+                        <div key={concept.title.en} className="min-w-0 rounded-lg bg-[#F5F1EB] p-3">
+                          <dt className="text-sm font-bold leading-7 text-[#40382F]">{concept.title[lang]}</dt>
+                          <dd className="mt-1 text-sm leading-7 text-[#554C44]"><CmaFormulaText text={concept.description[lang]} /></dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-3 text-sm leading-7 text-[#604831]">
+                      <span className="font-bold">{lang === "ar" ? "الفرق الأساسي: " : "Key distinction: "}</span>
+                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].comparison.distinction[lang]} />
+                    </p>
+                  </div>
+                  <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
                     <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "اختبر فهمك" : "Check your understanding"}</h5>
                     <p className="mt-2 text-sm leading-7 text-[#554C44]">
                       <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].prompt[lang]} />
