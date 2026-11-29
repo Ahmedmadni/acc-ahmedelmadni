@@ -119,7 +119,7 @@ check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
   const terms = CMA_DOMAIN_GLOSSARY[domainId];
-  check(terms?.length >= 7, "Expected at least seven key terms for domain "+domainId);
+  check(terms?.length >= 8, "Expected at least eight key terms for domain "+domainId);
   check(new Set(terms.map(t => t.en.trim().toLowerCase())).size === terms.length, "Duplicate English glossary terms in "+domainId);
   check(new Set(terms.map(t => t.ar.trim())).size === terms.length, "Duplicate Arabic glossary terms in "+domainId);
   for (const term of terms) {
@@ -129,7 +129,7 @@ for (const domainId of domainSet) {
   }
 }
 const glossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + terms.length, 0);
-check(glossaryCount >= 84, "Expected at least 84 bilingual CMA glossary terms");
+check(glossaryCount >= 96, "Expected at least 96 bilingual CMA glossary terms");
 console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 CMA domains");
 
 const editorialEntries = Object.entries(CMA_EDITORIAL_CLARIFICATIONS);
