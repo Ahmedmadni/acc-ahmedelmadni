@@ -56,6 +56,8 @@ jobs:
         run: npm run cma:check-content
       - name: CMA translation validation
         run: node --test scripts/tests/cma-translation.test.mjs
+      - name: Exam extraction answer and review gates
+        run: node --test scripts/tests/exam-extraction.test.mjs
       - name: CMA Unit 14 source review and release hold inventory
         run: node --test scripts/tests/cma-unit14-review.test.mjs
       - name: CMA Unit 15 variance analysis Arabic release tests

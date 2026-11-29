@@ -90,7 +90,6 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   const [uploadText, setUploadText] = useState("");
   const [loading, setLoading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
-  const [savePublic, setSavePublic] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const extract = useServerFn(extractExamQuestions);
   const list = useServerFn(listExamQuestions);
@@ -252,15 +251,13 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     setLoading(true);
     setUploadMsg(null);
     try {
-      const { questions } = await extract({ data: { rawText: uploadText, defaultTrack: track } });
-      const valid = questions.filter(
-        (x) => x && x.question_en && Array.isArray(x.choices_en) && x.choices_en.length >= 2,
-      );
+      const { questions, rejected } = await extract({ data: { rawText: uploadText, defaultTrack: track } });
+      const valid = questions;
 
       if (valid.length === 0) {
         setUploadMsg({
           kind: "err",
-          text: lang === "ar" ? "لم يتم استخراج أي أسئلة" : "No questions extracted",
+          text: lang === "ar" ? `لم يتم استخراج أسئلة صالحة (مرفوضة: ${rejected})` : `No valid questions extracted (${rejected} rejected)`,
         });
         return;
       }
@@ -281,15 +278,12 @@ export function ExamPrep({ lang }: { lang: Lang }) {
             ? x.choices_ar
             : x.choices_en) as string[],
           choices_en: x.choices_en as string[],
-          answer_index:
-            typeof x.answerIndex === "number"
-              ? Math.max(0, Math.min(x.choices_en!.length - 1, x.answerIndex))
-              : 0,
+          answer_index: x.answerIndex,
           explanation_ar: x.explanation_ar ?? x.explanation_en ?? "",
           explanation_en: x.explanation_en ?? "",
           reference: x.reference ?? "User upload",
-          is_public: savePublic,
-          status: savePublic ? "approved" : "pending_review",
+          is_public: false,
+          status: "pending_review" as const,
           question_type: ["MCQ", "TRUE_FALSE", "MULTIPLE_RESPONSE", "CASE_STUDY"].includes(
             x.question_type ?? "",
           )
@@ -321,8 +315,8 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         kind: "ok",
         text:
           lang === "ar"
-            ? `تمت إضافة ${inserted} سؤال إلى بنك الأسئلة${skipped ? ` وتخطي ${skipped} مكرر` : ""}`
-            : `Added ${inserted} question(s) to the question bank${skipped ? ` and skipped ${skipped} duplicate(s)` : ""}`,
+            ? `تم حفظ ${inserted} سؤال للمراجعة${skipped ? ` وتخطي ${skipped} مكرر` : ""}${rejected ? ` ورفض ${rejected} غير صالح` : ""}`
+            : `Saved ${inserted} question(s) for review${skipped ? ` and skipped ${skipped} duplicate(s)` : ""}${rejected ? ` and rejected ${rejected} invalid item(s)` : ""}`,
       });
       setUploadText("");
     } catch (e) {
@@ -764,17 +758,11 @@ export function ExamPrep({ lang }: { lang: Lang }) {
           />
 
           {isAdmin && (
-            <label className="inline-flex items-center gap-2 text-xs text-[var(--fg-soft)]">
-              <input
-                type="checkbox"
-                checked={savePublic}
-                onChange={(e) => setSavePublic(e.target.checked)}
-                className="size-3.5 accent-[#d7aa52]"
-              />
+            <p className="text-xs text-[var(--fg-soft)]">
               {lang === "ar"
-                ? "نشر مباشرة بعد الاستيراد (بدلاً من انتظار المراجعة)"
-                : "Publish immediately after import (instead of pending review)"}
-            </label>
+                ? "تُحفظ الأسئلة المستخرجة للمراجعة فقط. تحقق من الاختيارات والإجابة والمصدر قبل الاعتماد."
+                : "Extracted questions are saved for review only. Verify choices, answer and source before approval."}
+            </p>
           )}
 
           <div className="flex flex-wrap items-center gap-3">
@@ -827,22 +815,6 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       await Promise.all(
                         adminQuestions.slice(0, 12).map((item) =>
                           updateStatus({
-                            data: { id: item.id, status: "approved", is_public: true },
-                          }),
-                        ),
-                      );
-                      await adminQuery.refetch();
-                      await dbQuery.refetch();
-                    }}
-                    className="rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-bold text-emerald-200"
-                  >
-                    {lang === "ar" ? "اعتماد الكل" : "Approve visible"}
-                  </button>
-                  <button
-                    onClick={async () => {
-                      await Promise.all(
-                        adminQuestions.slice(0, 12).map((item) =>
-                          updateStatus({
                             data: { id: item.id, status: "rejected", is_public: false },
                           }),
                         ),
@@ -868,6 +840,16 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       <span>{item.topic}</span>
                     </div>
                     <p className="text-sm font-bold text-[var(--fg)]">{item.question[lang]}</p>
+                    <ol className="mt-2 space-y-1 text-xs text-[var(--fg-soft)]">
+                      {item.choices[lang].map((choice, index) => (
+                        <li key={index} className={index === item.answerIndex ? "font-bold text-[#f3d28a]" : ""}>
+                          {String.fromCharCode(65 + index)}. {choice}
+                          {index === item.answerIndex && (lang === "ar" ? " (الإجابة المقترحة)" : " (proposed answer)")}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="mt-2 text-xs text-[var(--fg-soft)]">{item.explanation[lang]}</p>
+                    <p className="mt-1 text-xs text-[var(--fg-soft)]">{item.reference}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button
                         onClick={async () => {
