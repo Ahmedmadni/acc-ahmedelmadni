@@ -134,7 +134,7 @@ console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 
 
 let glossaryExamples = 0;
 for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
-  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 5, "Missing bilingual applied examples in "+domainId);
+  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 6, "Missing bilingual applied examples in "+domainId);
   for (const term of terms) {
     if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
     check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
@@ -143,7 +143,7 @@ for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
     glossaryExamples++;
   }
 }
-check(glossaryExamples >= 60, "Expected at least sixty bilingual glossary examples");
+check(glossaryExamples >= 72, "Expected at least seventy-two bilingual glossary examples");
 console.log("Validated "+glossaryExamples+" bilingual glossary examples");
 
 const glossaryNumericChecks = [
@@ -198,6 +198,16 @@ const glossaryNumericChecks = [
   ["Capital structure", 600000 / (400000 + 600000) * 100, "60%"],
   ["Terminal cash flow", (12000 - 8000) * 0.25, "1,000"],
   ["Terminal cash flow", 12000 - (12000 - 8000) * 0.25 + 5000, "16,000"],
+  ["Impairment", 90000 - 70000, "20,000"],
+  ["Static budget", 1000 * 8 + 4000, "12,000"],
+  ["Cost driver", 18000 / 300, "60"],
+  ["Cost driver", 18000 / 300 * 20, "1,200"],
+  ["Descriptive analytics", (110000 - 100000) / 100000 * 100, "10%"],
+  ["Liquidity", 50000 - 30000, "20,000"],
+  ["Relevant cost", 28 + 4, "32"],
+  ["Relevant cost", 35 - (28 + 4), "3"],
+  ["Internal rate of return (IRR)", Math.round((11500 / 10000 - 1) * 100), "15%"],
+  ["Internal rate of return (IRR)", Math.round(11500 / 1.15), "10,000"],
 ];
 for (const [name, computed, expected] of glossaryNumericChecks) {
   check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
