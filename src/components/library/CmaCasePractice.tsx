@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CMA_PRACTICE_CASES } from "@/data/cma-interactive-cases";
 import { gradeCase, gradeCaseTask } from "@/lib/cma-case-practice.shared";
-import type { CmaPart } from "@/data/cma-topics";
+import { CMA_DOMAINS, type CmaPart } from "@/data/cma-topics";
 
 const button = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] focus-visible:outline-2 focus-visible:outline-[#A88765]";
 export function CmaCasePractice({ lang }: { lang: "ar" | "en" }) {
@@ -21,7 +21,8 @@ export function CmaCasePractice({ lang }: { lang: "ar" | "en" }) {
       <label className="mt-3 block text-sm font-bold">{ar ? "جزء الاختبار" : "Exam part"}
         <select value={part} onChange={event => { setPart(event.target.value as CmaPart); reset(); }} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2"><option value="part-1">{ar ? "الجزء الأول" : "Part 1"}</option><option value="part-2">{ar ? "الجزء الثاني" : "Part 2"}</option></select>
       </label>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">{cases.map(item => <button key={item.id} data-case-start={item.id} type="button" className={button + " bg-white text-start"} onClick={() => { reset(); setCaseId(item.id); }}>{item.title[lang]} · {item.tasks.length} {ar ? "مهام" : "tasks"}</button>)}</div>
+      <p data-case-domain-count={cases.length} className="mt-3 text-sm font-bold">{ar ? "تغطية المجالات" : "Domain coverage"}: {cases.length}/6</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">{cases.map(item => <button key={item.id} data-case-start={item.id} data-case-domain={item.domain} type="button" className={button + " bg-white text-start"} onClick={() => { reset(); setCaseId(item.id); }}><span className="block text-xs text-[#76543F]">{CMA_DOMAINS.find(domain => domain.id === item.domain)?.[lang]}</span><span className="mt-1 block">{item.title[lang]} · {item.tasks.length} {ar ? "مهام" : "tasks"}</span></button>)}</div>
     </> : <div data-case-id={current.id} className="mt-4 rounded-xl bg-white p-3 sm:p-4">
       <h4 className="font-bold">{current.title[lang]}</h4>
       <p className="mt-2 whitespace-pre-wrap text-sm leading-7">{current.scenario[lang]}</p>
