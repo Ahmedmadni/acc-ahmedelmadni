@@ -43,7 +43,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الانخفاض في القيمة",
       "en": "Impairment",
       "meaningAr": "انخفاض في القيمة يُعترف به عندما تستوفي القيمة الدفترية شروط تخفيض القيمة وفق الإطار المحاسبي ونوع الأصل المعني.",
-      "meaningEn": "A reduction in carrying amount recognized when impairment criteria under the applicable framework and asset type are met."
+      "meaningEn": "A reduction in carrying amount recognized when impairment criteria under the applicable framework and asset type are met.",
+      "exampleAr": "وفق نموذج IAS 36، إذا كانت القيمة الدفترية لآلة 90,000 والمبلغ القابل للاسترداد 70,000، فإن خسارة انخفاض القيمة = 20,000، بافتراض عدم وجود فائض إعادة تقييم يتعلق بالأصل.",
+      "exampleEn": "Under the IAS 36 model, if a machine's carrying amount is 90,000 and recoverable amount is 70,000, impairment loss = 20,000, assuming no revaluation surplus for that asset."
     },
     {
       "ar": "صافي القيمة القابلة للتحقق",
@@ -119,7 +121,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة الثابتة",
       "en": "Static budget",
       "meaningAr": "موازنة معدة لمستوى نشاط مخطط واحد ولا يعاد احتسابها تبعًا لمستوى النشاط الفعلي عند المقارنة.",
-      "meaningEn": "A budget prepared for one planned activity level and not recalculated for actual activity when used as a comparison."
+      "meaningEn": "A budget prepared for one planned activity level and not recalculated for actual activity when used as a comparison.",
+      "exampleAr": "خطط المصنع لإنتاج 1,000 وحدة بتكلفة متغيرة معيارية 8 للوحدة وتكاليف ثابتة 4,000؛ إجمالي الموازنة الثابتة = 12,000، ويظل أساسها المخطط كما هو حتى إذا اختلف حجم الإنتاج الفعلي.",
+      "exampleEn": "A factory budgets 1,000 units at a standard variable cost of 8 per unit and fixed costs of 4,000. Its static budget totals 12,000 and retains the planned activity basis even when actual volume differs."
     },
     {
       "ar": "الموازنة على أساس صفري",
@@ -155,7 +159,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة القابلة للتحكم",
       "en": "Controllable cost",
       "meaningAr": "تكلفة يستطيع مدير معين التأثير فيها بدرجة معقولة ضمن صلاحياته.",
-      "meaningEn": "A cost that a particular manager can materially influence within their authority."
+      "meaningEn": "A cost that a particular manager can materially influence within their authority.",
+      "exampleAr": "يستطيع مدير القسم التحكم في ساعات العمل الإضافية التي يعتمدها، لكنه لا يحدد إيجار المبنى المخصص له مركزيًا؛ تعتمد قابلية التحكم على صلاحيات المدير والفترة الزمنية.",
+      "exampleEn": "A department manager controls the overtime hours they authorize but does not set centrally allocated building rent. Controllability depends on managerial authority and the time horizon."
     },
     {
       "ar": "الدخل المتبقي",
@@ -211,7 +217,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مسبب التكلفة",
       "en": "Cost driver",
       "meaningAr": "عامل يرتبط باستهلاك نشاط أو مورد، مثل عدد مرات إعداد الآلات.",
-      "meaningEn": "An activity measure that helps explain resource consumption, such as machine setups."
+      "meaningEn": "An activity measure that helps explain resource consumption, such as machine setups.",
+      "exampleAr": "إذا بلغت تكلفة نشاط الفحص 18,000 مقابل 300 عملية فحص، فإن معدل تكلفة النشاط = 60 لكل عملية. منتج يتطلب 20 عملية يُحمّل بمبلغ 1,200، بافتراض ملاءمة عدد عمليات الفحص كمسبب للتكلفة.",
+      "exampleEn": "Inspection activity costs 18,000 for 300 inspections. The activity rate = 60 per inspection. A product requiring 20 inspections is assigned 1,200, assuming inspection count is an appropriate cost driver."
     },
     {
       "ar": "المصاريف الصناعية المحملة",
@@ -287,7 +295,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "رقابة تصحيحية",
       "en": "Corrective control",
       "meaningAr": "إجراء لمعالجة أثر خلل اكتشف بالفعل والحد من تكراره، مثل تصحيح السجلات ومعالجة السبب.",
-      "meaningEn": "A control that addresses an identified problem and mitigates its recurrence, such as correcting records and remediating causes."
+      "meaningEn": "A control that addresses an identified problem and mitigates its recurrence, such as correcting records and remediating causes.",
+      "exampleAr": "تكشف مطابقة البنك قيدًا مكررًا؛ بعد التحقق واعتماد التصحيح، يُعكس القيد الزائد وتُعالج أسباب التكرار لتقليل تكرار الخطأ.",
+      "exampleEn": "A bank reconciliation identifies a duplicate entry. After verification and approval, the excess entry is reversed and the cause is addressed to reduce recurrence."
     },
     {
       "ar": "تأكيد معقول",
@@ -359,7 +369,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحليلات الوصفية",
       "en": "Descriptive analytics",
       "meaningAr": "تلخيص البيانات التاريخية أو الحالية لتوضيح ما حدث، دون أن يحدد ذلك وحده السبب أو يتنبأ بالمستقبل.",
-      "meaningEn": "Summarizing historical or current data to explain what happened, without by itself establishing why or predicting future outcomes."
+      "meaningEn": "Summarizing historical or current data to explain what happened, without by itself establishing why or predicting future outcomes.",
+      "exampleAr": "يلخص المحاسب المبيعات الشهرية حسب الفرع والمنتج لعرض الاتجاهات الفعلية؛ إذا بلغت المبيعات 100,000 ثم 110,000 فإن الزيادة = 10%، دون أن يثبت الملخص سبب الزيادة أو يتنبأ بالمستقبل.",
+      "exampleEn": "An accountant summarizes monthly sales by branch and product to show actual trends. Sales rising from 100,000 to 110,000 represent a 10% increase; the summary does not establish its cause or predict the future."
     },
     {
       "ar": "التحليلات التوجيهية",
@@ -375,7 +387,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "السيولة",
       "en": "Liquidity",
       "meaningAr": "القدرة على سداد الالتزامات القريبة عند استحقاقها.",
-      "meaningEn": "Ability to meet near-term payments when they fall due."
+      "meaningEn": "Ability to meet near-term payments when they fall due.",
+      "exampleAr": "لدى منشأة نقد متاح 30,000 والتزامات مستحقة فورًا 50,000 ولا توجد مصادر نقدية فورية أخرى؛ تبلغ فجوة النقد الحالية 20,000 رغم احتمال امتلاكها أصولًا أخرى طويلة الأجل.",
+      "exampleEn": "A company has 30,000 in available cash and 50,000 in immediately due obligations, with no other immediate cash sources. The current cash shortfall is 20,000 despite possible ownership of other long-term assets."
     },
     {
       "ar": "الملاءة",
@@ -455,7 +469,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحوط",
       "en": "Hedging",
       "meaningAr": "إجراء لتقليل أثر تغير غير مرغوب في سعر أو عملة أو فائدة.",
-      "meaningEn": "An action to reduce unwanted exposure to price, currency or interest-rate changes."
+      "meaningEn": "An action to reduce unwanted exposure to price, currency or interest-rate changes.",
+      "exampleAr": "تتوقع شركة دفع 100,000 دولار لمورد أجنبي بعد ثلاثة أشهر؛ تتعاقد على شراء المبلغ بسعر صرف آجل محدد لتقليل تعرضها لتقلب سعر الصرف، مع بقاء مخاطر أخرى وشروط العقد.",
+      "exampleEn": "A company expects to pay a foreign supplier 100,000 dollars in three months. It contracts to buy that amount at a fixed forward exchange rate to reduce currency exposure, while other risks and contract terms remain."
     },
     {
       "ar": "المتوسط المرجح لتكلفة رأس المال",
@@ -519,7 +535,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة الملائمة",
       "en": "Relevant cost",
       "meaningAr": "تكلفة مستقبلية تختلف بين البدائل المقارنة.",
-      "meaningEn": "A future cost that differs between the alternatives being compared."
+      "meaningEn": "A future cost that differs between the alternatives being compared.",
+      "exampleAr": "يتطلب تصنيع مكون مستقبليًا تكلفة متغيرة 28 للوحدة وتكلفة ثابتة قابلة للتجنب 4 للوحدة، مقابل سعر شراء 35؛ تكلفة التصنيع ذات الصلة = 32، ووفر التصنيع = 3 للوحدة، بافتراض عدم وجود تكلفة فرصة بديلة أو فروق أخرى.",
+      "exampleEn": "Making a component requires future variable cost of 28 per unit and avoidable fixed cost of 4 per unit, versus a purchase price of 35. Relevant make cost = 32, saving 3 per unit, assuming no opportunity cost or other differences."
     },
     {
       "ar": "نقطة التعادل",
@@ -571,7 +589,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "شهية المخاطر",
       "en": "Risk appetite",
       "meaningAr": "نوع ومستوى المخاطر التي تقبلها المنشأة لتحقيق أهدافها.",
-      "meaningEn": "The type and amount of risk an organization is willing to accept in pursuit of objectives."
+      "meaningEn": "The type and amount of risk an organization is willing to accept in pursuit of objectives.",
+      "exampleAr": "تحدد الإدارة استعدادها لقبول تقلبات محدودة في عوائد استثمار فائض النقد، وتمنع توجيه الأموال اللازمة للرواتب إلى استثمارات عالية المخاطر؛ يعكس ذلك مستوى المخاطر المقبول لتحقيق الأهداف.",
+      "exampleEn": "Management is willing to accept limited volatility in returns on surplus cash but prohibits exposing payroll funds to high-risk investments. This reflects the risk it is willing to accept in pursuing objectives."
     },
     {
       "ar": "الخسارة المتوقعة",
@@ -629,7 +649,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "معدل العائد الداخلي",
       "en": "Internal rate of return (IRR)",
       "meaningAr": "معدل الخصم الذي يجعل صافي القيمة الحالية للتدفقات يساوي صفرًا ضمن شروط الحل.",
-      "meaningEn": "A discount rate at which an investment's NPV equals zero, subject to applicable assumptions."
+      "meaningEn": "A discount rate at which an investment's NPV equals zero, subject to applicable assumptions.",
+      "exampleAr": "استثمار أولي 10,000 يحقق تدفقًا نقديًا واحدًا قدره 11,500 في نهاية السنة الأولى؛ معدل العائد الداخلي = 15%، لأن خصم 11,500 بهذا المعدل يعطي قيمة حالية تساوي 10,000.",
+      "exampleEn": "An initial investment of 10,000 yields a single cash inflow of 11,500 at the end of year one. IRR = 15%, because discounting 11,500 at that rate gives a present value of 10,000."
     },
     {
       "ar": "التدفق النهائي",
@@ -707,7 +729,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الكفاءة المهنية",
       "en": "Professional competence",
       "meaningAr": "المحافظة على المعرفة والمهارات وتقديم العمل وفق المعايير المناسبة مع بيان حدود الخبرة عند الحاجة.",
-      "meaningEn": "Maintaining knowledge and skills and performing work to appropriate standards while disclosing relevant limitations."
+      "meaningEn": "Maintaining knowledge and skills and performing work to appropriate standards while disclosing relevant limitations.",
+      "exampleAr": "يُكلف محاسب بتقييم عقد يتطلب معرفة متخصصة غير متوافرة لديه؛ يحدد حدود خبرته ويستعين بمتخصص مؤهل ويتحقق من النتائج بدلًا من تقديم استنتاج غير مدعوم.",
+      "exampleEn": "An accountant is assigned a contract assessment requiring expertise they lack. They identify their limitations, seek qualified assistance and verify the results rather than presenting an unsupported conclusion."
     },
     {
       "ar": "الموضوعية",
