@@ -63,6 +63,12 @@ const practiceSummary = practice.summarizePracticeProgress([sample, held, untrie
 check(Object.keys(restored).length === 1 && restored.sample.attempts === 2, "Reject unknown, held and inconsistent saved records");
 check(practiceSummary.eligible === 2 && practiceSummary.answered === 1 && practiceSummary.attempts === 2 && practiceSummary.firstCorrect === 0 && practiceSummary.latestCorrect === 1 && practiceSummary.needsReview === 0, "Retakes must not inflate unique coverage or first accuracy");
 check(practice.summarizePracticeProgress([sample], practice.recordPracticeAnswer(restored, sample, 0)).needsReview === 1, "Latest wrong answer must return to review");
+const mistakeRecords = practice.recordPracticeAnswer(restored, sample, 0);
+check(practice.listPracticeMistakes([sample, held, untried], { ...mistakeRecords, held: { first: 0, latest: 0, attempts: 8 } }).map(q => q.id).join(",") === "sample", "Mistake queue must exclude held and unanswered questions");
+check(practice.listPracticeMistakes([sample], restored).length === 0, "Correct retry must remove mistake");
+const otherWrong = practice.recordPracticeAnswer(practice.recordPracticeAnswer(practice.recordPracticeAnswer(mistakeRecords, untried, 0), untried, 0), untried, 0);
+const rankedMistakes = practice.listPracticeMistakes([sample, untried], practice.recordPracticeAnswer(otherWrong, untried, 0));
+check(rankedMistakes.map(q => q.id).join(",") === "untried,sample", "Mistakes must prioritize higher attempt count without duplicating records");
 console.log("Validated topic practice first/latest accuracy, retry accounting and source-review exclusion");
 
 const { CMA_GLEIM_2025_VOL1_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol1");
