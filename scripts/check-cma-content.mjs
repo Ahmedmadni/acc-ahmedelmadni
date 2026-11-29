@@ -1833,6 +1833,17 @@ for (const [index, expected] of extraKeys.entries()) {
     `Incorrect extra Part 2 key: ${question?.id ?? index}`);
 }
 console.log(`Checked ${extraKeys.length} advanced Part 2 answer keys`);
+const { studyRecommendation } = readPracticeModule("cma-study-priority.shared");
+const noEvidence = studyRecommendation(20, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 });
+check(noEvidence.action === "collect-evidence" && noEvidence.firstAccuracy === null && noEvidence.sampleTarget === 10, "Unanswered domains must not be treated as weak");
+check(studyRecommendation(20, { eligible: 100, answered: 3, firstCorrect: 0, latestCorrect: 0, needsReview: 3 }).action === "collect-evidence", "Small samples require more evidence");
+check(studyRecommendation(20, { eligible: 100, answered: 10, firstCorrect: 6, latestCorrect: 8, needsReview: 2 }).action === "review-mistakes", "Current mistakes need targeted review");
+check(studyRecommendation(20, { eligible: 100, answered: 10, firstCorrect: 3, latestCorrect: 10, needsReview: 0 }).action === "consolidate", "Corrected answers must not erase first-attempt evidence");
+check(studyRecommendation(20, { eligible: 3, answered: 3, firstCorrect: 3, latestCorrect: 3, needsReview: 0 }).action === "maintain", "Small complete bank uses actual available sample");
+check(studyRecommendation(20, { eligible: 0, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).action === "no-bank", "No scored bank must not imply failure");
+check(studyRecommendation(25, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).priority > noEvidence.priority, "Higher exam weight increases priority for equal evidence");
+console.log("Validated study priority evidence thresholds, current errors, coverage and exam weight");
+
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
 check(
   new Set(CMA_STUDY_UNIT_CASES.map((item) => item.studyUnit)).size === 35,
