@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { summarizePracticeProgress, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
+import { CmaWeeklyStudyPlan } from "@/components/library/CmaWeeklyStudyPlan";
 
 import { studyRecommendation, createDailyStudyPlan, DAILY_STUDY_MINUTES, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
@@ -69,6 +70,7 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, 
               })}
             </ol>
           </section>
+          <CmaWeeklyStudyPlan key={part} lang={lang} part={part} dailyMinutes={dailyMinutes} tasks={recommendations.map(row => ({ id: row.domain.id, weight: row.domain.weight, priority: row.recommendation.priority, action: row.recommendation.action }))} onSelectDomain={onSelectDomain} />
           <ol className="mt-3 space-y-2">
             {recommendations.map(row => <li key={row.domain.id} data-priority-domain={row.domain.id} data-action={row.recommendation.action} className="rounded-lg border border-[#A88765]/20 p-3">
               <p className="text-sm font-bold">{row.domain[lang]} <bdi>({row.domain.weight}%)</bdi></p>
