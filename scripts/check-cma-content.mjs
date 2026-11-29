@@ -103,6 +103,7 @@ const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
 const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
 const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
+const { CMA_DOMAIN_FLASHCARDS } = readDataFile("cma-domain-flashcards");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
 const { CMA_ANSWER_WALKTHROUGHS } = readDataFile("cma-answer-walkthroughs");
 const { CMA_PDF_AUDIT_WALKTHROUGHS } = readDataFile("cma-pdf-audit-walkthroughs");
@@ -141,6 +142,24 @@ for (const domainId of domainSet) {
     "Identical compared concepts: "+domainId);
 }
 console.log("Validated 60 bilingual domain quick-review items and 12 concept comparisons");
+check(Object.keys(CMA_DOMAIN_FLASHCARDS).length === domainSet.size, "Flashcard domain coverage mismatch");
+const flashcardIds = new Set();
+for (const domainId of domainSet) {
+  const cards = CMA_DOMAIN_FLASHCARDS[domainId];
+  check(Array.isArray(cards) && cards.length >= 8, "Missing domain flashcards: "+domainId);
+  for (const card of cards) {
+    check(typeof card.id === "string" && card.id.startsWith(domainId+"-") && !flashcardIds.has(card.id), "Invalid or duplicate flashcard ID");
+    flashcardIds.add(card.id);
+    for (const lang of ["ar", "en"]) {
+      check(typeof card.front?.[lang] === "string" && card.front[lang].trim().length >= 10 &&
+        typeof card.back?.[lang] === "string" && card.back[lang].trim().length >= 20 &&
+        card.front[lang].trim() !== card.back[lang].trim(), "Incomplete bilingual flashcard: "+card.id);
+    }
+  }
+}
+check(flashcardIds.size >= 96, "Expected at least 96 recall cards");
+console.log("Validated "+flashcardIds.size+" bilingual recall cards");
+
 const revisionNumericChecks = [
   ["planning-budgeting", 3000 + 650 - 450, "3,200"],
   ["performance-mgmt", (950 - 500 * 2) * 12, "−600"],

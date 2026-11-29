@@ -18,6 +18,7 @@ import {
 import { type Lang } from "@/lib/i18n";
 import { studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
 import { StudyNotebook } from "@/components/library/StudyNotebook";
+import { LibLangCtx } from "@/lib/library-language-context";
 
 export const Route = createFileRoute("/library")({
   head: () => {
@@ -62,10 +63,7 @@ export const Route = createFileRoute("/library")({
   component: LibraryLayout,
 });
 
-const LibLangCtx = createContext<Lang>("en");
-export function useLibLang(): Lang {
-  return useContext(LibLangCtx);
-}
+export { useLibLang } from "@/lib/library-language-context";
 
 const FocusCtx = createContext<boolean>(false);
 export function useLibFocus(): boolean {
