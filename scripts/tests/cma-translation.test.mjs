@@ -1610,3 +1610,17 @@ test("Source precision notices render independently from optional teaching suppo
   assert.ok(source.includes("{(verifiedWalkthrough || note) && <details"));
   assert.ok(source.indexOf("{precisionNote && (") < source.indexOf("{(verifiedWalkthrough || note) && <details"));
 });
+
+test("Question file intake rejects oversize input before parsing and cleans up PDF resources", async () => {
+  const { readQuestionImportFile } = await import("../../src/features/exams/importPipeline.ts");
+  await assert.rejects(readQuestionImportFile(new File(["hello"], "bad.exe")), /Unsupported/);
+  await assert.rejects(readQuestionImportFile(new File([], "empty.txt")), /nonempty/);
+  await assert.rejects(readQuestionImportFile(new File([new Uint8Array(10 * 1024 * 1024 + 1)], "large.pdf")), /10 MB/);
+  await assert.rejects(readQuestionImportFile(new File(["a".repeat(120001)], "large.txt")), /120,000/);
+  assert.equal(await readQuestionImportFile(new File(["hello"], "sample.txt")), "hello");
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile("src/features/exams/importPipeline.ts", "utf8");
+  assert.ok(source.includes("pdf.numPages > MAX_QUESTION_IMPORT_PAGES"));
+  assert.ok(source.includes("page.cleanup()"));
+  assert.ok(source.includes("await loadingTask.destroy()"));
+});
