@@ -27,6 +27,8 @@ import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
+import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
+import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
@@ -116,6 +118,7 @@ function CmaPage() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const practiceProgress = useCmaPracticeProgress();
   const [revealedTasks, setRevealedTasks] = useState<Record<string, boolean>>({});
   const [visibleQuestions, setVisibleQuestions] = useState(12);
   const [showUnitReview, setShowUnitReview] = useState(false);
@@ -201,6 +204,8 @@ function CmaPage() {
             <span>{lang === "ar" ? "مجالات CMA من A إلى F" : "CMA domains A–F"}</span>
           </div>
         </header>
+
+        <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={(id) => {
           const item = CMA_DOMAINS.find(entry => entry.id === id);
@@ -755,7 +760,7 @@ function CmaPage() {
               {questions.slice(0, visibleQuestions).map((q, index) => (
                 <CmaTranslatedQuestion key={q.id} question={q} lang={lang} revealExplanation={answers[q.id] !== undefined}>
                   {(view) => (
-                    <article className="rounded-2xl border border-[#A88765]/25 bg-white p-5">
+                    <article data-practice-question={q.id} data-scorable={isCmaScorableQuestion(q)} className="rounded-2xl border border-[#A88765]/25 bg-white p-5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-bold text-[#76543F]">
                       {lang === "ar" ? `السؤال ${index + 1}` : `Question ${index + 1}`}
@@ -831,10 +836,13 @@ function CmaPage() {
                         <button
                           key={choiceIndex}
                           type="button"
-                          disabled={revealed}
-                          onClick={() =>
-                            setAnswers((previous) => ({ ...previous, [q.id]: choiceIndex }))
-                          }
+                          data-practice-choice={choiceIndex}
+                          disabled={revealed || !practiceProgress.ready}
+                          onClick={() => {
+                            if (revealed || !practiceProgress.ready) return;
+                            practiceProgress.record(q, choiceIndex);
+                            setAnswers((previous) => ({ ...previous, [q.id]: choiceIndex }));
+                          }}
                           className={`min-h-11 rounded-xl border px-4 py-3 text-start text-sm leading-6 transition focus-visible:outline-2 focus-visible:outline-[#A88765] ${correct ? "border-emerald-600 bg-emerald-50 text-emerald-900" : wrong ? "border-red-500 bg-red-50 text-red-900" : provisional ? "border-amber-500 bg-amber-50 text-amber-900" : "border-[#A88765]/25 hover:border-[#A88765] disabled:opacity-70"}`}
                         >
                           <span
