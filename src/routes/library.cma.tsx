@@ -191,6 +191,22 @@ function CmaPage() {
     setReviewTarget(questionId);
   };
 
+  const openStudyDomain = (id: CmaDomain) => {
+          const item = CMA_DOMAINS.find(entry => entry.id === id);
+          if (!item) return;
+          const topic = CMA_TOPICS.find(entry => entry.domain === id && CMA_TOPIC_GUIDES[entry.id]);
+          setPart(item.part);
+          setStudyUnit("all");
+          setDomain(id);
+          setQuery("");
+          setSelectedId(topic?.id ?? null);
+          setAnswers({});
+          setRevealedTasks({});
+          setVisibleQuestions(12);
+          setShowUnitReview(false);
+          window.requestAnimationFrame(() => document.getElementById("cma-study-guide")?.scrollIntoView({ block: "start" }));
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden py-10 sm:py-14">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.16),transparent_62%)]" />
@@ -239,24 +255,10 @@ function CmaPage() {
           </div>
         </header>
 
-        <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} />
+        <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
-        <CmaReviewDashboard lang={lang} onSelectDomain={(id) => {
-          const item = CMA_DOMAINS.find(entry => entry.id === id);
-          if (!item) return;
-          const topic = CMA_TOPICS.find(entry => entry.domain === id && CMA_TOPIC_GUIDES[entry.id]);
-          setPart(item.part);
-          setStudyUnit("all");
-          setDomain(id);
-          setQuery("");
-          setSelectedId(topic?.id ?? null);
-          setAnswers({});
-          setRevealedTasks({});
-          setVisibleQuestions(12);
-          setShowUnitReview(false);
-          window.requestAnimationFrame(() => document.getElementById("cma-study-guide")?.scrollIntoView({ block: "start" }));
-        }} />
+        <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
 
         <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">

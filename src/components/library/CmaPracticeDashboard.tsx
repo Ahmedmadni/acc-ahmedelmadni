@@ -1,7 +1,9 @@
-import { useMemo } from "react";
-import { CMA_DOMAINS, CMA_TOPICS } from "@/data/cma-topics";
+import { useMemo, useState } from "react";
+import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { summarizePracticeProgress, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
+
+import { studyRecommendation, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
 const domainByTopic = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const questionsByDomain = CMA_DOMAINS.map(domain => ({
@@ -9,10 +11,19 @@ const questionsByDomain = CMA_DOMAINS.map(domain => ({
   questions: CMA_LOCAL_QUESTIONS.filter(question => domainByTopic.get(question.topicId) === domain.id),
 }));
 
-export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean }) {
+export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void }) {
   const ar = lang === "ar";
   const rows = useMemo(() => questionsByDomain.map(({ domain, questions }) => ({ domain, ...summarizePracticeProgress(questions, progress) })), [progress]);
   const totals = useMemo(() => summarizePracticeProgress(CMA_LOCAL_QUESTIONS, progress), [progress]);
+  const [part, setPart] = useState<CmaPart>("part-1");
+  const recommendations = useMemo(() => rows.filter(row => row.domain.part === part).map(row => ({ ...row, recommendation: studyRecommendation(row.domain.weight, row) })).sort((a, b) => b.recommendation.priority - a.recommendation.priority || b.domain.weight - a.domain.weight), [rows, part]);
+  const actionLabels: Record<StudyPriority, { ar: string; en: string }> = {
+    "no-bank": { ar: "راجع الشرح؛ لا توجد أسئلة قابلة للتقييم", en: "Study the guide; no scored questions available" },
+    "collect-evidence": { ar: "حل أسئلة إضافية لتكوين عينة أولية", en: "Answer more questions to build an initial sample" },
+    "review-mistakes": { ar: "راجع الأخطاء الحالية ثم أعد الحل", en: "Review current mistakes and retry" },
+    "consolidate": { ar: "ثبّت المفاهيم ووسّع تغطية الأسئلة", en: "Consolidate concepts and expand question coverage" },
+    "maintain": { ar: "حافظ على المراجعة الدورية", en: "Maintain periodic review" },
+  };
   const pct = (correct: number, answered: number) => answered ? Math.round(100 * correct / answered) + "%" : "—";
   return (
     <details data-cma-practice-dashboard className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar ? "rtl" : "ltr"}>
@@ -28,6 +39,22 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable }
             [ar ? "تحتاج مراجعة" : "Need review", totals.needsReview],
           ] as const).map(([label, value]) => <div key={label} className="min-w-0 rounded-xl bg-white/80 p-3"><dt className="text-xs">{label}</dt><dd className="mt-1 text-lg font-bold" dir="ltr">{value}</dd></div>)}
         </dl>
+        <section data-cma-study-priority className="mt-5 rounded-xl border border-[#A88765]/25 bg-white/80 p-3 sm:p-4">
+          <h4 className="text-sm font-bold">{ar ? "أولويات المذاكرة المقترحة" : "Suggested study priorities"}</h4>
+          <p className="mt-2 text-xs leading-6">{ar ? "ترتيب إرشادي داخل كل جزء وفق وزن المجال والأخطاء وتغطية الأسئلة. لا يُعد نقص العينة ضعفًا في الاستيعاب؛ يلزم حل 10 أسئلة مختلفة أو كامل الأسئلة المتاحة إن كانت أقل. لا يمثل الترتيب توقعًا للنجاح." : "Guidance ranks domains within each part using exam weights, mistakes and question coverage. Small samples are not evidence of weakness: answer 10 distinct questions or all available if fewer. This is not a pass prediction."}</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={ar ? "جزء الاختبار" : "Exam part"}>
+            {(["part-1", "part-2"] as const).map(value => <button key={value} type="button" aria-pressed={part === value} onClick={() => setPart(value)} className={"min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold " + (part === value ? "bg-[#76543F] text-white" : "bg-white")}>{ar ? "الجزء " : "Part "}{value === "part-1" ? 1 : 2}</button>)}
+          </div>
+          <ol className="mt-3 space-y-2">
+            {recommendations.map(row => <li key={row.domain.id} data-priority-domain={row.domain.id} data-action={row.recommendation.action} className="rounded-lg border border-[#A88765]/20 p-3">
+              <p className="text-sm font-bold">{row.domain[lang]} <bdi>({row.domain.weight}%)</bdi></p>
+              <p className="mt-1 text-sm">{actionLabels[row.recommendation.action][lang]}</p>
+              <p className="mt-1 text-xs leading-6">{ar ? "أسئلة مختلفة محلولة" : "Distinct answered"}: {row.answered}/{row.eligible} · {ar ? "أخطاء حالية" : "Current mistakes"}: {row.needsReview}</p>
+              {row.recommendation.action === "collect-evidence" && <p className="text-xs leading-6">{ar ? "المتبقي للعينة الأولية" : "Remaining for initial sample"}: {row.recommendation.sampleTarget - row.answered}</p>}
+              <button type="button" onClick={() => onSelectDomain(row.domain.id)} className="mt-2 min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-xs font-bold text-[#604831]">{ar ? "افتح دليل المجال" : "Open study guide"}</button>
+            </li>)}
+          </ol>
+        </section>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {rows.map(row => <article key={row.domain.id} className="min-w-0 rounded-xl border border-[#A88765]/20 bg-white/70 p-3">
             <p className="text-xs font-bold text-[#76543F]" dir="ltr">{row.domain.part === "part-1" ? "Part 1" : "Part 2"} · {row.domain.code}</p>
