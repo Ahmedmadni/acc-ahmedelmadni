@@ -1867,6 +1867,49 @@ check(studyRecommendation(20, { eligible: 3, answered: 3, firstCorrect: 3, lates
 check(studyRecommendation(20, { eligible: 0, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).action === "no-bank", "No scored bank must not imply failure");
 check(studyRecommendation(25, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).priority > noEvidence.priority, "Higher exam weight increases priority for equal evidence");
 console.log("Validated study priority evidence thresholds, current errors, coverage and exam weight");
+const { createDailyStudyPlan, DAILY_STUDY_MINUTES } = readPracticeModule("cma-study-priority.shared");
+const dailyTasks = [
+  { id: "a", weight: 25, priority: 20, action: "review-mistakes" },
+  { id: "b", weight: 20, priority: 10, action: "collect-evidence" },
+  { id: "c", weight: 15, priority: 5, action: "consolidate" },
+  { id: "d", weight: 10, priority: 0, action: "maintain" },
+];
+for (const minutes of DAILY_STUDY_MINUTES) {
+  const plan = createDailyStudyPlan(dailyTasks, minutes);
+  check(plan.reduce((sum, row) => sum + row.minutes, 0) === minutes, "Daily plan must allocate exact budget");
+  check(plan.length <= 3 && plan.every(row => row.minutes >= 15 && row.minutes % 5 === 0), "Daily plan must respect time blocks");
+  check(plan[0].id === "a" && plan.every(row => row.id !== "d"), "Prioritize active study needs");
+}
+check(createDailyStudyPlan(dailyTasks, 17).length === 0 && createDailyStudyPlan([], 60).length === 0, "Reject unsupported budget or empty domains");
+check(createDailyStudyPlan(dailyTasks.map(row => ({ ...row, priority: 0 })), 60).reduce((sum, row) => sum + row.minutes, 0) === 60, "Maintenance plan uses exam weight if no active priorities");
+console.log("Validated daily study allocation across all six time budgets");
+const { createWeeklyStudyPlan, localStudyWeek, readWeeklyStudyPlan } = readPracticeModule("cma-study-priority.shared");
+const weekDates = localStudyWeek(new Date(2026, 10, 29, 12));
+check(weekDates.join(",") === "2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-03,2026-12-04,2026-12-05", "Local week must cross month boundaries correctly");
+const weekBudgets = [15, 30, 45, 60, 90, 0, 120];
+const weekly = createWeeklyStudyPlan(dailyTasks, weekDates, weekBudgets);
+check(weekly.length === 7 && weekly.every((day, index) => day.tasks.reduce((sum, task) => sum + task.minutes, 0) === weekBudgets[index]), "Weekly plan must respect every daily budget and rest day");
+check(new Set(weekly.flatMap(day => day.tasks.map(task => task.id))).size === 4, "Weekly rotation should include lower-priority domains when sufficient time is available");
+weekly[0].tasks[0].done = true;
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, dailyTasks.map(task => task.id))?.[0].tasks[0].done === true, "Restore manual completion");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, ["b"]) === null, "Reject unknown domain");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), localStudyWeek(new Date(2026, 11, 6, 12)), dailyTasks.map(task => task.id)) === null, "Reject wrong week");
+console.log("Validated weekly planning, local week boundaries, rotation and saved task validation");
+const timerLogic = readPracticeModule("cma-study-timer.shared");
+const sampleTimer = { domain: "a", elapsedMs: 60000, startedAt: 1000 };
+check(timerLogic.studyElapsed(sampleTimer, 31000) === 90000, "Running timer uses elapsed timestamps");
+check(timerLogic.studyElapsed({ ...sampleTimer, startedAt: null }, 50000) === 60000, "Paused timer does not accumulate time");
+check(timerLogic.studyElapsed(sampleTimer, 0) === 60000, "Backward clock must not subtract saved time");
+check(timerLogic.studyElapsed(sampleTimer, 999999999) === timerLogic.MAX_STUDY_MS, "Cap unattended timer duration");
+const savedTimer = timerLogic.finishStudyTimer({ timer: sampleTimer, log: [] }, 31000);
+check(savedTimer.timer === null && savedTimer.log.length === 1 && savedTimer.log[0].durationMs === 90000, "Save timer once and clear active session");
+check(timerLogic.finishStudyTimer(savedTimer, 32000) === savedTimer, "Do not save a cleared timer again");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["a"]).log.length === 1, "Restore saved study log");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["b"]).log.length === 0, "Reject unknown study domains");
+check(timerLogic.sumStudyLog(savedTimer.log, [savedTimer.log[0].date], ["a"]) === 90000 && timerLogic.sumStudyLog(savedTimer.log, ["9999-01-01"], ["a"]) === 0, "Aggregate logged time by local date and domain");
+console.log("Validated study timer elapsed calculation, cap, save, restore and weekly aggregation");
+
+
 
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
 check(

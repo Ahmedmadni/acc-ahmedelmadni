@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { summarizePracticeProgress, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
+import { CmaWeeklyStudyPlan } from "@/components/library/CmaWeeklyStudyPlan";
 
-import { studyRecommendation, type StudyPriority } from "@/lib/cma-study-priority.shared";
+import { studyRecommendation, createDailyStudyPlan, DAILY_STUDY_MINUTES, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
 const domainByTopic = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const questionsByDomain = CMA_DOMAINS.map(domain => ({
@@ -17,6 +18,10 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, 
   const totals = useMemo(() => summarizePracticeProgress(CMA_LOCAL_QUESTIONS, progress), [progress]);
   const [part, setPart] = useState<CmaPart>("part-1");
   const recommendations = useMemo(() => rows.filter(row => row.domain.part === part).map(row => ({ ...row, recommendation: studyRecommendation(row.domain.weight, row) })).sort((a, b) => b.recommendation.priority - a.recommendation.priority || b.domain.weight - a.domain.weight), [rows, part]);
+  const [dailyMinutes, setDailyMinutes] = useState(60);
+  const dailyPlan = useMemo(() => createDailyStudyPlan(recommendations.map(row => ({
+    id: row.domain.id, weight: row.domain.weight, priority: row.recommendation.priority, action: row.recommendation.action,
+  })), dailyMinutes), [recommendations, dailyMinutes]);
   const actionLabels: Record<StudyPriority, { ar: string; en: string }> = {
     "no-bank": { ar: "راجع الشرح؛ لا توجد أسئلة قابلة للتقييم", en: "Study the guide; no scored questions available" },
     "collect-evidence": { ar: "حل أسئلة إضافية لتكوين عينة أولية", en: "Answer more questions to build an initial sample" },
@@ -45,6 +50,27 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, 
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={ar ? "جزء الاختبار" : "Exam part"}>
             {(["part-1", "part-2"] as const).map(value => <button key={value} type="button" aria-pressed={part === value} onClick={() => setPart(value)} className={"min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold " + (part === value ? "bg-[#76543F] text-white" : "bg-white")}>{ar ? "الجزء " : "Part "}{value === "part-1" ? 1 : 2}</button>)}
           </div>
+          <section data-cma-daily-plan className="mt-4 rounded-xl border border-[#A88765]/25 bg-[#F5F1EB] p-3">
+            <h5 className="text-sm font-bold">{ar ? "خطة مذاكرة اليوم" : "Today's study plan"}</h5>
+            <label className="mt-2 block text-sm">{ar ? "الوقت المتاح بالدقائق" : "Available minutes"}
+              <select value={dailyMinutes} onChange={event => setDailyMinutes(Number(event.target.value))} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2">
+                {DAILY_STUDY_MINUTES.map(value => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </label>
+            <p className="mt-2 text-xs leading-6">{ar ? "خطة مقترحة للجزء المحدد، تتحدث مع الأداء. حتى ثلاثة مجالات، بحد أدنى 15 دقيقة لكل مجال. لا تشمل الاستراحات." : "A suggested plan for the selected part, updated with practice progress. Up to three domains, at least 15 minutes each. Breaks are not included."}</p>
+            <p data-plan-total={dailyPlan.reduce((sum, task) => sum + task.minutes, 0)} className="mt-2 text-sm font-bold">{ar ? "إجمالي وقت المذاكرة" : "Total study time"}: {dailyPlan.reduce((sum, task) => sum + task.minutes, 0)} {ar ? "دقيقة" : "min"}</p>
+            <ol className="mt-2 space-y-2">
+              {dailyPlan.map(task => {
+                const row = recommendations.find(item => item.domain.id === task.id)!;
+                return <li key={task.id} data-plan-domain={task.id} data-minutes={task.minutes} className="rounded-lg bg-white p-3">
+                  <p className="text-sm font-bold">{row.domain[lang]} · <bdi>{task.minutes}</bdi> {ar ? "دقيقة" : "min"}</p>
+                  <p className="mt-1 text-xs leading-6">{actionLabels[task.action][lang]}</p>
+                  <button type="button" onClick={() => onSelectDomain(row.domain.id)} className="mt-2 min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-xs font-bold text-[#604831]">{ar ? "ابدأ مذاكرة المجال" : "Study this domain"}</button>
+                </li>;
+              })}
+            </ol>
+          </section>
+          <CmaWeeklyStudyPlan key={part} lang={lang} part={part} dailyMinutes={dailyMinutes} tasks={recommendations.map(row => ({ id: row.domain.id, weight: row.domain.weight, priority: row.recommendation.priority, action: row.recommendation.action }))} onSelectDomain={onSelectDomain} />
           <ol className="mt-3 space-y-2">
             {recommendations.map(row => <li key={row.domain.id} data-priority-domain={row.domain.id} data-action={row.recommendation.action} className="rounded-lg border border-[#A88765]/20 p-3">
               <p className="text-sm font-bold">{row.domain[lang]} <bdi>({row.domain.weight}%)</bdi></p>
