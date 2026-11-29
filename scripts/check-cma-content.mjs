@@ -119,7 +119,7 @@ check(domainSet.size === 12, "Expected 12 unique CMA domains");
 check(Object.keys(CMA_DOMAIN_REVISION).length === domainSet.size, "Expected quick reviews for all CMA domains");
 for (const domainId of domainSet) {
   const revision = CMA_DOMAIN_REVISION[domainId];
-  check(revision && Object.keys(revision).length === 5, "Incomplete domain quick review: "+domainId);
+  check(revision && Object.keys(revision).length === 6, "Incomplete domain quick review: "+domainId);
   for (const field of ["principle", "rule", "trap", "prompt", "answer"]) {
     const entry = revision[field];
     check(typeof entry?.ar === "string" && typeof entry?.en === "string" &&
@@ -127,7 +127,20 @@ for (const domainId of domainSet) {
       "Missing bilingual quick review "+field+" in "+domainId);
   }
 }
-console.log("Validated 60 bilingual domain quick-review items");
+for (const domainId of domainSet) {
+  const comparison = CMA_DOMAIN_REVISION[domainId].comparison;
+  check(comparison?.first && comparison?.second && comparison?.distinction,
+    "Missing concept comparison: "+domainId);
+  for (const field of [comparison.first.title, comparison.second.title, comparison.first.description, comparison.second.description, comparison.distinction]) {
+    check(typeof field?.ar === "string" && typeof field?.en === "string" &&
+      field.ar.trim().length >= 4 && field.en.trim().length >= 4,
+      "Incomplete bilingual comparison: "+domainId);
+  }
+  check(comparison.first.title.ar !== comparison.second.title.ar &&
+    comparison.first.title.en !== comparison.second.title.en,
+    "Identical compared concepts: "+domainId);
+}
+console.log("Validated 60 bilingual domain quick-review items and 12 concept comparisons");
 const revisionNumericChecks = [
   ["planning-budgeting", 3000 + 650 - 450, "3,200"],
   ["performance-mgmt", (950 - 500 * 2) * 12, "−600"],
