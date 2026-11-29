@@ -55,19 +55,24 @@ try {
       await flashcards.getByRole("button", { name: "Show answer", exact: true }).click();
       await back.waitFor({ state: "visible" });
       await flashcards.getByRole("button", { name: "Mark reviewed", exact: true }).click();
-      await flashcards.getByText("Card 1 / 2 · Reviewed 1 / 2", { exact: true }).waitFor();
+      await flashcards.getByText("Card 1 / 4 · Reviewed 1 / 4", { exact: true }).waitFor();
       await flashcards.getByRole("button", { name: "Next", exact: true }).click();
-      await flashcards.getByText("Card 2 / 2 · Reviewed 1 / 2", { exact: true }).waitFor();
+      await flashcards.getByText("Card 2 / 4 · Reviewed 1 / 4", { exact: true }).waitFor();
       assert.notEqual(await front.innerText(), firstFront);
       assert.equal(await back.count(), 0, "Navigation hides answer");
       await flashcards.getByRole("button", { name: "Previous", exact: true }).click();
       assert.equal(await front.innerText(), firstFront);
       await flashcards.getByRole("button", { name: "Restart review", exact: true }).click();
-      await flashcards.getByText("Card 1 / 2 · Reviewed 0 / 2", { exact: true }).waitFor();
+      await flashcards.getByText("Card 1 / 4 · Reviewed 0 / 4", { exact: true }).waitFor();
       await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
       await page.getByRole("button", { name: "Switch to English", exact: true }).waitFor({ state: "visible" });
       const arReview = page.getByText("مراجعة سريعة للمجال والأخطاء الشائعة", { exact: true });
+      // The language switch can remount the lesson route and reset its selected topic.
+      // Open the Arabic guide if needed before asserting the localized controls.
+      if (!(await arReview.isVisible())) {
+        await page.getByRole("button", { name: "افتح الدليل والأسئلة", exact: true }).first().click();
+      }
       await arReview.waitFor({ state: "visible" });
       if (!(await flashcards.isVisible())) await arReview.click();
       await flashcards.getByRole("button", { name: "إظهار الإجابة", exact: true }).click();
