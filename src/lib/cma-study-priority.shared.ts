@@ -44,3 +44,48 @@ export function createDailyStudyPlan(tasks: readonly DailyStudyTask[], minutes: 
   for (let i = 0; i < extra; i++) allocation[order[i].index]++;
   return selected.map((task, index) => ({ ...task, minutes: allocation[index] * 5 }));
 }
+
+export type WeeklyStudyDay = { date: string; tasks: Array<DailyStudyTask & { minutes: number; done: boolean }> };
+/** Local calendar dates: Sunday through Saturday, without UTC conversion. */
+export function localStudyWeek(date: Date): string[] {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate() - date.getDay(), 12);
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index, 12);
+    return [day.getFullYear(), String(day.getMonth() + 1).padStart(2, "0"), String(day.getDate()).padStart(2, "0")].join("-");
+  });
+}
+
+/** Rotate study exposure without losing the underlying priority weighting. */
+export function createWeeklyStudyPlan(tasks: readonly DailyStudyTask[], dates: readonly string[], budgets: readonly number[]): WeeklyStudyDay[] {
+  if (dates.length !== 7 || budgets.length !== 7 || new Set(dates).size !== 7) return [];
+  const assigned = new Map<string, number>();
+  return dates.map((date, index) => {
+    const adjusted = tasks.map(task => ({ ...task, priority: (task.priority + task.weight * .25) / (1 + (assigned.get(task.id) ?? 0) / 15) }));
+    const plan = createDailyStudyPlan(adjusted, budgets[index]);
+    for (const task of plan) assigned.set(task.id, (assigned.get(task.id) ?? 0) + task.minutes);
+    return { date, tasks: plan.map(task => ({ ...task, done: false })) };
+  });
+}
+
+/** Validate saved tasks against known domains and supported time budgets. */
+export function readWeeklyStudyPlan(raw: string | null, dates: readonly string[], validIds: readonly string[]): WeeklyStudyDay[] | null {
+  const rows = raw ? JSON.parse(raw) : null;
+  if (!Array.isArray(rows) || rows.length !== 7 || dates.length !== 7) return null;
+  const ids = new Set(validIds);
+  const actions = new Set(["no-bank", "collect-evidence", "review-mistakes", "consolidate", "maintain"]);
+  for (let i = 0; i < 7; i++) {
+    const day = rows[i];
+    if (!day || day.date !== dates[i] || !Array.isArray(day.tasks) || day.tasks.length > 3) return null;
+    const seen = new Set<string>();
+    let minutes = 0;
+    for (const task of day.tasks) {
+      if (!task || !ids.has(task.id) || seen.has(task.id) || !actions.has(task.action) ||
+          !Number.isFinite(task.weight) || task.weight <= 0 || !Number.isFinite(task.priority) || task.priority < 0 ||
+          !Number.isInteger(task.minutes) || task.minutes < 15 || task.minutes % 5 !== 0 || typeof task.done !== "boolean") return null;
+      seen.add(task.id);
+      minutes += task.minutes;
+    }
+    if (minutes !== 0 && !DAILY_STUDY_MINUTES.some(value => value === minutes)) return null;
+  }
+  return rows;
+}
