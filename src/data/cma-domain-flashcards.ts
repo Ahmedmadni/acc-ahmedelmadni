@@ -52,6 +52,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "الزيادة في القيمة الدفترية على المبلغ القابل للاسترداد؛ والمبلغ القابل للاسترداد هو الأعلى من قيمة الاستخدام والقيمة العادلة ناقص تكاليف الاستبعاد.",
         "en": "Excess of carrying amount over recoverable amount, which is the higher of value in use and fair value less costs of disposal."
       }
+    },
+    {
+      "id": "external-reporting-5",
+      "front": {
+        "ar": "كيف يُحدد مجمل الربح؟",
+        "en": "How is gross profit determined?"
+      },
+      "back": {
+        "ar": "صافي إيرادات المبيعات ناقص تكلفة المبيعات؛ لا تُخصم المصروفات التشغيلية الأخرى عند حساب مجمل الربح.",
+        "en": "Net sales revenue less cost of goods sold; other operating expenses are not deducted in gross profit."
+      }
+    },
+    {
+      "id": "external-reporting-6",
+      "front": {
+        "ar": "كيف يُحسب إهلاك وحدات الإنتاج؟",
+        "en": "How is units-of-production depreciation calculated?"
+      },
+      "back": {
+        "ar": "(التكلفة − القيمة المتبقية) ÷ إجمالي وحدات الإنتاج المقدرة × وحدات الفترة الفعلية، مع مراعاة التقديرات المحدثة.",
+        "en": "(Cost − residual value) ÷ estimated total production units × actual units for the period, considering updated estimates."
+      }
     }
   ],
   "planning-budgeting": [
@@ -97,6 +119,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "رصيد النقد الأولي + المقبوضات المتوقعة − المدفوعات المتوقعة قبل التمويل.",
         "en": "Beginning cash + expected receipts − expected disbursements before financing."
+      }
+    },
+    {
+      "id": "planning-budgeting-5",
+      "front": {
+        "ar": "كيف تحسب ساعات العمل المباشر في الموازنة؟",
+        "en": "How do you calculate budgeted direct labor hours?"
+      },
+      "back": {
+        "ar": "وحدات الإنتاج المخططة × ساعات العمل المعيارية للوحدة لكل فئة عمل.",
+        "en": "Budgeted production units × standard labor hours per unit for each labor category."
+      }
+    },
+    {
+      "id": "planning-budgeting-6",
+      "front": {
+        "ar": "كيف تحسب تكلفة مشتريات المواد المخططة؟",
+        "en": "How do you calculate budgeted material purchases cost?"
+      },
+      "back": {
+        "ar": "كمية المواد المخطط شراؤها × سعر الشراء المقدر لكل وحدة من المواد، مع جمع أنواع المواد.",
+        "en": "Budgeted material purchase quantity × estimated purchase price per material unit, summed across material types."
       }
     }
   ],
@@ -144,6 +188,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "الربح التشغيلي ÷ الأصول التشغيلية وفق أساس القياس المحدد؛ قد تُستخدم الأصول المتوسطة.",
         "en": "Operating income ÷ operating assets on the specified measurement basis; average assets may be used."
       }
+    },
+    {
+      "id": "performance-mgmt-5",
+      "front": {
+        "ar": "ما قانون انحراف كمية المواد المباشرة؟",
+        "en": "What is the direct materials quantity variance formula?"
+      },
+      "back": {
+        "ar": "السعر المعياري × (الكمية الفعلية المستخدمة − الكمية المعيارية المسموح بها للإنتاج الفعلي).",
+        "en": "Standard price × (actual quantity used − standard quantity allowed for actual output)."
+      }
+    },
+    {
+      "id": "performance-mgmt-6",
+      "front": {
+        "ar": "كيف تفكك عائد الاستثمار إلى هامش ودوران؟",
+        "en": "How is ROI decomposed into margin and turnover?"
+      },
+      "back": {
+        "ar": "(الربح التشغيلي ÷ المبيعات) × (المبيعات ÷ الأصول التشغيلية)، باستخدام مقاييس متسقة.",
+        "en": "(Operating income ÷ sales) × (sales ÷ operating assets), using consistent measures."
+      }
     }
   ],
   "cost-mgmt": [
@@ -189,6 +255,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "قارن الإيراد التفاضلي من المعالجة بالتكلفة التفاضلية لها، ولا تدخل التكاليف المشتركة التي لا تتغير بالقرار.",
         "en": "Compare incremental revenue with incremental processing costs; exclude joint costs unchanged by the decision."
+      }
+    },
+    {
+      "id": "cost-mgmt-5",
+      "front": {
+        "ar": "كيف تحسب تكلفة الوحدة وفق تكلفة الامتصاص؟",
+        "en": "How is absorption production cost per unit determined?"
+      },
+      "back": {
+        "ar": "المواد المباشرة والعمل المباشر والتكاليف الصناعية غير المباشرة المتغيرة والثابتة المحملة لكل وحدة؛ لا تشمل تكاليف البيع والإدارة غير الصناعية.",
+        "en": "Direct materials, direct labor, and allocated variable and fixed manufacturing overhead per unit; exclude nonmanufacturing selling and administrative costs."
+      }
+    },
+    {
+      "id": "cost-mgmt-6",
+      "front": {
+        "ar": "ما الفرق بين التحميل الزائد والناقص للتكاليف الصناعية؟",
+        "en": "How do overapplied and underapplied overhead differ?"
+      },
+      "back": {
+        "ar": "إذا تجاوز المحمل الفعلي فهو تحميل زائد، وإذا قل المحمل عن الفعلي فهو تحميل ناقص، وفق إجمالي التكاليف للفترة.",
+        "en": "Applied overhead above actual overhead is overapplied; applied overhead below actual is underapplied, based on period totals."
       }
     }
   ],
@@ -236,6 +324,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "بسبب القيود الملازمة مثل الخطأ البشري والتواطؤ وتجاوز الإدارة للضوابط؛ فهي توفر تأكيدًا معقولًا فقط.",
         "en": "Inherent limitations include human error, collusion and management override; controls provide reasonable rather than absolute assurance."
       }
+    },
+    {
+      "id": "internal-controls-5",
+      "front": {
+        "ar": "ما هدف المطابقة الثلاثية قبل دفع الفاتورة؟",
+        "en": "What is the purpose of three-way matching before payment?"
+      },
+      "back": {
+        "ar": "مطابقة أمر الشراء ومستند الاستلام وفاتورة المورد للتحقق من الكمية والسعر والاستلام المصرح به قبل الاعتماد.",
+        "en": "Compare purchase order, receiving record and supplier invoice to verify quantities, prices and authorized receipt before approval."
+      }
+    },
+    {
+      "id": "internal-controls-6",
+      "front": {
+        "ar": "ما الفرق بين تصميم الرقابة وفعاليتها التشغيلية؟",
+        "en": "How do control design and operating effectiveness differ?"
+      },
+      "back": {
+        "ar": "التصميم يحدد قدرة الرقابة على معالجة الخطر إذا نُفذت كما ينبغي؛ والفعالية التشغيلية تتطلب دليلًا على تنفيذها فعليًا بصورة مناسبة.",
+        "en": "Design addresses whether a control can mitigate risk if properly performed; operating effectiveness requires evidence that it actually operates appropriately."
+      }
     }
   ],
   "technology-analytics": [
@@ -281,6 +391,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "لأن القواعد الآلية قد لا تغطي الحالات غير المعتادة، وقد تُضخم أخطاء البيانات أو الإعدادات.",
         "en": "Automated rules may not cover unusual cases and can amplify data or configuration errors."
+      }
+    },
+    {
+      "id": "technology-analytics-5",
+      "front": {
+        "ar": "ما الفرق بين اكتمال البيانات ودقتها؟",
+        "en": "How do data completeness and accuracy differ?"
+      },
+      "back": {
+        "ar": "الاكتمال يعني عدم فقد السجلات أو الحقول المطلوبة؛ والدقة تعني أن البيانات تمثل الواقع أو المصدر الصحيح.",
+        "en": "Completeness concerns missing required records or fields; accuracy concerns whether data represent the correct source or reality."
+      }
+    },
+    {
+      "id": "technology-analytics-6",
+      "front": {
+        "ar": "لماذا يجب اختبار النموذج ببيانات لم يُدرّب عليها؟",
+        "en": "Why test a model on data not used to train it?"
+      },
+      "back": {
+        "ar": "لتقدير قدرته على التعميم والكشف عن فرط التوافق مع بيانات التدريب، مع مراعاة تغير الظروف.",
+        "en": "To estimate generalization and detect overfitting to training data, while considering changing conditions."
       }
     }
   ],
@@ -328,6 +460,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "صافي الدخل ÷ صافي المبيعات × 100%، مع اتساق الفترة وأساس القياس.",
         "en": "Net income ÷ net sales × 100%, with consistent period and measurement basis."
       }
+    },
+    {
+      "id": "financial-statement-analysis-5",
+      "front": {
+        "ar": "ما قانون نسبة تغطية الفوائد؟",
+        "en": "What is the interest coverage ratio formula?"
+      },
+      "back": {
+        "ar": "الربح قبل الفوائد والضرائب ÷ مصروف الفوائد، إذا كان المصروف موجبًا؛ راجع التعريف المستخدم عند المقارنة.",
+        "en": "Earnings before interest and taxes ÷ interest expense when positive; verify the definition used in comparisons."
+      }
+    },
+    {
+      "id": "financial-statement-analysis-6",
+      "front": {
+        "ar": "كيف تحسب صافي رأس المال العامل؟",
+        "en": "How do you calculate net working capital?"
+      },
+      "back": {
+        "ar": "الأصول المتداولة − الالتزامات المتداولة؛ وقد يختلف رأس المال العامل التشغيلي باستبعاد بنود تمويلية.",
+        "en": "Current assets − current liabilities; operating working capital may exclude financing-related items."
+      }
     }
   ],
   "corporate-finance": [
@@ -373,6 +527,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "الفائدة السنوية ÷ سعر السند الحالي × 100%؛ ولا يتضمن أثر فرق سعر الاستحقاق.",
         "en": "Annual coupon interest ÷ current bond price × 100%; excludes the maturity price difference."
+      }
+    },
+    {
+      "id": "corporate-finance-5",
+      "front": {
+        "ar": "كيف تحسب تكلفة الدين بعد الضريبة؟",
+        "en": "How do you calculate after-tax cost of debt?"
+      },
+      "back": {
+        "ar": "تكلفة الدين قبل الضريبة × (1 − معدل الضريبة الملائم)، بافتراض قابلية خصم الفوائد والاستفادة من الوفر الضريبي.",
+        "en": "Pre-tax cost of debt × (1 − applicable tax rate), assuming interest deductibility and usable tax savings."
+      }
+    },
+    {
+      "id": "corporate-finance-6",
+      "front": {
+        "ar": "كيف تحسب درجة الرافعة المالية في نموذج الفوائد فقط؟",
+        "en": "How is financial leverage measured in an interest-only financing model?"
+      },
+      "back": {
+        "ar": "الربح قبل الفوائد والضرائب ÷ (الربح قبل الفوائد والضرائب − الفوائد)، عند مستوى محدد ومقام غير صفري ودون أسهم ممتازة.",
+        "en": "EBIT ÷ (EBIT − interest), at a specified level with a nonzero denominator and no preferred stock."
       }
     }
   ],
@@ -420,6 +596,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "تكون مستقبلية ومختلفة بين البدائل، ويشمل التحليل المنافع البديلة المتنازل عنها عند وجودها.",
         "en": "It is future and differs between alternatives; include forgone alternative benefits when applicable."
       }
+    },
+    {
+      "id": "decision-analysis-5",
+      "front": {
+        "ar": "كيف تحسب كمية المبيعات اللازمة لتحقيق ربح مستهدف قبل الضريبة؟",
+        "en": "How do you calculate units needed for a target pre-tax profit?"
+      },
+      "back": {
+        "ar": "(التكاليف الثابتة + الربح المستهدف قبل الضريبة) ÷ هامش مساهمة الوحدة، بافتراض هامش موجب ومدى ملائم.",
+        "en": "(Fixed costs + target pre-tax profit) ÷ unit contribution margin, assuming positive margin and a valid relevant range."
+      }
+    },
+    {
+      "id": "decision-analysis-6",
+      "front": {
+        "ar": "كيف ترتب المنتجات عند وجود مورد مقيد واحد؟",
+        "en": "How do you prioritize products with one constrained resource?"
+      },
+      "back": {
+        "ar": "قارن هامش المساهمة لكل وحدة من المورد المقيد، مع مراعاة حدود الطلب والقيود الأخرى.",
+        "en": "Compare contribution margin per unit of the constrained resource, subject to demand limits and other constraints."
+      }
     }
   ],
   "risk-mgmt": [
@@ -465,6 +663,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "أثر تغير افتراض أو أكثر على النتيجة وفق طريقة التحليل، ولا يحدد احتمال حدوث التغير بذاته.",
         "en": "Effects of changes in assumptions on an outcome under the chosen method; it does not itself establish probabilities."
+      }
+    },
+    {
+      "id": "risk-mgmt-5",
+      "front": {
+        "ar": "ما الفرق بين تجنب الخطر وتخفيفه؟",
+        "en": "How do risk avoidance and mitigation differ?"
+      },
+      "back": {
+        "ar": "التجنب يوقف النشاط المولد للخطر؛ والتخفيف يخفض احتماله أو أثره دون أن يزيله بالضرورة.",
+        "en": "Avoidance stops the activity generating risk; mitigation reduces likelihood or impact without necessarily eliminating risk."
+      }
+    },
+    {
+      "id": "risk-mgmt-6",
+      "front": {
+        "ar": "كيف يختلف تحليل السيناريو عن تحليل الحساسية أحادي المتغير؟",
+        "en": "How does scenario analysis differ from one-variable sensitivity analysis?"
+      },
+      "back": {
+        "ar": "السيناريو يغير مجموعة افتراضات مترابطة؛ وتحليل الحساسية أحادي المتغير يغير افتراضًا واحدًا مع ثبات البقية.",
+        "en": "Scenario analysis changes a coherent set of assumptions; one-variable sensitivity changes one assumption while holding the others constant."
       }
     }
   ],
@@ -512,6 +732,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "الاستثمار الأولي ÷ صافي التدفق السنوي المنتظم، مع مراعاة توقيت التدفقات عند تفسير الكسور.",
         "en": "Initial outlay ÷ equal annual net inflow, considering cash-flow timing when interpreting fractional periods."
       }
+    },
+    {
+      "id": "investment-decisions-5",
+      "front": {
+        "ar": "ما تعريف معدل العائد الداخلي؟",
+        "en": "What defines the internal rate of return?"
+      },
+      "back": {
+        "ar": "معدل الخصم الذي يجعل صافي القيمة الحالية صفرًا؛ وقد توجد عدة معدلات أو لا يوجد معدل مناسب للتدفقات غير التقليدية.",
+        "en": "A discount rate that makes NPV zero; nonconventional cash flows may yield multiple rates or no suitable rate."
+      }
+    },
+    {
+      "id": "investment-decisions-6",
+      "front": {
+        "ar": "كيف تحسب حصيلة بيع أصل بعد الضريبة في مثال مبسط؟",
+        "en": "How do you compute after-tax asset disposal proceeds in a simple model?"
+      },
+      "back": {
+        "ar": "سعر البيع − (سعر البيع − القيمة الدفترية الضريبية) × معدل الضريبة، بافتراض تطبيق المعدل على الربح أو الخسارة وإمكان الانتفاع بالأثر الضريبي.",
+        "en": "Sale proceeds − (sale proceeds − tax book value) × tax rate, assuming the rate applies to gains or losses and tax effects are usable."
+      }
     }
   ],
   "professional-ethics": [
@@ -557,6 +799,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "افحص الأدلة المخالفة، ووثق الافتراضات والقيود، واطلب مراجعة مستقلة عندما تكون ملائمة.",
         "en": "Examine contrary evidence, document assumptions and limitations, and seek independent review when appropriate."
+      }
+    },
+    {
+      "id": "professional-ethics-5",
+      "front": {
+        "ar": "ما المبادئ العامة الأربعة في إطار IMA؟",
+        "en": "What are the four overarching IMA ethical principles?"
+      },
+      "back": {
+        "ar": "الصدق والإنصاف والموضوعية والمسؤولية، وهي متميزة عن معايير الكفاءة والسرية والنزاهة والمصداقية.",
+        "en": "Honesty, fairness, objectivity and responsibility; distinct from competence, confidentiality, integrity and credibility standards."
+      }
+    },
+    {
+      "id": "professional-ethics-6",
+      "front": {
+        "ar": "كيف يتعامل المحاسب مع حدود خبرته المهنية؟",
+        "en": "How should an accountant handle limitations of professional expertise?"
+      },
+      "back": {
+        "ar": "يفصح عن القيود ذات الصلة، ويطلب المساعدة المؤهلة، ويتجنب إصدار حكم غير مدعوم، ويحافظ على كفاءته المهنية.",
+        "en": "Disclose relevant limitations, seek qualified assistance, avoid unsupported judgments and maintain professional competence."
       }
     }
   ]
