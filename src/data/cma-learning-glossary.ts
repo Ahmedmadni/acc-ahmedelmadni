@@ -45,7 +45,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "صافي القيمة القابلة للتحقق",
       "en": "Net realizable value (NRV)",
       "meaningAr": "سعر البيع المقدر للمخزون في النشاط المعتاد ناقص تكاليف الإتمام والبيع المقدرة.",
-      "meaningEn": "Estimated ordinary-course selling price of inventory less estimated completion and selling costs."
+      "meaningEn": "Estimated ordinary-course selling price of inventory less estimated completion and selling costs.",
+      "exampleAr": "مخزون تكلفته 100 وسعر بيعه المتوقع 115، ويحتاج إلى تكاليف إتمام 10 وبيع 8؛ صافي القيمة القابلة للتحقق = 97، ويُخفض المخزون بمقدار 3 عند تطبيق قاعدة الأقل من التكلفة وصافي القيمة القابلة للتحقق.",
+      "exampleEn": "Inventory costs 100, with an estimated selling price of 115, completion costs of 10 and selling costs of 8. NRV = 97, requiring a write-down of 3 under the lower-of-cost-and-NRV rule."
     },
     {
       "ar": "التدفقات النقدية من الأنشطة التشغيلية",
@@ -73,7 +75,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة المرنة",
       "en": "Flexible budget",
       "meaningAr": "موازنة تُعدل التكلفة المتوقعة لتناسب مستوى النشاط الفعلي.",
-      "meaningEn": "A budget recalculated for the actual activity level."
+      "meaningEn": "A budget recalculated for the actual activity level.",
+      "exampleAr": "إذا كانت التكلفة المتغيرة المعيارية 4 للوحدة والتكاليف الثابتة 6,000، وكان الإنتاج الفعلي 2,000 وحدة، فالموازنة المرنة للتكلفة = 14,000 ضمن مدى النشاط الملائم.",
+      "exampleEn": "At a standard variable cost of 4 per unit, fixed costs of 6,000 and actual output of 2,000 units, flexible budget cost = 14,000 within the relevant range."
     },
     {
       "ar": "التكلفة المعيارية",
@@ -131,7 +135,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "العائد على الاستثمار",
       "en": "Return on investment (ROI)",
       "meaningAr": "نسبة تربط ربحًا محددًا بحجم الاستثمار المستخدم لتحقيقه.",
-      "meaningEn": "A ratio comparing a defined profit with investment employed."
+      "meaningEn": "A ratio comparing a defined profit with investment employed.",
+      "exampleAr": "إذا بلغ الربح التشغيلي 60,000 ومتوسط الأصول التشغيلية 300,000، فإن العائد على الاستثمار = 20% وفق هذا التعريف للربح والأصول.",
+      "exampleEn": "With operating income of 60,000 and average operating assets of 300,000, ROI = 20% under this definition of income and assets."
     },
     {
       "ar": "التكلفة القابلة للتحكم",
@@ -189,7 +195,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "المصاريف الصناعية المحملة",
       "en": "Applied overhead",
       "meaningAr": "نصيب من المصاريف الصناعية غير المباشرة يُخصص للإنتاج بمعدل تحميل.",
-      "meaningEn": "Indirect manufacturing cost assigned to output using an application rate."
+      "meaningEn": "Indirect manufacturing cost assigned to output using an application rate.",
+      "exampleAr": "إذا كان معدل تحميل التكاليف الصناعية غير المباشرة المحدد مسبقًا 12 لكل ساعة آلة واستُخدمت 500 ساعة، فإن التكاليف المحملة = 6,000، وقد تختلف عن التكاليف الفعلية.",
+      "exampleEn": "At a predetermined manufacturing overhead rate of 12 per machine hour and 500 machine hours used, applied overhead = 6,000; actual overhead may differ."
     },
     {
       "ar": "التصنيع في الوقت المحدد",
@@ -223,7 +231,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الفصل بين المهام (فصل الصلاحيات)",
       "en": "Segregation of duties",
       "meaningAr": "فصل المهام المتعارضة مثل الاعتماد وحيازة الأصول والتسجيل والمراجعة بين أدوار مناسبة للحد من مخاطر الخطأ والاحتيال.",
-      "meaningEn": "Separating incompatible duties such as authorization, asset custody, recordkeeping and review to mitigate error and fraud risk."
+      "meaningEn": "Separating incompatible duties such as authorization, asset custody, recordkeeping and review to mitigate error and fraud risk.",
+      "exampleAr": "يفصل المتجر بين موظف استلام النقد وموظف تسجيل المقبوضات ومن يقوم بمطابقة حساب البنك، لتقليل فرصة إخفاء الخطأ أو الاختلاس.",
+      "exampleEn": "A store separates cash custody, receipt recording and bank reconciliation to reduce the opportunity to conceal errors or misappropriation."
     },
     {
       "ar": "رقابة وقائية",
@@ -275,7 +285,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "جودة البيانات",
       "en": "Data quality",
       "meaningAr": "مدى اكتمال البيانات ودقتها واتساقها وملاءمتها لغرض التحليل.",
-      "meaningEn": "How complete, accurate, consistent and fit-for-purpose data are."
+      "meaningEn": "How complete, accurate, consistent and fit-for-purpose data are.",
+      "exampleAr": "يظهر رقم فاتورة مكرر في ملف المبيعات؛ يتحقق المحاسب من المصدر قبل حذف السجل لأن التكرار الظاهري قد يمثل عملية صحيحة أو خطأ في الإدخال.",
+      "exampleEn": "An invoice number appears twice in a sales file. The accountant verifies the source before removing a record because apparent duplication may be valid or an input error."
     },
     {
       "ar": "الانحدار",
@@ -363,7 +375,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "نسبة التداول",
       "en": "Current ratio",
       "meaningAr": "الأصول المتداولة مقسومة على الالتزامات المتداولة عندما يكون المقام غير صفري؛ ولا تكفي وحدها للحكم على القدرة على السداد.",
-      "meaningEn": "Current assets divided by current liabilities when the denominator is nonzero; the ratio alone does not establish payment capacity."
+      "meaningEn": "Current assets divided by current liabilities when the denominator is nonzero; the ratio alone does not establish payment capacity.",
+      "exampleAr": "الأصول المتداولة 180,000 والالتزامات المتداولة 120,000؛ نسبة التداول = 1.5 مرة، لكنها لا تثبت وحدها قدرة المنشأة على السداد في موعد الاستحقاق.",
+      "exampleEn": "Current assets are 180,000 and current liabilities are 120,000. Current ratio = 1.5 times, but this alone does not establish ability to pay obligations when due."
     },
     {
       "ar": "دورة التحويل النقدي",
@@ -403,7 +417,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "المتوسط المرجح لتكلفة رأس المال",
       "en": "Weighted average cost of capital (WACC)",
       "meaningAr": "متوسط تكلفة مصادر التمويل بأوزانها المناسبة، مع مراعاة الأثر الضريبي للدين عند انطباقه.",
-      "meaningEn": "Weighted average cost of financing sources, reflecting the tax effect of debt where applicable."
+      "meaningEn": "Weighted average cost of financing sources, reflecting the tax effect of debt where applicable.",
+      "exampleAr": "إذا كانت أوزان التمويل بالقيمة السوقية 60% حقوق ملكية بتكلفة 10% و40% دين بتكلفة بعد الضريبة 5%، فإن المتوسط المرجح = 8%.",
+      "exampleEn": "With market-value weights of 60% equity costing 10% and 40% debt costing 5% after tax, WACC = 8%."
     },
     {
       "ar": "الرافعة المالية",
@@ -455,7 +471,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "نقطة التعادل",
       "en": "Break-even point",
       "meaningAr": "مستوى النشاط الذي تتساوى عنده الإيرادات والتكاليف الكلية وفق افتراضات التحليل.",
-      "meaningEn": "The activity level at which total revenue equals total costs under the assumptions of the analysis."
+      "meaningEn": "The activity level at which total revenue equals total costs under the assumptions of the analysis.",
+      "exampleAr": "سعر بيع الوحدة 50 وتكلفتها المتغيرة 30 والتكاليف الثابتة 40,000؛ نقطة التعادل = 2,000 وحدة، بافتراض ثبات السعر والتكاليف ضمن المدى الملائم.",
+      "exampleEn": "Unit selling price is 50, variable cost is 30 and fixed costs are 40,000. Break-even volume = 2,000 units, assuming stable prices and costs within the relevant range."
     },
     {
       "ar": "التكلفة التفاضلية",
@@ -501,7 +519,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الخسارة المتوقعة",
       "en": "Expected loss",
       "meaningAr": "متوسط الخسائر المحتملة المرجح باحتمالات حدوثها؛ لا يعني خسارة مؤكدة.",
-      "meaningEn": "A probability-weighted average of possible loss amounts, not a guaranteed loss."
+      "meaningEn": "A probability-weighted average of possible loss amounts, not a guaranteed loss.",
+      "exampleAr": "في نموذج مبسط، إذا كان احتمال وقوع خسارة 10% وقيمتها عند الوقوع 50,000، فإن الخسارة المتوقعة = 5,000، وليست حدًا أقصى للخسارة.",
+      "exampleEn": "In a simple model with a 10% probability of a loss of 50,000, expected loss = 5,000, not the maximum possible loss."
     },
     {
       "ar": "تقييم المخاطر",
@@ -535,7 +555,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "صافي القيمة الحالية",
       "en": "Net present value (NPV)",
       "meaningAr": "مجموع القيم الحالية لصافي التدفقات النقدية الإضافية للمشروع بما فيها الاستثمار الأولي والتدفقات اللاحقة، دون تكرار خصم التكلفة.",
-      "meaningEn": "The sum of discounted incremental project cash flows, including initial investment and subsequent flows, without double-counting outlays."
+      "meaningEn": "The sum of discounted incremental project cash flows, including initial investment and subsequent flows, without double-counting outlays.",
+      "exampleAr": "استثمار أولي 10,000 وتدفق نقدي صافٍ في نهاية السنة الأولى 12,100 ومعدل خصم 10% دون تدفقات أخرى؛ صافي القيمة الحالية = 12,100 ÷ 1.10 − 10,000 = 1,000.",
+      "exampleEn": "An initial outlay of 10,000 and a net cash inflow of 12,100 at the end of year one, discounted at 10% with no other flows, give NPV = 12,100 ÷ 1.10 − 10,000 = 1,000."
     },
     {
       "ar": "معدل الخصم",
@@ -605,7 +627,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تعارض المصالح",
       "en": "Conflict of interest",
       "meaningAr": "مصلحة شخصية قد تؤثر في الحكم أو القرار المهني أو مظهر استقلاله.",
-      "meaningEn": "A personal interest that may affect professional judgment or its perceived impartiality."
+      "meaningEn": "A personal interest that may affect professional judgment or its perceived impartiality.",
+      "exampleAr": "يشارك محاسب في تقييم عروض مورد تملكه إحدى الشركات التي له مصلحة مالية فيها؛ يفصح عن التعارض ويتبع إجراءات الاستبعاد أو المعالجة المعتمدة.",
+      "exampleEn": "An accountant evaluates a bid from a supplier in which they have a financial interest. They disclose the conflict and follow applicable recusal or mitigation procedures."
     },
     {
       "ar": "الكفاءة المهنية",
