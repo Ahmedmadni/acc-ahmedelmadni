@@ -1,20 +1,38 @@
-import { useEffect, useMemo, useState } from "react";
-import { CMA_LOCAL_QUESTIONS, type CmaLocalQuestion } from "@/data/cma-question-bank";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaPart } from "@/data/cma-topics";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
 import { MOCK_SIZES, buildMockDeck, scoreMock } from "@/lib/cma-mock-exam.shared";
+import { MOCK_STORAGE_KEY, MOCK_MS_PER_QUESTION, readMockState, finishMockState, expireMockState, type MockState, type MockSession } from "@/lib/cma-mock-session.shared";
 
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const control = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[#A88765]";
-type Session = { deck: CmaLocalQuestion[]; deadline: number; answers: Record<string, number>; flags: string[]; index: number; finished: boolean };
+const bankById = new Map(CMA_LOCAL_QUESTIONS.map(question => [question.id, question]));
+const initialState: MockState = { session: null, history: [] };
 const domainName = (id: string, lang: "ar" | "en") => CMA_DOMAINS.find(domain => domain.id === id)?.[lang] ?? id;
 
 export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
   const ar = lang === "ar";
   const [part, setPart] = useState<CmaPart>("part-1");
   const [size, setSize] = useState<number>(20);
-  const [session, setSession] = useState<Session | null>(null);
+  const [state, setState] = useState<MockState>(initialState);
+  const stateRef = useRef<MockState>(initialState);
+  const [ready, setReady] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const commit = (next: MockState) => {
+    stateRef.current = next;
+    setState(next);
+    try { window.localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(next)); setStorageAvailable(true); }
+    catch { setStorageAvailable(false); }
+  };
+  const updateSession = (update: (previous: MockSession | null) => MockSession | null) => {
+    const previous = stateRef.current;
+    if (!previous.session || previous.session.finishedAt !== null || Date.now() >= previous.session.deadline) return;
+    commit({ ...previous, session: update(previous.session) });
+  };
+  const saved = state.session;
+  const session = useMemo(() => saved ? { ...saved, deck: saved.ids.map(id => bankById.get(id)!).filter(Boolean), finished: saved.finishedAt !== null } : null, [saved]);
   const [now, setNow] = useState(0);
   const [review, setReview] = useState(false);
   const domains = useMemo(() => CMA_DOMAINS.filter(domain => domain.part === part), [part]);
@@ -26,11 +44,23 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
   const result = session ? scoreMock(session.deck, session.answers, topicDomains) : null;
   const labelTime = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(value => String(value).padStart(2, "0")).join(":");
   useEffect(() => {
+    try {
+      const restored = readMockState(window.localStorage.getItem(MOCK_STORAGE_KEY), CMA_LOCAL_QUESTIONS, topicDomains, CMA_DOMAINS);
+      const time = Date.now();
+      setNow(time);
+      if (restored.session) { setPart(restored.session.part); setSize(restored.session.ids.length); }
+      commit(expireMockState(restored, CMA_LOCAL_QUESTIONS, topicDomains, time));
+    } catch { setStorageAvailable(false); setNow(Date.now()); }
+    setReady(true);
+  }, []);
+  useEffect(() => {
     if (!session || session.finished) return;
     const tick = () => {
       const time = Date.now();
       setNow(time);
-      setSession(previous => previous && !previous.finished && time >= previous.deadline ? { ...previous, finished: true } : previous);
+      const previous = stateRef.current;
+      const next = expireMockState(previous, CMA_LOCAL_QUESTIONS, topicDomains, time);
+      if (next !== previous) commit(next);
     };
     const interval = window.setInterval(tick, 500);
     window.addEventListener("focus", tick);
@@ -43,18 +73,19 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
     const time = Date.now();
     setNow(time);
     setReview(false);
-    setSession({ deck, deadline: time + size * 108000, answers: {}, flags: [], index: 0, finished: false });
+    commit({ ...stateRef.current, session: { part, ids: deck.map(question => question.id), startedAt: time, deadline: time + size * MOCK_MS_PER_QUESTION, answers: {}, flags: [], index: 0, finishedAt: null } });
   };
   const submit = () => {
     if (!session || session.finished) return;
     if (result?.unanswered && !window.confirm(ar ? "توجد أسئلة غير مجابة. هل تريد التسليم؟" : "Some questions are unanswered. Submit anyway?")) return;
-    setSession(previous => previous ? { ...previous, finished: true } : previous);
+    commit(finishMockState(stateRef.current, CMA_LOCAL_QUESTIONS, topicDomains, Date.now()));
   };
 
   return <details data-cma-timed-mock className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar ? "rtl" : "ltr"}>
     <summary className="cursor-pointer font-bold text-[#76543F]">{ar ? "اختبار تجريبي مؤقت" : "Timed mock practice"}</summary>
-    <p className="mt-2 text-sm leading-7">{ar ? "تدريب مستقل لأسئلة الاختيار من متعدد وفق أوزان المجالات في المكتبة، بمدة تدريبية 1.8 دقيقة للسؤال. لا يشمل الحالات التطبيقية، ولا يمثل محاكاة كاملة أو درجة رسمية. إغلاق الصفحة ينهي الجلسة." : "Independent multiple-choice practice using the library's domain weights, with a practice allowance of 1.8 minutes per question. It excludes case-based tasks and is not a full official exam or scaled score. Closing the page ends the session."}</p>
-    {!session ? <>
+    <p className="mt-2 text-sm leading-7">{ar ? "تدريب مستقل لأسئلة الاختيار من متعدد وفق أوزان المجالات في المكتبة، بمدة تدريبية 1.8 دقيقة للسؤال. لا يشمل الحالات التطبيقية، ولا يمثل محاكاة كاملة أو درجة رسمية. تُحفظ الجلسة محليًا ويستمر الوقت عند إغلاق الصفحة." : "Independent multiple-choice practice using the library's domain weights, with a practice allowance of 1.8 minutes per question. It excludes case-based tasks and is not a full official exam or scaled score. The session is saved locally and the clock continues while the page is closed."}</p>
+    {!storageAvailable && <p role="status" className="mt-2 text-xs text-red-800">{ar ? "تعذر التخزين المحلي؛ قد لا تُستعاد الجلسة." : "Local storage is unavailable; the session may not resume."}</p>}
+    {!ready ? <p className="mt-3 text-sm">{ar ? "جارٍ استعادة الاختبار…" : "Restoring mock practice…"}</p> : !session ? <>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-bold">{ar ? "جزء الاختبار" : "Exam part"}
           <select value={part} onChange={event => setPart(event.target.value as CmaPart)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2"><option value="part-1">{ar ? "الجزء الأول" : "Part 1"}</option><option value="part-2">{ar ? "الجزء الثاني" : "Part 2"}</option></select>
@@ -85,25 +116,36 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
           {view.control}
         </article>}
       </CmaTranslatedQuestion>)}</div>}
-      <button type="button" className={control + " mt-3"} onClick={() => { setSession(null); setReview(false); }}>{ar ? "اختبار جديد" : "New mock practice"}</button>
+      <button type="button" className={control + " mt-3"} onClick={() => { commit({ ...stateRef.current, session: null }); setReview(false); }}>{ar ? "اختبار جديد" : "New mock practice"}</button>
     </div> : question && result && <div className="mt-4 rounded-xl bg-white p-3 sm:p-4">
       <p role="timer" data-mock-seconds={seconds} dir="ltr" className="text-2xl font-bold tabular-nums">{labelTime}</p>
       <p className="mt-2 text-sm" aria-live="polite">{ar ? "تمت الإجابة" : "Answered"}: {result.answered}/{result.total} · {ar ? "معلّمة" : "Flagged"}: {session.flags.length}</p>
-      <div className="mt-3 flex flex-wrap gap-1">{session.deck.map((item, index) => <button type="button" key={item.id} aria-label={(ar ? "السؤال " : "Question ") + (index + 1)} aria-current={session.index === index ? "step" : undefined} data-mock-nav={index} data-flagged={session.flags.includes(item.id)} data-answered={Object.hasOwn(session.answers, item.id)} disabled={!active} onClick={() => setSession(previous => previous ? { ...previous, index } : previous)} className={"min-h-10 min-w-10 rounded border text-xs " + (session.index === index ? "border-[#76543F] ring-2 ring-[#76543F]" : "border-[#A88765]/25") + (Object.hasOwn(session.answers, item.id) ? " bg-[#E6D8CA]" : "")}>{index + 1}{session.flags.includes(item.id) ? " •" : ""}</button>)}</div>
+      <div className="mt-3 flex flex-wrap gap-1">{session.deck.map((item, index) => <button type="button" key={item.id} aria-label={(ar ? "السؤال " : "Question ") + (index + 1)} aria-current={session.index === index ? "step" : undefined} data-mock-nav={index} data-flagged={session.flags.includes(item.id)} data-answered={Object.hasOwn(session.answers, item.id)} disabled={!active} onClick={() => updateSession(previous => previous ? { ...previous, index } : previous)} className={"min-h-10 min-w-10 rounded border text-xs " + (session.index === index ? "border-[#76543F] ring-2 ring-[#76543F]" : "border-[#A88765]/25") + (Object.hasOwn(session.answers, item.id) ? " bg-[#E6D8CA]" : "")}>{index + 1}{session.flags.includes(item.id) ? " •" : ""}</button>)}</div>
       <div data-mock-question={question.id} className="mt-4 text-sm leading-7">
         <p className="font-bold">{ar ? "السؤال" : "Question"} {session.index + 1}/{session.deck.length}</p>
         <CmaReadableText text={question.question[ar && question.sourceLanguage !== "en" ? "ar" : "en"]} direction={ar && question.sourceLanguage !== "en" ? "rtl" : "ltr"} className="mt-2" />
         <div className="mt-3 grid gap-2">{question.choices[ar && question.sourceLanguage !== "en" ? "ar" : "en"].map((choice, choiceIndex) => <button type="button" data-mock-choice={choiceIndex} key={choiceIndex} aria-pressed={session.answers[question.id] === choiceIndex} disabled={!active} onClick={() => {
           if (Date.now() >= session.deadline) return;
-          setSession(previous => previous && !previous.finished ? { ...previous, answers: { ...previous.answers, [question.id]: choiceIndex } } : previous);
+          updateSession(previous => previous && previous.finishedAt === null ? { ...previous, answers: { ...previous.answers, [question.id]: choiceIndex } } : previous);
         }} className={control + " text-start " + (session.answers[question.id] === choiceIndex ? "bg-[#E6D8CA]" : "")}><CmaReadableText text={choice} direction={ar && question.sourceLanguage !== "en" ? "rtl" : "ltr"} /></button>)}</div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={control} disabled={!active || session.index === 0} onClick={() => setSession(previous => previous ? { ...previous, index: previous.index - 1 } : previous)}>{ar ? "السابق" : "Previous"}</button>
-        <button type="button" className={control} disabled={!active || session.index === session.deck.length - 1} onClick={() => setSession(previous => previous ? { ...previous, index: previous.index + 1 } : previous)}>{ar ? "التالي" : "Next"}</button>
-        <button type="button" className={control} disabled={!active} aria-pressed={session.flags.includes(question.id)} onClick={() => setSession(previous => previous ? { ...previous, flags: previous.flags.includes(question.id) ? previous.flags.filter(id => id !== question.id) : [...previous.flags, question.id] } : previous)}>{ar ? "علّم للمراجعة" : "Flag for review"}</button>
+        <button type="button" className={control} disabled={!active || session.index === 0} onClick={() => updateSession(previous => previous ? { ...previous, index: previous.index - 1 } : previous)}>{ar ? "السابق" : "Previous"}</button>
+        <button type="button" className={control} disabled={!active || session.index === session.deck.length - 1} onClick={() => updateSession(previous => previous ? { ...previous, index: previous.index + 1 } : previous)}>{ar ? "التالي" : "Next"}</button>
+        <button type="button" className={control} disabled={!active} aria-pressed={session.flags.includes(question.id)} onClick={() => updateSession(previous => previous ? { ...previous, flags: previous.flags.includes(question.id) ? previous.flags.filter(id => id !== question.id) : [...previous.flags, question.id] } : previous)}>{ar ? "علّم للمراجعة" : "Flag for review"}</button>
         <button type="button" className={control} disabled={!active} onClick={submit}>{ar ? "سلّم الاختبار" : "Submit mock"}</button>
       </div>
     </div>}
+    {ready && <details data-mock-history className="mt-4 rounded-xl border border-[#A88765]/25 bg-white p-3">
+      <summary className="cursor-pointer font-bold text-sm">{ar ? "سجل الاختبارات التجريبية" : "Mock practice history"} ({state.history.length})</summary>
+      <p className="mt-2 text-xs leading-6">{ar ? "آخر 30 اختبارًا مكتملًا، محفوظة بحسب نتيجة التسليم وليس مقياسًا رسميًا للجاهزية." : "Last 30 completed mocks, stored as submitted raw results, not an official readiness score."}</p>
+      {!state.history.length ? <p className="mt-2 text-sm">{ar ? "لا توجد نتائج سابقة." : "No completed mocks yet."}</p> :
+      <div className="mt-3 space-y-2">{state.history.map((row, i) => <article key={row.startedAt + "-" + i} data-mock-history-row data-total={row.total} data-correct={row.correct} data-answered={row.answered} className="rounded-lg bg-[#F5F1EB] p-3 text-sm">
+        <p className="font-bold">{row.part === "part-1" ? "Part 1" : "Part 2"} · <bdi>{row.correct}/{row.total} ({Math.round(100 * row.correct / row.total)}%)</bdi></p>
+        <time className="text-xs" dateTime={new Date(row.finishedAt).toISOString()}>{new Date(row.finishedAt).toLocaleString(ar ? "ar-SA" : "en-US")}</time>
+        <p className="text-xs mt-1">{ar ? "تمت الإجابة" : "Answered"}: {row.answered}/{row.total} · {ar ? "المدة" : "Duration"}: {Math.round((row.finishedAt - row.startedAt) / 60000)} {ar ? "دقيقة" : "min"}</p>
+        <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">{row.domains.map(domain => <span key={domain.id} className="text-xs">{domainName(domain.id, lang)} · {domain.correct}/{domain.total}</span>)}</div>
+      </article>)}</div>}
+    </details>}
   </details>;
 }
