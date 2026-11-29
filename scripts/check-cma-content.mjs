@@ -146,6 +146,24 @@ for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
 check(glossaryExamples >= 12, "Expected at least twelve bilingual glossary examples");
 console.log("Validated "+glossaryExamples+" bilingual glossary examples");
 
+const glossaryNumericChecks = [
+  ["Depreciation", (50000 - 5000) / 5, "9,000"],
+  ["Direct materials price variance", 800 * (6 - 5), "800"],
+  ["Joint costs", 12000 - 9000, "3,000"],
+  ["Cash conversion cycle", 50 + 30 - 40, "40"],
+  ["Cost of equity", 4 + 1.2 * 5, "10%"],
+  ["Margin of safety", 150000 - 120000, "30,000"],
+  ["Margin of safety", (150000 - 120000) / 150000 * 100, "20%"],
+  ["Incremental cash flows", 40000 - 25000, "15,000"],
+];
+for (const [name, computed, expected] of glossaryNumericChecks) {
+  check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
+  const term = Object.values(CMA_DOMAIN_GLOSSARY).flat().find(t => t.en === name);
+  check(term?.exampleAr?.includes(expected) && term?.exampleEn?.includes(expected),
+    "Expected numeric example result missing from either language: "+name);
+}
+
+
 
 const editorialEntries = Object.entries(CMA_EDITORIAL_CLARIFICATIONS);
 check(editorialEntries.length === 18, "Expected 18 targeted editorial clarifications");
