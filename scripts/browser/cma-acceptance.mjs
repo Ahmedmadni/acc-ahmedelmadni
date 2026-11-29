@@ -54,6 +54,14 @@ try {
       const practiceTotals = practiceDashboard.locator("[data-practice-totals]");
       await practiceTotals.waitFor({ state: "visible" });
       assert.equal(await practiceTotals.getAttribute("data-answered"), "0");
+      const priority = practiceDashboard.locator("[data-cma-study-priority]");
+      await priority.locator('[data-priority-domain="external-reporting"][data-action="collect-evidence"]').waitFor();
+      assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
+      await priority.getByRole("button", { name: "Part 2", exact: true }).click();
+      await priority.locator('[data-priority-domain="decision-analysis"][data-action="collect-evidence"]').waitFor();
+      assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
+      await priority.getByRole("button", { name: "Part 1", exact: true }).click();
+      await priority.locator('[data-priority-domain="external-reporting"]').getByRole("button", { name: "Open study guide", exact: true }).click();
       const practiceQuestion = page.locator('[data-practice-question="cma-su1-accrual-income"][data-scorable="true"]');
       await practiceQuestion.locator('[data-practice-choice="0"]').click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="0"][data-attempts="1"]').waitFor();
