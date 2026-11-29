@@ -240,6 +240,23 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
+      await dock.getByRole("button", { name: "Close notebook", exact: true }).click();
+      const cases = page.locator("[data-cma-case-practice]");
+      await cases.locator(":scope > summary").click();
+      await cases.locator('[data-case-start="p1-budget-01"]').click();
+      const budgetCase = cases.locator('[data-case-id="p1-budget-01"]');
+      await budgetCase.locator('[data-case-number="production"]').fill("٨٬٤٠٠");
+      await budgetCase.locator('[data-case-number="purchase"]').fill("103,200");
+      await budgetCase.locator('[data-case-task="variance"] [data-case-choice="0"]').click();
+      await budgetCase.locator('[data-case-task="control"] [data-case-choice="1"]').click();
+      assert.equal(await budgetCase.locator("[data-case-task-status]").count(), 0);
+      await budgetCase.getByRole("button", { name: "Submit case", exact: true }).click();
+      await budgetCase.locator('[data-case-result][data-correct="4"][data-total="4"][data-answered="4"]').waitFor();
+      await budgetCase.getByRole("button", { name: "New case", exact: true }).click();
+      await cases.getByRole("combobox", { name: "Exam part", exact: true }).selectOption("part-2");
+      await cases.locator('[data-case-start="p2-investment-01"]').waitFor();
+      assert.equal(await cases.locator("[data-case-start]").count(), 2);
+
       evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
