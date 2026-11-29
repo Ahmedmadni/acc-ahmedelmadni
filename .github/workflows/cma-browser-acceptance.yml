@@ -15,6 +15,8 @@ on:
       - 'src/lib/library-language-context.ts'
       - 'src/lib/cma-practice-progress.shared.ts'
       - 'src/lib/use-cma-practice-progress.ts'
+      - 'src/lib/cma-study-priority.shared.ts'
+      - 'src/lib/cma-study-timer.shared.ts'
 permissions:
   contents: read
 jobs:
