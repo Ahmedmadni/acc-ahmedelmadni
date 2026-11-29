@@ -7,6 +7,7 @@ on:
       - '.github/workflows/cma-browser-acceptance.yml'
       - 'src/routes/library*.tsx'
       - 'src/components/library/**'
+      - 'src/data/cma-learning-glossary.ts'
       - 'src/lib/study-notebook*'
       - 'src/lib/library-study-language*'
 permissions:
