@@ -1883,6 +1883,19 @@ for (const minutes of DAILY_STUDY_MINUTES) {
 check(createDailyStudyPlan(dailyTasks, 17).length === 0 && createDailyStudyPlan([], 60).length === 0, "Reject unsupported budget or empty domains");
 check(createDailyStudyPlan(dailyTasks.map(row => ({ ...row, priority: 0 })), 60).reduce((sum, row) => sum + row.minutes, 0) === 60, "Maintenance plan uses exam weight if no active priorities");
 console.log("Validated daily study allocation across all six time budgets");
+const { createWeeklyStudyPlan, localStudyWeek, readWeeklyStudyPlan } = readPracticeModule("cma-study-priority.shared");
+const weekDates = localStudyWeek(new Date(2026, 10, 29, 12));
+check(weekDates.join(",") === "2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-03,2026-12-04,2026-12-05", "Local week must cross month boundaries correctly");
+const weekBudgets = [15, 30, 45, 60, 90, 0, 120];
+const weekly = createWeeklyStudyPlan(dailyTasks, weekDates, weekBudgets);
+check(weekly.length === 7 && weekly.every((day, index) => day.tasks.reduce((sum, task) => sum + task.minutes, 0) === weekBudgets[index]), "Weekly plan must respect every daily budget and rest day");
+check(new Set(weekly.flatMap(day => day.tasks.map(task => task.id))).size === 4, "Weekly rotation should include lower-priority domains when sufficient time is available");
+weekly[0].tasks[0].done = true;
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, dailyTasks.map(task => task.id))?.[0].tasks[0].done === true, "Restore manual completion");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, ["b"]) === null, "Reject unknown domain");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), localStudyWeek(new Date(2026, 11, 6, 12)), dailyTasks.map(task => task.id)) === null, "Reject wrong week");
+console.log("Validated weekly planning, local week boundaries, rotation and saved task validation");
+
 
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
 check(
