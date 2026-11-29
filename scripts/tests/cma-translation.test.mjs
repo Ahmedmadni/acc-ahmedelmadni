@@ -1644,3 +1644,27 @@ test("Workbook import rejects sparse huge ranges and retains normal worksheet te
   second["!ref"] = "A1:Z6000";
   await assert.rejects(readQuestionImportFile(workbookFile([["First", first], ["Second", second]])), /250,000-cell/);
 });
+
+test("Import preview compares full bilingual content and preserves meaningful accounting symbols", async () => {
+  const { filterDuplicatePreview } = await import("../../src/features/exams/duplicatePreview.ts");
+  const original = {
+    track: "CMA", question_ar: "ما أثر زيادة الأصول؟", question_en: "What is the impact of increasing assets?",
+    choices_ar: ["زيادة", "نقص"], choices_en: ["Increase", "Decrease"],
+  };
+  const repeated = {
+    ...original, question_en: "  WHAT IS THE IMPACT OF INCREASING ASSETS?  ",
+    choices_en: ["Decrease", "Increase"], choices_ar: ["نقص", "زيادة"],
+  };
+  const arabicOnly = { ...original, question_en: "", choices_en: [] };
+  const anotherArabic = { ...arabicOnly, question_ar: "ما أثر انخفاض الأصول؟" };
+  assert.deepEqual(filterDuplicatePreview([repeated, arabicOnly, anotherArabic], [original]), {
+    questions: [anotherArabic], skipped: 2,
+  });
+  assert.equal(filterDuplicatePreview([original, repeated], []).skipped, 1);
+  assert.equal(filterDuplicatePreview([{ ...original, track: "IFRS" }], [original]).skipped, 0);
+  const loss = { ...original, question_en: "Calculate -5%", question_ar: "احسب -5%" };
+  const gain = { ...loss, question_en: "Calculate 5%", question_ar: "احسب 5%" };
+  assert.equal(filterDuplicatePreview([gain], [loss]).skipped, 0);
+  const changedChoices = { ...original, choices_en: ["Asset", "Liability"], choices_ar: ["أصل", "التزام"] };
+  assert.equal(filterDuplicatePreview([changedChoices], [original]).skipped, 0);
+});
