@@ -57,7 +57,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التدفقات النقدية من الأنشطة التشغيلية",
       "en": "Operating cash flows",
       "meaningAr": "التدفقات النقدية المرتبطة بالأنشطة الرئيسية المدرة للإيراد وغيرها مما لا يصنف ضمن الاستثمار أو التمويل وفق الإطار المنطبق.",
-      "meaningEn": "Cash flows from principal revenue-producing activities and other activities not classified as investing or financing under the applicable framework."
+      "meaningEn": "Cash flows from principal revenue-producing activities and other activities not classified as investing or financing under the applicable framework.",
+      "exampleAr": "بلغت المقبوضات النقدية من العملاء 120,000 والمدفوعات النقدية للموردين والموظفين 85,000؛ صافي التدفق النقدي التشغيلي = 35,000، بافتراض عدم وجود تدفقات تشغيلية أخرى.",
+      "exampleEn": "Cash receipts from customers are 120,000 and cash payments to suppliers and employees are 85,000. Net operating cash flow = 35,000, assuming no other operating cash flows."
     },
     {
       "ar": "الإهلاك",
@@ -87,7 +89,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة المعيارية",
       "en": "Standard cost",
       "meaningAr": "تكلفة كان متوقعًا تحقيقها بكميات وأسعار محددة وفق معيار مسبق.",
-      "meaningEn": "A planned cost based on preset input quantities and rates."
+      "meaningEn": "A planned cost based on preset input quantities and rates.",
+      "exampleAr": "تتطلب الوحدة معياريًا 3 كيلوجرامات من المواد بتكلفة 8 لكل كيلوجرام؛ التكلفة المعيارية للمواد المباشرة للوحدة = 24، وتستخدم أساسًا للمقارنة مع التكلفة الفعلية.",
+      "exampleEn": "The material standard is 3 kilograms per unit at 8 per kilogram. Standard direct material cost per unit = 24, providing a benchmark for actual cost."
     },
     {
       "ar": "التحصيلات النقدية",
@@ -165,7 +169,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "انحراف الكفاءة",
       "en": "Efficiency variance",
       "meaningAr": "أثر اختلاف كمية المدخلات الفعلية عن الكمية المعيارية المسموح بها للإنتاج الفعلي، مقومًا بالسعر أو المعدل المعياري.",
-      "meaningEn": "The effect of actual input quantity differing from the standard quantity allowed for actual output, valued at the standard rate."
+      "meaningEn": "The effect of actual input quantity differing from the standard quantity allowed for actual output, valued at the standard rate.",
+      "exampleAr": "أُنتجت 200 وحدة بمعيار ساعتين للوحدة، واستُخدمت 430 ساعة فعلية بمعدل معياري 15 للساعة؛ انحراف كفاءة العمل = (430 − 400) × 15 = 450 غير ملائم.",
+      "exampleEn": "Output is 200 units at a standard of two labor hours each. Actual hours are 430 and the standard rate is 15. Labor efficiency variance = (430 − 400) × 15 = 450 unfavorable."
     },
     {
       "ar": "انحراف معدل الأجر",
@@ -197,7 +203,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة الثابتة",
       "en": "Fixed cost",
       "meaningAr": "تكلفة يبقى إجماليها عادة ثابتًا ضمن مدى نشاط محدد، مثل الإيجار.",
-      "meaningEn": "A cost whose total generally stays constant over a defined activity range."
+      "meaningEn": "A cost whose total generally stays constant over a defined activity range.",
+      "exampleAr": "إيجار المصنع الشهري 12,000 ضمن مدى النشاط الملائم؛ عند إنتاج 2,000 وحدة يبلغ نصيب الوحدة من الإيجار 6، وعند إنتاج 3,000 وحدة يصبح 4، بينما يظل الإجمالي ثابتًا.",
+      "exampleEn": "Monthly factory rent is 12,000 within the relevant range. Rent per unit is 6 at 2,000 units and 4 at 3,000 units, while total rent stays constant."
     },
     {
       "ar": "مسبب التكلفة",
@@ -271,7 +279,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "أثر المراجعة",
       "en": "Audit trail",
       "meaningAr": "سجل يبين من أدخل أو غيّر بيانات المعاملة ومتى وكيف.",
-      "meaningEn": "A traceable history of who entered or changed transaction data and when."
+      "meaningEn": "A traceable history of who entered or changed transaction data and when.",
+      "exampleAr": "عند تعديل فاتورة إلكترونية يحتفظ النظام بمعرف المستخدم ووقت التعديل والقيم السابقة والجديدة؛ يستطيع المراجع تتبع العملية من القيد إلى مستندها والتحقق من تاريخ التغيير.",
+      "exampleEn": "When an electronic invoice is amended, the system retains the user ID, timestamp and old and new values, allowing an auditor to trace the entry to its document and review changes."
     },
     {
       "ar": "رقابة تصحيحية",
@@ -341,7 +351,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحليلات التنبؤية",
       "en": "Predictive analytics",
       "meaningAr": "استخدام البيانات والنماذج لتقدير نتائج مستقبلية محتملة دون ضمان تحققها أو إثبات السببية.",
-      "meaningEn": "Use of data and models to estimate possible future outcomes without guaranteeing them or establishing causation."
+      "meaningEn": "Use of data and models to estimate possible future outcomes without guaranteeing them or establishing causation.",
+      "exampleAr": "يستخدم متجر سجل المبيعات والموسمية لتوقع الطلب في الشهر المقبل، ويقارن التوقع بالمبيعات الفعلية لاحقًا لتحسين النموذج؛ فالنتيجة تقدير وليست ضمانًا.",
+      "exampleEn": "A retailer uses historical sales and seasonality to forecast next month's demand, then compares the forecast with actual sales to improve the model. The prediction is an estimate, not a guarantee."
     },
     {
       "ar": "التحليلات الوصفية",
@@ -375,7 +387,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "هامش الربح",
       "en": "Profit margin",
       "meaningAr": "نسبة ربح محدد إلى المبيعات، مع ضرورة معرفة مستوى الربح المستخدم.",
-      "meaningEn": "A selected profit measure divided by sales; always identify which profit level."
+      "meaningEn": "A selected profit measure divided by sales; always identify which profit level.",
+      "exampleAr": "صافي الدخل 45,000 وصافي المبيعات 300,000؛ هامش صافي الربح = 15%، ويجب تمييزه عن هامش الربح الإجمالي وهامش التشغيل.",
+      "exampleEn": "Net income is 45,000 and net sales are 300,000. Net profit margin = 15%; distinguish it from gross and operating profit margins."
     },
     {
       "ar": "جودة الأرباح",
@@ -427,7 +441,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "هيكل رأس المال",
       "en": "Capital structure",
       "meaningAr": "مزيج الدين وحقوق الملكية الذي تموّل به المنشأة نفسها.",
-      "meaningEn": "The mix of debt and equity used to finance the business."
+      "meaningEn": "The mix of debt and equity used to finance the business.",
+      "exampleAr": "تمول شركة أعمالها بدين قيمته السوقية 400,000 وحقوق ملكية قيمتها السوقية 600,000؛ يبلغ وزن الدين 40% ووزن حقوق الملكية 60% من مجموع هذين المصدرين.",
+      "exampleEn": "A company finances operations with debt of market value 400,000 and equity of market value 600,000. Debt and equity weights are 40% and 60% of these two funding sources."
     },
     {
       "ar": "العائد",
@@ -495,7 +511,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة الغارقة",
       "en": "Sunk cost",
       "meaningAr": "تكلفة وقعت في الماضي ولا يمكن تغييرها بالقرار الحالي.",
-      "meaningEn": "A past cost that cannot be changed by the present decision."
+      "meaningEn": "A past cost that cannot be changed by the present decision.",
+      "exampleAr": "دفعت المنشأة 20,000 لدراسة مشروع غير قابلة للاسترداد؛ لا تدخل هذه التكلفة الماضية في قرار استمرار المشروع أو إلغائه، الذي يعتمد على التدفقات المستقبلية المختلفة بين البدائل.",
+      "exampleEn": "A company has paid 20,000 for a nonrefundable project study. This past cost is excluded from the continue-or-cancel decision, which depends on future cash flows differing between alternatives."
     },
     {
       "ar": "التكلفة الملائمة",
@@ -537,7 +555,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الخطر الكامن",
       "en": "Inherent risk",
       "meaningAr": "مستوى التعرض قبل إجراءات المعالجة والرقابة.",
-      "meaningEn": "Risk exposure before specific controls or responses are applied."
+      "meaningEn": "Risk exposure before specific controls or responses are applied.",
+      "exampleAr": "يواجه متجر يتعامل بكميات كبيرة من النقد خطر السرقة قبل النظر إلى الكاميرات والمطابقات والإجراءات الرقابية؛ يمثل هذا التعرض الخطر الملازم قبل مراعاة الضوابط.",
+      "exampleEn": "A cash-intensive retailer faces theft risk before considering cameras, reconciliations and other controls. This exposure represents inherent risk before considering controls."
     },
     {
       "ar": "الخطر المتبقي",
@@ -615,7 +635,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التدفق النهائي",
       "en": "Terminal cash flow",
       "meaningAr": "المبالغ النقدية عند نهاية المشروع مثل بيع الأصل واسترداد رأس المال العامل.",
-      "meaningEn": "End-of-project cash such as salvage proceeds and recovery of working capital."
+      "meaningEn": "End-of-project cash such as salvage proceeds and recovery of working capital.",
+      "exampleAr": "في نهاية المشروع تُباع آلة بمبلغ 12,000 وقيمتها الدفترية الضريبية 8,000، ومعدل الضريبة 25%، ويُسترد رأس مال عامل 5,000؛ التدفق النهائي = 12,000 − 1,000 + 5,000 = 16,000، بافتراض خضوع الربح للضريبة وعدم وجود آثار أخرى.",
+      "exampleEn": "At project end, a machine sells for 12,000 with a tax book value of 8,000 and a tax rate of 25%, and working capital of 5,000 is recovered. Terminal cash flow = 12,000 − 1,000 + 5,000 = 16,000, assuming taxable gain and no other effects."
     },
     {
       "ar": "فترة الاسترداد",
@@ -661,7 +683,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "المصداقية",
       "en": "Credibility",
       "meaningAr": "تقديم معلومات كاملة وعادلة وفي الوقت المناسب وفق المسؤولية المهنية.",
-      "meaningEn": "Communicating fair, complete and timely information as required professionally."
+      "meaningEn": "Communicating fair, complete and timely information as required professionally.",
+      "exampleAr": "يعرض المحاسب تقريرًا يتضمن تقديرات مبنية على بيانات ناقصة؛ يفصح عن القيود المؤثرة والمعلومات اللازمة لفهم التقرير بدلًا من تقديم الأرقام بوصفها نتائج مؤكدة.",
+      "exampleEn": "An accountant reports estimates based on incomplete data, disclosing material limitations and information needed to understand the report instead of presenting estimates as certain results."
     },
     {
       "ar": "السرية",
