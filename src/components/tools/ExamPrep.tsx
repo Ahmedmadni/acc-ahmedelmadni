@@ -53,7 +53,8 @@ import {
 } from "@/lib/exam-questions.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Lang } from "@/lib/i18n";
-import { questionFingerprint, readQuestionImportFile } from "@/features/exams/importPipeline";
+import { readQuestionImportFile } from "@/features/exams/importPipeline";
+import { filterDuplicatePreview } from "@/features/exams/duplicatePreview";
 
 const STORAGE_KEY = "exam-bank-custom";
 
@@ -262,11 +263,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         return;
       }
 
-      const existingFingerprints = new Set([
-        ...allQuestions.map((item) => questionFingerprint(item.question.en || item.question.ar)),
-        ...adminQuestions.map((item) => questionFingerprint(item.question.en || item.question.ar)),
-      ]);
-      const payload = valid
+      const candidates = valid
         .map((x) => ({
           track: ((TRACKS as readonly string[]).includes(x.track ?? "")
             ? x.track
@@ -293,9 +290,15 @@ export function ExamPrep({ lang }: { lang: Lang }) {
             ? x.difficulty
             : "intermediate",
           exam_domain: x.exam_domain ?? x.topic ?? "",
-          duplicate_hash: questionFingerprint(x.question_en ?? x.question_ar ?? ""),
-        }))
-        .filter((item) => !existingFingerprints.has(item.duplicate_hash));
+        }));
+      const existing = [...allQuestions, ...adminQuestions].map((item) => ({
+        track: item.track,
+        question_ar: item.question.ar,
+        question_en: item.question.en,
+        choices_ar: item.choices.ar,
+        choices_en: item.choices.en,
+      }));
+      const { questions: payload, skipped: previewSkipped } = filterDuplicatePreview(candidates, existing);
 
       if (payload.length === 0) {
         setUploadMsg({
@@ -308,7 +311,8 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         return;
       }
 
-      const { inserted, skipped } = await addQs({ data: { questions: payload } });
+      const { inserted, skipped: serverSkipped } = await addQs({ data: { questions: payload } });
+      const skipped = previewSkipped + serverSkipped;
       await dbQuery.refetch();
       await adminQuery.refetch();
       setUploadMsg({
