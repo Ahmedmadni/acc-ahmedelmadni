@@ -146,7 +146,7 @@ check(Object.keys(CMA_DOMAIN_FLASHCARDS).length === domainSet.size, "Flashcard d
 const flashcardIds = new Set();
 for (const domainId of domainSet) {
   const cards = CMA_DOMAIN_FLASHCARDS[domainId];
-  check(Array.isArray(cards) && cards.length >= 2, "Missing domain flashcards: "+domainId);
+  check(Array.isArray(cards) && cards.length >= 4, "Missing domain flashcards: "+domainId);
   for (const card of cards) {
     check(typeof card.id === "string" && card.id.startsWith(domainId+"-") && !flashcardIds.has(card.id), "Invalid or duplicate flashcard ID");
     flashcardIds.add(card.id);
@@ -157,7 +157,7 @@ for (const domainId of domainSet) {
     }
   }
 }
-check(flashcardIds.size >= 24, "Expected at least 24 recall cards");
+check(flashcardIds.size >= 48, "Expected at least 48 recall cards");
 console.log("Validated "+flashcardIds.size+" bilingual recall cards");
 
 const revisionNumericChecks = [
