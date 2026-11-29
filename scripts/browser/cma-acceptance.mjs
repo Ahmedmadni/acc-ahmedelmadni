@@ -49,6 +49,18 @@ try {
       assert.equal(await dashboard.locator("[data-cma-domain-progress]").count(), 12);
       assert.equal(await domainRow.getAttribute("data-reviewed"), "0");
       await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
+      const practiceDashboard = page.locator("[data-cma-practice-dashboard]");
+      await practiceDashboard.locator("summary").click();
+      const practiceTotals = practiceDashboard.locator("[data-practice-totals]");
+      await practiceTotals.waitFor({ state: "visible" });
+      assert.equal(await practiceTotals.getAttribute("data-answered"), "0");
+      const practiceQuestion = page.locator('[data-practice-question="cma-su1-accrual-income"][data-scorable="true"]');
+      await practiceQuestion.locator('[data-practice-choice="0"]').click();
+      await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="0"][data-attempts="1"]').waitFor();
+      await practiceQuestion.getByRole("button", { name: "Try again", exact: true }).click();
+      await practiceQuestion.locator('[data-practice-choice="1"]').click();
+      await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
+
       const quickReview = page.getByText("Domain quick review and common mistakes", { exact: true });
       await quickReview.click();
       const flashcards = page.locator("[data-cma-flashcards]");
@@ -89,6 +101,9 @@ try {
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
       await dashboard.locator("summary").click();
+      await practiceDashboard.locator("summary").click();
+      await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
+
       await domainRow.waitFor({ state: "visible" });
       assert.equal(await domainRow.getAttribute("data-reviewed"), "1");
       assert.equal(await domainRow.getAttribute("data-difficult"), "1");
@@ -132,7 +147,7 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
