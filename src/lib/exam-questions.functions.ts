@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getServerAnonClient } from "@/integrations/supabase/client.server-anon";
 import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 import { TRACKS, type ExamQuestion, type ExamTrack } from "@/lib/exam-bank";
+import { hasValidExamChoices, uniqueExamBatch } from "@/features/exams/batchIntegrity";
 
 const TrackEnum = z.enum(TRACKS as [string, ...string[]]);
 
@@ -23,7 +24,7 @@ const QuestionInput = z.object({
   is_public: z.boolean().default(false),
   status: z.enum(["draft", "pending_review", "approved", "rejected"]).default("approved"),
   duplicate_hash: z.string().max(64).optional(),
-});
+}).refine(hasValidExamChoices, { message: "Both languages must have matching nonempty choices and a valid answer index." });
 
 type Row = {
   id: string;
@@ -116,9 +117,9 @@ export const addExamQuestions = createServerFn({ method: "POST" })
       ...q,
       track: q.track as ExamTrack,
       created_by: context.userId,
-      duplicate_hash: q.duplicate_hash ?? hashQuestion(q.question_en || q.question_ar),
+      duplicate_hash: hashQuestion(q.question_en || q.question_ar),
     }));
-    const hashes = payload.map((q) => q.duplicate_hash).filter(Boolean) as string[];
+    const hashes = [...new Set(payload.map((q) => q.duplicate_hash))];
     const { data: existing, error: existingError } = hashes.length
       ? await context.supabase
           .from("exam_questions")
@@ -131,7 +132,7 @@ export const addExamQuestions = createServerFn({ method: "POST" })
         .map((row) => (row as { duplicate_hash: string | null }).duplicate_hash)
         .filter(Boolean),
     );
-    const uniquePayload = payload.filter((q) => !existingSet.has(q.duplicate_hash ?? ""));
+    const uniquePayload = uniqueExamBatch(payload, existingSet);
     if (uniquePayload.length === 0) return { inserted: 0, skipped: payload.length };
     const { data: rows, error } = await context.supabase
       .from("exam_questions")
