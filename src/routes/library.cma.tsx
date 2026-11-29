@@ -25,6 +25,7 @@ import { getCmaUnit19SourceReview } from "@/lib/cma-unit19-source-review";
 import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
 import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
+import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
@@ -600,6 +601,7 @@ function CmaPage() {
                       </p>
                     </details>
                   </div>
+                  <CmaDomainFlashcards key={selected.domain + lang} domain={selected.domain} lang={lang} />
                   <p className="mt-3 text-xs leading-6 text-[#76543F]">
                     {lang === "ar" ? "ملخص تعليمي للمجال وليس بديلًا عن دراسة الموضوع كاملًا." : "A domain-level study aid, not a substitute for the full lesson."}
                   </p>
