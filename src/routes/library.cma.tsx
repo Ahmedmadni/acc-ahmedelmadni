@@ -26,6 +26,7 @@ import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
 import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
+import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
@@ -200,6 +201,22 @@ function CmaPage() {
             <span>{lang === "ar" ? "مجالات CMA من A إلى F" : "CMA domains A–F"}</span>
           </div>
         </header>
+
+        <CmaReviewDashboard lang={lang} onSelectDomain={(id) => {
+          const item = CMA_DOMAINS.find(entry => entry.id === id);
+          if (!item) return;
+          const topic = CMA_TOPICS.find(entry => entry.domain === id && CMA_TOPIC_GUIDES[entry.id]);
+          setPart(item.part);
+          setStudyUnit("all");
+          setDomain(id);
+          setQuery("");
+          setSelectedId(topic?.id ?? null);
+          setAnswers({});
+          setRevealedTasks({});
+          setVisibleQuestions(12);
+          setShowUnitReview(false);
+          window.requestAnimationFrame(() => document.getElementById("cma-study-guide")?.scrollIntoView({ block: "start" }));
+        }} />
 
         <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">
