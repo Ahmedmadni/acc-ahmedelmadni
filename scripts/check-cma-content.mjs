@@ -86,6 +86,13 @@ const cappedSession = practice.finishPersonalizedSession({ ...answeredSession, h
 check(cappedSession.history.length === 30 && cappedSession.history[0].finishedAt === 2000, "Bound result history to latest 30");
 check(practice.readPersonalizedState(JSON.stringify(completedSession), [sample, untried]).session.complete, "Restore completed session");
 console.log("Validated personalized session restore, invalid data rejection, completion and bounded history");
+const historyStats = practice.summarizePersonalizedHistory([{ finishedAt: 2000, total: 10, correct: 9 }, { finishedAt: 1000, total: 2, correct: 1 }]);
+check(historyStats.sessions === 2 && historyStats.total === 12 && historyStats.correct === 10, "History counts must use actual question totals");
+check(Math.abs(historyStats.weightedAccuracy - 100 * 10 / 12) < 1e-9 && historyStats.latestChange === 40, "Weighted history accuracy and latest score difference must be distinct");
+check(historyStats.points[0].finishedAt === 1000 && historyStats.points[1].finishedAt === 2000, "Trend must run oldest to newest");
+check(practice.summarizePersonalizedHistory([]).weightedAccuracy === null && practice.summarizePersonalizedHistory([{ finishedAt: 1, total: 2, correct: 1 }]).latestChange === null, "Do not calculate trends with insufficient history");
+console.log("Validated weighted history accuracy and chronological score comparison");
+
 
 
 const { CMA_GLEIM_2025_VOL1_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol1");
