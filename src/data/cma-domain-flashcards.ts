@@ -74,6 +74,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "(التكلفة − القيمة المتبقية) ÷ إجمالي وحدات الإنتاج المقدرة × وحدات الفترة الفعلية، مع مراعاة التقديرات المحدثة.",
         "en": "(Cost − residual value) ÷ estimated total production units × actual units for the period, considering updated estimates."
       }
+    },
+    {
+      "id": "external-reporting-7",
+      "front": {
+        "ar": "ما الفرق بين المصروف المستحق والمدفوع مقدمًا؟",
+        "en": "How do accrued and prepaid expenses differ?"
+      },
+      "back": {
+        "ar": "المستحق مصروف تحقق ولم يُدفع ويقابله التزام؛ والمدفوع مقدمًا أصل يمثل منفعة مستقبلية حتى استهلاكها.",
+        "en": "An accrued expense is incurred but unpaid, with a liability; a prepayment is an asset representing future benefit until consumed."
+      }
+    },
+    {
+      "id": "external-reporting-8",
+      "front": {
+        "ar": "كيف يُحسب صافي التدفق التشغيلي بالطريقة المباشرة؟",
+        "en": "How is operating cash flow calculated under the direct method?"
+      },
+      "back": {
+        "ar": "إجمالي المقبوضات التشغيلية النقدية ناقص المدفوعات التشغيلية النقدية وفق تصنيف المعيار المطبق.",
+        "en": "Operating cash receipts less operating cash payments, classified under the applicable accounting standard."
+      }
     }
   ],
   "planning-budgeting": [
@@ -141,6 +163,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "كمية المواد المخطط شراؤها × سعر الشراء المقدر لكل وحدة من المواد، مع جمع أنواع المواد.",
         "en": "Budgeted material purchase quantity × estimated purchase price per material unit, summed across material types."
+      }
+    },
+    {
+      "id": "planning-budgeting-7",
+      "front": {
+        "ar": "كيف تحسب إيرادات المبيعات المخططة؟",
+        "en": "How do you compute budgeted sales revenue?"
+      },
+      "back": {
+        "ar": "وحدات المبيعات المخططة × سعر البيع المخطط لكل منتج، ثم جمع الإيرادات المتوقعة.",
+        "en": "Budgeted sales units × planned selling price for each product, then sum expected revenue."
+      }
+    },
+    {
+      "id": "planning-budgeting-8",
+      "front": {
+        "ar": "ما الفرق بين الموازنة المتجددة والموازنة السنوية الثابتة زمنيًا؟",
+        "en": "How does a rolling budget differ from a fixed-horizon annual budget?"
+      },
+      "back": {
+        "ar": "تضيف الموازنة المتجددة فترة جديدة مع انتهاء فترة سابقة، بينما تنتهي الموازنة السنوية عند نهاية السنة المحددة.",
+        "en": "A rolling budget adds a new period as one expires, while a fixed-horizon annual budget ends at its specified year-end."
       }
     }
   ],
@@ -210,6 +254,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "(الربح التشغيلي ÷ المبيعات) × (المبيعات ÷ الأصول التشغيلية)، باستخدام مقاييس متسقة.",
         "en": "(Operating income ÷ sales) × (sales ÷ operating assets), using consistent measures."
       }
+    },
+    {
+      "id": "performance-mgmt-7",
+      "front": {
+        "ar": "كيف تحسب انحراف سعر المواد المباشرة؟",
+        "en": "How is direct material price variance calculated?"
+      },
+      "back": {
+        "ar": "الكمية الفعلية على أساس القياس المحدد × (السعر الفعلي − السعر المعياري)؛ قد يُقاس عند الشراء أو الاستخدام.",
+        "en": "Actual quantity on the specified measurement basis × (actual price − standard price); measurement may occur at purchase or usage."
+      }
+    },
+    {
+      "id": "performance-mgmt-8",
+      "front": {
+        "ar": "ما الفرق بين مركز الربح ومركز الاستثمار؟",
+        "en": "How do profit and investment centers differ?"
+      },
+      "back": {
+        "ar": "مركز الربح مسؤول عن الإيرادات والتكاليف، ومركز الاستثمار يمتد تقييمه إلى الأصول أو رأس المال المستخدم ضمن صلاحياته.",
+        "en": "A profit center is responsible for revenues and costs; an investment center also considers assets or capital employed within its authority."
+      }
     }
   ],
   "cost-mgmt": [
@@ -277,6 +343,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "إذا تجاوز المحمل الفعلي فهو تحميل زائد، وإذا قل المحمل عن الفعلي فهو تحميل ناقص، وفق إجمالي التكاليف للفترة.",
         "en": "Applied overhead above actual overhead is overapplied; applied overhead below actual is underapplied, based on period totals."
+      }
+    },
+    {
+      "id": "cost-mgmt-7",
+      "front": {
+        "ar": "كيف تحسب معدل التحميل الصناعي المحدد مسبقًا؟",
+        "en": "How do you calculate a predetermined overhead rate?"
+      },
+      "back": {
+        "ar": "التكاليف الصناعية غير المباشرة المقدرة ÷ حجم أساس التحميل المقدر، وفق نظام التكلفة المستخدم.",
+        "en": "Estimated manufacturing overhead ÷ estimated allocation-base volume under the chosen costing system."
+      }
+    },
+    {
+      "id": "cost-mgmt-8",
+      "front": {
+        "ar": "ما الفرق بين التكلفة الأولية وتكلفة التحويل؟",
+        "en": "How do prime costs and conversion costs differ?"
+      },
+      "back": {
+        "ar": "التكلفة الأولية = المواد المباشرة + العمل المباشر؛ تكلفة التحويل = العمل المباشر + التكاليف الصناعية غير المباشرة.",
+        "en": "Prime costs = direct materials + direct labor; conversion costs = direct labor + manufacturing overhead."
       }
     }
   ],
@@ -346,6 +434,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "التصميم يحدد قدرة الرقابة على معالجة الخطر إذا نُفذت كما ينبغي؛ والفعالية التشغيلية تتطلب دليلًا على تنفيذها فعليًا بصورة مناسبة.",
         "en": "Design addresses whether a control can mitigate risk if properly performed; operating effectiveness requires evidence that it actually operates appropriately."
       }
+    },
+    {
+      "id": "internal-controls-7",
+      "front": {
+        "ar": "ما مبدأ الحد الأدنى من الصلاحيات؟",
+        "en": "What is the principle of least privilege?"
+      },
+      "back": {
+        "ar": "منح المستخدم الصلاحيات الضرورية فقط لأداء وظيفته ومراجعتها عند تغير المسؤوليات.",
+        "en": "Grant only the permissions needed for a user's duties and review them when responsibilities change."
+      }
+    },
+    {
+      "id": "internal-controls-8",
+      "front": {
+        "ar": "لماذا يجب توثيق معالجة فروق المطابقة؟",
+        "en": "Why document resolution of reconciliation differences?"
+      },
+      "back": {
+        "ar": "لإثبات متابعة الاستثناءات والتحقق من التصحيحات وإتاحة مسار مراجعة مستقل، لا مجرد إتمام المطابقة شكليًا.",
+        "en": "To evidence exception follow-up, verify corrections and support independent review rather than merely completing reconciliation formally."
+      }
     }
   ],
   "technology-analytics": [
@@ -413,6 +523,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "لتقدير قدرته على التعميم والكشف عن فرط التوافق مع بيانات التدريب، مع مراعاة تغير الظروف.",
         "en": "To estimate generalization and detect overfitting to training data, while considering changing conditions."
+      }
+    },
+    {
+      "id": "technology-analytics-7",
+      "front": {
+        "ar": "ما الفرق بين ضوابط الإدخال وضوابط المعالجة؟",
+        "en": "How do input and processing controls differ?"
+      },
+      "back": {
+        "ar": "ضوابط الإدخال تتحقق من صحة واكتمال المدخلات، وضوابط المعالجة تتحقق من تنفيذ التحويلات والحسابات بشكل صحيح.",
+        "en": "Input controls validate input accuracy and completeness; processing controls verify correct transformations and calculations."
+      }
+    },
+    {
+      "id": "technology-analytics-8",
+      "front": {
+        "ar": "كيف تختبر جودة البيانات قبل التحليل؟",
+        "en": "How should data quality be checked before analysis?"
+      },
+      "back": {
+        "ar": "افحص الاكتمال والدقة والاتساق والتكرار والتوقيت، وطابق عينات مع المصدر، ووثق القيود المؤثرة.",
+        "en": "Check completeness, accuracy, consistency, duplication and timeliness; reconcile samples to the source and document material limitations."
       }
     }
   ],
@@ -482,6 +614,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "الأصول المتداولة − الالتزامات المتداولة؛ وقد يختلف رأس المال العامل التشغيلي باستبعاد بنود تمويلية.",
         "en": "Current assets − current liabilities; operating working capital may exclude financing-related items."
       }
+    },
+    {
+      "id": "financial-statement-analysis-7",
+      "front": {
+        "ar": "كيف تحسب العائد على الأصول في تعريف صافي الدخل؟",
+        "en": "How is return on assets calculated using net income?"
+      },
+      "back": {
+        "ar": "صافي الدخل ÷ متوسط إجمالي الأصول، مع توضيح التعريف عند المقارنة لأن بعض الصيغ تستخدم ربحًا تشغيليًا معدلًا.",
+        "en": "Net income ÷ average total assets; specify the definition for comparisons because some versions use adjusted operating earnings."
+      }
+    },
+    {
+      "id": "financial-statement-analysis-8",
+      "front": {
+        "ar": "كيف تحسب نسبة التحليل الأفقي للتغير؟",
+        "en": "How do you calculate horizontal analysis percentage change?"
+      },
+      "back": {
+        "ar": "(قيمة الفترة الحالية − قيمة فترة الأساس) ÷ قيمة فترة الأساس × 100%، إذا كان الأساس غير صفري، مع الحذر من القيم السالبة.",
+        "en": "(Current-period value − base-period value) ÷ base-period value × 100%, with a nonzero base and caution for negative values."
+      }
     }
   ],
   "corporate-finance": [
@@ -549,6 +703,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "الربح قبل الفوائد والضرائب ÷ (الربح قبل الفوائد والضرائب − الفوائد)، عند مستوى محدد ومقام غير صفري ودون أسهم ممتازة.",
         "en": "EBIT ÷ (EBIT − interest), at a specified level with a nonzero denominator and no preferred stock."
+      }
+    },
+    {
+      "id": "corporate-finance-7",
+      "front": {
+        "ar": "كيف تحسب القيمة المستقبلية لمبلغ واحد؟",
+        "en": "How is future value of one amount calculated?"
+      },
+      "back": {
+        "ar": "القيمة الحالية × (1 + معدل العائد لكل فترة) مرفوعًا لعدد الفترات، بافتراض التركيب الدوري.",
+        "en": "Present value × (1 + periodic return)^n, assuming periodic compounding."
+      }
+    },
+    {
+      "id": "corporate-finance-8",
+      "front": {
+        "ar": "كيف تُحدد علاوة مخاطر السوق في CAPM؟",
+        "en": "How is the market risk premium defined in CAPM?"
+      },
+      "back": {
+        "ar": "العائد المتوقع للسوق ناقص معدل العائد الخالي من المخاطر، باستخدام أفق وأساس قياس متسقين.",
+        "en": "Expected market return less the risk-free rate, using a consistent horizon and measurement basis."
       }
     }
   ],
@@ -618,6 +794,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "قارن هامش المساهمة لكل وحدة من المورد المقيد، مع مراعاة حدود الطلب والقيود الأخرى.",
         "en": "Compare contribution margin per unit of the constrained resource, subject to demand limits and other constraints."
       }
+    },
+    {
+      "id": "decision-analysis-7",
+      "front": {
+        "ar": "كيف تحسب نسبة هامش المساهمة؟",
+        "en": "How do you calculate contribution margin ratio?"
+      },
+      "back": {
+        "ar": "هامش المساهمة ÷ صافي المبيعات، أو هامش الوحدة ÷ سعرها لمنتج واحد، إذا كان المقام غير صفري.",
+        "en": "Contribution margin ÷ net sales, or unit contribution ÷ unit price for one product, with a nonzero denominator."
+      }
+    },
+    {
+      "id": "decision-analysis-8",
+      "front": {
+        "ar": "ما قاعدة قبول طلب خاص عند وجود طاقة فائضة؟",
+        "en": "What is the rule for a special order with spare capacity?"
+      },
+      "back": {
+        "ar": "قارن الإيرادات التفاضلية بالتكاليف التفاضلية، وراعِ تكلفة الفرصة البديلة إن وجدت وتأثير الطلب على العملاء والأسعار.",
+        "en": "Compare incremental revenue with incremental costs, considering any opportunity cost and effects on existing customers and prices."
+      }
     }
   ],
   "risk-mgmt": [
@@ -685,6 +883,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "السيناريو يغير مجموعة افتراضات مترابطة؛ وتحليل الحساسية أحادي المتغير يغير افتراضًا واحدًا مع ثبات البقية.",
         "en": "Scenario analysis changes a coherent set of assumptions; one-variable sensitivity changes one assumption while holding the others constant."
+      }
+    },
+    {
+      "id": "risk-mgmt-7",
+      "front": {
+        "ar": "ما معنى قبول الخطر؟",
+        "en": "What does risk acceptance mean?"
+      },
+      "back": {
+        "ar": "قرار واعٍ بالاحتفاظ بخطر ضمن المعايير المحددة مع توثيق المبررات ومراقبته، لا تجاهله.",
+        "en": "A deliberate decision to retain risk within defined criteria, document the rationale and monitor it, rather than ignore it."
+      }
+    },
+    {
+      "id": "risk-mgmt-8",
+      "front": {
+        "ar": "كيف يختلف نقل الخطر عن إزالته؟",
+        "en": "How does risk transfer differ from eliminating risk?"
+      },
+      "back": {
+        "ar": "نقل الخطر يشارك طرفًا آخر بعض تبعاته، مثل التأمين، وقد تبقى مخاطر التحمل والاستثناءات والطرف المقابل.",
+        "en": "Risk transfer shifts or shares some consequences with another party, such as insurance; deductibles, exclusions and counterparty risks may remain."
       }
     }
   ],
@@ -754,6 +974,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "سعر البيع − (سعر البيع − القيمة الدفترية الضريبية) × معدل الضريبة، بافتراض تطبيق المعدل على الربح أو الخسارة وإمكان الانتفاع بالأثر الضريبي.",
         "en": "Sale proceeds − (sale proceeds − tax book value) × tax rate, assuming the rate applies to gains or losses and tax effects are usable."
       }
+    },
+    {
+      "id": "investment-decisions-7",
+      "front": {
+        "ar": "كيف تعالج استرداد رأس المال العامل في نهاية المشروع؟",
+        "en": "How is recovered working capital treated at project end?"
+      },
+      "back": {
+        "ar": "يُضاف المبلغ المتوقع استرداده فعليًا إلى التدفق النقدي النهائي، مع عدم افتراض استرداد كامل دون مبرر.",
+        "en": "Include expected actual working-capital recovery in terminal cash flow without assuming full recovery without justification."
+      }
+    },
+    {
+      "id": "investment-decisions-8",
+      "front": {
+        "ar": "ما الفرق بين فترة الاسترداد العادية والمخصومة؟",
+        "en": "How do simple and discounted payback differ?"
+      },
+      "back": {
+        "ar": "العادية تجمع التدفقات غير المخصومة؛ والمخصومة تجمع القيم الحالية للتدفقات حتى استرداد الاستثمار، وقد لا يتحقق الاسترداد.",
+        "en": "Simple payback accumulates undiscounted cash flows; discounted payback accumulates present values until recovery, which may never occur."
+      }
     }
   ],
   "professional-ethics": [
@@ -821,6 +1063,28 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
       "back": {
         "ar": "يفصح عن القيود ذات الصلة، ويطلب المساعدة المؤهلة، ويتجنب إصدار حكم غير مدعوم، ويحافظ على كفاءته المهنية.",
         "en": "Disclose relevant limitations, seek qualified assistance, avoid unsupported judgments and maintain professional competence."
+      }
+    },
+    {
+      "id": "professional-ethics-7",
+      "front": {
+        "ar": "ما المقصود بتعارض المصالح؟",
+        "en": "What is a conflict of interest?"
+      },
+      "back": {
+        "ar": "وجود مصلحة أو علاقة قد تؤثر في الحكم المهني أو تبدو مؤثرة فيه؛ يلزم تحديدها والإفصاح ومعالجتها حسب الظروف.",
+        "en": "An interest or relationship that may influence or appear to influence professional judgment; identify, disclose and address it as appropriate."
+      }
+    },
+    {
+      "id": "professional-ethics-8",
+      "front": {
+        "ar": "كيف تتعامل مع ضغط موعد التسليم على جودة التقرير؟",
+        "en": "How should reporting quality be handled under deadline pressure?"
+      },
+      "back": {
+        "ar": "حافظ على إجراءات التحقق الجوهرية، وأبلغ عن القيود أو التأخير اللازم، ولا تعرض نتائج غير مؤكدة على أنها مؤكدة.",
+        "en": "Retain material verification procedures, communicate limitations or necessary delay, and do not present uncertain results as certain."
       }
     }
   ]
