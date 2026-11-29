@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain } from "@/data/cma-topics";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
+import { CMA_LOCAL_QUESTIONS, type CmaLocalQuestion } from "@/data/cma-question-bank";
+import { CmaPersonalizedQuiz } from "@/components/library/CmaPersonalizedQuiz";
 import { listPracticeMistakes, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
 
 const topics = new Map(CMA_TOPICS.map(topic => [topic.id, topic]));
 const PAGE_SIZE = 12;
 
-export function CmaMistakeReview({ lang, progress, ready, onReview }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; onReview: (questionId: string) => void }) {
+export function CmaMistakeReview({ lang, progress, ready, onReview, onAnswer }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; onReview: (questionId: string) => void; onAnswer: (question: CmaLocalQuestion, choice: number) => void }) {
   const ar = lang === "ar";
   const [domain, setDomain] = useState<CmaDomain | "all">("all");
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -25,6 +26,7 @@ export function CmaMistakeReview({ lang, progress, ready, onReview }: { lang: "a
             {CMA_DOMAINS.map(item => <option key={item.id} value={item.id}>{item.part === "part-1" ? "1" : "2"} · {item[lang]}</option>)}
           </select>
         </label>
+        <CmaPersonalizedQuiz lang={lang} mistakes={filtered} onAnswer={onAnswer} />
         {filtered.length === 0 ? <p className="mt-4 text-sm leading-7">{ar ? "لا توجد إجابات خاطئة مسجلة في المجال المحدد." : "No recorded incorrect answers in the selected domain."}</p> :
           <div className="mt-4 space-y-3">
             {filtered.slice(0, limit).map(question => {

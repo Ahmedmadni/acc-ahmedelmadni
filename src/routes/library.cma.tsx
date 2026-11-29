@@ -240,7 +240,7 @@ function CmaPage() {
         </header>
 
         <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} />
-        <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} />
+        <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={(id) => {
           const item = CMA_DOMAINS.find(entry => entry.id === id);

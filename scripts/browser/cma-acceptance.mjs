@@ -62,13 +62,23 @@ try {
       await mistakeReview.locator('[data-mistake-count="1"]').waitFor();
       const mistake = mistakeReview.locator('[data-mistake-id="cma-su1-accrual-income"]');
       await mistake.waitFor({ state: "visible" });
-      await mistakeReview.getByRole("combobox").selectOption("cost-mgmt");
+      await mistakeReview.getByRole("combobox", { name: "Filter by domain", exact: true }).selectOption("cost-mgmt");
       assert.equal(await mistake.count(), 0);
-      await mistakeReview.getByRole("combobox").selectOption("external-reporting");
+      await mistakeReview.getByRole("combobox", { name: "Filter by domain", exact: true }).selectOption("external-reporting");
       await mistake.getByRole("button", { name: "Retry question", exact: true }).click();
       await page.waitForFunction(() => document.activeElement?.id === "cma-practice-cma-su1-accrual-income");
       assert.equal(await practiceQuestion.locator('[data-practice-choice="1"]').isEnabled(), true);
-      await practiceQuestion.locator('[data-practice-choice="1"]').click();
+      const personalized = mistakeReview.locator("[data-cma-personalized-quiz]");
+      await personalized.getByRole("combobox", { name: "Maximum questions", exact: true }).selectOption("5");
+      await personalized.getByRole("button", { name: "Start personalized practice (1)", exact: true }).click();
+      const quizQuestion = personalized.locator('[data-personalized-question="cma-su1-accrual-income"]');
+      await quizQuestion.waitFor({ state: "visible" });
+      assert.equal(await personalized.getByRole("button", { name: "Show result", exact: true }).isDisabled(), true);
+      await quizQuestion.locator('[data-personalized-choice="1"]').click();
+      await personalized.getByRole("button", { name: "Show result", exact: true }).click();
+      await personalized.locator('[data-personalized-result][data-answered="1"][data-correct="1"][data-total="1"]').waitFor();
+      await personalized.getByRole("button", { name: "New practice", exact: true }).click();
+      assert.equal(await personalized.getByRole("button", { name: "Start personalized practice (0)", exact: true }).isDisabled(), true);
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
       await mistakeReview.locator('[data-mistake-count="0"]').waitFor();
       assert.equal(await mistake.count(), 0);
@@ -159,7 +169,7 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
