@@ -50,7 +50,7 @@ try {
       assert.equal(await domainRow.getAttribute("data-reviewed"), "0");
       await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
       const practiceDashboard = page.locator("[data-cma-practice-dashboard]");
-      await practiceDashboard.locator("summary").click();
+      await practiceDashboard.locator(":scope > summary").click();
       const practiceTotals = practiceDashboard.locator("[data-practice-totals]");
       await practiceTotals.waitFor({ state: "visible" });
       assert.equal(await practiceTotals.getAttribute("data-answered"), "0");
@@ -67,6 +67,17 @@ try {
       const blocks = await dailyPlan.locator("[data-plan-domain]").evaluateAll(nodes => nodes.map(node => Number(node.getAttribute("data-minutes"))));
       assert.equal(blocks.reduce((a,b) => a+b,0),90);
       assert.ok(blocks.length <= 3 && blocks.every(minutes => minutes >= 15 && minutes % 5 === 0));
+      const weeklyPlan = priority.locator("[data-cma-weekly-plan]");
+      await weeklyPlan.locator(":scope > summary").click();
+      await weeklyPlan.locator('[data-weekly-budget="0"]').selectOption("15");
+      await weeklyPlan.locator('[data-weekly-budget="1"]').selectOption("0");
+      await weeklyPlan.getByRole("button", { name: "Save weekly plan", exact: true }).click();
+      assert.equal(await weeklyPlan.locator("[data-weekly-day]").count(), 7);
+      assert.equal(await weeklyPlan.locator("[data-weekly-day]").nth(1).getByText("Rest day", { exact: true }).count(), 1);
+      const firstTask = weeklyPlan.locator("[data-weekly-task]").first();
+      await firstTask.check();
+      await weeklyPlan.locator('[data-weekly-completed="15"]').waitFor();
+
       await priority.getByRole("button", { name: "Part 2", exact: true }).click();
       await priority.locator('[data-priority-domain="decision-analysis"][data-action="collect-evidence"]').waitFor();
       assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
@@ -101,8 +112,12 @@ try {
       await quizQuestion.waitFor({ state: "visible" });
       assert.equal(await quizQuestion.locator('[data-personalized-choice="1"]').isDisabled(), true);
       await personalized.getByRole("button", { name: "Show result", exact: true }).waitFor({ state: "visible" });
-      await practiceDashboard.locator("summary").click();
+      await practiceDashboard.locator(":scope > summary").click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
+      await weeklyPlan.locator(":scope > summary").click();
+      await weeklyPlan.locator('[data-weekly-completed="15"]').waitFor();
+      assert.equal(await weeklyPlan.locator("[data-weekly-task]").first().isChecked(), true);
+
       await dashboard.locator("summary").click();
       await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
 
@@ -160,7 +175,7 @@ try {
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
       await dashboard.locator("summary").click();
-      await practiceDashboard.locator("summary").click();
+      await practiceDashboard.locator(":scope > summary").click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
 
       await mistakeReview.locator(":scope > summary").click();
