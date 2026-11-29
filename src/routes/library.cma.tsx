@@ -571,6 +571,20 @@ function CmaPage() {
                       </div>
                     ))}
                   </dl>
+                  <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
+                    <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "اختبر فهمك" : "Check your understanding"}</h5>
+                    <p className="mt-2 text-sm leading-7 text-[#554C44]">
+                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].prompt[lang]} />
+                    </p>
+                    <details key={selected.domain + lang} className="mt-3">
+                      <summary className="cursor-pointer text-sm font-bold text-[#76543F]">
+                        {lang === "ar" ? "عرض الحل بعد المحاولة" : "Reveal solution after trying"}
+                      </summary>
+                      <p className="mt-2 text-sm leading-7 text-[#554C44]">
+                        <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].answer[lang]} />
+                      </p>
+                    </details>
+                  </div>
                   <p className="mt-3 text-xs leading-6 text-[#76543F]">
                     {lang === "ar" ? "ملخص تعليمي للمجال وليس بديلًا عن دراسة الموضوع كاملًا." : "A domain-level study aid, not a substitute for the full lesson."}
                   </p>
