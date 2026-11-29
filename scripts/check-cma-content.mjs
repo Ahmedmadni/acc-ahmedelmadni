@@ -134,7 +134,7 @@ console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 
 
 let glossaryExamples = 0;
 for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
-  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 4, "Missing bilingual applied examples in "+domainId);
+  check(terms.filter(t => t.exampleAr && t.exampleEn).length >= 5, "Missing bilingual applied examples in "+domainId);
   for (const term of terms) {
     if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
     check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
@@ -143,7 +143,7 @@ for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
     glossaryExamples++;
   }
 }
-check(glossaryExamples >= 48, "Expected at least forty-eight bilingual glossary examples");
+check(glossaryExamples >= 60, "Expected at least sixty bilingual glossary examples");
 console.log("Validated "+glossaryExamples+" bilingual glossary examples");
 
 const glossaryNumericChecks = [
@@ -188,6 +188,16 @@ const glossaryNumericChecks = [
   ["Contribution margin", (80 - 50) / 80 * 100, "37.5%"],
   ["Profitability index", 25000 / 20000, "1.25"],
   ["Profitability index", 25000 - 20000, "5,000"],
+  ["Operating cash flows", 120000 - 85000, "35,000"],
+  ["Standard cost", 3 * 8, "24"],
+  ["Efficiency variance", (430 - 200 * 2) * 15, "450"],
+  ["Fixed cost", 12000 / 2000, "6"],
+  ["Fixed cost", 12000 / 3000, "4"],
+  ["Profit margin", 45000 / 300000 * 100, "15%"],
+  ["Capital structure", 400000 / (400000 + 600000) * 100, "40%"],
+  ["Capital structure", 600000 / (400000 + 600000) * 100, "60%"],
+  ["Terminal cash flow", (12000 - 8000) * 0.25, "1,000"],
+  ["Terminal cash flow", 12000 - (12000 - 8000) * 0.25 + 5000, "16,000"],
 ];
 for (const [name, computed, expected] of glossaryNumericChecks) {
   check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
