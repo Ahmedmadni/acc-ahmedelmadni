@@ -58,7 +58,7 @@ try {
       await practiceQuestion.locator('[data-practice-choice="0"]').click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="0"][data-attempts="1"]').waitFor();
       const mistakeReview = page.locator("[data-cma-mistake-review]");
-      await mistakeReview.locator("summary").click();
+      await mistakeReview.locator(":scope > summary").click();
       await mistakeReview.locator('[data-mistake-count="1"]').waitFor();
       const mistake = mistakeReview.locator('[data-mistake-id="cma-su1-accrual-income"]');
       await mistake.waitFor({ state: "visible" });
@@ -79,7 +79,7 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
-      await mistakeReview.locator("summary").click();
+      await mistakeReview.locator(":scope > summary").click();
       await quizQuestion.waitFor({ state: "visible" });
       assert.equal(await quizQuestion.locator('[data-personalized-choice="1"]').isDisabled(), true);
       await personalized.getByRole("button", { name: "Show result", exact: true }).waitFor({ state: "visible" });
@@ -143,7 +143,7 @@ try {
       await practiceDashboard.locator("summary").click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
 
-      await mistakeReview.locator("summary").click();
+      await mistakeReview.locator(":scope > summary").click();
       await history.locator("summary").click();
       await history.locator('[data-personalized-history-row][data-correct="1"][data-total="1"]').waitFor();
       assert.equal(await history.locator("[data-personalized-history-row]").count(), 1);
