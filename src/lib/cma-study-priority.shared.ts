@@ -21,3 +21,26 @@ export function studyRecommendation(weight: number, evidence: StudyEvidence) {
     : 0;
   return { action, sampleTarget, coverage, firstAccuracy, latestAccuracy, priority };
 }
+
+export const DAILY_STUDY_MINUTES = [15, 30, 45, 60, 90, 120] as const;
+export type DailyStudyTask = { id: string; weight: number; priority: number; action: StudyPriority };
+/** Divide a selected time budget into five-minute blocks across at most three domains. */
+export function createDailyStudyPlan(tasks: readonly DailyStudyTask[], minutes: number) {
+  if (!DAILY_STUDY_MINUTES.some(value => value === minutes)) return [];
+  const ordered = [...tasks].filter(task => Number.isFinite(task.priority) && Number.isFinite(task.weight) && task.weight > 0)
+    .sort((a, b) => b.priority - a.priority || b.weight - a.weight);
+  const active = ordered.filter(task => task.priority > 0);
+  const blocks = minutes / 5;
+  const selected = (active.length ? active : ordered).slice(0, Math.min(3, Math.floor(blocks / 3) || 1));
+  if (!selected.length) return [];
+  const shares = selected.map(task => active.length ? task.priority : task.weight);
+  const shareTotal = shares.reduce((sum, value) => sum + value, 0);
+  const allocation = selected.map(() => 3);
+  const remaining = blocks - allocation.reduce((sum, value) => sum + value, 0);
+  const fractions = shares.map(value => remaining * value / shareTotal);
+  fractions.forEach((value, index) => { allocation[index] += Math.floor(value); });
+  const extra = blocks - allocation.reduce((sum, value) => sum + value, 0);
+  const order = fractions.map((value, index) => ({ index, remainder: value - Math.floor(value) })).sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (let i = 0; i < extra; i++) allocation[order[i].index]++;
+  return selected.map((task, index) => ({ ...task, minutes: allocation[index] * 5 }));
+}
