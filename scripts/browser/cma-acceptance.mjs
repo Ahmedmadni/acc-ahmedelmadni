@@ -77,6 +77,15 @@ try {
       const firstTask = weeklyPlan.locator("[data-weekly-task]").first();
       await firstTask.check();
       await weeklyPlan.locator('[data-weekly-completed="15"]').waitFor();
+      const studyTimer = weeklyPlan.locator("[data-cma-study-timer]");
+      await studyTimer.getByRole("button", { name: "Start timer", exact: true }).click();
+      await page.waitForFunction(() => Number(document.querySelector("[data-study-timer-elapsed]")?.getAttribute("data-study-timer-elapsed")) >= 1);
+      await studyTimer.getByRole("button", { name: "Pause timer", exact: true }).click();
+      await studyTimer.getByRole("button", { name: "Resume timer", exact: true }).waitFor();
+      await studyTimer.getByRole("button", { name: "Save time", exact: true }).click();
+      await studyTimer.getByRole("button", { name: "Start timer", exact: true }).waitFor();
+      assert.ok(Number(await studyTimer.locator("[data-weekly-logged-ms]").getAttribute("data-weekly-logged-ms")) >= 1000);
+
 
       await priority.getByRole("button", { name: "Part 2", exact: true }).click();
       await priority.locator('[data-priority-domain="decision-analysis"][data-action="collect-evidence"]').waitFor();
@@ -117,6 +126,10 @@ try {
       await weeklyPlan.locator(":scope > summary").click();
       await weeklyPlan.locator('[data-weekly-completed="15"]').waitFor();
       assert.equal(await weeklyPlan.locator("[data-weekly-task]").first().isChecked(), true);
+      assert.ok(Number(await studyTimer.locator("[data-weekly-logged-ms]").getAttribute("data-weekly-logged-ms")) >= 1000);
+      await studyTimer.locator("[data-study-time-history] > summary").click();
+      assert.equal(await studyTimer.locator("[data-study-log-row]").count(), 1);
+
 
       await dashboard.locator("summary").click();
       await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
