@@ -12,6 +12,7 @@ on:
       - 'src/data/cma-domain-flashcards.ts'
       - 'src/lib/study-notebook*'
       - 'src/lib/library-study-language*'
+      - 'src/lib/library-language-context.ts'
 permissions:
   contents: read
 jobs:
