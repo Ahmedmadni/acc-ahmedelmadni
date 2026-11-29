@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   BookOpenText,
   Calculator,
@@ -28,6 +28,7 @@ import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
+import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
@@ -121,6 +122,7 @@ function CmaPage() {
   const practiceProgress = useCmaPracticeProgress();
   const [revealedTasks, setRevealedTasks] = useState<Record<string, boolean>>({});
   const [visibleQuestions, setVisibleQuestions] = useState(12);
+  const [reviewTarget, setReviewTarget] = useState<string | null>(null);
   const [showUnitReview, setShowUnitReview] = useState(false);
 
   const domains = CMA_DOMAINS.filter((item) => item.part === part);
@@ -156,6 +158,38 @@ function CmaPage() {
   const questions = selected
     ? (questionsByTopic.get(selected.id) ?? [])
     : [];
+
+  useEffect(() => {
+    if (!reviewTarget || !selected) return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById("cma-practice-" + reviewTarget);
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      }
+      setReviewTarget(null);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [reviewTarget, selected, visibleQuestions]);
+
+  const openMistake = (questionId: string) => {
+    const question = CMA_LOCAL_QUESTIONS.find(entry => entry.id === questionId);
+    if (!question || !isCmaScorableQuestion(question)) return;
+    const topic = CMA_TOPICS.find(entry => entry.id === question.topicId);
+    if (!topic) return;
+    const index = (questionsByTopic.get(topic.id) ?? []).findIndex(entry => entry.id === questionId);
+    if (index < 0) return;
+    setPart(topic.part);
+    setStudyUnit("all");
+    setDomain(topic.domain);
+    setQuery("");
+    setSelectedId(topic.id);
+    setAnswers({});
+    setRevealedTasks({});
+    setVisibleQuestions(Math.max(12, index + 1));
+    setShowUnitReview(false);
+    setReviewTarget(questionId);
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden py-10 sm:py-14">
@@ -206,6 +240,7 @@ function CmaPage() {
         </header>
 
         <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} />
+        <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={(id) => {
           const item = CMA_DOMAINS.find(entry => entry.id === id);
@@ -760,7 +795,7 @@ function CmaPage() {
               {questions.slice(0, visibleQuestions).map((q, index) => (
                 <CmaTranslatedQuestion key={q.id} question={q} lang={lang} revealExplanation={answers[q.id] !== undefined}>
                   {(view) => (
-                    <article data-practice-question={q.id} data-scorable={isCmaScorableQuestion(q)} className="rounded-2xl border border-[#A88765]/25 bg-white p-5">
+                    <article id={"cma-practice-" + q.id} tabIndex={-1} data-practice-question={q.id} data-scorable={isCmaScorableQuestion(q)} className="rounded-2xl border border-[#A88765]/25 bg-white p-5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-bold text-[#76543F]">
                       {lang === "ar" ? `السؤال ${index + 1}` : `Question ${index + 1}`}
