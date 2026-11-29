@@ -132,6 +132,21 @@ const glossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => 
 check(glossaryCount >= 96, "Expected at least 96 bilingual CMA glossary terms");
 console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 CMA domains");
 
+let glossaryExamples = 0;
+for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
+  check(terms.some(t => t.exampleAr && t.exampleEn), "Missing bilingual applied example in "+domainId);
+  for (const term of terms) {
+    if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
+    check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
+      term.exampleAr.length > 35 && term.exampleEn.length > 35,
+      "Incomplete bilingual applied example: "+term.en);
+    glossaryExamples++;
+  }
+}
+check(glossaryExamples >= 12, "Expected at least twelve bilingual glossary examples");
+console.log("Validated "+glossaryExamples+" bilingual glossary examples");
+
+
 const editorialEntries = Object.entries(CMA_EDITORIAL_CLARIFICATIONS);
 check(editorialEntries.length === 18, "Expected 18 targeted editorial clarifications");
 check(new Set(editorialEntries.map(([id]) => id)).size === 18, "Duplicate advanced editorial notes");
