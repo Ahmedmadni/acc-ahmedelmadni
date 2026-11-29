@@ -1895,6 +1895,20 @@ check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, dailyTasks.map(task
 check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, ["b"]) === null, "Reject unknown domain");
 check(readWeeklyStudyPlan(JSON.stringify(weekly), localStudyWeek(new Date(2026, 11, 6, 12)), dailyTasks.map(task => task.id)) === null, "Reject wrong week");
 console.log("Validated weekly planning, local week boundaries, rotation and saved task validation");
+const timerLogic = readPracticeModule("cma-study-timer.shared");
+const sampleTimer = { domain: "a", elapsedMs: 60000, startedAt: 1000 };
+check(timerLogic.studyElapsed(sampleTimer, 31000) === 90000, "Running timer uses elapsed timestamps");
+check(timerLogic.studyElapsed({ ...sampleTimer, startedAt: null }, 50000) === 60000, "Paused timer does not accumulate time");
+check(timerLogic.studyElapsed(sampleTimer, 0) === 60000, "Backward clock must not subtract saved time");
+check(timerLogic.studyElapsed(sampleTimer, 999999999) === timerLogic.MAX_STUDY_MS, "Cap unattended timer duration");
+const savedTimer = timerLogic.finishStudyTimer({ timer: sampleTimer, log: [] }, 31000);
+check(savedTimer.timer === null && savedTimer.log.length === 1 && savedTimer.log[0].durationMs === 90000, "Save timer once and clear active session");
+check(timerLogic.finishStudyTimer(savedTimer, 32000) === savedTimer, "Do not save a cleared timer again");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["a"]).log.length === 1, "Restore saved study log");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["b"]).log.length === 0, "Reject unknown study domains");
+check(timerLogic.sumStudyLog(savedTimer.log, [savedTimer.log[0].date], ["a"]) === 90000 && timerLogic.sumStudyLog(savedTimer.log, ["9999-01-01"], ["a"]) === 0, "Aggregate logged time by local date and domain");
+console.log("Validated study timer elapsed calculation, cap, save, restore and weekly aggregation");
+
 
 
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
