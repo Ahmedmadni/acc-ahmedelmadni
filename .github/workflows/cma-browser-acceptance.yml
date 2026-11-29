@@ -8,6 +8,8 @@ on:
       - 'src/routes/library*.tsx'
       - 'src/components/library/**'
       - 'src/data/cma-learning-glossary.ts'
+      - 'src/data/cma-domain-revision.ts'
+      - 'src/data/cma-domain-flashcards.ts'
       - 'src/lib/study-notebook*'
       - 'src/lib/library-study-language*'
 permissions:
