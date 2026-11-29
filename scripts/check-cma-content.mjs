@@ -57,9 +57,18 @@ const caseExpected = {
   "p1-controls-01": [400000*.01+100000*.12, 400000*.01+100000*.12-6000, 500000-(400000*.01+100000*.12), 2],
   "p2-investment-01": [60000*(.9091+.8264), 60000*(.9091+.8264)-100000, Math.round((1+40000/60000)*100)/100, 1],
   "p2-decision-01": [3, (1000-300)/2, (1000-300)/2*30+300*20, (1000-300)/2*30+300*20-9000],
+  "p1-performance-01": [9000*(50-30)-120000, 468000-279000-125000, (468000-279000-125000)-(9000*(50-30)-120000), 1],
+  "p1-cost-01": [90000/150, 48000/240, 60*(90000/150)+80*(48000/240), 45+(60*(90000/150)+80*(48000/240))/2000],
+  "p1-internal-01": [12+8-3, (12+8-3)/200*100, 2, 0],
+  "p1-tech-01": [10000-120-80, 75/300*100, 300-75, 3],
+  "p2-analysis-01": [(40000+90000+120000)/125000, (40000+90000)/125000, 64000/800000*100, 64000/500000*100],
+  "p2-finance-01": [8*(1-.25), .4*8*(1-.25)+.6*12, Math.round(40/60*10000)/100, 1],
+  "p2-risk-01": [.1*400000, .03*400000, (.1-.03)*400000-18000, 2],
+  "p2-ethics-01": [0, 1, 2, 3],
 };
-check(CMA_PRACTICE_CASES.length === 4 && new Set(CMA_PRACTICE_CASES.map(c => c.id)).size === 4, "Expected four unique interactive cases");
-for (const part of ["part-1", "part-2"]) check(CMA_PRACTICE_CASES.filter(c => c.part === part).length === 2, "Each part must have two cases");
+check(CMA_PRACTICE_CASES.length === 12 && new Set(CMA_PRACTICE_CASES.map(c => c.id)).size === 12, "Expected twelve unique interactive cases");
+for (const part of ["part-1", "part-2"]) check(CMA_PRACTICE_CASES.filter(c => c.part === part).length === 6, "Each part must have six cases");
+check(CMA_DOMAINS.every(domain => CMA_PRACTICE_CASES.filter(c => c.domain === domain.id && c.part === domain.part).length === 1), "Every exam domain must have a correctly classified case");
 for (const c of CMA_PRACTICE_CASES) {
   check(c.title.en && c.title.ar && c.scenario.en && c.scenario.ar && c.tasks.length === 4, "Incomplete bilingual case: "+c.id);
   check(new Set(c.tasks.map(t => t.id)).size === 4, "Duplicate task IDs: "+c.id);
@@ -77,7 +86,7 @@ for (const c of CMA_PRACTICE_CASES) {
 check(parseCaseNumber("١٠٣٬٢٠٠") === 103200 && parseCaseNumber("۱٫۶۷") === 1.67 && parseCaseNumber("−1,200.50") === -1200.5, "Arabic and English numeric normalization");
 for (const invalid of ["", "1,2", "1e3", "SAR 100", "NaN", "1.2.3", "1 2"]) check(parseCaseNumber(invalid) === null, "Reject malformed input: "+invalid);
 check(gradeCase(CMA_PRACTICE_CASES[0].tasks, { production: "0", purchase: "1,2" }).answered === 1, "Invalid input must not count as answered");
-console.log("Validated four bilingual interactive cases, 16 keys, and numeric grading");
+console.log("Validated twelve bilingual interactive cases, 48 keys, and numeric grading");
 
 const practice = readPracticeModule("cma-practice-progress.shared");
 const sample = { id: "sample", answerIndex: 1, choices: { en: ["A", "B"], ar: ["أ", "ب"] } };
