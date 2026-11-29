@@ -628,7 +628,7 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "en": "Conflict of interest",
       "meaningAr": "مصلحة شخصية قد تؤثر في الحكم أو القرار المهني أو مظهر استقلاله.",
       "meaningEn": "A personal interest that may affect professional judgment or its perceived impartiality.",
-      "exampleAr": "يشارك محاسب في تقييم عروض مورد تملكه إحدى الشركات التي له مصلحة مالية فيها؛ يفصح عن التعارض ويتبع إجراءات الاستبعاد أو المعالجة المعتمدة.",
+      "exampleAr": "يشارك محاسب في تقييم عرض مورد له مصلحة مالية فيه؛ يفصح عن التعارض ويتبع إجراءات التنحي أو المعالجة المعتمدة.",
       "exampleEn": "An accountant evaluates a bid from a supplier in which they have a financial interest. They disclose the conflict and follow applicable recusal or mitigation procedures."
     },
     {
