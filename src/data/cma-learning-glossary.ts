@@ -37,7 +37,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "القيمة العادلة",
       "en": "Fair value",
       "meaningAr": "مقياس قيمة وفق افتراضات المشاركين في السوق؛ ليس مرادفًا للتكلفة التاريخية.",
-      "meaningEn": "A market-participant-based valuation measure, not the same as historical cost."
+      "meaningEn": "A market-participant-based valuation measure, not the same as historical cost.",
+      "exampleAr": "تملك المنشأة أصلًا تتداوله سوق رئيسية نشطة، وسعر بيعه في معاملة منظمة بين المشاركين في السوق في تاريخ القياس 75,000؛ تكون قيمته العادلة 75,000 بافتراض ملاءمة السعر وعدم الحاجة إلى تعديلات، ولو كانت تكلفته التاريخية 60,000.",
+      "exampleEn": "An asset trades in an active principal market at an orderly market-participant exit price of 75,000 on the measurement date. Its fair value is 75,000, assuming that price is appropriate without adjustments, even if historical cost was 60,000."
     },
     {
       "ar": "الانخفاض في القيمة",
@@ -107,7 +109,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة الرئيسية",
       "en": "Master budget",
       "meaningAr": "مجموعة مترابطة من الموازنات التشغيلية والمالية التي تعبر عن خطة المنشأة للفترة.",
-      "meaningEn": "An integrated set of operating and financial budgets reflecting the organization's plan for the period."
+      "meaningEn": "An integrated set of operating and financial budgets reflecting the organization's plan for the period.",
+      "exampleAr": "تخطط شركة لبيع 5,000 وحدة ولديها مخزون أول الفترة 600 وحدة، وتريد مخزونًا نهائيًا قدره 800 وحدة؛ موازنة الإنتاج = 5,000 + 800 − 600 = 5,200 وحدة. وترتبط بها موازنات المواد والعمل والنقد ضمن الموازنة الرئيسية.",
+      "exampleEn": "A company plans sales of 5,000 units, has opening inventory of 600 units and targets ending inventory of 800 units. Production budget = 5,000 + 800 − 600 = 5,200 units, linking materials, labor and cash budgets within the master budget."
     },
     {
       "ar": "الموازنة النقدية",
@@ -145,7 +149,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الانحراف",
       "en": "Variance",
       "meaningAr": "فرق بين مبلغ فعلي ومبلغ معياري أو مخطط مع ضرورة تفسير أساس المقارنة.",
-      "meaningEn": "The difference between actual and expected amounts, interpreted using a consistent basis."
+      "meaningEn": "The difference between actual and expected amounts, interpreted using a consistent basis.",
+      "exampleAr": "بلغت تكلفة النشاط الفعلية 52,000 مقابل موازنة مرنة لنفس مستوى النشاط قدرها 48,000؛ انحراف التكلفة = 4,000 غير ملائم وفق اصطلاح الفعلي ناقص الموازنة. ويلزم تحليل مسبباته قبل تقييم الأداء.",
+      "exampleEn": "Actual activity cost is 52,000 versus a flexible budget of 48,000 at the same activity level. The cost variance = 4,000 unfavorable under the actual-minus-budget convention. Its causes must be investigated before judging performance."
     },
     {
       "ar": "العائد على الاستثمار",
@@ -247,7 +253,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مدى النشاط الملائم",
       "en": "Relevant range",
       "meaningAr": "نطاق النشاط الذي تظل فيه افتراضات سلوك التكلفة صالحة تقريبًا خلال الفترة المحددة، وقد تتغير خارجه.",
-      "meaningEn": "The activity interval over which cost behavior assumptions remain approximately valid during a specified period."
+      "meaningEn": "The activity interval over which cost behavior assumptions remain approximately valid during a specified period.",
+      "exampleAr": "إيجار المصنع 18,000 شهريًا ويستوعب حتى 6,000 وحدة. إذا تجاوز الإنتاج 6,000 وحدة فقد يلزم استئجار مساحة إضافية؛ لذلك لا يصح افتراض ثبات الإيجار نفسه خارج مدى الطاقة المتاحة.",
+      "exampleEn": "Monthly factory rent is 18,000 and capacity is up to 6,000 units. Production beyond 6,000 units may require additional space, so the same fixed-rent assumption may not hold outside available capacity."
     },
     {
       "ar": "التكاليف المشتركة",
@@ -309,7 +317,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الرقابة التعويضية",
       "en": "Compensating control",
       "meaningAr": "إجراء رقابي بديل يخفف خطرًا عندما يتعذر تنفيذ الرقابة الأصلية؛ وتقييمه يتطلب النظر إلى فعاليته الفعلية.",
-      "meaningEn": "An alternative control that mitigates risk when the original control is impracticable; its actual effectiveness must be assessed."
+      "meaningEn": "An alternative control that mitigates risk when the original control is impracticable; its actual effectiveness must be assessed.",
+      "exampleAr": "في منشأة صغيرة يتعذر فصل تسجيل المقبوضات عن حيازتها بالكامل؛ يراجع مالك مستقل عن هاتين المهمتين كشوف البنك والمستندات والمطابقات، ويوثق معالجة الفروق. تقلل المراجعة الخطر إذا كانت فعالة، لكنها لا تضمن إزالته.",
+      "exampleEn": "In a small business, cash custody cannot be fully separated from recording receipts. An owner independent of both duties reviews bank statements, supporting documents and reconciliations and documents the resolution of differences. Effective review mitigates risk but does not eliminate it."
     },
     {
       "ar": "ضوابط الوصول",
@@ -355,7 +365,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تخطيط موارد المنشأة",
       "en": "Enterprise resource planning (ERP)",
       "meaningAr": "منصة تدمج عمليات المنشأة وبياناتها عبر نظم مترابطة؛ نجاحها يعتمد على جودة البيانات والتنفيذ والرقابة.",
-      "meaningEn": "An integrated platform connecting organizational processes and data; its success depends on implementation, data quality and controls."
+      "meaningEn": "An integrated platform connecting organizational processes and data; its success depends on implementation, data quality and controls.",
+      "exampleAr": "عند اعتماد استلام مواد في نظام متكامل، تتحدث سجلات المخزون وترتبط العملية بأمر الشراء ومطابقة فاتورة المورد، وفق إعدادات النظام. تقل إعادة إدخال البيانات، لكن تظل الصلاحيات وجودة البيانات ضرورية.",
+      "exampleEn": "In an integrated system, approved receipt of materials updates inventory records and links the transaction to the purchase order and supplier invoice matching, depending on configuration. Duplicate entry is reduced, but access controls and data quality remain essential."
     },
     {
       "ar": "التحليلات التنبؤية",
@@ -395,7 +407,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الملاءة",
       "en": "Solvency",
       "meaningAr": "قدرة المنشأة على تحمل التزاماتها وتمويلها على المدى الطويل.",
-      "meaningEn": "Capacity to sustain borrowing and financial obligations over the long term."
+      "meaningEn": "Capacity to sustain borrowing and financial obligations over the long term.",
+      "exampleAr": "إجمالي الأصول 900,000 وإجمالي الالتزامات 540,000؛ نسبة الالتزامات إلى الأصول = 60%. تُستخدم النسبة مؤشرًا للملاءة مع تحليل آجال الديون والتدفقات النقدية والقدرة على خدمة الدين.",
+      "exampleEn": "Total assets are 900,000 and total liabilities are 540,000. Liabilities to assets = 60%. This is one solvency indicator, to be interpreted alongside debt maturities, cash flows and debt-service capacity."
     },
     {
       "ar": "هامش الربح",
@@ -463,7 +477,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "العائد",
       "en": "Yield",
       "meaningAr": "مقياس عائد الاستثمار، وتتغير صيغته بحسب ما يُحتسب من تدفقات وقيمة.",
-      "meaningEn": "A return measure whose formula depends on which cash flows and value are considered."
+      "meaningEn": "A return measure whose formula depends on which cash flows and value are considered.",
+      "exampleAr": "سند يدفع فائدة سنوية ثابتة قدرها 600 ويتداول بسعر 10,000؛ العائد الجاري = 6%. لا يشمل هذا المقياس الربح أو الخسارة عند الاستحقاق ولا يمثل بالضرورة العائد حتى الاستحقاق.",
+      "exampleEn": "A bond pays fixed annual interest of 600 and trades at 10,000. Current yield = 6%. This measure excludes gains or losses at maturity and is not necessarily the yield to maturity."
     },
     {
       "ar": "التحوط",
@@ -557,7 +573,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة القابلة للتجنب",
       "en": "Avoidable cost",
       "meaningAr": "تكلفة يمكن التخلص منها كليًا أو جزئيًا باختيار بديل معين؛ الجزء الذي يستمر ليس قابلًا للتجنب في ذلك القرار.",
-      "meaningEn": "A cost that can be eliminated in whole or in part by choosing an alternative; the remaining portion is not avoidable in that decision."
+      "meaningEn": "A cost that can be eliminated in whole or in part by choosing an alternative; the remaining portion is not avoidable in that decision.",
+      "exampleAr": "عند دراسة إغلاق قسم، تبلغ تكاليفه الثابتة 50,000، منها 18,000 ستستمر بعد الإغلاق؛ التكلفة الثابتة القابلة للتجنب = 32,000. ويُقارن الوفر أيضًا بهامش المساهمة المفقود والآثار الأخرى.",
+      "exampleEn": "When considering a department closure, its fixed costs are 50,000, of which 18,000 would continue after closure. Avoidable fixed cost = 32,000. Compare this saving with lost contribution margin and other effects."
     },
     {
       "ar": "هامش الأمان",
@@ -619,7 +637,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تحمل المخاطر",
       "en": "Risk tolerance",
       "meaningAr": "حدود التباين المقبول في الأداء أو التعرض للمخاطر بالنسبة لهدف محدد، بما يتسق مع شهية المخاطر.",
-      "meaningEn": "Acceptable variation in performance or risk exposure for a specific objective, consistent with risk appetite."
+      "meaningEn": "Acceptable variation in performance or risk exposure for a specific objective, consistent with risk appetite.",
+      "exampleAr": "تحدد الإدارة هدفًا لتحصيل 95% من الفواتير في موعدها وتقبل انخفاض الأداء حتى 92% قبل التصعيد؛ يمثل هذا الحد مقدار التباين المقبول في تحقيق هدف التحصيل وليس ضمانًا لتحققه.",
+      "exampleEn": "Management targets collection of 95% of invoices on time and tolerates performance down to 92% before escalation. This threshold represents acceptable variation around the collection objective, not a guarantee of achieving it."
     },
     {
       "ar": "نقل المخاطر",
@@ -643,7 +663,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "معدل الخصم",
       "en": "Discount rate",
       "meaningAr": "معدل يُستخدم لتحويل مبلغ مستقبلي إلى قيمته الحالية بما يلائم المخاطر.",
-      "meaningEn": "Rate used to convert future cash into present value, appropriate to risk."
+      "meaningEn": "Rate used to convert future cash into present value, appropriate to risk.",
+      "exampleAr": "تدفق نقدي متوقع قدره 11,000 بعد سنة واحدة ومعدل خصم سنوي 10%؛ القيمة الحالية = 11,000 ÷ 1.10 = 10,000. ويجب اختيار المعدل بما يتسق مع مخاطر التدفقات وأساسها الاسمي أو الحقيقي.",
+      "exampleEn": "An expected cash flow of 11,000 in one year discounted at an annual rate of 10% has present value = 11,000 ÷ 1.10 = 10,000. The chosen rate should be consistent with cash-flow risk and nominal or real measurement."
     },
     {
       "ar": "معدل العائد الداخلي",
@@ -737,7 +759,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموضوعية",
       "en": "Objectivity",
       "meaningAr": "تجنب التحيز وتأثير المصالح غير الملائمة عند تقييم الأدلة واتخاذ الأحكام المهنية.",
-      "meaningEn": "Avoiding bias and improper influence when evaluating evidence and exercising professional judgment."
+      "meaningEn": "Avoiding bias and improper influence when evaluating evidence and exercising professional judgment.",
+      "exampleAr": "عند مقارنة عرضين لموردين، يستخدم المحاسب معايير موحدة للتكلفة والجودة والشروط، ويتحقق من الأدلة ويفصح عن المصالح المؤثرة بدلًا من تفضيل مورد لعلاقة شخصية.",
+      "exampleEn": "When comparing two supplier bids, an accountant applies consistent cost, quality and terms criteria, verifies the evidence and discloses relevant interests rather than favoring a supplier because of a personal relationship."
     },
     {
       "ar": "التحيز المهني",
