@@ -15,7 +15,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الاستحقاق",
       "en": "Accrual",
       "meaningAr": "تسجيل الإيرادات والمصروفات في فترة حدوثها المحاسبي لا بحسب قبض أو دفع النقد.",
-      "meaningEn": "Recording earned revenue and incurred expenses in the appropriate period rather than only when cash moves."
+      "meaningEn": "Recording earned revenue and incurred expenses in the appropriate period rather than only when cash moves.",
+      "exampleAr": "قدمت المنشأة خدمة بقيمة 8,000 في ديسمبر واستلمت النقد في يناير؛ وفق أساس الاستحقاق يُعترف بالإيراد في ديسمبر إذا تحققت شروط الاعتراف.",
+      "exampleEn": "A company provides a service worth 8,000 in December and receives cash in January. Under accrual accounting, revenue is recognized in December if recognition criteria are satisfied."
     },
     {
       "ar": "القيمة الدفترية",
@@ -101,7 +103,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة النقدية",
       "en": "Cash budget",
       "meaningAr": "تقدير المقبوضات والمدفوعات النقدية ورصيد النقد والاحتياجات التمويلية خلال فترة محددة.",
-      "meaningEn": "A forecast of cash receipts, disbursements, balances and financing needs over a specified period."
+      "meaningEn": "A forecast of cash receipts, disbursements, balances and financing needs over a specified period.",
+      "exampleAr": "رصيد النقد أول الفترة 15,000 والمقبوضات المتوقعة 40,000 والمدفوعات 48,000؛ الرصيد المتوقع قبل التمويل = 7,000. إذا كان الحد الأدنى 10,000 فالفجوة التمويلية = 3,000 قبل تكاليف التمويل.",
+      "exampleEn": "Opening cash is 15,000, expected receipts are 40,000 and payments are 48,000. Expected cash before financing = 7,000. A minimum balance of 10,000 implies a financing gap of 3,000 before financing costs."
     },
     {
       "ar": "الموازنة الثابتة",
@@ -149,7 +153,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الدخل المتبقي",
       "en": "Residual income",
       "meaningAr": "الدخل التشغيلي المحدد ناقص تكلفة رأسمالية محسوبة على قاعدة الاستثمار وفق معدل العائد المطلوب.",
-      "meaningEn": "Defined operating income less a capital charge based on invested assets and a required rate of return."
+      "meaningEn": "Defined operating income less a capital charge based on invested assets and a required rate of return.",
+      "exampleAr": "الربح التشغيلي 90,000 ومتوسط الأصول التشغيلية 500,000 ومعدل العائد المطلوب 12%؛ الدخل المتبقي = 90,000 − (500,000 × 12%) = 30,000.",
+      "exampleEn": "Operating income is 90,000, average operating assets are 500,000 and the required return is 12%. Residual income = 90,000 − (500,000 × 12%) = 30,000."
     },
     {
       "ar": "انحراف الكفاءة",
@@ -209,7 +215,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكاليف على أساس الأنشطة",
       "en": "Activity-based costing (ABC)",
       "meaningAr": "منهج يحمّل تكاليف الموارد على الأنشطة ثم على أغراض التكلفة وفق مسببات تعكس استهلاكها.",
-      "meaningEn": "A method assigning resource costs to activities and then to cost objects using drivers reflecting consumption."
+      "meaningEn": "A method assigning resource costs to activities and then to cost objects using drivers reflecting consumption.",
+      "exampleAr": "تكلفة نشاط إعداد الآلات 24,000 مقابل 120 عملية إعداد؛ معدل النشاط = 200 لكل عملية. منتج يحتاج إلى 15 عملية إعداد يُحمّل بمبلغ 3,000 من هذا النشاط.",
+      "exampleEn": "Machine setup activity costs 24,000 for 120 setups. The activity rate = 200 per setup. A product requiring 15 setups is assigned 3,000 of this activity's cost."
     },
     {
       "ar": "مدى النشاط الملائم",
@@ -245,7 +253,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "رقابة اكتشافية",
       "en": "Detective control",
       "meaningAr": "إجراء يكشف الخطأ بعد حدوثه، مثل المطابقة والجرد.",
-      "meaningEn": "A control designed to identify problems after they have occurred."
+      "meaningEn": "A control designed to identify problems after they have occurred.",
+      "exampleAr": "تُطابق كشوف البنك مع السجلات شهريًا للكشف عن الفروق بعد وقوعها، ثم تُفحص الفروق وتُصحح عند الحاجة؛ المطابقة لا تمنع جميع الأخطاء مسبقًا.",
+      "exampleEn": "Monthly bank reconciliations detect discrepancies after they occur; differences are investigated and corrected when needed. Reconciliation does not prevent all errors in advance."
     },
     {
       "ar": "أثر المراجعة",
@@ -293,7 +303,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الانحدار",
       "en": "Regression",
       "meaningAr": "أسلوب يقدّر العلاقة الإحصائية بين متغير تابع ومؤثرات؛ لا يثبت السببية وحده.",
-      "meaningEn": "A statistical model of associations between variables that does not establish causality by itself."
+      "meaningEn": "A statistical model of associations between variables that does not establish causality by itself.",
+      "exampleAr": "يستخدم المحاسب بيانات تاريخية لتقدير تكلفة الصيانة وفق ساعات التشغيل. إذا كان النموذج المقدر 2,000 + 3 × ساعات التشغيل، فالتكلفة المتوقعة عند 1,000 ساعة = 5,000، ضمن نطاق ملاءمة النموذج.",
+      "exampleEn": "An accountant estimates maintenance cost using historical machine hours. If the fitted model is 2,000 + 3 × machine hours, predicted cost at 1,000 hours = 5,000, within the model's applicable range."
     },
     {
       "ar": "حوكمة البيانات",
@@ -369,7 +381,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "معدل دوران المخزون",
       "en": "Inventory turnover",
       "meaningAr": "تكلفة المبيعات مقسومة على متوسط المخزون للفترة؛ يفسر في ضوء الصناعة وسياسة المخزون.",
-      "meaningEn": "Cost of goods sold divided by average inventory for the period, interpreted in its industry and inventory-policy context."
+      "meaningEn": "Cost of goods sold divided by average inventory for the period, interpreted in its industry and inventory-policy context.",
+      "exampleAr": "تكلفة المبيعات السنوية 360,000 ومتوسط المخزون 60,000؛ معدل دوران المخزون = 6 مرات سنويًا. يُفسّر المعدل في ضوء طبيعة النشاط ومستوى توافر البضائع.",
+      "exampleEn": "Annual cost of goods sold is 360,000 and average inventory is 60,000. Inventory turnover = 6 times per year. Interpret the ratio in light of the business and stock availability."
     },
     {
       "ar": "نسبة التداول",
@@ -431,7 +445,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الرافعة التشغيلية",
       "en": "Operating leverage",
       "meaningAr": "حساسية الربح التشغيلي لتغير المبيعات نتيجة وجود تكاليف تشغيلية ثابتة، مع ثبات الافتراضات الأخرى ذات الصلة.",
-      "meaningEn": "Sensitivity of operating income to sales changes arising from fixed operating costs, other relevant assumptions held constant."
+      "meaningEn": "Sensitivity of operating income to sales changes arising from fixed operating costs, other relevant assumptions held constant.",
+      "exampleAr": "هامش المساهمة 120,000 والربح التشغيلي 40,000 عند مستوى المبيعات الحالي؛ درجة الرافعة التشغيلية = 3. إذا زادت المبيعات 5% مع ثبات الأسعار والتكاليف ومزيج البيع، يرتفع الربح التشغيلي 15%.",
+      "exampleEn": "Contribution margin is 120,000 and operating income is 40,000 at current sales. Degree of operating leverage = 3. A 5% sales increase raises operating income by 15%, assuming unchanged prices, cost behavior and sales mix."
     },
     {
       "ar": "تكلفة حقوق الملكية",
@@ -453,7 +469,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تكلفة الفرصة البديلة",
       "en": "Opportunity cost",
       "meaningAr": "منفعة تفقدها الشركة عندما تختار بديلًا بدل أفضل استخدام آخر متاح.",
-      "meaningEn": "The benefit given up by choosing one option over the best available alternative."
+      "meaningEn": "The benefit given up by choosing one option over the best available alternative.",
+      "exampleAr": "تستطيع منشأة تأجير مساحة غير مستخدمة بمبلغ 18,000 سنويًا أو استخدامها في مشروع خاص؛ إيراد الإيجار الصافي المتنازل عنه هو تكلفة الفرصة البديلة إذا كان 18,000 صافيًا وقابلًا للتحقق.",
+      "exampleEn": "A company can rent unused space for 18,000 per year or use it in a project. Forgone net rent is the opportunity cost if 18,000 is net and achievable."
     },
     {
       "ar": "التكلفة الغارقة",
@@ -533,7 +551,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تحليل الحساسية",
       "en": "Sensitivity analysis",
       "meaningAr": "تغيير افتراض أو مدخل مع تثبيت الباقي غالبًا لمعرفة أثره على النتيجة دون تقدير احتمال وقوعه بالضرورة.",
-      "meaningEn": "Varying an assumption or input, often holding others constant, to examine its effect without necessarily assigning probabilities."
+      "meaningEn": "Varying an assumption or input, often holding others constant, to examine its effect without necessarily assigning probabilities.",
+      "exampleAr": "صافي القيمة الحالية الأساسي 20,000، وينخفض إلى 8,000 عند خفض سعر البيع وحده بنسبة 5% مع ثبات بقية الافتراضات؛ يوضح الانخفاض 12,000 حساسية المشروع للسعر، لا احتمال وقوعه.",
+      "exampleEn": "Base NPV is 20,000 and falls to 8,000 when selling price alone decreases by 5%, other assumptions unchanged. The decline of 12,000 illustrates price sensitivity, not its probability."
     },
     {
       "ar": "تحمل المخاطر",
@@ -581,7 +601,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "فترة الاسترداد",
       "en": "Payback period",
       "meaningAr": "المدة اللازمة لاسترداد الاستثمار من صافي التدفقات النقدية؛ الصيغة العادية لا تخصم التدفقات.",
-      "meaningEn": "Time needed to recover an investment through net cash flows; ordinary payback does not discount those flows."
+      "meaningEn": "Time needed to recover an investment through net cash flows; ordinary payback does not discount those flows.",
+      "exampleAr": "استثمار أولي 60,000 يحقق تدفقات نقدية صافية منتظمة قدرها 15,000 سنويًا؛ فترة الاسترداد البسيطة = 4 سنوات، دون خصم التدفقات أو النظر في التدفقات اللاحقة للاسترداد.",
+      "exampleEn": "An initial investment of 60,000 produces regular net cash inflows of 15,000 annually. Simple payback = 4 years, ignoring discounting and post-payback cash flows."
     },
     {
       "ar": "مؤشر الربحية",
@@ -621,7 +643,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "السرية",
       "en": "Confidentiality",
       "meaningAr": "حماية المعلومات واستخدامها فقط ضمن الصلاحيات والأغراض المسموح بها.",
-      "meaningEn": "Safeguarding information and using it only for authorized purposes."
+      "meaningEn": "Safeguarding information and using it only for authorized purposes.",
+      "exampleAr": "يتلقى المحاسب تقرير رواتب يتضمن بيانات شخصية؛ يحصر الوصول في المخولين ولا يرسله إلى طرف خارجي دون تفويض أو موجب قانوني مناسب.",
+      "exampleEn": "An accountant receives a payroll report containing personal information. Access is limited to authorized people and the report is not sent externally without appropriate authorization or legal obligation."
     },
     {
       "ar": "تعارض المصالح",
