@@ -1843,6 +1843,23 @@ check(studyRecommendation(20, { eligible: 3, answered: 3, firstCorrect: 3, lates
 check(studyRecommendation(20, { eligible: 0, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).action === "no-bank", "No scored bank must not imply failure");
 check(studyRecommendation(25, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).priority > noEvidence.priority, "Higher exam weight increases priority for equal evidence");
 console.log("Validated study priority evidence thresholds, current errors, coverage and exam weight");
+const { createDailyStudyPlan, DAILY_STUDY_MINUTES } = readPracticeModule("cma-study-priority.shared");
+const dailyTasks = [
+  { id: "a", weight: 25, priority: 20, action: "review-mistakes" },
+  { id: "b", weight: 20, priority: 10, action: "collect-evidence" },
+  { id: "c", weight: 15, priority: 5, action: "consolidate" },
+  { id: "d", weight: 10, priority: 0, action: "maintain" },
+];
+for (const minutes of DAILY_STUDY_MINUTES) {
+  const plan = createDailyStudyPlan(dailyTasks, minutes);
+  check(plan.reduce((sum, row) => sum + row.minutes, 0) === minutes, "Daily plan must allocate exact budget");
+  check(plan.length <= 3 && plan.every(row => row.minutes >= 15 && row.minutes % 5 === 0), "Daily plan must respect time blocks");
+  check(plan[0].id === "a" && plan.every(row => row.id !== "d"), "Prioritize active study needs");
+}
+check(createDailyStudyPlan(dailyTasks, 17).length === 0 && createDailyStudyPlan([], 60).length === 0, "Reject unsupported budget or empty domains");
+check(createDailyStudyPlan(dailyTasks.map(row => ({ ...row, priority: 0 })), 60).reduce((sum, row) => sum + row.minutes, 0) === 60, "Maintenance plan uses exam weight if no active priorities");
+console.log("Validated daily study allocation across all six time budgets");
+
 
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
 check(
