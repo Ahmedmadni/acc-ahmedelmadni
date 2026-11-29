@@ -1,0 +1,47 @@
+name: Dependency security inventory
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/dependency-security-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit-lockfile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inventory locked production and development dependencies
+        run: |
+          mkdir -p artifacts/dependency-security
+          # npm audit returns nonzero for vulnerabilities; preserve the report.
+          # Reject transport/API errors rather than treating them as a clean scan.
+          npm audit --package-lock-only --omit=dev --json > artifacts/dependency-security/production.json || true
+          npm audit --package-lock-only --json > artifacts/dependency-security/all.json || true
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from "node:fs";
+          const rows = [];
+          for (const scope of ["production", "all"]) {
+            const report = JSON.parse(readFileSync("artifacts/dependency-security/" + scope + ".json", "utf8"));
+            const counts = report.metadata?.vulnerabilities;
+            if (report.error || !counts || !Number.isInteger(counts.total)) {
+              throw new Error("Audit did not return a valid vulnerability inventory: " + scope);
+            }
+            rows.push("| " + scope + " | " + ["critical","high","moderate","low","total"].map(k => counts[k] ?? 0).join(" | ") + " |");
+            if (counts.critical || counts.high) console.log("::warning::" + scope + " dependency inventory includes high or critical findings. Review the audit artifact.");
+          }
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            "## Dependency inventory (informational, not security clearance)\n\n| Scope | Critical | High | Moderate | Low | Total |\n|---|---:|---:|---:|---:|---:|\n" + rows.join("\n") + "\n\nNo packages were updated. Inspect the advisory paths and affected versions before choosing a remediation.\n");
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-security-inventory
+          path: artifacts/dependency-security/
+          retention-days: 14
