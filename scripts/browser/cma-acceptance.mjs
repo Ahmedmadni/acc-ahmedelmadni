@@ -42,8 +42,39 @@ try {
       // Wait for the observable storage write rather than an arbitrary sleep.
       await page.waitForFunction(text => Object.values(localStorage).some(v => v.includes(text)), note);
       await dock.getByRole("button", { name: "Close notebook", exact: true }).click();
+      await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
+      const quickReview = page.getByText("Domain quick review and common mistakes", { exact: true });
+      await quickReview.click();
+      const flashcards = page.locator("[data-cma-flashcards]");
+      await flashcards.waitFor({ state: "visible" });
+      const front = flashcards.locator("[data-flashcard-front]");
+      const back = flashcards.locator("[data-flashcard-back]");
+      const firstFront = await front.innerText();
+      assert.equal(await back.count(), 0, "Answer starts hidden");
+      assert.equal(await flashcards.getByRole("button", { name: "Mark reviewed", exact: true }).isDisabled(), true);
+      await flashcards.getByRole("button", { name: "Show answer", exact: true }).click();
+      await back.waitFor({ state: "visible" });
+      await flashcards.getByRole("button", { name: "Mark reviewed", exact: true }).click();
+      await flashcards.getByText("Card 1 / 2 · Reviewed 1 / 2", { exact: true }).waitFor();
+      await flashcards.getByRole("button", { name: "Next", exact: true }).click();
+      await flashcards.getByText("Card 2 / 2 · Reviewed 1 / 2", { exact: true }).waitFor();
+      assert.notEqual(await front.innerText(), firstFront);
+      assert.equal(await back.count(), 0, "Navigation hides answer");
+      await flashcards.getByRole("button", { name: "Previous", exact: true }).click();
+      assert.equal(await front.innerText(), firstFront);
+      await flashcards.getByRole("button", { name: "Restart review", exact: true }).click();
+      await flashcards.getByText("Card 1 / 2 · Reviewed 0 / 2", { exact: true }).waitFor();
+      await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
       await page.getByRole("button", { name: "Switch to English", exact: true }).waitFor({ state: "visible" });
+      const arReview = page.getByText("مراجعة سريعة للمجال والأخطاء الشائعة", { exact: true });
+      await arReview.waitFor({ state: "visible" });
+      if (!(await flashcards.isVisible())) await arReview.click();
+      await flashcards.getByRole("button", { name: "إظهار الإجابة", exact: true }).click();
+      await back.waitFor({ state: "visible" });
+      assert.equal(await flashcards.getAttribute("dir"), "rtl");
+      await page.screenshot({ path: output + "/flashcards-ar-" + width + ".png" });
+
       await page.screenshot({ path: output + "/arabic-" + width + ".png" });
       await page.getByRole("button", { name: "Switch to English", exact: true }).click();
       await page.reload({ waitUntil: "domcontentloaded" });
@@ -53,7 +84,7 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
