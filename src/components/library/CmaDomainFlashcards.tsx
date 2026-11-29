@@ -1,0 +1,50 @@
+import { useState } from "react";
+import { CMA_DOMAIN_FLASHCARDS } from "@/data/cma-domain-flashcards";
+import type { CmaDomain } from "@/data/cma-topics";
+import { CmaFormulaText } from "@/components/library/CmaFormulaText";
+
+export function CmaDomainFlashcards({ domain, lang }: { domain: CmaDomain; lang: "ar" | "en" }) {
+  const cards = CMA_DOMAIN_FLASHCARDS[domain];
+  const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [reviewed, setReviewed] = useState<string[]>([]);
+  const card = cards[index];
+  const ar = lang === "ar";
+  const move = (next: number) => {
+    setIndex(next);
+    setRevealed(false);
+  };
+  const reset = () => {
+    move(0);
+    setReviewed([]);
+  };
+  const control = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]";
+  return (
+    <section data-cma-flashcards aria-label={ar ? "بطاقات حفظ القوانين والقواعد" : "Formula and rule flashcards"} className="mt-4 min-w-0 rounded-xl border border-[#A88765]/25 p-3 sm:p-4" dir={ar ? "rtl" : "ltr"}>
+      <h5 className="text-sm font-bold text-[#40382F]">{ar ? "بطاقات حفظ القوانين والقواعد" : "Formula and rule flashcards"}</h5>
+      <p className="mt-2 text-xs leading-6 text-[#76543F]">
+        {ar ? "حاول استرجاع الإجابة أولًا. علّم البطاقة بعد مراجعتها؛ التقدم لهذه الجلسة فقط." : "Recall the answer first. Mark cards after reviewing them; progress is for this session only."}
+      </p>
+      <p className="mt-2 text-xs font-semibold text-[#604831]" aria-live="polite">
+        {ar ? "البطاقة" : "Card"} {index + 1} / {cards.length} · {ar ? "تمت المراجعة" : "Reviewed"} {reviewed.length} / {cards.length}
+      </p>
+      <div className="mt-3 rounded-lg bg-[#F5F1EB] p-3 sm:p-4">
+        <p data-flashcard-front className="text-sm font-bold leading-7 text-[#40382F]"><CmaFormulaText text={card.front[lang]} /></p>
+        {revealed && <p data-flashcard-back className="mt-3 border-t border-[#A88765]/25 pt-3 text-sm leading-7 text-[#554C44]"><CmaFormulaText text={card.back[lang]} /></p>}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className={control} aria-expanded={revealed} onClick={() => setRevealed(v => !v)}>
+          {revealed ? (ar ? "إخفاء الإجابة" : "Hide answer") : (ar ? "إظهار الإجابة" : "Show answer")}
+        </button>
+        <button type="button" className={control} disabled={!revealed || reviewed.includes(card.id)} onClick={() => setReviewed(v => v.includes(card.id) ? v : [...v, card.id])}>
+          {reviewed.includes(card.id) ? (ar ? "تمت مراجعتها" : "Reviewed") : (ar ? "تمت المراجعة" : "Mark reviewed")}
+        </button>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button type="button" className={control} disabled={index === 0} onClick={() => move(index - 1)}>{ar ? "السابق" : "Previous"}</button>
+        <button type="button" className={control} disabled={index === cards.length - 1} onClick={() => move(index + 1)}>{ar ? "التالي" : "Next"}</button>
+        <button type="button" className={control} onClick={reset}>{ar ? "إعادة المراجعة" : "Restart review"}</button>
+      </div>
+    </section>
+  );
+}
