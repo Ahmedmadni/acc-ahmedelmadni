@@ -45,3 +45,12 @@ export function summarizePracticeProgress(questions: readonly PracticeQuestion[]
   }
   return { eligible, answered, firstCorrect, latestCorrect, attempts, needsReview: answered - latestCorrect };
 }
+
+/** Only currently incorrect scored answers; corrected answers leave the queue. */
+export function listPracticeMistakes<T extends PracticeQuestion>(questions: readonly T[], progress: PracticeProgress): T[] {
+  return questions.filter(question => {
+    if (!isCmaScorableQuestion(question) || !Object.hasOwn(progress, question.id)) return false;
+    const record = progress[question.id];
+    return validChoice(question, record?.latest) && record.latest !== question.answerIndex;
+  }).sort((a, b) => progress[b.id].attempts - progress[a.id].attempts);
+}
