@@ -57,6 +57,16 @@ try {
       const priority = practiceDashboard.locator("[data-cma-study-priority]");
       await priority.locator('[data-priority-domain="external-reporting"][data-action="collect-evidence"]').waitFor();
       assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
+      const dailyPlan = priority.locator("[data-cma-daily-plan]");
+      await dailyPlan.locator('[data-plan-total="60"]').waitFor();
+      await dailyPlan.getByRole("combobox", { name: "Available minutes", exact: true }).selectOption("15");
+      await dailyPlan.locator('[data-plan-total="15"]').waitFor();
+      assert.equal(await dailyPlan.locator("[data-plan-domain]").count(), 1);
+      await dailyPlan.getByRole("combobox", { name: "Available minutes", exact: true }).selectOption("90");
+      await dailyPlan.locator('[data-plan-total="90"]').waitFor();
+      const blocks = await dailyPlan.locator("[data-plan-domain]").evaluateAll(nodes => nodes.map(node => Number(node.getAttribute("data-minutes"))));
+      assert.equal(blocks.reduce((a,b) => a+b,0),90);
+      assert.ok(blocks.length <= 3 && blocks.every(minutes => minutes >= 15 && minutes % 5 === 0));
       await priority.getByRole("button", { name: "Part 2", exact: true }).click();
       await priority.locator('[data-priority-domain="decision-analysis"][data-action="collect-evidence"]').waitFor();
       assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
