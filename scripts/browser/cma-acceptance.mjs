@@ -42,7 +42,13 @@ try {
       // Wait for the observable storage write rather than an arbitrary sleep.
       await page.waitForFunction(text => Object.values(localStorage).some(v => v.includes(text)), note);
       await dock.getByRole("button", { name: "Close notebook", exact: true }).click();
-      await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
+      const dashboard = page.locator("[data-cma-review-dashboard]");
+      await dashboard.locator("summary").click();
+      const domainRow = dashboard.locator('[data-cma-domain-progress="external-reporting"]');
+      await domainRow.waitFor({ state: "visible" });
+      assert.equal(await dashboard.locator("[data-cma-domain-progress]").count(), 12);
+      assert.equal(await domainRow.getAttribute("data-reviewed"), "0");
+      await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
       const quickReview = page.getByText("Domain quick review and common mistakes", { exact: true });
       await quickReview.click();
       const flashcards = page.locator("[data-cma-flashcards]");
@@ -74,6 +80,7 @@ try {
       await flashcards.getByRole("button", { name: "Show answer", exact: true }).click();
       await flashcards.getByRole("button", { name: "Hard · 1 day", exact: true }).click();
       await flashcards.getByText("Due for review: 7", { exact: true }).waitFor();
+      await dashboard.locator('[data-cma-domain-progress="external-reporting"][data-reviewed="1"][data-difficult="1"][data-due="7"]').waitFor({ state: "attached" });
       await flashcards.getByRole("button", { name: "Review due card", exact: true }).click();
       await flashcards.getByText("Card 2 / 8 · Reviewed 1 / 8", { exact: true }).waitFor();
       assert.equal(await back.count(), 0, "Due-card navigation hides solution");
@@ -81,7 +88,12 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
-      await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
+      await dashboard.locator("summary").click();
+      await domainRow.waitFor({ state: "visible" });
+      assert.equal(await domainRow.getAttribute("data-reviewed"), "1");
+      assert.equal(await domainRow.getAttribute("data-difficult"), "1");
+      assert.equal(await domainRow.getAttribute("data-due"), "7");
+      await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
       await quickReview.click();
       await flashcards.getByText("Card 1 / 8 · Reviewed 1 / 8", { exact: true }).waitFor();
       await flashcards.getByText("Difficult cards: 1", { exact: true }).waitFor();
@@ -91,14 +103,18 @@ try {
       await flashcards.getByText("Difficult cards: 0", { exact: true }).waitFor();
       await flashcards.getByText("Due for review: 8", { exact: true }).waitFor();
       await flashcards.getByText("Card 1 / 8 · Reviewed 0 / 8", { exact: true }).waitFor();
+      await dashboard.locator('[data-cma-domain-progress="external-reporting"][data-reviewed="0"][data-difficult="0"][data-due="8"]').waitFor({ state: "attached" });
+      await dashboard.screenshot({ path: output + "/review-dashboard-" + width + ".png" });
       await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
       await page.getByRole("button", { name: "Switch to English", exact: true }).waitFor({ state: "visible" });
+      await dashboard.getByText("متابعة تقدم مراجعة CMA", { exact: true }).waitFor({ state: "visible" });
       const arReview = page.getByText("مراجعة سريعة للمجال والأخطاء الشائعة", { exact: true });
       // The language switch can remount the lesson route and reset its selected topic.
       // Open the Arabic guide if needed before asserting the localized controls.
       if (!(await arReview.isVisible())) {
-        await page.getByRole("button", { name: "افتح الدليل والأسئلة", exact: true }).first().click();
+        if (!(await domainRow.isVisible())) await dashboard.locator("summary").click();
+        await domainRow.getByRole("button", { name: "افتح دليل المجال", exact: true }).click();
       }
       await arReview.waitFor({ state: "visible" });
       if (!(await flashcards.isVisible())) await arReview.click();
@@ -116,7 +132,7 @@ try {
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
