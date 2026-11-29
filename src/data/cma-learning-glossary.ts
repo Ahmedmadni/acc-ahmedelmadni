@@ -23,7 +23,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "القيمة الدفترية",
       "en": "Carrying amount",
       "meaningAr": "الرصيد الذي يظهر به الأصل أو الالتزام في السجلات بعد التسويات المناسبة.",
-      "meaningEn": "An asset or liability's recorded amount after the appropriate adjustments."
+      "meaningEn": "An asset or liability's recorded amount after the appropriate adjustments.",
+      "exampleAr": "آلة تكلفتها 80,000 ومجمع إهلاكها 25,000 دون خسائر انخفاض قيمة أو تسويات أخرى؛ القيمة الدفترية = 55,000.",
+      "exampleEn": "A machine costs 80,000 and has accumulated depreciation of 25,000, with no impairment or other adjustments. Carrying amount = 55,000."
     },
     {
       "ar": "الاعتراف",
@@ -91,7 +93,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحصيلات النقدية",
       "en": "Cash collections",
       "meaningAr": "النقد المتوقع قبضه من العملاء خلال فترة، وقد يختلف عن مبيعات تلك الفترة.",
-      "meaningEn": "Customer cash expected in a period, which can differ from sales recognized in that period."
+      "meaningEn": "Customer cash expected in a period, which can differ from sales recognized in that period.",
+      "exampleAr": "تبلغ المبيعات الآجلة لشهر مارس 100,000، ويُحصّل 70% منها في مارس و30% في أبريل؛ المقبوضات من هذه المبيعات في مارس = 70,000 وفي أبريل = 30,000، دون مراعاة مبيعات الأشهر الأخرى.",
+      "exampleEn": "March credit sales are 100,000; 70% is collected in March and 30% in April. Receipts from these sales are 70,000 in March and 30,000 in April, excluding other months' sales."
     },
     {
       "ar": "الموازنة الرئيسية",
@@ -167,7 +171,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "انحراف معدل الأجر",
       "en": "Labor rate variance",
       "meaningAr": "الفرق بين معدل الأجر الفعلي والمعياري مضروبًا في ساعات العمل الفعلية؛ يحدد اتجاه الملاءمة وفق اصطلاح الإشارة المستخدم.",
-      "meaningEn": "Actual hours multiplied by the difference between actual and standard labor rates; favorability depends on the sign convention used."
+      "meaningEn": "Actual hours multiplied by the difference between actual and standard labor rates; favorability depends on the sign convention used.",
+      "exampleAr": "بلغت ساعات العمل الفعلية 400 ساعة، ومعدل الأجر الفعلي 22 مقابل معدل معياري 20؛ انحراف معدل الأجر = 400 × (22 − 20) = 800 غير ملائم.",
+      "exampleEn": "Actual labor hours are 400 and the actual hourly rate is 22 versus a standard of 20. Labor rate variance = 400 × (22 − 20) = 800 unfavorable."
     },
     {
       "ar": "انحراف سعر المواد المباشرة",
@@ -183,7 +189,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة المتغيرة",
       "en": "Variable cost",
       "meaningAr": "تكلفة يتغير إجماليها مع النشاط ضمن مدى ملائم، مثل المواد المباشرة.",
-      "meaningEn": "A cost whose total changes with activity within the relevant range."
+      "meaningEn": "A cost whose total changes with activity within the relevant range.",
+      "exampleAr": "إذا كانت تكلفة المواد المتغيرة 7 للوحدة، فإن إنتاج 1,500 وحدة يتطلب تكلفة متغيرة إجمالية قدرها 10,500، بافتراض ثبات تكلفة الوحدة ضمن مدى النشاط الملائم.",
+      "exampleEn": "At a variable material cost of 7 per unit, producing 1,500 units incurs total variable cost of 10,500, assuming constant unit cost within the relevant range."
     },
     {
       "ar": "التكلفة الثابتة",
@@ -247,7 +255,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "رقابة وقائية",
       "en": "Preventive control",
       "meaningAr": "إجراء يسعى لمنع الخطأ قبل وقوعه، مثل صلاحيات الموافقة.",
-      "meaningEn": "A control designed to stop an error or unauthorized action before it happens."
+      "meaningEn": "A control designed to stop an error or unauthorized action before it happens.",
+      "exampleAr": "يشترط النظام اعتماد طلب الشراء قبل إصدار أمر الشراء، ويمنع المستخدم غير المخول من تجاوز هذا الإجراء؛ مما يقلل احتمال الشراء غير المعتمد قبل وقوعه.",
+      "exampleEn": "A system requires approval of a purchase requisition before issuing a purchase order and blocks unauthorized overrides, reducing the risk of unapproved purchases before they occur."
     },
     {
       "ar": "رقابة اكتشافية",
@@ -311,7 +321,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "حوكمة البيانات",
       "en": "Data governance",
       "meaningAr": "تحديد مالكي البيانات ومسموحيات الوصول والتعريفات وقواعد الجودة.",
-      "meaningEn": "Rules for data ownership, access, definitions and quality control."
+      "meaningEn": "Rules for data ownership, access, definitions and quality control.",
+      "exampleAr": "تحدد المنشأة مالكًا لبيانات الموردين ومسؤولًا عن اعتماد التغييرات وتضع قواعد للاحتفاظ بالبيانات؛ لضمان المساءلة واتساق إدارة البيانات.",
+      "exampleEn": "An organization assigns an owner for supplier data, defines who approves changes and sets retention rules to establish accountability and consistent data management."
     },
     {
       "ar": "الأتمتة",
@@ -375,7 +387,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "رأس المال العامل",
       "en": "Working capital",
       "meaningAr": "الأصول المتداولة ناقص الالتزامات المتداولة؛ لا يمثل بالضرورة نقدًا متاحًا بالكامل.",
-      "meaningEn": "Current assets less current liabilities; it does not necessarily represent immediately available cash."
+      "meaningEn": "Current assets less current liabilities; it does not necessarily represent immediately available cash.",
+      "exampleAr": "الأصول المتداولة 250,000 والالتزامات المتداولة 170,000؛ صافي رأس المال العامل = 80,000، لكنه ليس بالضرورة نقدًا متاحًا.",
+      "exampleEn": "Current assets are 250,000 and current liabilities are 170,000. Net working capital = 80,000, which is not necessarily available cash."
     },
     {
       "ar": "معدل دوران المخزون",
@@ -439,7 +453,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الرافعة المالية",
       "en": "Financial leverage",
       "meaningAr": "استخدام التمويل ذي التكلفة الثابتة بما قد يضخم عوائد المساهمين أو خسائرهم ويزيد المخاطر.",
-      "meaningEn": "Use of fixed-charge financing that can amplify shareholder returns or losses and increase risk."
+      "meaningEn": "Use of fixed-charge financing that can amplify shareholder returns or losses and increase risk.",
+      "exampleAr": "في مثال مبسط، الربح قبل الفوائد والضرائب 90,000 والفوائد الثابتة 30,000؛ الربح قبل الضريبة = 60,000، ودرجة الرافعة المالية = 1.5 عند هذا المستوى، دون توزيعات أسهم ممتازة.",
+      "exampleEn": "In a simple case, EBIT is 90,000 and fixed interest is 30,000. Pre-tax income = 60,000 and degree of financial leverage = 1.5 at this level, with no preferred dividends."
     },
     {
       "ar": "الرافعة التشغيلية",
@@ -463,7 +479,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "هامش المساهمة",
       "en": "Contribution margin",
       "meaningAr": "المبيعات ناقص التكاليف المتغيرة، أو سعر بيع الوحدة ناقص تكلفتها المتغيرة عند القياس للوحدة؛ يساهم الهامش في تغطية الثابت ثم الربح.",
-      "meaningEn": "Sales less variable costs, or unit selling price less unit variable cost when measured per unit; available to cover fixed costs and then profit."
+      "meaningEn": "Sales less variable costs, or unit selling price less unit variable cost when measured per unit; available to cover fixed costs and then profit.",
+      "exampleAr": "سعر البيع 80 للوحدة والتكلفة المتغيرة الإجمالية للوحدة 50؛ هامش المساهمة للوحدة = 30، ونسبته إلى سعر البيع = 37.5%، قبل تغطية التكاليف الثابتة.",
+      "exampleEn": "Selling price is 80 per unit and total variable cost per unit is 50. Unit contribution margin = 30, or 37.5% of sales price, before covering fixed costs."
     },
     {
       "ar": "تكلفة الفرصة البديلة",
@@ -525,7 +543,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الخطر المتبقي",
       "en": "Residual risk",
       "meaningAr": "مستوى الخطر الذي يبقى بعد تنفيذ إجراءات الاستجابة.",
-      "meaningEn": "The risk remaining after controls and responses are in place."
+      "meaningEn": "The risk remaining after controls and responses are in place.",
+      "exampleAr": "بعد تطبيق ضوابط المصادقة ومراجعة الصلاحيات يبقى احتمال اختراق الحسابات قائمًا؛ الخطر المتبقي هو التعرض الذي يستمر بعد مراعاة أثر الضوابط.",
+      "exampleEn": "After implementing authentication controls and access reviews, account compromise remains possible. Residual risk is the exposure remaining after considering the effects of controls."
     },
     {
       "ar": "شهية المخاطر",
@@ -609,7 +629,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مؤشر الربحية",
       "en": "Profitability index",
       "meaningAr": "نسبة القيمة الحالية للتدفقات النقدية الداخلة المستقبلية إلى الاستثمار الأولي في الحالة البسيطة ذات الاستثمار الواحد.",
-      "meaningEn": "Ratio of present value of future cash inflows to initial investment in the simple single-outlay case."
+      "meaningEn": "Ratio of present value of future cash inflows to initial investment in the simple single-outlay case.",
+      "exampleAr": "استثمار أولي منفرد 20,000 والقيمة الحالية للتدفقات النقدية الصافية المستقبلية 25,000؛ مؤشر الربحية = 1.25، وصافي القيمة الحالية = 5,000.",
+      "exampleEn": "A single initial outlay is 20,000 and the present value of future net cash flows is 25,000. Profitability index = 1.25 and NPV = 5,000."
     },
     {
       "ar": "فترة الاسترداد المخصومة",
@@ -631,7 +653,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "النزاهة",
       "en": "Integrity",
       "meaningAr": "تجنب التحريف المتعمد وتعارض المصالح والتصرف غير المهني.",
-      "meaningEn": "Acting without deliberate misrepresentation or improper conflicts."
+      "meaningEn": "Acting without deliberate misrepresentation or improper conflicts.",
+      "exampleAr": "يطلب مدير من المحاسب تقديم إيراد لم تتحقق شروط الاعتراف به لتحسين النتائج؛ يرفض المحاسب المعالجة غير السليمة ويتبع إجراءات التصعيد المهنية المعتمدة.",
+      "exampleEn": "A manager asks an accountant to recognize revenue before the recognition criteria are met to improve results. The accountant refuses the improper treatment and follows applicable professional escalation procedures."
     },
     {
       "ar": "المصداقية",
