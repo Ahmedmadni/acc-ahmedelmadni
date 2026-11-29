@@ -100,6 +100,8 @@ jobs:
         run: node --test scripts/tests/cma-text-layout.test.mjs
       - name: Exam batch duplicate and answer validation
         run: node --test scripts/tests/exam-batch-integrity.test.mjs
+      - name: Exam fingerprint audit read-only contract
+        run: node --test scripts/tests/exam-hash-audit.test.mjs
       - name: Part 2 intake audit self-test
         run: node scripts/audit-cma-part2-intake.mjs --self-test
       - name: CMA formula direction regression
