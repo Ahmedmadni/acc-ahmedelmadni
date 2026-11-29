@@ -69,8 +69,8 @@ export const t = {
   services: {
     title: { ar: "ماذا أقدّم", en: "What I Offer" },
     sub: {
-      ar: "خدمات مالية وإدارية على أعلى مستوى احترافي",
-      en: "Financial & advisory services at the highest professional standard",
+      ar: "خبرة محاسبية وحلول رقمية: تقارير واضحة، مواقع احترافية، تطبيقات هاتف ومتاجر إلكترونية.",
+      en: "Accounting expertise and digital solutions: clear reports, professional websites, mobile apps, and online stores.",
     },
     learn: { ar: "اعرف أكثر", en: "Learn more" },
     process: { ar: "كيف أنفذها", en: "How I deliver" },
@@ -238,8 +238,8 @@ export const t = {
         ar: "تصميم وتطوير المواقع الإلكترونية",
         en: "Website Design & Development",
         d: {
-          ar: "تصميم وتطوير مواقع احترافية للأعمال والمكاتب المحاسبية والمتاجر الإلكترونية.",
-          en: "Professional websites for businesses, accounting offices, and e-commerce stores.",
+          ar: "إنشاء مواقع ويب تعكس هوية أعمالك، بتصميم احترافي وتجربة واضحة على جميع الأجهزة.",
+          en: "Professional websites that reflect your brand, with a clear experience across devices.",
         },
         full: {
           ar: "أصمم وأطور مواقع إلكترونية حديثة سريعة الأداء وآمنة باستخدام أحدث التقنيات (React وTanStack وTailwind). أبدأ بفهم هوية العميل وأهدافه التسويقية، ثم أصمم تجربة استخدام واضحة وواجهة جذابة متجاوبة مع جميع الأجهزة، مع تحسين كامل لمحركات البحث (SEO) وربط أدوات التحليل وقواعد البيانات والمدفوعات حسب الحاجة.",
@@ -258,6 +258,40 @@ export const t = {
             "Development & integrations",
             "Launch & SEO optimization",
           ],
+        },
+      },
+      {
+        requestServiceId: "mobile-app-design",
+        ar: "تصميم وتطوير تطبيقات الهاتف",
+        en: "Mobile App Design & Development",
+        d: {
+          ar: "تحويل فكرتك إلى تطبيق هاتف بواجهات مدروسة وتجربة استخدام بسيطة تخدم عملاءك.",
+          en: "Turn your idea into a mobile app with thoughtful interfaces and a simple experience for your customers.",
+        },
+        full: {
+          ar: "أساعدك في تصميم وتطوير تطبيقات الهاتف انطلاقاً من فهم فكرة المشروع واحتياجات المستخدمين. أحدد معك الوظائف الأساسية والمنصات المناسبة، ثم أصمم الواجهات ومسارات الاستخدام، وأطوّر التطبيق وأختبره على الأجهزة المستهدفة، مع ربط الخدمات اللازمة حسب نطاق المشروع والتحضير للإطلاق.",
+          en: "I help design and develop mobile apps, starting with your project idea and user needs. Together we define the core features and suitable platforms, then design interfaces and user journeys, develop and test the app on target devices, connect the services within the agreed scope, and prepare for launch.",
+        },
+        steps: {
+          ar: ["تحديد الفكرة والمنصات والوظائف", "تصميم الواجهات وتجربة الاستخدام", "التطوير وربط الخدمات المطلوبة", "اختبار التطبيق والتحضير للإطلاق"],
+          en: ["Define the idea, platforms, and features", "Design interfaces and user journeys", "Develop and connect required services", "Test the app and prepare for launch"],
+        },
+      },
+      {
+        requestServiceId: "ecommerce-design",
+        ar: "إنشاء وتصميم المتاجر الإلكترونية",
+        en: "E-commerce Store Design & Development",
+        d: {
+          ar: "متاجر تعكس هوية علامتك وتسهّل عرض المنتجات والشراء ومتابعة الطلبات.",
+          en: "Online stores that reflect your brand and simplify product browsing, purchasing, and order tracking.",
+        },
+        full: {
+          ar: "أنشئ وأصمم متاجر إلكترونية تناسب طبيعة نشاطك ومنتجاتك، من اختيار المنصة وتنظيم الأقسام إلى تصميم صفحات المنتجات وسلة الشراء. يشمل العمل إعداد وسائل الدفع والشحن المتاحة حسب احتياجات المشروع، وتيسير إدارة المنتجات والطلبات، مع الاستفادة من خبرتي المحاسبية في تنظيم عرض الأسعار والتقارير لتكون واضحة وسهلة الفهم.",
+          en: "I create online stores tailored to your business and products, from choosing a platform and organizing categories to designing product pages and the shopping cart. The work includes setting up available payment and shipping options according to the project needs, simplifying product and order management, and drawing on my accounting expertise to present pricing and reports clearly.",
+        },
+        steps: {
+          ar: ["تحديد المنصة والمنتجات والمتطلبات", "تصميم المتجر وتنظيم الأقسام", "إعداد الدفع والشحن وإدارة الطلبات", "اختبار تجربة الشراء وإطلاق المتجر"],
+          en: ["Define the platform, products, and requirements", "Design the store and organize categories", "Set up payments, shipping, and order management", "Test the purchase journey and launch"],
         },
       },
     ],

@@ -19,6 +19,8 @@ import {
   Users,
   Wallet,
   Wrench,
+  Smartphone,
+  ShoppingBag,
 } from "lucide-react";
 import type { FormGroupId } from "./request-form-schema";
 
@@ -334,6 +336,28 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     category: "consulting",
     badgeAr: "جديد",
     badgeEn: "New",
+  },
+  {
+    id: "mobile-app-design",
+    formGroup: "consulting",
+    icon: Smartphone,
+    titleAr: "تصميم وتطوير تطبيقات الهاتف",
+    titleEn: "Mobile App Design & Development",
+    descAr: "تطبيقات بواجهات مدروسة وتجربة استخدام بسيطة.",
+    descEn: "Mobile apps with thoughtful interfaces and simple user journeys.",
+    accent: "var(--efl-bronze)",
+    category: "consulting",
+  },
+  {
+    id: "ecommerce-design",
+    formGroup: "website",
+    icon: ShoppingBag,
+    titleAr: "إنشاء وتصميم المتاجر الإلكترونية",
+    titleEn: "E-commerce Store Design & Development",
+    descAr: "متاجر لعرض المنتجات والشراء وإدارة الطلبات بوضوح.",
+    descEn: "Online stores for clear product browsing, purchasing, and order management.",
+    accent: "var(--efl-bronze)",
+    category: "consulting",
   },
   {
     id: "internal-audit",

@@ -521,11 +521,9 @@ function Index() {
         <Suspense fallback={null}>
           <FeaturedProjects lang={lang} />
         </Suspense>
-        <StickyOutgoingLayer>
-          <Suspense fallback={null}>
-            <ServicesEditorial lang={lang} onOpen={setServiceModal} />
-          </Suspense>
-        </StickyOutgoingLayer>
+        <Suspense fallback={null}>
+          <ServicesEditorial lang={lang} onOpen={setServiceModal} />
+        </Suspense>
         <Suspense fallback={null}>
           <SoftwareEcosystem lang={lang} />
         </Suspense>

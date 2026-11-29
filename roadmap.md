@@ -1,5 +1,6 @@
 # Homepage
 
+- [x] Expand “What I Offer” with bilingual website, mobile app, and e-commerce services; verified details, preselected request links, and desktop/tablet/mobile presentation.
 - [x] Add bilingual accounting + vibe-coding expertise section; verified Arabic/English, service link, reduced motion and desktop/tablet/mobile presentation.
 
 # CMA release readiness — 26 November 2026
