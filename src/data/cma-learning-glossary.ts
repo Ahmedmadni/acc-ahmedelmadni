@@ -31,7 +31,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الاعتراف",
       "en": "Recognition",
       "meaningAr": "تسجيل عنصر في القوائم عند تحقق شروط المعيار المحاسبي المختص.",
-      "meaningEn": "Recording an item in financial statements when the applicable criteria are satisfied."
+      "meaningEn": "Recording an item in financial statements when the applicable criteria are satisfied.",
+      "exampleAr": "تستلم شركة دفعة مقدمة قدرها 12,000 مقابل خدمة ستقدمها لاحقًا؛ وفق نموذج الإيراد من العقود مع العملاء تُسجل الدفعة التزام عقد عند استلامها، ويُعترف بالإيراد عند الوفاء بالتزام الأداء أو مع الوفاء به.",
+      "exampleEn": "A company receives an advance of 12,000 for a future service. Under the revenue-from-contracts model, it records a contract liability on receipt and recognizes revenue when or as the performance obligation is satisfied."
     },
     {
       "ar": "القيمة العادلة",
@@ -79,7 +81,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة",
       "en": "Budget",
       "meaningAr": "خطة مالية تقديرية مرتبطة بنشاط وفترة وافتراضات واضحة.",
-      "meaningEn": "A quantified financial plan for an activity and period based on specified assumptions."
+      "meaningEn": "A quantified financial plan for an activity and period based on specified assumptions.",
+      "exampleAr": "تخطط الإدارة لبيع 2,500 وحدة بسعر 40 للوحدة؛ موازنة إيرادات المبيعات = 100,000، بافتراض تحقق الكمية والسعر المخططين. لا يمثل هذا المبلغ إيرادًا محققًا أو مقبوضات نقدية مؤكدة.",
+      "exampleEn": "Management plans to sell 2,500 units at 40 per unit. Budgeted sales revenue = 100,000, assuming the planned volume and price. This is neither earned revenue nor guaranteed cash receipts."
     },
     {
       "ar": "الموازنة المرنة",
@@ -143,7 +147,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مركز المسؤولية",
       "en": "Responsibility center",
       "meaningAr": "وحدة يُقيّم مديرها وفق قرارات ونتائج يستطيع التأثير فيها.",
-      "meaningEn": "A unit whose manager is assessed using measures linked to controllable decisions."
+      "meaningEn": "A unit whose manager is assessed using measures linked to controllable decisions.",
+      "exampleAr": "يُعامل قسم الصيانة كمركز تكلفة عندما تكون مسؤولية مديره إدارة تكاليف الصيانة وجودة الخدمة؛ ويُقيّم وفق التكاليف التي يستطيع التأثير فيها ومستوى الخدمة، لا وفق إيرادات لا يملك صلاحية إدارتها.",
+      "exampleEn": "A maintenance department is treated as a cost center when its manager is responsible for maintenance costs and service quality. Evaluation focuses on costs the manager can influence and service levels, rather than revenue outside their authority."
     },
     {
       "ar": "الانحراف",
@@ -239,7 +245,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التصنيع في الوقت المحدد",
       "en": "Just-in-time (JIT)",
       "meaningAr": "نظام سحب يهدف إلى توريد المواد والإنتاج عند الحاجة وتقليل المخزون مع ضبط مخاطر التوريد والجودة.",
-      "meaningEn": "A pull system that times procurement and production to actual needs while reducing inventory and managing supply and quality risks."
+      "meaningEn": "A pull system that times procurement and production to actual needs while reducing inventory and managing supply and quality risks.",
+      "exampleAr": "يرسل خط التجميع إشارة لإعادة توريد المكونات بحسب الاستهلاك الفعلي بدلًا من تخزين كميات كبيرة مسبقًا. يحد ذلك من المخزون، لكن نجاحه يتطلب توريدًا موثوقًا وجودة مناسبة وخطة للتعامل مع التعطل.",
+      "exampleEn": "An assembly line signals replenishment of components based on actual consumption instead of accumulating large stocks in advance. This reduces inventory but requires reliable supply, appropriate quality and contingency plans for disruptions."
     },
     {
       "ar": "التكاليف على أساس الأنشطة",
@@ -311,7 +319,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تأكيد معقول",
       "en": "Reasonable assurance",
       "meaningAr": "درجة من التأكيد بشأن تحقيق أهداف الرقابة دون ضمان مطلق، بسبب القيود الملازمة للرقابة الداخلية.",
-      "meaningEn": "Assurance regarding achievement of control objectives, short of an absolute guarantee because of inherent limitations."
+      "meaningEn": "Assurance regarding achievement of control objectives, short of an absolute guarantee because of inherent limitations.",
+      "exampleAr": "تستخدم المنشأة صلاحيات اعتماد ومطابقات مستقلة للحد من المدفوعات الخاطئة؛ ومع ذلك قد يؤدي التواطؤ أو تجاوز الإدارة للضوابط إلى عدم اكتشاف خطأ، ولذلك لا توفر الرقابة ضمانًا مطلقًا.",
+      "exampleEn": "An organization uses authorization limits and independent reconciliations to reduce erroneous payments. Collusion or management override may still allow errors to go undetected, so internal control cannot provide absolute assurance."
     },
     {
       "ar": "الرقابة التعويضية",
@@ -359,7 +369,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الأتمتة",
       "en": "Automation",
       "meaningAr": "تنفيذ خطوات متكررة بواسطة نظام، مع ضرورة اختبار المدخلات والاستثناءات.",
-      "meaningEn": "Using a system for repeatable tasks while validating inputs and exceptions."
+      "meaningEn": "Using a system for repeatable tasks while validating inputs and exceptions.",
+      "exampleAr": "يطابق النظام فواتير الموردين بأوامر الشراء ومستندات الاستلام تلقائيًا وفق قواعد محددة، ويحيل حالات اختلاف الكمية أو السعر للمراجعة البشرية بدلًا من اعتمادها بلا تحقق.",
+      "exampleEn": "A system automatically matches supplier invoices against purchase orders and receiving documents using defined rules, routing quantity or price discrepancies for human review rather than approving them without verification."
     },
     {
       "ar": "تخطيط موارد المنشأة",
@@ -423,7 +435,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "جودة الأرباح",
       "en": "Earnings quality",
       "meaningAr": "مدى استدامة الربح وارتباطه بالتشغيل والتحصيل وتقديرات المحاسبة.",
-      "meaningEn": "How sustainable earnings are and how they relate to operations, cash and estimates."
+      "meaningEn": "How sustainable earnings are and how they relate to operations, cash and estimates.",
+      "exampleAr": "سجلت شركة صافي ربح 100,000 يتضمن مكسبًا غير متكرر من بيع أصل قدره 40,000 بعد الضريبة؛ الربح بعد استبعاد هذا المكسب = 60,000. يساعد التحليل في تقييم الاستدامة، لكنه لا يكفي وحده للحكم على جودة الأرباح.",
+      "exampleEn": "A company's net income of 100,000 includes a nonrecurring after-tax gain of 40,000 from an asset sale. Income excluding this gain = 60,000. This helps assess sustainability but is not sufficient by itself to establish earnings quality."
     },
     {
       "ar": "رأس المال العامل",
@@ -463,7 +477,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تكلفة رأس المال",
       "en": "Cost of capital",
       "meaningAr": "العائد المطلوب من ممولي الشركة مقابل مخاطر التمويل.",
-      "meaningEn": "The return required by providers of capital in view of financing risk."
+      "meaningEn": "The return required by providers of capital in view of financing risk.",
+      "exampleAr": "إذا كان مشروع مماثل لمخاطر أعمال الشركة يتطلب عائدًا قدره 9%، فيمكن استخدام هذا المعدل لتقييم تدفقاته المتسقة مع أساسه. لا يعني ذلك استخدام 9% لكل مشروع مهما اختلفت مخاطره.",
+      "exampleEn": "If a project with risk comparable to the firm's operations requires a 9% return, that rate may be used to evaluate cash flows on a consistent basis. This does not justify applying 9% to every project regardless of risk."
     },
     {
       "ar": "هيكل رأس المال",
@@ -567,7 +583,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة التفاضلية",
       "en": "Differential cost",
       "meaningAr": "الفرق في التكلفة بين بديلين؛ لا تكون التكلفة ذات صلة بالقرار إلا إذا كانت مستقبلية ومختلفة.",
-      "meaningEn": "The cost difference between alternatives; decision relevance requires a future cost that differs between them."
+      "meaningEn": "The cost difference between alternatives; decision relevance requires a future cost that differs between them.",
+      "exampleAr": "تكلفة بديل أول مستقبلية قدرها 45,000 وتكلفة بديل ثانٍ 38,000؛ الفرق في التكلفة = 7,000 لصالح البديل الثاني. لا يُحسم الاختيار قبل مقارنة الإيرادات والجودة والمخاطر وأي آثار أخرى مختلفة.",
+      "exampleEn": "One alternative has a future cost of 45,000 and another costs 38,000. Differential cost = 7,000 in favor of the second alternative. The decision also requires comparing revenue, quality, risk and other differing effects."
     },
     {
       "ar": "التكلفة القابلة للتجنب",
@@ -623,7 +641,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تقييم المخاطر",
       "en": "Risk assessment",
       "meaningAr": "تحديد المخاطر وتحليل احتمالها وأثرها وتقييمها بالنسبة للأهداف ومعايير المخاطر.",
-      "meaningEn": "Identification, analysis and evaluation of risks in relation to objectives and risk criteria."
+      "meaningEn": "Identification, analysis and evaluation of risks in relation to objectives and risk criteria.",
+      "exampleAr": "تحدد شركة خطر توقف التوريد، وتقيّم احتمال حدوثه وأثره على الإنتاج، ثم تقارن مستوى الخطر بمعاييرها وتحدد أولويات المعالجة. وتعيد التقييم عند تغير ظروف الموردين.",
+      "exampleEn": "A company identifies supply disruption risk, assesses its likelihood and impact on production, compares the risk level with its criteria and prioritizes responses. It reassesses when supplier conditions change."
     },
     {
       "ar": "تحليل الحساسية",
@@ -703,7 +723,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "فترة الاسترداد المخصومة",
       "en": "Discounted payback period",
       "meaningAr": "المدة اللازمة لتغطية الاستثمار الأولي من صافي التدفقات النقدية بعد خصمها؛ وقد لا يتحقق الاسترداد خلال عمر المشروع.",
-      "meaningEn": "Time required to recover the initial outlay from discounted net cash flows; recovery may not occur within the project life."
+      "meaningEn": "Time required to recover the initial outlay from discounted net cash flows; recovery may not occur within the project life.",
+      "exampleAr": "استثمار أولي 10,000 وتدفقان نقديان صافيان في نهاية السنتين الأولى والثانية قدرهما 5,500 و6,050 بمعدل خصم 10%؛ القيمة الحالية لكل تدفق = 5,000، والاسترداد المخصوم يتحقق بنهاية السنة الثانية، أي سنتين.",
+      "exampleEn": "An initial outlay of 10,000 is followed by year-end net cash flows of 5,500 and 6,050 in years one and two at a 10% discount rate. Each flow has present value of 5,000, so discounted payback occurs at the end of year two, or two years."
     },
     {
       "ar": "التدفقات النقدية التفاضلية",
@@ -767,7 +789,9 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التحيز المهني",
       "en": "Professional bias",
       "meaningAr": "ميل يؤثر في تقييم الأدلة أو الحكم المهني وقد يكون غير مقصود؛ ينبغي التعرف عليه والحد من أثره.",
-      "meaningEn": "A tendency that affects evidence assessment or professional judgment and may be unconscious; it should be identified and mitigated."
+      "meaningEn": "A tendency that affects evidence assessment or professional judgment and may be unconscious; it should be identified and mitigated.",
+      "exampleAr": "يتوقع محاسب نجاح مشروع سبق أن أوصى به، فيبحث عن أدلة تؤيد توقعه ويتجاهل الإشارات السلبية. للحد من تحيز التأكيد، يفحص الأدلة المخالفة ويطلب مراجعة مستقلة لافتراضاته.",
+      "exampleEn": "An accountant expects a previously recommended project to succeed, seeking supporting evidence and overlooking adverse signals. To mitigate confirmation bias, they examine contrary evidence and seek independent review of assumptions."
     },
     {
       "ar": "العناية المهنية الواجبة",
