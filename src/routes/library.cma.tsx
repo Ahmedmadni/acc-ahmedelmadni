@@ -260,7 +260,7 @@ function CmaPage() {
 
         <CmaTimedMock lang={lang} />
         <CmaCasePractice lang={lang} />
-        <CmaComprehensiveExam lang={lang} />
+        <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} />
         <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
