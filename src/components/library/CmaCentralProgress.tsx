@@ -25,15 +25,16 @@ function goTo(target:keyof typeof targets){
   element.scrollIntoView({block:"start",behavior:"auto"});
 }
 type LocalSummary={
+  part:CmaPart;
   flash: ReturnType<typeof summarizeFlashcards>|null;
   week: ReturnType<typeof summarizeWeeklyCompletion>;
   weekReadable:boolean;
   loggedMs:number|null;
 };
-export function CmaCentralProgress({lang,progress,practiceReady,practiceStorage,fullHistory}:{lang:"ar"|"en";progress:PracticeProgress;practiceReady:boolean;practiceStorage:boolean;fullHistory:readonly FullExamHistory[]}){
+export function CmaCentralProgress({lang,progress,practiceReady,practiceStorage,fullHistory,part,setPart}:{lang:"ar"|"en";progress:PracticeProgress;practiceReady:boolean;practiceStorage:boolean;fullHistory:readonly FullExamHistory[];part:CmaPart;setPart:(part:CmaPart)=>void}){
   const ar=lang==="ar";
-  const [part,setPart]=useState<CmaPart>("part-1");
-  const [local,setLocal]=useState<LocalSummary|null>(null);
+  const [snapshot,setLocal]=useState<LocalSummary|null>(null);
+  const local=snapshot?.part===part?snapshot:null;
   const ids=useMemo(()=>CMA_DOMAINS.filter(d=>d.part===part).map(d=>d.id),[part]);
   const practice=useMemo(()=>summarizePracticeProgress(CMA_LOCAL_QUESTIONS.filter(q=>ids.some(id=>topicDomains.get(q.topicId)===id)),progress),[ids,progress]);
   const history=useMemo(()=>summarizeFullHistory(fullHistory,part),[fullHistory,part]);
@@ -56,7 +57,7 @@ export function CmaCentralProgress({lang,progress,practiceReady,practiceStorage,
         week=summarizeWeeklyCompletion(plan);
       }catch{weekReadable=false;}
       try{loggedMs=sumStudyLog(readStudyTimer(window.localStorage.getItem(STUDY_TIMER_KEY),allIds).log,dates,ids);}catch{/* Unknown, not zero. */}
-      setLocal({flash,week,weekReadable,loggedMs});
+      setLocal({part,flash,week,weekReadable,loggedMs});
     };
     refresh();
     window.addEventListener(CMA_STUDY_ACTIVITY_EVENT,refresh);
@@ -72,7 +73,7 @@ export function CmaCentralProgress({lang,progress,practiceReady,practiceStorage,
   return <section data-cma-central-progress data-part={part} className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar?"rtl":"ltr"}>
     <h3 className="font-bold text-[#76543F]">{ar?"لوحة متابعة الدراسة":"Study overview"}</h3>
     <p className="mt-2 text-xs leading-6">{ar?"مؤشرات مستقلة للجزء المحدد؛ لا تُجمع في درجة واحدة. البيانات محفوظة في هذا المتصفح، والإنجاز الأسبوعي تسجيل يدوي.":"Independent metrics for the selected part, not a combined score. Data is browser-local; weekly task completion is self-reported."}</p>
-    <div className="mt-3 flex gap-2" role="group" aria-label={ar?"جزء لوحة المتابعة":"Overview part"}>{(["part-1","part-2"] as const).map(p=><button key={p} type="button" aria-pressed={part===p} onClick={()=>{if(p!==part){setLocal(null);setPart(p);}}} className={"min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold "+(part===p?"bg-[#76543F] text-white":"bg-white")}>{ar?"الجزء ":"Part "}{p==="part-1"?1:2}</button>)}</div>
+    <div className="mt-3 flex gap-2" role="group" aria-label={ar?"جزء لوحة المتابعة":"Overview part"}>{(["part-1","part-2"] as const).map(p=><button key={p} type="button" aria-pressed={part===p} onClick={()=>setPart(p)} className={"min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold "+(part===p?"bg-[#76543F] text-white":"bg-white")}>{ar?"الجزء ":"Part "}{p==="part-1"?1:2}</button>)}</div>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       <article className={card} data-overview-topics data-answered={practiceReady?practice.answered:undefined}>
         <h4 className="text-sm font-bold">{ar?"تدريب الموضوعات":"Topic practice"}</h4>
