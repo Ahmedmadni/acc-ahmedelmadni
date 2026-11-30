@@ -347,6 +347,39 @@ try {
       assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
       await controls.getByRole("button", { name: "New case", exact: true }).click();
       assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
+      const full = page.locator("[data-cma-comprehensive]");
+      await full.locator(":scope > summary").click();
+      await full.getByRole("button",{name:"Start comprehensive practice",exact:true}).click();
+      await full.locator('[data-full-phase="mcq"]').waitFor();
+      assert.equal(await full.locator("[data-full-nav]").count(),100);
+      await full.locator('[data-full-choice="0"]').click();
+      await full.getByRole("button",{name:"Flag for review",exact:true}).click();
+      await full.getByRole("button",{name:"Next",exact:true}).click();
+      const fullBefore = await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")));
+      await page.reload({waitUntil:"domcontentloaded"});
+      await main.waitFor({state:"visible"});
+      await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+      await full.locator(":scope > summary").click();
+      await full.locator('[data-full-phase="mcq"]').waitFor();
+      assert.equal(await full.locator("[data-full-question]").getAttribute("data-full-question"),fullBefore.ids[1]);
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")).mcqDeadline),fullBefore.mcqDeadline);
+      assert.equal(await full.locator('[data-full-nav="0"]').getAttribute("data-flagged"),"true");
+      page.once("dialog",dialog=>dialog.accept());
+      await full.getByRole("button",{name:"Submit MCQs and start cases",exact:true}).click();
+      await full.locator('[data-full-phase="cases"]').waitFor();
+      assert.equal(await full.locator("[data-full-nav]").count(),0);
+      assert.equal(await full.locator("[data-full-case-nav]").count(),2);
+      assert.equal(await full.locator("[data-full-solution]").count(),0);
+      await full.locator('[data-full-case-nav="1"]').click();
+      const secondCase = await full.locator("[data-full-case]").getAttribute("data-full-case");
+      assert.equal(secondCase,fullBefore.caseIds[1]);
+      page.once("dialog",dialog=>dialog.accept());
+      await full.getByRole("button",{name:"Submit comprehensive practice",exact:true}).click();
+      await full.locator('[data-full-result][data-mcq-total="100"][data-mcq-answered="1"]').waitFor();
+      assert.equal(await full.locator("[data-full-case-nav]").count(),0);
+      await full.getByRole("button",{name:"Review cases",exact:true}).click();
+      assert.ok(await full.locator("[data-full-solution]").count()>=8);
+
 
 
 
