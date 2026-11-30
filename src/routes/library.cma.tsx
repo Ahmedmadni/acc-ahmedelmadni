@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpenText,
+  ClipboardList,
+  ChartNoAxesCombined,
+  ShieldCheck,
+  ChevronDown,
   Calculator,
   CheckCircle2,
   CircleHelp,
@@ -55,6 +59,7 @@ import {
 } from "@/data/cma-topics";
 import { useLibLang } from "@/lib/library-language-context";
 import { CmaWeeklyReports } from "@/components/library/CmaWeeklyReports";
+import { CmaProgressBackup } from "@/components/library/CmaProgressBackup";
 
 const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
 
@@ -216,24 +221,20 @@ function CmaPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden py-10 sm:py-14">
+    <main className="relative min-h-screen overflow-hidden py-4 sm:py-6">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.16),transparent_62%)]" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
-        <header className="rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-6 sm:p-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/30 bg-[#A88765]/10 px-3 py-1.5 text-xs font-bold text-[#c9a986]">
-            <GraduationCap className="size-4" /> CMA · Parts 1 &amp; 2 · A–F
-          </span>
-          <h2 className="mt-5 font-display text-3xl font-black leading-tight text-[#FCFBF9] sm:text-5xl">
-            {lang === "ar"
-              ? "منهج CMA — من النظرية إلى القرار"
-              : "CMA curriculum — from concepts to decisions"}
-          </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#BDB4AA] sm:text-base">
+        <header data-cma-compact-header className="rounded-2xl border border-[#A88765]/25 bg-[#1C1B19] p-4 sm:p-6">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c9a986]"><GraduationCap className="size-4" /> CMA · Parts 1 &amp; 2 · A–F</span>
+          <h2 className="mt-2 font-display text-2xl font-black leading-tight text-[#FCFBF9] sm:text-3xl">{lang === "ar" ? "منهج CMA" : "CMA curriculum"}</h2>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[#c9a986]"><span>{CMA_TOPICS.length} {lang === "ar" ? "موضوعًا منشورًا" : "published topics"}</span><span>{CMA_LOCAL_QUESTIONS.length} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}</span></div>
+          <details className="mt-3 text-xs text-[#BDB4AA]"><summary className="cursor-pointer font-semibold text-[#c9a986]">{lang === "ar" ? "تفاصيل المنهج ومصادر الأسئلة" : "Curriculum and question source details"}</summary>
+          <p className="mt-2 max-w-3xl text-xs leading-6 text-[#BDB4AA]">
             {lang === "ar"
               ? `أدلة مفصلة وحالات للجزء الأول ووحدات 1–15 من الجزء الثاني، و${bilingualQuestionCount} سؤالًا أصليًا ثنائي اللغة، و2,443 سؤالًا من بنوك الجزء الأول 2025 (منها ${staticSourceArabicCount} مترجمًا إلى العربية داخل الموقع)، و${newEnglishPart2Count} سؤالًا تدريبيًا أصليًا بالإنجليزية للجزء الثاني، بالإضافة إلى ${icma2024Part2Count} سؤالًا رسميًا سابقًا من حزمة ICMA لعام 2024 مع نسبتها إلى المعهد. ترجمة الأسئلة على الأجهزة المدعومة مع خيار خارجي دون استدعاءات ذكاء اصطناعي مدفوعة؛ ومراجعة جداول المصدر مستمرة.`
               : `Detailed guides and cases for Part 1 and Part 2 Units 1–15, ${bilingualQuestionCount} original bilingual questions, 2,443 Part 1 2025 source-bank questions (${staticSourceArabicCount} with Arabic text built into the site), plus ${newEnglishPart2Count} independently authored Part 2 English questions and ${icma2024Part2Count} credited official retired questions from the ICMA 2024 support package. Supported desktop browsers can translate locally with an external fallback; table review remains in progress.`}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-[#c9a986]">
+          <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-[#c9a986]">
             <span>
               {CMA_TOPICS.length} {lang === "ar" ? "موضوعات منشورة" : "published topics"}
             </span>
@@ -261,19 +262,55 @@ function CmaPage() {
             <span>{icma2024Part2Count} {lang === "ar" ? "سؤالًا رسميًا سابقًا من ICMA 2024" : "ICMA 2024 retired official questions"}</span>
             <span>{lang === "ar" ? "مجالات CMA من A إلى F" : "CMA domains A–F"}</span>
           </div>
+
+          </details>
         </header>
 
-        <CmaCentralProgress lang={lang} part={studyPart} setPart={setStudyPart} progress={practiceProgress.progress} practiceReady={practiceProgress.ready} practiceStorage={practiceProgress.storageAvailable} fullHistory={fullHistory} />
-        <CmaTimedMock lang={lang} />
-        <CmaCasePractice lang={lang} />
-        <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} onHistoryChange={setFullHistory} />
-        <CmaPracticeDashboard part={studyPart} setPart={setStudyPart} fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
-        <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
-
-        <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
-        <CmaWeeklyReports lang={lang} fullHistory={fullHistory} />
-
-        <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
+        <nav data-cma-tool-nav aria-label={lang === "ar" ? "أدوات الدراسة" : "Study tools"} className="mt-3 grid grid-cols-2 items-start gap-2 sm:mt-4 lg:grid-cols-4" dir={lang === "ar" ? "rtl" : "ltr"}>
+          <details data-cma-tool-group="exams" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
+              <ClipboardList aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
+              <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "الاختبارات" : "Practice & exams"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "مؤقتة · حالات · شامل" : "Mock · cases · full"}</span></span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              <CmaTimedMock lang={lang} />
+              <CmaCasePractice lang={lang} />
+              <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} onHistoryChange={setFullHistory} />
+            </div>
+          </details>
+          <details data-cma-tool-group="study" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
+              <BookOpenText aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
+              <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "المذاكرة والمراجعة" : "Study & review"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "خطة · أخطاء · بطاقات" : "Plan · mistakes · cards"}</span></span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              <CmaPracticeDashboard part={studyPart} setPart={setStudyPart} fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
+              <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
+              <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
+            </div>
+          </details>
+          <details data-cma-tool-group="progress" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
+              <ChartNoAxesCombined aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
+              <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "التقدم والتقارير" : "Progress & reports"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "الأداء · تقرير أسبوعي" : "Overview · weekly"}</span></span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              <CmaCentralProgress lang={lang} part={studyPart} setPart={setStudyPart} progress={practiceProgress.progress} practiceReady={practiceProgress.ready} practiceStorage={practiceProgress.storageAvailable} fullHistory={fullHistory} />
+              <CmaWeeklyReports lang={lang} fullHistory={fullHistory} />
+            </div>
+          </details>
+          <details data-cma-tool-group="data" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
+              <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
+              <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "البيانات والمصادر" : "Data & resources"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "نسخ احتياطي · دليل IMA" : "Backup · IMA guide"}</span></span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              <CmaProgressBackup lang={lang} />
+              <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">
             {lang === "ar" ? "تحديث IMA لصيغة الاختبار · 2026" : "IMA exam format update · 2026"}
           </p>
@@ -292,10 +329,14 @@ function CmaPage() {
             {lang === "ar" ? "دليل الاختبار من IMA" : "IMA exam handbook"}
           </a>
         </aside>
+            </div>
+          </details>
+        </nav>
 
         <section
+          data-cma-curriculum-filter
           aria-label={lang === "ar" ? "تصفية المنهج" : "Filter curriculum"}
-          className="mt-7 rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-5 sm:p-6"
+          className="mt-3 rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-5 sm:p-6"
         >
           <div className="flex flex-wrap gap-2">
             {(["part-1", "part-2"] as const).map((value) => (

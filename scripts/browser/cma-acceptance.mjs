@@ -31,6 +31,23 @@ try {
       await english.waitFor({ state: "visible" });
       // SSR controls can be visible before React attaches event handlers.
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      const groups=page.locator("[data-cma-tool-group]");
+      assert.equal(await groups.count(),4);
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0,"CMA tools must be collapsed on first visit");
+      const filter=page.locator("[data-cma-curriculum-filter]");
+      await filter.waitFor({state:"visible"});
+      const nav=page.locator("[data-cma-tool-nav]");
+      const navSize=await nav.boundingBox();
+      assert.ok(navSize&&navSize.height<230,"Collapsed tool launcher must occupy at most two compact rows");
+      assert.equal(await page.locator("[data-cma-central-progress]").isVisible(),false);
+      const examsGroup=page.locator('[data-cma-tool-group="exams"]');
+      await examsGroup.locator(":scope > summary").click();
+      await page.locator("[data-cma-timed-mock] > summary").waitFor();
+      await examsGroup.locator(":scope > summary").click();
+      assert.equal(await page.locator("[data-cma-timed-mock]").isVisible(),false);
+      // Expand groups for the existing cross-tool regression suite. No component is remounted.
+      const expandTools=()=>groups.evaluateAll(nodes=>nodes.forEach(node=>{node.open=true;}));
+      await expandTools();
       const dock = page.locator('aside[aria-label="Study Notebook"]');
       if (width < 900) {
         await page.getByRole("button", { name: "Open notebook", exact: true }).click();
@@ -54,9 +71,18 @@ try {
       const secondMockId = await mockQuestion.getAttribute("data-mock-question");
       assert.notEqual(firstMockId, secondMockId);
       const deadline = await page.evaluate(() => JSON.parse(localStorage.getItem("cma-timed-mock-v1")).session.deadline);
+      await examsGroup.locator(":scope > summary").click();
+      assert.equal(await mock.isVisible(),false);
+      await examsGroup.locator(":scope > summary").click();
+      await mockQuestion.waitFor();
+      assert.equal(await mockQuestion.getAttribute("data-mock-question"),secondMockId);
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-timed-mock-v1")).session.deadline),deadline);
+
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await mock.locator(":scope > summary").click();
       await mockQuestion.waitFor();
       assert.equal(await mockQuestion.getAttribute("data-mock-question"), secondMockId);
@@ -171,6 +197,8 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await mistakeReview.locator(":scope > summary").click();
       await quizQuestion.waitFor({ state: "visible" });
       assert.equal(await quizQuestion.locator('[data-personalized-choice="1"]').isDisabled(), true);
@@ -241,6 +269,8 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await dashboard.locator("summary").click();
       await practiceDashboard.locator(":scope > summary").click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="1"][data-attempts="2"]').waitFor();
@@ -290,6 +320,8 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       if (width < 900) await page.getByRole("button", { name: "Open notebook", exact: true }).click();
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
@@ -308,6 +340,8 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await cases.locator(":scope > summary").click();
       await worksheet.locator('[data-case-table="0"]').waitFor();
       assert.equal(await worksheet.locator('[data-case-table="0"]').inputValue(), "٢٥٬٢٠٠");
@@ -363,6 +397,8 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await main.waitFor({ state: "visible" });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await cases.locator(":scope > summary").click();
       await controls.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
       await cases.locator("[data-case-history] > summary").click();
@@ -381,6 +417,8 @@ try {
       await page.reload({waitUntil:"domcontentloaded"});
       await main.waitFor({state:"visible"});
       await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       await full.locator(":scope > summary").click();
       await full.locator('[data-full-phase="mcq"]').waitFor();
       assert.equal(await full.locator("[data-full-question]").getAttribute("data-full-question"),fullBefore.ids[1]);
@@ -415,6 +453,8 @@ try {
       await page.reload({waitUntil:"domcontentloaded"});
       await main.waitFor({state:"visible"});
       await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+      assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
+      await expandTools();
       if (!(await full.locator("[data-full-history] > summary").isVisible())) await full.locator(":scope > summary").click();
       if (!(await full.locator("[data-full-history-row]").isVisible())) await full.locator("[data-full-history] > summary").click();
       await full.locator('[data-full-history-trend][data-attempts="1"]').waitFor();
@@ -449,7 +489,12 @@ try {
       await overview.locator('[data-overview-topics][data-answered="0"]').waitFor();
       await overview.getByRole("button",{name:"Part 1",exact:true}).click();
       await overview.locator('[data-overview-week][data-completed="15"]').waitFor();
+      const studyGroup=page.locator('[data-cma-tool-group="study"]');
+      await studyGroup.locator(":scope > summary").click();
+      assert.equal(await practiceDashboard.isVisible(),false);
       await overview.getByRole("button",{name:"Open weekly plan",exact:true}).click();
+      assert.equal(await studyGroup.getAttribute("open"),"");
+
       const overviewWeek=practiceDashboard.locator("[data-cma-weekly-plan]");
       await overviewWeek.locator('[data-weekly-completed="15"]').waitFor();
       await overviewWeek.locator('[data-weekly-task]').first().uncheck();

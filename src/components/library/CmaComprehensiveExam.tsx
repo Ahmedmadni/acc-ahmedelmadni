@@ -1,4 +1,3 @@
-import { CmaProgressBackup } from "@/components/library/CmaProgressBackup";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaPart, type CmaDomain } from "@/data/cma-topics";
@@ -123,7 +122,7 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     if(!latest||fullExamPhase(latest)!==expected)return;
     save(advanceFullExam(latest,Date.now(),true));
   };
-  return <><details data-cma-comprehensive className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar?"rtl":"ltr"}>
+  return <details data-cma-comprehensive className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar?"rtl":"ltr"}>
     <summary className="cursor-pointer font-bold text-[#76543F]">{ar?"الاختبار الشامل المؤقت":"Comprehensive timed practice"}</summary>
     <p className="mt-2 text-sm leading-7">{ar?"تدريب مستقل: 100 سؤال خلال 180 دقيقة ثم حالتان خلال 60 دقيقة. لا ينتقل الوقت المتبقي بين المرحلتين. تُقفل المرحلة السابقة ويستمر المؤقت عند إغلاق الصفحة. تُعرض نتائج تدريبية منفصلة دون درجة رسمية أو شرط انتقال رسمي.":"Independent practice: 100 MCQs in 180 minutes, then two cases in 60 minutes. Unused time does not carry over. Previous stages lock and the clock continues when the page closes. Separate raw practice results, not an official scaled score or official progression gate."}</p>
     {!storage&&<p role="status" className="mt-2 text-xs text-red-800">{ar?"تعذر التخزين المحلي؛ قد لا تستعاد الجلسة.":"Local storage is unavailable; the session may not resume."}</p>}
@@ -202,5 +201,5 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
         <div className="mt-2 grid gap-1 sm:grid-cols-2">{row.mcq.domains.map(d=><p key={d.id} className="text-xs">{CMA_DOMAINS.find(item=>item.id===d.id)?.[lang]}: {d.correct}/{d.total}</p>)}{row.cases.map(d=><p key={d.id} className="text-xs font-bold">{caseBank.get(d.id)?.title[lang]??d.id}: {d.correct}/{d.total}</p>)}</div>
       </article>)}</div>}
     </details>}
-  </details><CmaProgressBackup lang={lang} /></>;
+  </details>;
 }

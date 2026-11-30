@@ -16,6 +16,8 @@ const control="mt-3 min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 tex
 function goTo(target:keyof typeof targets){
   const element=document.querySelector<HTMLDetailsElement>(targets[target]);
   if(!element)return;
+  const group=element.closest<HTMLDetailsElement>("[data-cma-tool-group]");
+  if(group)group.open=true;
   if(target==="week"){
     const parent=element.closest<HTMLDetailsElement>("[data-cma-practice-dashboard]");
     if(parent)parent.open=true;
