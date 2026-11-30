@@ -25,7 +25,9 @@ function StructuredResponse({ task, value, lang, disabled, onChange }: { task: E
     {task.rows.map((row,i) => <label key={i} className="block rounded-lg border border-[#A88765]/25 p-2">
       <span>{row[lang]}</span>
       <select data-case-match={i} disabled={disabled} value={typeof values[i] === "number" && Number(values[i]) >= 0 ? String(values[i]) : ""} onChange={event => {
-        const next = task.rows.map((_,j) => j === i ? (event.target.value === "" ? null : Number(event.target.value)) : (values[j] ?? null));
+        const selected = event.target.value === "" ? null : Number(event.target.value);
+        if (selected !== null && (!Number.isInteger(selected) || selected < 0 || selected >= task.choices.length || values.some((v,k) => k !== i && v === selected))) return;
+        const next = task.rows.map((_,j) => j === i ? selected : (values[j] ?? null));
         onChange(JSON.stringify(next));
       }} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2 text-sm">
         <option value="">{ar ? "اختر المطابقة" : "Choose a match"}</option>
