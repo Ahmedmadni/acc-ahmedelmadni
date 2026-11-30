@@ -136,14 +136,18 @@ try {
       await firstTask.check();
       await weeklyPlan.locator('[data-weekly-completed="15"]').waitFor();
       const studyTimer = weeklyPlan.locator("[data-cma-study-timer]");
+      await studyTimer.locator(":scope[data-clock-mode=\"idle\"]").waitFor();
       await studyTimer.getByRole("button", { name: "Start timer", exact: true }).click();
       await page.waitForFunction(() => Number(document.querySelector("[data-study-timer-elapsed]")?.getAttribute("data-study-timer-elapsed")) >= 1);
+      await studyTimer.locator(":scope[data-clock-mode=\"active\"]").waitFor();
       await studyTimer.getByRole("button", { name: "Pause timer", exact: true }).click();
+      await studyTimer.locator(":scope[data-clock-mode=\"idle\"]").waitFor();
       await studyTimer.getByRole("button", { name: "Resume timer", exact: true }).waitFor();
       await studyTimer.getByRole("button", { name: "Save time", exact: true }).click();
       await studyTimer.getByRole("button", { name: "Start timer", exact: true }).waitFor();
       assert.ok(Number(await studyTimer.locator("[data-weekly-logged-ms]").getAttribute("data-weekly-logged-ms")) >= 1000);
       const reports=page.locator("[data-cma-weekly-reports]");
+      assert.equal(await reports.locator("[data-week-report]").count(),0,"Closed reports should not render historical rows");
       await reports.locator(":scope > summary").click();
       await reports.locator('[data-week-report][data-current="true"][data-plan-status="saved"][data-completed="15"]').waitFor();
       assert.equal(await reports.locator("[data-week-report]").count(),12);
@@ -164,6 +168,7 @@ try {
       await printWindow.close();
 
       await reports.locator(":scope > summary").click();
+      await reports.locator("[data-week-report]").first().waitFor({state:"detached"});
 
 
 

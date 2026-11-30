@@ -41,7 +41,7 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
   const seconds = session ? Math.max(0, Math.ceil((session.deadline - now) / 1000)) : 0;
   const expired = !!session && !session.finished && now >= session.deadline;
   const active = !!session && !session.finished && !expired;
-  const result = session ? scoreMock(session.deck, session.answers, topicDomains) : null;
+  const result = useMemo(()=>session ? scoreMock(session.deck, session.answers, topicDomains) : null,[session]);
   const labelTime = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(value => String(value).padStart(2, "0")).join(":");
   useEffect(() => {
     try {

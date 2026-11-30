@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CMA_STUDY_ACTIVITY_EVENT } from "@/lib/cma-central-progress.shared";
 import { CMA_DOMAINS, type CmaPart } from "@/data/cma-topics";
 import { localStudyWeek } from "@/lib/cma-study-priority.shared";
@@ -17,7 +17,7 @@ export function CmaStudyTimer({ lang, part, plannedMinutes }: { lang: "ar" | "en
   const [ready, setReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [now, setNow] = useState(0);
-  const domains = CMA_DOMAINS.filter(domain => domain.part === part);
+  const domains = useMemo(()=>CMA_DOMAINS.filter(domain => domain.part === part),[part]);
   const [domain, setDomain] = useState<string>(domains[0].id);
   const selected = domains.some(item => item.id === domain) ? domain : domains[0].id;
   useEffect(() => {
@@ -28,10 +28,9 @@ export function CmaStudyTimer({ lang, part, plannedMinutes }: { lang: "ar" | "en
       setReady(true);
     };
     refresh();
-    const interval = window.setInterval(() => setNow(Date.now()), 1000);
     const onStorage = (event: StorageEvent) => { if (event.key === STUDY_TIMER_KEY || event.key === null) refresh(); };
     window.addEventListener("storage", onStorage);
-    return () => { window.clearInterval(interval); window.removeEventListener("storage", onStorage); };
+    return () => { window.removeEventListener("storage", onStorage); };
   }, []);
   const save = (next: StudyTimerState) => {
     setState(next);
@@ -42,10 +41,20 @@ export function CmaStudyTimer({ lang, part, plannedMinutes }: { lang: "ar" | "en
   const timer = state.timer;
   const elapsed = studyElapsed(timer, now);
   const running = timer?.startedAt != null && elapsed < MAX_STUDY_MS;
-  const logged = now ? sumStudyLog(state.log, localStudyWeek(new Date(now)), domains.map(item => item.id)) : 0;
-  const week = now ? localStudyWeek(new Date(now)) : [];
+  // Keep the calendar current when idle, without a per-second render or storage read.
+  useEffect(()=>{
+    const tick=()=>setNow(Date.now());
+    tick();
+    const interval=window.setInterval(tick,running?1000:60000);
+    window.addEventListener("focus",tick);
+    document.addEventListener("visibilitychange",tick);
+    return()=>{window.clearInterval(interval);window.removeEventListener("focus",tick);document.removeEventListener("visibilitychange",tick);};
+  },[running]);
+  const weekStart = now ? localStudyWeek(new Date(now))[0] : "";
+  const week = useMemo(()=>weekStart?localStudyWeek(new Date(weekStart+"T12:00:00")):[],[weekStart]);
+  const logged = useMemo(()=>sumStudyLog(state.log,week,domains.map(item=>item.id)),[state.log,week,domains]);
   const name = (id: string) => CMA_DOMAINS.find(item => item.id === id)?.[lang] ?? id;
-  return <section data-cma-study-timer className="mt-4 rounded-xl border border-[#A88765]/25 bg-white/80 p-3">
+  return <section data-cma-study-timer data-clock-mode={running?"active":"idle"} className="mt-4 rounded-xl border border-[#A88765]/25 bg-white/80 p-3">
     <h5 className="font-bold text-sm">{ar ? "مؤقت المذاكرة وسجل الوقت" : "Study timer and time log"}</h5>
     <p className="mt-2 text-xs leading-6">{ar ? "يسجل المؤقت الزمن المنقضي حتى عند إغلاق الصفحة، وليس الانتباه الفعلي. أوقفه عند الاستراحة؛ الحد الأقصى للجلسة 8 ساعات. يُنسب الزمن إلى يوم حفظ الجلسة." : "The timer counts elapsed time even while the page is closed, not attention. Pause during breaks; sessions are capped at eight hours. Time is attributed to the save date."}</p>
     {!ready ? <p className="text-sm mt-2">{ar ? "جارٍ الاستعادة…" : "Restoring timer…"}</p> : <>
