@@ -281,14 +281,26 @@ try {
       await budgetCase.locator('[data-case-number="purchase"]').fill("103,200");
       await budgetCase.locator('[data-case-task="variance"] [data-case-choice="0"]').click();
       await budgetCase.locator('[data-case-task="control"] [data-case-choice="1"]').click();
+      const worksheet = budgetCase.locator('[data-case-task="budget-table"]');
+      for (const [i,value] of ["٢٥٬٢٠٠","2600","2000","25800"].entries()) await worksheet.locator('[data-case-table="'+i+'"]').fill(value);
       assert.equal(await budgetCase.locator("[data-case-task-status]").count(), 0);
       await budgetCase.getByRole("button", { name: "Submit case", exact: true }).click();
-      await budgetCase.locator('[data-case-result][data-correct="4"][data-total="4"][data-answered="4"]').waitFor();
+      await budgetCase.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
       await budgetCase.getByRole("button", { name: "New case", exact: true }).click();
       await cases.getByRole("combobox", { name: "Exam part", exact: true }).selectOption("part-2");
       await cases.locator('[data-case-start="p2-investment-01"]').waitFor();
       assert.equal(await cases.locator("[data-case-start]").count(), 6);
       assert.equal(new Set(await cases.locator("[data-case-domain]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-case-domain")))).size, 6);
+      await cases.locator('[data-case-start="p2-finance-01"]').click();
+      const finance = cases.locator('[data-case-id="p2-finance-01"]');
+      await finance.locator('[data-case-number="after-tax"]').fill("6");
+      await finance.locator('[data-case-number="wacc"]').fill("9.6");
+      await finance.locator('[data-case-number="de"]').fill("66.67");
+      await finance.locator('[data-case-task="risk"] [data-case-choice="1"]').click();
+      for (const choice of [3,0,2]) await finance.locator('[data-case-multiple="'+choice+'"]').check();
+      await finance.getByRole("button", { name: "Submit case", exact: true }).click();
+      await finance.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
+      await finance.getByRole("button", { name: "New case", exact: true }).click();
       await cases.getByRole("combobox", { name: "Exam part", exact: true }).selectOption("part-1");
       await cases.locator('[data-case-start="p1-tech-01"]').waitFor();
       assert.equal(await cases.locator("[data-case-start]").count(), 6);
@@ -301,6 +313,20 @@ try {
       await techCase.locator('[data-case-task="recall"] [data-case-choice="3"]').click();
       await techCase.getByRole("button", { name: "Submit case", exact: true }).click();
       await techCase.locator('[data-case-result][data-correct="4"][data-total="4"][data-answered="4"]').waitFor();
+      await techCase.getByRole("button", { name: "New case", exact: true }).click();
+      await cases.locator('[data-case-start="p1-internal-01"]').click();
+      const controls = cases.locator('[data-case-id="p1-internal-01"]');
+      await controls.locator('[data-case-number="exceptions"]').fill("17");
+      await controls.locator('[data-case-number="rate"]').fill("8.5");
+      await controls.locator('[data-case-task="control"] [data-case-choice="2"]').click();
+      await controls.locator('[data-case-task="conclusion"] [data-case-choice="0"]').click();
+      await controls.locator('[data-case-match="0"]').selectOption("2");
+      assert.equal(await controls.locator('[data-case-match="1"] option[value="2"]').isDisabled(), true);
+      await controls.locator('[data-case-match="1"]').selectOption("1");
+      await controls.locator('[data-case-match="2"]').selectOption("0");
+      await controls.getByRole("button", { name: "Submit case", exact: true }).click();
+      await controls.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
+
 
       evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
