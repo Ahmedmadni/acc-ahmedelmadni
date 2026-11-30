@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
-import { CMA_DOMAINS, CMA_TOPICS, type CmaPart } from "@/data/cma-topics";
+import { CMA_DOMAINS, CMA_TOPICS, type CmaPart, type CmaDomain } from "@/data/cma-topics";
 import { CMA_PRACTICE_CASES, type CaseTask } from "@/data/cma-interactive-cases";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
@@ -8,7 +8,7 @@ import { correctLabel, StructuredResponse } from "@/components/library/CmaCasePr
 import { validCaseDraft } from "@/lib/cma-case-session.shared";
 import { gradeCase, gradeCaseTask } from "@/lib/cma-case-practice.shared";
 import { buildMockDeck } from "@/lib/cma-mock-exam.shared";
-import { FULL_EXAM_KEY, createFullExam, advanceFullExam, readFullExamStorage, fullExamPhase, summarizeFullExam, recordFullResult, summarizeFullHistory, type FullExam, type FullExamHistory } from "@/lib/cma-full-exam.shared";
+import { FULL_EXAM_KEY, createFullExam, advanceFullExam, readFullExamStorage, fullExamPhase, summarizeFullExam, recordFullResult, summarizeFullHistory, fullReviewPriorities, type FullExam, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 
 const bank = new Map(CMA_LOCAL_QUESTIONS.map(q => [q.id,q]));
 const caseBank = new Map(CMA_PRACTICE_CASES.map(c => [c.id,c]));
@@ -34,7 +34,7 @@ function FullCaseTask({task, value, lang, disabled, showSolution, onChange}: {ta
     </div>}
   </article>;
 }
-export function CmaComprehensiveExam({lang}:{lang:"ar"|"en"}) {
+export function CmaComprehensiveExam({lang,onSelectDomain}:{lang:"ar"|"en";onSelectDomain:(id:CmaDomain)=>void}) {
   const ar=lang==="ar";
   const [part,setPart]=useState<CmaPart>("part-1");
   const [exam,setExam]=useState<FullExam|null>(null);
@@ -43,6 +43,7 @@ export function CmaComprehensiveExam({lang}:{lang:"ar"|"en"}) {
   const historyRef=useRef<FullExamHistory[]>([]);
   const [historyPart,setHistoryPart]=useState<CmaPart>("part-1");
   const trend=useMemo(()=>summarizeFullHistory(history,historyPart),[history,historyPart]);
+  const priorities=useMemo(()=>fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,historyPart),[history,historyPart]);
   const [ready,setReady]=useState(false);
   const [storage,setStorage]=useState(true);
   const [invalidSaved,setInvalidSaved]=useState(false);
@@ -172,6 +173,23 @@ export function CmaComprehensiveExam({lang}:{lang:"ar"|"en"}) {
         <div className="rounded bg-[#F5F1EB] p-3"><p className="text-xs">{ar?"دقة الاختيار من متعدد":"MCQ accuracy"}</p><p className="font-bold" dir="ltr">{trend.mcqWeighted===null?"—":trend.mcqWeighted.toFixed(1)+"%"}</p><p className="text-xs">{ar?"تغير آخر اختبار (نقطة مئوية)":"Latest change (pp)"}: <bdi>{trend.mcqChange===null?"—":(trend.mcqChange>0?"+":"")+trend.mcqChange.toFixed(1)}</bdi></p></div>
         <div className="rounded bg-[#F5F1EB] p-3"><p className="text-xs">{ar?"دقة مهام الحالات":"Case task accuracy"}</p><p className="font-bold" dir="ltr">{trend.caseWeighted===null?"—":trend.caseWeighted.toFixed(1)+"%"}</p><p className="text-xs">{ar?"تغير آخر اختبار (نقطة مئوية)":"Latest change (pp)"}: <bdi>{trend.caseChange===null?"—":(trend.caseChange>0?"+":"")+trend.caseChange.toFixed(1)}</bdi></p></div>
       </div>
+      <section data-full-review-priorities data-attempts={priorities.attempts} className="mt-3 rounded-lg border border-[#A88765]/25 p-3">
+        <h5 className="font-bold text-sm">{ar?"أولويات المراجعة حسب نتائج الاختبارات":"Review priorities from exam results"}</h5>
+        <p className="mt-1 text-xs leading-6">{ar?"آخر ثلاث محاولات مكتملة كحد أقصى للجزء المحدد. الترتيب حسب متوسط النقاط المفقودة في أسئلة الاختيار من متعدد لكل محاولة (الأوزان مضمنة في توزيع الأسئلة). لا يُعتبر قلة الإجابات ضعفًا معرفيًا؛ مهام الحالات تعرض منفصلة.":"Up to the last three completed attempts for this part. Ranked by average MCQ points lost per attempt (domain weights are already reflected in the question allocation). Limited responses are not evidence of weak understanding; case tasks are reported separately."}</p>
+        {priorities.attempts===0?<p className="mt-2 text-sm">{ar?"أكمل اختبارًا شاملًا لعرض الأولويات.":"Complete a comprehensive practice to see review priorities."}</p>:<div className="mt-2 space-y-2">{priorities.rows.map(row=>{
+          const domain=CMA_DOMAINS.find(d=>d.id===row.id);
+          if(!domain)return null;
+          const action=ar?{"no-evidence":"لا توجد بيانات","more-evidence":"اجمع أدلة تدريبية أكثر","review-errors":"راجع الإجابات الخاطئة","review-completion":"راجع إكمال الإجابات","maintain":"حافظ على المراجعة الدورية"}[row.action]:{"no-evidence":"No evidence","more-evidence":"Collect more practice evidence","review-errors":"Review incorrect answers","review-completion":"Review completion","maintain":"Maintain periodic review"}[row.action];
+          return <article key={row.id} data-full-priority-domain={row.id} data-action={row.action} data-wrong={row.wrong} data-unanswered={row.unanswered} className="rounded-lg bg-[#F5F1EB] p-3 text-sm">
+            <p className="font-bold">{domain[lang]} · {domain.weight}%</p>
+            <p className="mt-1 text-xs">{ar?"الصحيحة / المجابة":"Correct / answered"}: <bdi>{row.correct}/{row.answered}</bdi> · {ar?"دقة المجاب":"Answered accuracy"}: <bdi>{row.accuracy===null?"—":row.accuracy.toFixed(1)+"%"}</bdi></p>
+            <p className="mt-1 text-xs">{ar?"خاطئة":"Wrong"}: {row.wrong} · {ar?"متروكة":"Unanswered"}: {row.unanswered} · {ar?"متوسط النقاط المفقودة":"Mean points lost"}: {row.lostPerAttempt.toFixed(1)}</p>
+            <p className="mt-1 text-xs">{ar?"مهام الحالات المرتبطة بالمجال":"Cases linked to this domain"}: {row.caseTotal?<bdi>{row.caseCorrect}/{row.caseTotal} ({row.caseAnswered} {ar?"مجاب":"answered"})</bdi>:(ar?"لم تُختبر":"Not sampled")}</p>
+            <p className="mt-1 font-bold text-xs">{action}</p>
+            <button type="button" className={button+" mt-2"} onClick={()=>onSelectDomain(domain.id)}>{ar?"افتح دليل المجال":"Open domain guide"}</button>
+          </article>;
+        })}</div>}
+      </section>
       {trend.attempts===0?<p className="mt-2 text-sm">{ar?"لا توجد نتائج لهذا الجزء.":"No completed attempts for this part."}</p>:<div className="mt-3 space-y-2">{history.filter(row=>row.part===historyPart).map(row=><article key={row.part+":"+row.startedAt} data-full-history-row data-mcq-correct={row.mcq.correct} data-case-correct={row.cases.reduce((s,c)=>s+c.correct,0)} className="rounded-lg border border-[#A88765]/25 p-3 text-sm">
         <time dateTime={new Date(row.finishedAt).toISOString()} className="font-bold">{new Date(row.finishedAt).toLocaleString(ar?"ar-SA":"en-US")}</time>
         <p>{ar?"الاختيار من متعدد":"MCQs"}: <bdi>{row.mcq.correct}/{row.mcq.total}</bdi> · {ar?"الحالات":"Cases"}: <bdi>{row.cases.reduce((s,c)=>s+c.correct,0)}/{row.cases.reduce((s,c)=>s+c.total,0)}</bdi></p>
