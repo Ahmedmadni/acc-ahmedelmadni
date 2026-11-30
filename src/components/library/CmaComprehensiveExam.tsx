@@ -34,7 +34,7 @@ function FullCaseTask({task, value, lang, disabled, showSolution, onChange}: {ta
     </div>}
   </article>;
 }
-export function CmaComprehensiveExam({lang,onSelectDomain}:{lang:"ar"|"en";onSelectDomain:(id:CmaDomain)=>void}) {
+export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang:"ar"|"en";onSelectDomain:(id:CmaDomain)=>void;onHistoryChange:(history:FullExamHistory[])=>void}) {
   const ar=lang==="ar";
   const [part,setPart]=useState<CmaPart>("part-1");
   const [exam,setExam]=useState<FullExam|null>(null);
@@ -53,8 +53,11 @@ export function CmaComprehensiveExam({lang,onSelectDomain}:{lang:"ar"|"en";onSel
     ref.current=next;
     setExam(next);
     const nextHistory=recordFullResult(historyRef.current,next,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,topics);
-    historyRef.current=nextHistory;
-    setHistory(nextHistory);
+    if(nextHistory.length!==historyRef.current.length || nextHistory[0]!==historyRef.current[0]){
+      historyRef.current=nextHistory;
+      setHistory(nextHistory);
+      onHistoryChange(nextHistory);
+    }
     try {
       window.localStorage.setItem(FULL_EXAM_KEY,JSON.stringify({exam:next,history:nextHistory}));
       setStorage(true);
@@ -68,6 +71,7 @@ export function CmaComprehensiveExam({lang,onSelectDomain}:{lang:"ar"|"en";onSel
       const restored=readFullExamStorage(raw,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,topics);
       historyRef.current=restored.history;
       setHistory(restored.history);
+      onHistoryChange(restored.history);
       if(restored.exam) {setPart(restored.exam.part);setHistoryPart(restored.exam.part);save(advanceFullExam(restored.exam,time));}
       else if(raw && !Object.hasOwn(JSON.parse(raw),"exam")) setInvalidSaved(true);
       else if(raw && JSON.parse(raw).exam!==null) setInvalidSaved(true);
