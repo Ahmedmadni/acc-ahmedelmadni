@@ -53,7 +53,7 @@ assert.equal(restore({ ...expired, history: [{ ...expired.history[0], correct: 3
 assert.equal(finishMockState({ ...restored, history: Array(MOCK_HISTORY_LIMIT).fill(expired.history[0]) }, questions, topics, startedAt + 1).history.length, MOCK_HISTORY_LIMIT);
 console.log("Validated mock session restoration, original deadline, invalid/held questions, expiry, one-time result and history bounds");
 
-const {makeBackup,parseBackup,restoreBackup,equalBackupValue,MAX_BACKUP_BYTES}=load("cma-progress-backup.shared");
+const {makeBackup,parseBackup,restoreBackup,equalBackupValue,previewRestore,inspectProgress,MAX_BACKUP_BYTES}=load("cma-progress-backup.shared");
 const data=new Map([["cma-test-a",'{"count":1}'],["cma-test-b",'{"count":2}'],["unrelated-secret","not exported"]]);
 function memory(map,failKey){
   return {get length(){return map.size;},key:i=>[...map.keys()][i]??null,getItem:k=>map.get(k)??null,
@@ -92,3 +92,24 @@ const emptyDest=new Map();
 assert.equal(restoreBackup(memory(emptyDest,"cma-test-b"),backup).ok,false);
 assert.equal(emptyDest.size,0);
 console.log("Validated backup version, allowlist, size, duplicate rejection, scoped restore and rollback");
+
+const local=new Map([["cma-test-a",'{"count":1}'],["cma-test-b",'{"count":9}'],["unrelated-secret","keep"]]);
+const diff=previewRestore(memory(local),backup);
+assert.equal(diff[0].status,"unchanged");
+assert.equal(diff[1].status,"replace");
+assert.equal(previewRestore(memory(new Map()),backup)[0].status,"new");
+local.set("cma-test-b",'{"count":10}');
+const conflict=restoreBackup(memory(local),backup,diff);
+assert.equal(conflict.conflict,true);
+assert.equal(conflict.ok,false);
+assert.equal(local.get("cma-test-b"),'{"count":10}');
+assert.equal(restoreBackup(memory(local),backup,previewRestore(memory(local),backup)).ok,true);
+assert.equal(local.get("cma-test-b"),'{"count":2}');
+local.set("cma-test-b","invalid JSON");
+const inventory=inspectProgress(memory(local),allowed,validate);
+assert.equal(inventory.length,2);
+assert.equal(inventory[0].valid,true);
+assert.equal(inventory[1].valid,false);
+assert.equal(inventory[1].bytes,12);
+assert.ok(inventory.every(row=>!Object.hasOwn(row,"raw")));
+console.log("Validated inventory scope, preview statuses and refusal to overwrite changed records");
