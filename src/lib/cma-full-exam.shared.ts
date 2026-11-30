@@ -198,3 +198,28 @@ export function summarizeFullHistory(history: readonly FullExamHistory[], part: 
     caseWeighted:totalCases.length?100*totalCases.reduce((s,c)=>s+c.correct,0)/totalCases.reduce((s,c)=>s+c.total,0):null,
     mcqChange:latest&&previous?latest.mcq-previous.mcq:null,caseChange:latest&&previous?latest.case-previous.case:null};
 }
+
+/** Observed losses in the most recent three completed practices, not predicted exam readiness.
+ * MCQ quotas already reflect domain weight, so do not multiply by weight a second time.
+ */
+export function fullReviewPriorities(history: readonly FullExamHistory[], domains: readonly Domain[], cases: readonly PracticeCase[], part: Part) {
+  const recent = history.filter(row=>row.part===part).sort((a,b)=>b.finishedAt-a.finishedAt||b.startedAt-a.startedAt).slice(0,3);
+  const rows = domains.filter(d=>d.part===part).map(domain=>{
+    const mcq = recent.flatMap(row=>row.mcq.domains.filter(d=>d.id===domain.id));
+    const total=mcq.reduce((sum,d)=>sum+d.total,0);
+    const answered=mcq.reduce((sum,d)=>sum+d.answered,0);
+    const correct=mcq.reduce((sum,d)=>sum+d.correct,0);
+    const wrong=answered-correct, unanswered=total-answered;
+    const caseIds=new Set(cases.filter(c=>c.part===part&&c.domain===domain.id).map(c=>c.id));
+    const tasks=recent.flatMap(row=>row.cases.filter(c=>caseIds.has(c.id)));
+    const caseTotal=tasks.reduce((sum,c)=>sum+c.total,0);
+    const caseAnswered=tasks.reduce((sum,c)=>sum+c.answered,0);
+    const caseCorrect=tasks.reduce((sum,c)=>sum+c.correct,0);
+    const action = !total ? "no-evidence" : !answered || answered<10 ? "more-evidence" : wrong>0 ? "review-errors" : unanswered>0 ? "review-completion" : "maintain";
+    return {id:domain.id,weight:domain.weight,total,answered,correct,wrong,unanswered,
+      accuracy:answered?100*correct/answered:null,
+      lostPerAttempt:recent.length?(wrong+unanswered)/recent.length:0,
+      action,caseTotal,caseAnswered,caseCorrect};
+  }).sort((a,b)=>b.lostPerAttempt-a.lostPerAttempt||b.weight-a.weight||a.id.localeCompare(b.id));
+  return {attempts:recent.length,rows};
+}
