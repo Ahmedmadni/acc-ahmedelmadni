@@ -2,6 +2,7 @@ import {useEffect,useState,useMemo} from "react";
 import {CMA_DOMAINS,type CmaPart} from "@/data/cma-topics";
 import type {FullExamHistory} from "@/lib/cma-full-exam.shared";
 import {readStudyTimer,STUDY_TIMER_KEY,type StudyLog} from "@/lib/cma-study-timer.shared";
+import {CMA_STUDY_ACTIVITY_EVENT} from "@/lib/cma-central-progress.shared";
 import {createWeeklyReports,compareWeeklyReports,weeklyTrendPoints,printableWeeklyReport} from "@/lib/cma-weekly-report.shared";
 
 const allIds=CMA_DOMAINS.map(d=>d.id);
@@ -15,11 +16,11 @@ export function CmaWeeklyReports({lang,fullHistory}:{lang:"ar"|"en";fullHistory:
   useEffect(()=>{
     const refresh=()=>setVersion(v=>v+1);
     setReady(true);
-    window.addEventListener("cma-study-activity-changed",refresh);
+    window.addEventListener(CMA_STUDY_ACTIVITY_EVENT,refresh);
     window.addEventListener("storage",refresh);
     window.addEventListener("focus",refresh);
     const timer=window.setInterval(refresh,60000);
-    return()=>{window.removeEventListener("cma-study-activity-changed",refresh);window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);window.clearInterval(timer);};
+    return()=>{window.removeEventListener(CMA_STUDY_ACTIVITY_EVENT,refresh);window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);window.clearInterval(timer);};
   },[]);
   const rows=useMemo(()=>{
     if(!ready)return [];
@@ -66,7 +67,7 @@ export function CmaWeeklyReports({lang,fullHistory}:{lang:"ar"|"en";fullHistory:
             <div className="grid min-w-[320px] grid-cols-12 gap-1">
               {points.map(point=>{const value=point[chart.key];return <div key={point.start} data-trend-week={point.start} data-value={value??"missing"} data-current={point.current} className="min-w-0 text-center" title={point.start+": "+(value===null?"—":value.toFixed(1))}>
                 <div className="flex h-24 items-end justify-center border-b border-[#A88765]/30">
-                  {value===null?<span className="text-xs text-[#76543F]">—</span>:<div className={"w-4/5 rounded-t-sm "+(point.current?"bg-[#A88765]":"bg-[#76543F]")} style={{height:Math.max(2,100*value/chart.max)+"%"}} aria-hidden="true"/>}
+                  {value===null?<span className="text-xs text-[#76543F]">—</span>:<div className={"w-4/5 rounded-t-sm "+(point.current?"bg-[#A88765]":"bg-[#76543F]")} style={{height:(100*value/chart.max)+"%"}} aria-hidden="true"/>}
                 </div>
                 <p className="mt-1 text-[9px] tabular-nums">{point.start.slice(5)}</p>
                 <p className="text-[10px] font-bold tabular-nums">{value===null?"—":value.toFixed(0)}</p>
