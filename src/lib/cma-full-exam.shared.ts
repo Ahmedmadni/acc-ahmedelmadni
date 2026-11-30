@@ -121,3 +121,74 @@ export function summarizeFullExam(exam: FullExam, questions: readonly MockQuesti
   });
   return {mcq, cases:caseResults};
 }
+
+export const FULL_HISTORY_LIMIT = 30;
+type SectionScore = { total: number; answered: number; correct: number };
+export type FullExamHistory = {
+  part: Part; startedAt: number; caseStartedAt: number; finishedAt: number;
+  mcq: SectionScore & { domains: Array<SectionScore & { id: string }> };
+  cases: Array<SectionScore & { id: string }>;
+};
+export type FullExamStorage = { exam: FullExam | null; history: FullExamHistory[] };
+function validScore(value: unknown, max: number): value is SectionScore {
+  return object(value) && integer(value.total,max) && value.total > 0 &&
+    integer(value.answered,value.total) && integer(value.correct,value.answered);
+}
+function copyScore(value: SectionScore): SectionScore {
+  return { total:value.total, answered:value.answered, correct:value.correct };
+}
+function sameTotals(rows: readonly SectionScore[], score: SectionScore) {
+  return (["total","answered","correct"] as const).every(key=>rows.reduce((sum,row)=>sum+row[key],0)===score[key]);
+}
+/** Historic scores are snapshots, not regraded against future question versions. */
+export function readFullHistory(value: unknown, domains: readonly Domain[], cases: readonly PracticeCase[]): FullExamHistory[] {
+  if (!Array.isArray(value)) return [];
+  const rows: FullExamHistory[] = [];
+  const seen = new Set<string>();
+  for (const row of value.slice(0, FULL_HISTORY_LIMIT)) {
+    if (!row || (row.part!=="part-1"&&row.part!=="part-2") || !stamp(row.startedAt) || !stamp(row.caseStartedAt) || !stamp(row.finishedAt) ||
+      row.caseStartedAt<row.startedAt || row.caseStartedAt>row.startedAt+MCQ_DURATION || row.finishedAt<row.caseStartedAt || row.finishedAt>row.caseStartedAt+CASE_DURATION ||
+      !validScore(row.mcq,100) || row.mcq.total!==100 || !Array.isArray(row.mcq.domains) || !Array.isArray(row.cases) || row.cases.length!==2) continue;
+    const domainIds = new Set(domains.filter(d=>d.part===row.part).map(d=>d.id));
+    const caseIds = new Set(cases.filter(c=>c.part===row.part).map(c=>c.id));
+    const breakdown: FullExamHistory["mcq"]["domains"] = [];
+    const caseScores: FullExamHistory["cases"] = [];
+    for (const d of row.mcq.domains) {
+      if (!d || !domainIds.has(d.id) || breakdown.some(x=>x.id===d.id) || !validScore(d,100)) break;
+      breakdown.push({id:d.id,...copyScore(d)});
+    }
+    for (const c of row.cases) {
+      if (!c || !caseIds.has(c.id) || caseScores.some(x=>x.id===c.id) || !validScore(c,100)) break;
+      caseScores.push({id:c.id,...copyScore(c)});
+    }
+    const key = row.part+":"+row.startedAt;
+    if (seen.has(key) || breakdown.length!==row.mcq.domains.length || !sameTotals(breakdown,row.mcq) || caseScores.length!==2) continue;
+    seen.add(key);
+    rows.push({part:row.part,startedAt:row.startedAt,caseStartedAt:row.caseStartedAt,finishedAt:row.finishedAt,mcq:{...copyScore(row.mcq),domains:breakdown},cases:caseScores});
+  }
+  return rows;
+}
+export function readFullExamStorage(raw: string | null, questions: readonly MockQuestion[], cases: readonly PracticeCase[], domains: readonly Domain[], topicDomains: ReadonlyMap<string,string>): FullExamStorage {
+  const value = raw ? JSON.parse(raw) : null;
+  if (!object(value)) return {exam:null,history:[]};
+  // Older versions stored the current exam directly under the same key.
+  const envelope = Object.hasOwn(value,"exam");
+  return {exam:readFullExam(JSON.stringify(envelope?value.exam:value),questions,cases,domains,topicDomains),history:readFullHistory(envelope?value.history:null,domains,cases)};
+}
+export function recordFullResult(history: readonly FullExamHistory[], exam: FullExam | null, questions: readonly MockQuestion[], cases: readonly PracticeCase[], topicDomains: ReadonlyMap<string,string>): FullExamHistory[] {
+  if (!exam || exam.finishedAt===null || exam.caseStartedAt===null || history.some(row=>row.part===exam.part&&row.startedAt===exam.startedAt)) return [...history];
+  const result=summarizeFullExam(exam,questions,cases,topicDomains);
+  if (result.mcq.total!==100 || result.cases.length!==2) return [...history];
+  return [{part:exam.part,startedAt:exam.startedAt,caseStartedAt:exam.caseStartedAt,finishedAt:exam.finishedAt,
+    mcq:{...copyScore(result.mcq),domains:result.mcq.domains.map(row=>({id:row.id,...copyScore(row)}))},
+    cases:result.cases.map(row=>({id:row.id,...copyScore(row)}))},...history].slice(0,FULL_HISTORY_LIMIT);
+}
+export function summarizeFullHistory(history: readonly FullExamHistory[], part: Part) {
+  const rows=history.filter(row=>row.part===part).sort((a,b)=>a.finishedAt-b.finishedAt);
+  const points=rows.map(row=>({finishedAt:row.finishedAt,mcq:100*row.mcq.correct/row.mcq.total,case:100*row.cases.reduce((s,c)=>s+c.correct,0)/row.cases.reduce((s,c)=>s+c.total,0)}));
+  const latest=points.at(-1), previous=points.at(-2);
+  const totalCases=rows.flatMap(row=>row.cases);
+  return {points,attempts:rows.length,mcqWeighted:rows.length?rows.reduce((sum,row)=>sum+row.mcq.correct,0)/rows.length:null,
+    caseWeighted:totalCases.length?100*totalCases.reduce((s,c)=>s+c.correct,0)/totalCases.reduce((s,c)=>s+c.total,0):null,
+    mcqChange:latest&&previous?latest.mcq-previous.mcq:null,caseChange:latest&&previous?latest.case-previous.case:null};
+}
