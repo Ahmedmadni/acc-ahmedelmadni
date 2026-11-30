@@ -117,6 +117,17 @@ try {
       await studyTimer.getByRole("button", { name: "Save time", exact: true }).click();
       await studyTimer.getByRole("button", { name: "Start timer", exact: true }).waitFor();
       assert.ok(Number(await studyTimer.locator("[data-weekly-logged-ms]").getAttribute("data-weekly-logged-ms")) >= 1000);
+      const reports=page.locator("[data-cma-weekly-reports]");
+      await reports.locator(":scope > summary").click();
+      await reports.locator('[data-week-report][data-current="true"][data-plan-status="saved"][data-completed="15"]').waitFor();
+      assert.equal(await reports.locator("[data-week-report]").count(),12);
+      assert.ok(Number(await reports.locator('[data-week-report][data-current="true"]').getAttribute("data-logged-ms"))>=1000);
+      await reports.getByRole("button",{name:"Part 2",exact:true}).click();
+      await reports.locator('[data-week-report][data-current="true"][data-plan-status="missing"]').waitFor();
+      await reports.getByRole("button",{name:"Part 1",exact:true}).click();
+      await reports.locator('[data-week-report][data-current="true"][data-completed="15"]').waitFor();
+      await reports.locator(":scope > summary").click();
+
 
 
       await priority.getByRole("button", { name: "Part 2", exact: true }).click();
