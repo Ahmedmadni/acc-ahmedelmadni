@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import {
   BookOpenText,
   ClipboardList,
@@ -32,14 +32,12 @@ import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
-import { CmaCentralProgress } from "@/components/library/CmaCentralProgress";
 import { CmaTimedMock } from "@/components/library/CmaTimedMock";
 import { CmaCasePractice } from "@/components/library/CmaCasePractice";
 import { CmaComprehensiveExam } from "@/components/library/CmaComprehensiveExam";
 import type { FullExamHistory } from "@/lib/cma-full-exam.shared";
 import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
-import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
 import { CMA_PART1_BEGINNER_NOTES } from "@/data/cma-part1-beginner-notes";
@@ -58,8 +56,13 @@ import {
   type CmaStudyUnit,
 } from "@/data/cma-topics";
 import { useLibLang } from "@/lib/library-language-context";
-import { CmaWeeklyReports } from "@/components/library/CmaWeeklyReports";
-import { CmaProgressBackup } from "@/components/library/CmaProgressBackup";
+
+import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
+
+const CmaCentralProgress = lazy(()=>import("@/components/library/CmaCentralProgress").then(module=>({default:module.CmaCentralProgress})));
+const CmaWeeklyReports = lazy(()=>import("@/components/library/CmaWeeklyReports").then(module=>({default:module.CmaWeeklyReports})));
+const CmaProgressBackup = lazy(()=>import("@/components/library/CmaProgressBackup").then(module=>({default:module.CmaProgressBackup})));
+const CmaPart2OnlineBank = lazy(()=>import("@/components/library/CmaPart2OnlineBank").then(module=>({default:module.CmaPart2OnlineBank})));
 
 const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
 
@@ -137,6 +140,8 @@ function CmaPage() {
   const [visibleQuestions, setVisibleQuestions] = useState(12);
   const [reviewTarget, setReviewTarget] = useState<string | null>(null);
   const [showUnitReview, setShowUnitReview] = useState(false);
+  const [progressVisited,setProgressVisited]=useState(false);
+  const [dataVisited,setDataVisited]=useState(false);
 
   const domains = CMA_DOMAINS.filter((item) => item.part === part);
   const filtered = useMemo(() => {
@@ -291,25 +296,27 @@ function CmaPage() {
               <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
             </div>
           </details>
-          <details data-cma-tool-group="progress" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+          <details data-cma-tool-group="progress" data-tool-loaded={progressVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setProgressVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
               <ChartNoAxesCombined aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
               <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "التقدم والتقارير" : "Progress & reports"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "الأداء · تقرير أسبوعي" : "Overview · weekly"}</span></span>
               <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
             </summary>
             <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              {progressVisited&&<CmaDeferredTool lang={lang}>
               <CmaCentralProgress lang={lang} part={studyPart} setPart={setStudyPart} progress={practiceProgress.progress} practiceReady={practiceProgress.ready} practiceStorage={practiceProgress.storageAvailable} fullHistory={fullHistory} />
               <CmaWeeklyReports lang={lang} fullHistory={fullHistory} />
+              </CmaDeferredTool>}
             </div>
           </details>
-          <details data-cma-tool-group="data" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+          <details data-cma-tool-group="data" data-tool-loaded={dataVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setDataVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
               <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
               <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "البيانات والمصادر" : "Data & resources"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "نسخ احتياطي · دليل IMA" : "Backup · IMA guide"}</span></span>
               <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
             </summary>
             <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
-              <CmaProgressBackup lang={lang} />
+              {dataVisited&&<CmaDeferredTool lang={lang}><CmaProgressBackup lang={lang} /></CmaDeferredTool>}
               <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">
             {lang === "ar" ? "تحديث IMA لصيغة الاختبار · 2026" : "IMA exam format update · 2026"}
@@ -1097,11 +1104,13 @@ function CmaPage() {
         )}
 
         {part === "part-2" && selected?.part === "part-2" && showUnitReview && (
+          <CmaDeferredTool lang={lang} key={selected.studyUnit}>
           <CmaPart2OnlineBank
             key={selected.studyUnit}
             lang={lang}
             studyUnit={selected.studyUnit}
           />
+          </CmaDeferredTool>
         )}
 
         {part === "part-2" && (
