@@ -282,6 +282,15 @@ try {
       await budgetCase.locator('[data-case-task="variance"] [data-case-choice="0"]').click();
       await budgetCase.locator('[data-case-task="control"] [data-case-choice="1"]').click();
       const worksheet = budgetCase.locator('[data-case-task="budget-table"]');
+      await worksheet.locator('[data-case-table="0"]').fill("٢٥٬٢٠٠");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await main.waitFor({ state: "visible" });
+      await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      await cases.locator(":scope > summary").click();
+      await worksheet.locator('[data-case-table="0"]').waitFor();
+      assert.equal(await worksheet.locator('[data-case-table="0"]').inputValue(), "٢٥٬٢٠٠");
+      assert.equal(await budgetCase.locator('[data-case-number="production"]').inputValue(), "٨٬٤٠٠");
+      assert.equal(await budgetCase.locator('[data-case-task="variance"] [data-case-choice="0"]').getAttribute("aria-pressed"), "true");
       for (const [i,value] of ["٢٥٬٢٠٠","2600","2000","25800"].entries()) await worksheet.locator('[data-case-table="'+i+'"]').fill(value);
       assert.equal(await budgetCase.locator("[data-case-task-status]").count(), 0);
       await budgetCase.getByRole("button", { name: "Submit case", exact: true }).click();
@@ -327,6 +336,18 @@ try {
       await controls.locator('[data-case-match="2"]').selectOption("0");
       await controls.getByRole("button", { name: "Submit case", exact: true }).click();
       await controls.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
+      await cases.locator("[data-case-history] > summary").click();
+      assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await main.waitFor({ state: "visible" });
+      await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+      await cases.locator(":scope > summary").click();
+      await controls.locator('[data-case-result][data-correct="5"][data-total="5"][data-answered="5"]').waitFor();
+      await cases.locator("[data-case-history] > summary").click();
+      assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
+      await controls.getByRole("button", { name: "New case", exact: true }).click();
+      assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
+
 
 
       evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, smokeElapsedMs: Date.now() - started });
