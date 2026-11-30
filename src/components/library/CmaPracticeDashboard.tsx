@@ -14,11 +14,10 @@ const questionsByDomain = CMA_DOMAINS.map(domain => ({
   questions: CMA_LOCAL_QUESTIONS.filter(question => domainByTopic.get(question.topicId) === domain.id),
 }));
 
-export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain, fullHistory }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void; fullHistory: readonly FullExamHistory[] }) {
+export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain, fullHistory, part, setPart }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void; fullHistory: readonly FullExamHistory[]; part:CmaPart; setPart:(part:CmaPart)=>void }) {
   const ar = lang === "ar";
   const rows = useMemo(() => questionsByDomain.map(({ domain, questions }) => ({ domain, ...summarizePracticeProgress(questions, progress) })), [progress]);
   const totals = useMemo(() => summarizePracticeProgress(CMA_LOCAL_QUESTIONS, progress), [progress]);
-  const [part, setPart] = useState<CmaPart>("part-1");
   const recommendations = useMemo(() => rows.filter(row => row.domain.part === part).map(row => ({ ...row, recommendation: studyRecommendation(row.domain.weight, row) })).sort((a, b) => b.recommendation.priority - a.recommendation.priority || b.domain.weight - a.domain.weight), [rows, part]);
   const [dailyMinutes, setDailyMinutes] = useState(60);
   const [planSource,setPlanSource]=useState<"auto"|"topics"|"exam">("auto");
