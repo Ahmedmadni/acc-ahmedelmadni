@@ -3,6 +3,7 @@ import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaPart } from "@/data/cma-topics";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
+import { bankMockCoverage } from "@/lib/cma-bank-coverage";
 import { MOCK_SIZES, buildMockDeck, scoreMock } from "@/lib/cma-mock-exam.shared";
 import { MOCK_STORAGE_KEY, MOCK_MS_PER_QUESTION, readMockState, finishMockState, expireMockState, type MockState, type MockSession } from "@/lib/cma-mock-session.shared";
 
@@ -36,7 +37,7 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
   const [now, setNow] = useState(0);
   const [review, setReview] = useState(false);
   const domains = useMemo(() => CMA_DOMAINS.filter(domain => domain.part === part), [part]);
-  const preview = useMemo(() => buildMockDeck(CMA_LOCAL_QUESTIONS, topicDomains, domains, size, () => .5), [domains, size]);
+  const preview = useMemo(() => bankMockCoverage(part,size), [part,size]);
   const question = session?.deck[session.index];
   const seconds = session ? Math.max(0, Math.ceil((session.deadline - now) / 1000)) : 0;
   const expired = !!session && !session.finished && now >= session.deadline;
@@ -96,8 +97,8 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
       </div>
       <p className="mt-3 text-sm">{ar ? "الوقت المتاح" : "Time allowance"}: <bdi>{size * 1.8}</bdi> {ar ? "دقيقة" : "min"}</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">{preview.coverage.map(row => <div key={row.id} data-mock-quota={row.id} data-count={row.count} className="rounded-lg border border-[#A88765]/20 bg-white p-2 text-xs">{domainName(row.id, lang)}: {row.count} {ar ? "سؤال" : "questions"}{row.available < row.count && <span className="block text-red-800">{ar ? "المتاح" : "Available"}: {row.available}</span>}</div>)}</div>
-      <button type="button" className={control + " mt-3"} disabled={preview.questions.length !== size} onClick={start}>{ar ? "ابدأ الاختبار" : "Start mock practice"}</button>
-      {preview.questions.length !== size && <p role="status" className="mt-2 text-xs">{ar ? "عدد الأسئلة المعتمدة غير كافٍ للتوزيع المطلوب. اختر عددًا أقل." : "Not enough scored questions for this blueprint. Choose a smaller size."}</p>}
+      <button type="button" className={control + " mt-3"} disabled={!preview.available} onClick={start}>{ar ? "ابدأ الاختبار" : "Start mock practice"}</button>
+      {!preview.available && <p role="status" className="mt-2 text-xs">{ar ? "عدد الأسئلة المعتمدة غير كافٍ للتوزيع المطلوب. اختر عددًا أقل." : "Not enough scored questions for this blueprint. Choose a smaller size."}</p>}
     </> : session.finished && result ? <div data-mock-result data-total={result.total} data-correct={result.correct} data-answered={result.answered} className="mt-4 rounded-xl bg-white p-4">
       <h4 className="font-bold">{ar ? "نتيجة التدريب" : "Practice result"}</h4>
       <p className="mt-2 text-2xl font-bold" dir="ltr">{result.correct}/{result.total} · {Math.round(100 * result.correct / result.total)}%</p>
