@@ -1,0 +1,57 @@
+// Local isolated browser test: never load user accounts or external services.
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {chromium} from "playwright";
+const base=new URL(process.env.CMA_SMOKE_URL||"http://127.0.0.1:4173");
+assert.ok(["127.0.0.1","localhost","[::1]"].includes(base.hostname));
+const browser=await chromium.launch({headless:true});
+try{
+  const context=await browser.newContext({locale:"en-US",acceptDownloads:true,viewport:{width:1024,height:900}});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===base.origin?route.continue():route.abort());
+  const page=await context.newPage();
+  await page.goto(new URL("/library/cma",base).href,{waitUntil:"domcontentloaded"});
+  await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+  const key="cma-topic-practice-v1",id="cma-su1-accrual-income";
+  await page.evaluate(({key,id})=>{localStorage.setItem(key,JSON.stringify({[id]:{first:0,latest:0,attempts:1}}));localStorage.setItem("test-unrelated","keep");},{key,id});
+  const backup=page.locator("[data-cma-progress-backup]");
+  await backup.locator(":scope > summary").click();
+  const inventory=backup.locator("[data-progress-inventory]");
+  await inventory.locator(":scope > summary").click();
+  await inventory.locator('[data-inventory-category="practice"][data-count="1"][data-invalid="0"]').waitFor();
+
+  const downloadPromise=page.waitForEvent("download");
+  await backup.getByRole("button",{name:"Download progress backup",exact:true}).click();
+  const download=await downloadPromise;
+  const exported=JSON.parse(await readFile(await download.path(),"utf8"));
+  assert.equal(exported.format,"cma-local-progress");
+  assert.ok(exported.entries.some(e=>e.key===key&&e.value[id]?.attempts===1));
+  assert.ok(!exported.entries.some(e=>e.key==="test-unrelated"));
+  const setFile=async(value)=>backup.locator("[data-backup-file]").setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(value))});
+  const baseBackup={format:exported.format,version:1,createdAt:Date.now()};
+  await setFile({...baseBackup,entries:[{key:"test-unrelated",value:"overwrite"}]});
+  await backup.locator("[data-backup-message]").waitFor();
+  assert.equal(await backup.locator("[data-backup-preview]").count(),0);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("test-unrelated")),"keep");
+  await setFile({...baseBackup,entries:[{key,value:{[id]:{first:0,latest:99,attempts:2}}}]});
+  await backup.locator("[data-backup-message]").waitFor();
+  assert.equal(await backup.locator("[data-backup-preview]").count(),0);
+  await setFile({...baseBackup,entries:[{key,value:{[id]:{first:0,latest:1,attempts:2}}}]});
+  await backup.locator('[data-backup-preview][data-entries="1"]').waitFor();
+  await backup.locator('[data-restore-diff][data-replace="1"][data-new="0"][data-unchanged="0"]').waitFor();
+  assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),1);
+  page.once("dialog",d=>d.dismiss());
+  await backup.getByRole("button",{name:"Restore and reload",exact:true}).click();
+  assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),1);
+  await page.evaluate(({key,id})=>localStorage.setItem(key,JSON.stringify({[id]:{first:0,latest:0,attempts:3}})),{key,id});
+  page.once("dialog",d=>d.accept());
+  await backup.getByRole("button",{name:"Restore and reload",exact:true}).click();
+  await backup.getByText("Records changed since preview.",{exact:false}).waitFor();
+  assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),3);
+  page.once("dialog",d=>d.accept());
+  await Promise.all([page.waitForNavigation({waitUntil:"domcontentloaded"}),backup.getByRole("button",{name:"Restore and reload",exact:true}).click()]);
+  await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+  assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),2);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("test-unrelated")),"keep");
+  await context.close();
+  console.log("CMA progress backup: export, invalid file rejection, confirmation, scoped restore and reload passed");
+}finally{await browser.close();}
