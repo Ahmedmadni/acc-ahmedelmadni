@@ -13,6 +13,7 @@ try{
   await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
   const key="cma-topic-practice-v1",id="cma-su1-accrual-income";
   await page.evaluate(({key,id})=>{localStorage.setItem(key,JSON.stringify({[id]:{first:0,latest:0,attempts:1}}));localStorage.setItem("test-unrelated","keep");},{key,id});
+  await page.locator('[data-cma-tool-group="data"] > summary').click();
   const backup=page.locator("[data-cma-progress-backup]");
   await backup.locator(":scope > summary").click();
   const inventory=backup.locator("[data-progress-inventory]");
