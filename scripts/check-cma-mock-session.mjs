@@ -9,7 +9,7 @@ function load(name) {
   const module = { exports: {} };
   const filename = path.join(root, name + ".ts");
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  vm.runInNewContext(code, { module, exports: module.exports, require: specifier => {
+  vm.runInNewContext(code, { module, exports: module.exports, TextEncoder, require: specifier => {
     if (specifier === "./cma-source-review.shared") return load("cma-source-review.shared");
     throw new Error("Unexpected dependency: " + specifier);
   } }, { filename });
@@ -52,3 +52,43 @@ assert.equal(restore(expired).history.length, 1);
 assert.equal(restore({ ...expired, history: [{ ...expired.history[0], correct: 3 }] }).history.length, 0);
 assert.equal(finishMockState({ ...restored, history: Array(MOCK_HISTORY_LIMIT).fill(expired.history[0]) }, questions, topics, startedAt + 1).history.length, MOCK_HISTORY_LIMIT);
 console.log("Validated mock session restoration, original deadline, invalid/held questions, expiry, one-time result and history bounds");
+
+const {makeBackup,parseBackup,restoreBackup,equalBackupValue,MAX_BACKUP_BYTES}=load("cma-progress-backup.shared");
+const data=new Map([["cma-test-a",'{"count":1}'],["cma-test-b",'{"count":2}'],["unrelated-secret","not exported"]]);
+function memory(map,failKey){
+  return {get length(){return map.size;},key:i=>[...map.keys()][i]??null,getItem:k=>map.get(k)??null,
+    setItem(k,v){if(k===failKey)throw Error("quota");map.set(k,v);},removeItem:k=>map.delete(k)};
+}
+const allowed=k=>["cma-test-a","cma-test-b"].includes(k);
+const validate=(k,v)=>!!v&&Number.isInteger(v.count)&&v.count>=0&&Object.keys(v).length===1;
+const backup=makeBackup(memory(data),allowed,validate,1000);
+assert.equal(backup.entries.length,2);
+assert.ok(!JSON.stringify(backup).includes("unrelated-secret"));
+assert.equal(parseBackup(JSON.stringify(backup),allowed,validate).createdAt,1000);
+assert.ok(equalBackupValue({b:[1,2],a:3},{a:3,b:[1,2]}));
+assert.ok(!equalBackupValue({a:1},{a:"1"}));
+for(const bad of [
+  {...backup,version:2},
+  {...backup,entries:[...backup.entries,backup.entries[0]]},
+  {...backup,entries:[{key:"unrelated-secret",value:{count:3}}]},
+  {...backup,entries:[{key:"__proto__",value:{count:3}}]},
+  {...backup,entries:[{key:"cma-test-a",value:{count:-1}}]},
+  {...backup,entries:[{key:"cma-test-a",value:{count:1,extra:true}}]},
+])assert.throws(()=>parseBackup(JSON.stringify(bad),allowed,validate));
+assert.throws(()=>parseBackup(" ".repeat(MAX_BACKUP_BYTES+1),allowed,validate));
+assert.throws(()=>makeBackup(memory(new Map([["cma-test-a",'{"count":-1}']])),allowed,validate,1000));
+const dest=new Map([["cma-test-a",'{"count":10}'],["cma-test-b",'{"count":20}'],["unrelated-secret","keep"]]);
+assert.equal(restoreBackup(memory(dest),{...backup,entries:[backup.entries[0]]}).ok,true);
+assert.equal(dest.get("cma-test-a"),'{"count":1}');
+assert.equal(dest.get("cma-test-b"),'{"count":20}');
+assert.equal(dest.get("unrelated-secret"),"keep");
+dest.set("cma-test-a",'{"count":10}');
+const failed=restoreBackup(memory(dest,"cma-test-b"),backup);
+assert.equal(failed.ok,false);
+assert.equal(failed.rollbackFailed,false);
+assert.equal(dest.get("cma-test-a"),'{"count":10}');
+assert.equal(dest.get("cma-test-b"),'{"count":20}');
+const emptyDest=new Map();
+assert.equal(restoreBackup(memory(emptyDest,"cma-test-b"),backup).ok,false);
+assert.equal(emptyDest.size,0);
+console.log("Validated backup version, allowlist, size, duplicate rejection, scoped restore and rollback");
