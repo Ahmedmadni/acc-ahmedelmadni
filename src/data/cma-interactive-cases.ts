@@ -3,7 +3,10 @@ import type { CmaDomain } from "@/data/cma-topics";
 export type Bilingual = { en: string; ar: string };
 export type CaseTask = { id: string; prompt: Bilingual; explanation: Bilingual } & (
   { kind: "choice"; choices: Bilingual[]; correct: number } |
-  { kind: "number"; correct: number; unit: Bilingual; tolerance: number }
+  { kind: "number"; correct: number; unit: Bilingual; tolerance: number } |
+  { kind: "multiple"; choices: Bilingual[]; correct: number[] } |
+  { kind: "match"; rows: Bilingual[]; choices: Bilingual[]; correct: number[] } |
+  { kind: "table"; rows: { label: Bilingual; unit: Bilingual; correct: number; tolerance: number }[] }
 );
 export type PracticeCase = { id: string; domain: CmaDomain; part: "part-1" | "part-2"; title: Bilingual; scenario: Bilingual; tasks: CaseTask[] };
 const bi = (en: string, ar: string): Bilingual => ({ en, ar });
@@ -147,3 +150,36 @@ export const CMA_PRACTICE_CASES: PracticeCase[] = [
     ]
   }
 ];
+
+/** Additional structured tasks are original and use the existing scenario facts. */
+const extraTasks: Record<string, CaseTask> = {
+  "p1-budget-01": {
+    id: "budget-table", kind: "table",
+    prompt: bi("Complete the materials budget worksheet. Enter each amount in kg.", "أكمل جدول موازنة المواد. أدخل كل كمية بالكيلوجرام."),
+    rows: [
+      { label: bi("Materials for planned production", "مواد الإنتاج المخطط"), unit: bi("kg","كجم"), correct: 25200, tolerance: 0 },
+      { label: bi("Desired ending materials", "مخزون المواد المستهدف آخر المدة"), unit: bi("kg","كجم"), correct: 2600, tolerance: 0 },
+      { label: bi("Beginning materials (positive quantity)", "مخزون المواد أول المدة (كمية موجبة)"), unit: bi("kg","كجم"), correct: 2000, tolerance: 0 },
+      { label: bi("Required material purchases", "مشتريات المواد المطلوبة"), unit: bi("kg","كجم"), correct: 25800, tolerance: 0 },
+    ],
+    explanation: bi("Production uses 8,400 × 3 = 25,200 kg. Purchases = 25,200 + 2,600 − 2,000 = 25,800 kg.", "مواد الإنتاج = 8,400 × 3 = 25,200 كجم. المشتريات = 25,200 + 2,600 − 2,000 = 25,800 كجم.")
+  },
+  "p1-internal-01": {
+    id: "control-match", kind: "match",
+    prompt: bi("Match each risk to its most direct control. Use each control once.", "طابق كل خطر مع الرقابة الأكثر مباشرة لمعالجته. استخدم كل رقابة مرة واحدة."),
+    rows: [bi("Unauthorized invoice approval","اعتماد فاتورة دون تصريح"),bi("Payment for goods not received","سداد مقابل بضاعة لم تُستلم"),bi("Fictitious supplier creation","إنشاء مورد وهمي")],
+    choices: [bi("Independently authorize supplier master changes","اعتماد مستقل لتعديلات بيانات الموردين"),bi("Require a matched receiving report","اشتراط مطابقة محضر الاستلام"),bi("Enforce independent invoice authorization","فرض اعتماد مستقل للفواتير")],
+    correct: [2,1,0],
+    explanation: bi("Invoice approval addresses authorization; receiving evidence addresses receipt; supplier master approval addresses fictitious vendors.", "اعتماد الفاتورة يعالج التصريح، ومحضر الاستلام يعالج إثبات الاستلام، واعتماد بيانات المورد يعالج المورد الوهمي.")
+  },
+  "p2-finance-01": {
+    id: "wacc-factors", kind: "multiple",
+    prompt: bi("Select ALL assumptions needed to use the stated WACC for a project.", "حدد جميع الافتراضات اللازمة لاستخدام المتوسط المرجح المذكور لخصم تدفقات مشروع."),
+    choices: [bi("Comparable operating risk","مخاطر تشغيلية مماثلة"),bi("Project must have zero debt","يجب ألا يكون للمشروع أي دين"),bi("Financing assumptions consistent with target weights","افتراضات تمويل متسقة مع الأوزان المستهدفة"),bi("After-tax cash flows consistent with discount rate","تدفقات نقدية بعد الضريبة متسقة مع معدل الخصم"),bi("Guaranteed positive accounting profit every year","ربح محاسبي موجب مضمون سنويًا")],
+    correct: [0,2,3],
+    explanation: bi("The discount rate must match cash-flow tax treatment, risk and financing assumptions. Zero debt and guaranteed accounting profits are not required.", "ينبغي اتساق معدل الخصم مع المعالجة الضريبية للتدفقات والمخاطر وافتراضات التمويل. لا يُشترط انعدام الدين أو ضمان الربح المحاسبي.")
+  }
+};
+for (const item of CMA_PRACTICE_CASES) {
+  if (extraTasks[item.id]) item.tasks.push(extraTasks[item.id]);
+}
