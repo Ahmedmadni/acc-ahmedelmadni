@@ -53,40 +53,60 @@ function readPracticeModule(name) {
 const { CMA_PRACTICE_CASES } = readDataFile("cma-interactive-cases");
 const { parseCaseNumber, gradeCaseTask, gradeCase } = readPracticeModule("cma-case-practice.shared");
 const caseExpected = {
-  "p1-budget-01": [8000+1100-700, ((8000+1100-700)*3+2600-2000)*4, 0, 1],
+  "p1-budget-01": [8000+1100-700, ((8000+1100-700)*3+2600-2000)*4, 0, 1, [(8000+1100-700)*3,2600,2000,(8000+1100-700)*3+2600-2000]],
   "p1-controls-01": [400000*.01+100000*.12, 400000*.01+100000*.12-6000, 500000-(400000*.01+100000*.12), 2],
   "p2-investment-01": [60000*(.9091+.8264), 60000*(.9091+.8264)-100000, Math.round((1+40000/60000)*100)/100, 1],
   "p2-decision-01": [3, (1000-300)/2, (1000-300)/2*30+300*20, (1000-300)/2*30+300*20-9000],
   "p1-performance-01": [9000*(50-30)-120000, 468000-279000-125000, (468000-279000-125000)-(9000*(50-30)-120000), 1],
   "p1-cost-01": [90000/150, 48000/240, 60*(90000/150)+80*(48000/240), 45+(60*(90000/150)+80*(48000/240))/2000],
-  "p1-internal-01": [12+8-3, (12+8-3)/200*100, 2, 0],
+  "p1-internal-01": [12+8-3, (12+8-3)/200*100, 2, 0, [2,1,0]],
   "p1-tech-01": [10000-120-80, 75/300*100, 300-75, 3],
   "p2-analysis-01": [(40000+90000+120000)/125000, (40000+90000)/125000, 64000/800000*100, 64000/500000*100],
-  "p2-finance-01": [8*(1-.25), .4*8*(1-.25)+.6*12, Math.round(40/60*10000)/100, 1],
+  "p2-finance-01": [8*(1-.25), .4*8*(1-.25)+.6*12, Math.round(40/60*10000)/100, 1, [0,2,3]],
   "p2-risk-01": [.1*400000, .03*400000, (.1-.03)*400000-18000, 2],
   "p2-ethics-01": [0, 1, 2, 3],
 };
 check(CMA_PRACTICE_CASES.length === 12 && new Set(CMA_PRACTICE_CASES.map(c => c.id)).size === 12, "Expected twelve unique interactive cases");
 for (const part of ["part-1", "part-2"]) check(CMA_PRACTICE_CASES.filter(c => c.part === part).length === 6, "Each part must have six cases");
 check(CMA_DOMAINS.every(domain => CMA_PRACTICE_CASES.filter(c => c.domain === domain.id && c.part === domain.part).length === 1), "Every exam domain must have a correctly classified case");
+check(CMA_PRACTICE_CASES.reduce((sum,c) => sum+c.tasks.length,0) === 51, "Expected 51 tasks");
+const correctCaseInput = t => t.kind === "table" ? JSON.stringify(t.rows.map(row => String(row.correct))) : t.kind === "multiple" || t.kind === "match" ? JSON.stringify(t.correct) : String(t.correct);
 for (const c of CMA_PRACTICE_CASES) {
-  check(c.title.en && c.title.ar && c.scenario.en && c.scenario.ar && c.tasks.length === 4, "Incomplete bilingual case: "+c.id);
-  check(new Set(c.tasks.map(t => t.id)).size === 4, "Duplicate task IDs: "+c.id);
+  check(c.title.en && c.title.ar && c.scenario.en && c.scenario.ar && c.tasks.length === caseExpected[c.id].length, "Incomplete bilingual case: "+c.id);
+  check(new Set(c.tasks.map(t => t.id)).size === c.tasks.length, "Duplicate task IDs: "+c.id);
   for (const [i,t] of c.tasks.entries()) {
     check(t.prompt.en && t.prompt.ar && t.explanation.en && t.explanation.ar, "Missing bilingual case task: "+t.id);
-    check(Math.abs(t.correct-caseExpected[c.id][i]) < 1e-7, "Case answer calculation mismatch: "+c.id+"/"+t.id);
-    if (t.kind === "choice") check(t.choices.length === 4 && t.correct >= 0 && t.correct < t.choices.length && t.choices.every(v => v.en && v.ar), "Invalid case options");
-    else check(t.unit.en && t.unit.ar && t.tolerance >= 0, "Invalid numeric task");
-    check(gradeCaseTask(t, String(t.correct)) === "correct", "Correct answer must score");
+    const expected = caseExpected[c.id][i];
+    if (t.kind === "table") {
+      check(t.rows.length === expected.length && t.rows.every((row,j) => row.label.en && row.label.ar && row.unit.en && row.unit.ar && row.tolerance >= 0 && Math.abs(row.correct-expected[j]) < 1e-7), "Invalid table answer key");
+    } else if (t.kind === "multiple" || t.kind === "match") {
+      check(JSON.stringify(t.correct) === JSON.stringify(expected) && new Set(t.correct).size === t.correct.length && t.correct.every(v => Number.isInteger(v) && v >= 0 && v < t.choices.length) && t.choices.every(v => v.en && v.ar), "Invalid structured answer key");
+      if (t.kind === "match") check(t.rows.length === t.correct.length && t.rows.every(v => v.en && v.ar), "Invalid matching rows");
+    } else {
+      check(Math.abs(t.correct-expected) < 1e-7, "Case answer calculation mismatch: "+c.id+"/"+t.id);
+      if (t.kind === "choice") check(t.choices.length === 4 && Number.isInteger(t.correct) && t.correct >= 0 && t.correct < t.choices.length && t.choices.every(v => v.en && v.ar), "Invalid case options");
+      else check(t.unit.en && t.unit.ar && t.tolerance >= 0, "Invalid numeric task");
+    }
+    check(gradeCaseTask(t, correctCaseInput(t)) === "correct", "Correct answer must score: "+t.id);
     check(gradeCaseTask(t, "") === "unanswered", "Empty response must remain unanswered");
   }
-  const full = gradeCase(c.tasks, Object.fromEntries(c.tasks.map(t => [t.id, String(t.correct)])));
-  check(full.correct === 4 && full.answered === 4, "Full case must score 4/4");
+  const full = gradeCase(c.tasks, Object.fromEntries(c.tasks.map(t => [t.id, correctCaseInput(t)])));
+  check(full.correct === c.tasks.length && full.answered === c.tasks.length, "Full case must score all tasks");
 }
+const structured = kind => CMA_PRACTICE_CASES.flatMap(c => c.tasks).find(t => t.kind === kind);
+const multi = structured("multiple"), match = structured("match"), table = structured("table");
+check(gradeCaseTask(multi, "[3,0,2]") === "correct", "Selection order must not affect score");
+check(gradeCaseTask(multi, "[0,2]") === "incorrect" && gradeCaseTask(multi, "[0,1,2,3]") === "incorrect", "Missing or extra choices must not score");
+check(gradeCaseTask(multi, "[0,0,2,3]") === "unanswered" && gradeCaseTask(multi, "[0,99]") === "unanswered", "Reject duplicate or out-of-range choice");
+check(gradeCaseTask(match, "[2,1,0]") === "correct" && gradeCaseTask(match, "[0,1,2]") === "incorrect", "Matching order matters");
+check(gradeCaseTask(match, "[2,null,0]") === "unanswered" && gradeCaseTask(match, "[2,2,0]") === "unanswered", "Reject partial or duplicate matches");
+check(gradeCaseTask(table, '["٢٥٬٢٠٠","2600","2000","25800"]') === "correct", "Worksheet accepts Arabic numeric input");
+check(gradeCaseTask(table, '["25200","2600","2000","25801"]') === "incorrect" && gradeCaseTask(table, '["25200","2600","","25800"]') === "unanswered", "Wrong or incomplete worksheet must not score");
+for (const task of [multi,match,table]) check(gradeCaseTask(task, '{"not":"array"}') === "unanswered" && gradeCaseTask(task, "[") === "unanswered", "Reject malformed structured input");
 check(parseCaseNumber("١٠٣٬٢٠٠") === 103200 && parseCaseNumber("۱٫۶۷") === 1.67 && parseCaseNumber("−1,200.50") === -1200.5, "Arabic and English numeric normalization");
 for (const invalid of ["", "1,2", "1e3", "SAR 100", "NaN", "1.2.3", "1 2"]) check(parseCaseNumber(invalid) === null, "Reject malformed input: "+invalid);
 check(gradeCase(CMA_PRACTICE_CASES[0].tasks, { production: "0", purchase: "1,2" }).answered === 1, "Invalid input must not count as answered");
-console.log("Validated twelve bilingual interactive cases, 48 keys, and numeric grading");
+console.log("Validated twelve bilingual interactive cases, 51 tasks, numeric and structured grading");
 
 const practice = readPracticeModule("cma-practice-progress.shared");
 const sample = { id: "sample", answerIndex: 1, choices: { en: ["A", "B"], ar: ["أ", "ب"] } };
