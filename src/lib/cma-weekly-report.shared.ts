@@ -58,3 +58,28 @@ export function compareWeeklyReports(rows: readonly WeeklyReport[]) {
     mcqChange:latest.mcqTotal&&prior.mcqTotal?100*latest.mcqCorrect/latest.mcqTotal-100*prior.mcqCorrect/prior.mcqTotal:null,
     caseChange:latest.caseTotal&&prior.caseTotal?100*latest.caseCorrect/latest.caseTotal-100*prior.caseCorrect/prior.caseTotal:null};
 }
+
+export function weeklyTrendPoints(rows: readonly WeeklyReport[]) {
+  const rate=(n:number|null,d:number|null)=>n!==null&&d!==null&&d>0?100*n/d:null;
+  return [...rows].reverse().map(row=>({start:row.start,current:row.current,
+    completion:rate(row.completed,row.planned),loggedMinutes:row.loggedMs===null?null:row.loggedMs/60000,
+    mcq:rate(row.mcqCorrect,row.mcqTotal),cases:rate(row.caseCorrect,row.caseTotal)}));
+}
+
+const escapeReport=(value:unknown)=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]!));
+export function printableWeeklyReport(rows:readonly WeeklyReport[],part:Part,lang:"ar"|"en",generatedAt:Date):string {
+  const ar=lang==="ar";
+  const t=(en:string,arabic:string)=>ar?arabic:en;
+  const rate=(n:number|null,d:number|null)=>n!==null&&d!==null&&d>0?(100*n/d).toFixed(1)+"%":"—";
+  const title=t("CMA weekly study report","تقرير دراسة CMA الأسبوعي");
+  const labels=[t("Week","الأسبوع"),t("Completed / planned min","الدقائق المكتملة / المخططة"),t("Completion","الالتزام"),t("Logged min","الدقائق المسجلة"),t("Exams","الاختبارات"),t("MCQs","الأسئلة"),t("Cases","الحالات")];
+  const body=rows.map(row=>{
+    const period=row.start+" – "+row.end+(row.current?" ("+t("partial","جارٍ")+")":"");
+    const plan=row.planStatus==="saved"?row.completed+"/"+row.planned:row.planStatus==="missing"?t("No saved plan","لا يوجد جدول"):t("Unavailable","غير متاح");
+    const cells=[period,plan,rate(row.completed,row.planned),row.loggedMs===null?"—":(row.loggedMs/60000).toFixed(1),row.attempts,row.mcqTotal?row.mcqCorrect+"/"+row.mcqTotal+" ("+rate(row.mcqCorrect,row.mcqTotal)+")":"—",row.caseTotal?row.caseCorrect+"/"+row.caseTotal+" ("+rate(row.caseCorrect,row.caseTotal)+")":"—"];
+    return "<tr>"+cells.map(cell=>"<td>"+escapeReport(cell)+"</td>").join("")+"</tr>";
+  }).join("");
+  return '<!doctype html><html lang="'+lang+'" dir="'+(ar?"rtl":"ltr")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeReport(title)+'</title><style>'+
+    '@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:20px;color:#27231e;font-size:12px}h1{font-size:22px;margin:0 0 8px}p{line-height:1.5}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #aaa;padding:7px;text-align:start;overflow-wrap:anywhere}th{background:#eee;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}button{padding:9px 16px;font:inherit;margin-bottom:12px}@media print{body{margin:0}button{display:none}th{background:none}}'+
+    '</style></head><body><button id="report-print" type="button">'+escapeReport(t("Print / Save as PDF","طباعة / حفظ PDF"))+'</button><h1>'+escapeReport(title)+'</h1><p>'+escapeReport(t("Part","الجزء")+" "+(part==="part-1"?1:2)+" · "+t("Generated","تاريخ الإنشاء")+": "+generatedAt.toLocaleDateString(ar?"ar-SA":"en-US",{calendar:"gregory"}))+'</p><table><thead><tr>'+labels.map(v=>"<th scope=\"col\">"+escapeReport(v)+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table><p>'+escapeReport(t("Current week is partial. Task completion is self-reported; timer time is assigned to its save date. Retained history is limited to 200 timer sessions and 30 comprehensive exams. Missing data is not evidence of no study. MCQ and case scores are independent practice scores, not official CMA grades.","الأسبوع الجاري غير مكتمل. إنجاز المهام تسجيل يدوي، ووقت المؤقت يُنسب إلى يوم الحفظ. السجل محدود بآخر 200 جلسة مؤقت و30 اختبارًا شاملًا. غياب البيانات لا يثبت عدم المذاكرة. نتائج الأسئلة والحالات مستقلة وليست درجات CMA رسمية."))+'</p></body></html>';
+}
