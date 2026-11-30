@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaPart } from "@/data/cma-topics";
 import { CMA_PRACTICE_CASES, type CaseTask } from "@/data/cma-interactive-cases";
@@ -21,11 +21,12 @@ const duration = (ms: number) => {
 
 function FullCaseTask({task, value, lang, disabled, showSolution, onChange}: {task:CaseTask;value:string;lang:"ar"|"en";disabled:boolean;showSolution:boolean;onChange:(value:string)=>void}) {
   const ar = lang === "ar";
+  const promptPrefix = useId() + "-";
   return <article data-full-task={task.id} className="rounded-lg border border-[#A88765]/25 p-3 text-sm leading-7">
-    <p className="font-bold" id={"full-case-prompt-"+task.id}>{task.prompt[lang]}</p>
-    {task.kind === "number" ? <label className="mt-2 block text-xs">{task.unit[lang]}<input aria-labelledby={"full-case-prompt-"+task.id} data-full-number={task.id} type="text" inputMode="decimal" maxLength={40} dir="ltr" className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2" disabled={disabled} value={value} onChange={event=>onChange(event.target.value)} /></label> :
-      task.kind === "choice" ? <div className="mt-2 grid gap-2" role="group" aria-labelledby={"full-case-prompt-"+task.id}>{task.choices.map((choice,i)=><button type="button" key={i} data-full-case-choice={i} disabled={disabled} aria-pressed={value===String(i)} className={button+" text-start "+(value===String(i)?"bg-[#E6D8CA]":"")} onClick={()=>onChange(String(i))}>{choice[lang]}</button>)}</div> :
-      <StructuredResponse task={task} value={value} lang={lang} disabled={disabled} onChange={onChange} promptPrefix="full-case-prompt-" />}
+    <p className="font-bold" id={promptPrefix+task.id}>{task.prompt[lang]}</p>
+    {task.kind === "number" ? <label className="mt-2 block text-xs">{task.unit[lang]}<input aria-labelledby={promptPrefix+task.id} data-full-number={task.id} type="text" inputMode="decimal" maxLength={40} dir="ltr" className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2" disabled={disabled} value={value} onChange={event=>onChange(event.target.value)} /></label> :
+      task.kind === "choice" ? <div className="mt-2 grid gap-2" role="group" aria-labelledby={promptPrefix+task.id}>{task.choices.map((choice,i)=><button type="button" key={i} data-full-case-choice={i} disabled={disabled} aria-pressed={value===String(i)} className={button+" text-start "+(value===String(i)?"bg-[#E6D8CA]":"")} onClick={()=>onChange(String(i))}>{choice[lang]}</button>)}</div> :
+      <StructuredResponse task={task} value={value} lang={lang} disabled={disabled} onChange={onChange} promptPrefix={promptPrefix} />}
     {showSolution && <div className="mt-2 rounded bg-[#F5F1EB] p-3" data-full-solution={gradeCaseTask(task,value)}>
       <p className="font-bold">{gradeCaseTask(task,value)==="correct" ? (ar?"صحيح":"Correct") : gradeCaseTask(task,value)==="incorrect" ? (ar?"غير صحيح":"Incorrect") : (ar?"غير مجاب / غير صالح":"Unanswered / invalid")}</p>
       <div>{ar?"الإجابة الصحيحة: ":"Correct answer: "}{correctLabel(task,lang)}</div>
