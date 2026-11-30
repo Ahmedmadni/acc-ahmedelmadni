@@ -19,7 +19,7 @@ function base64(bytes:Uint8Array){
   return btoa(binary);
 }
 function decode64(value:unknown,max:number){
-  if(typeof value!=="string"||value.length>Math.ceil(max/3)*4||!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value))throw Error("Invalid encoding");
+  if(typeof value!=="string"||value.length>Math.ceil(max/3)*4||value.length%4!==0||/[^A-Za-z0-9+/=]/.test(value)||/=/.test(value.slice(0,-2)))throw Error("Invalid encoding");
   const binary=atob(value);
   const bytes=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
