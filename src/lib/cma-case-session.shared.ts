@@ -43,7 +43,7 @@ export function readCaseState(raw: string | null, cases: readonly PracticeCase[]
     history.push({caseId: row.caseId, startedAt: row.startedAt, submittedAt: row.submittedAt, total: row.total, answered: row.answered, correct: row.correct});
   }
   const s = data?.session;
-  const item = s && byId.get(s.caseId);
+  const item = s && typeof s.caseId === "string" ? byId.get(s.caseId) : undefined;
   const invalid = { session: null, history };
   if (!s || !item || s.revision !== caseRevision(item) || !timestamp(s.startedAt) ||
     (s.submittedAt !== null && (!timestamp(s.submittedAt) || s.submittedAt < s.startedAt)) || !object(s.answers)) return invalid;
