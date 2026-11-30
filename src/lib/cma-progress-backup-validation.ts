@@ -12,7 +12,7 @@ import { equalBackupValue } from "@/lib/cma-progress-backup.shared";
 
 const ids=CMA_DOMAINS.map(d=>d.id);
 const topics=new Map(CMA_TOPICS.map(t=>[t.id,t.domain]));
-const fixedKeys=new Set([CMA_PRACTICE_KEY,CMA_PERSONALIZED_KEY,MOCK_STORAGE_KEY,CASE_STORAGE_KEY,FULL_EXAM_KEY,STUDY_TIMER_KEY]);
+const fixedKeys=new Set<string>([CMA_PRACTICE_KEY,CMA_PERSONALIZED_KEY,MOCK_STORAGE_KEY,CASE_STORAGE_KEY,FULL_EXAM_KEY,STUDY_TIMER_KEY]);
 const flashKeys=new Map(CMA_DOMAINS.map(d=>["cma-flashcards-v1:"+d.id,d.id]));
 function weeklyKey(key:string){
   const match=/^cma-weekly-plan-v1:(part-[12]):(\d{4}-\d{2}-\d{2})$/.exec(key);
