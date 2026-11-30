@@ -181,6 +181,24 @@ for (const part of ["part-1","part-2"]) {
   check(trend.attempts===2 && trend.mcqChange===1 && trend.mcqWeighted===1.5,"Chronological MCQ change and weighted accuracy");
   check(fullExamLogic.summarizeFullHistory(history,part==="part-1"?"part-2":"part-1").attempts===0,"Do not mix exam parts");
   check(fullExamLogic.summarizeFullHistory(history,part).mcqChange===null,"Do not invent change from one result");
+  const priorities=fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(priorities.attempts===1 && priorities.rows.length===6,"Review analysis covers all six domains");
+  check(priorities.rows.reduce((s,d)=>s+d.total,0)===100 && priorities.rows.reduce((s,d)=>s+d.unanswered,0)===99 && priorities.rows.reduce((s,d)=>s+d.wrong,0)===0,"Distinguish unanswered items from incorrect responses");
+  check(priorities.rows.every(d=>d.action==="more-evidence"),"Do not diagnose a knowledge gap from fewer than ten answers");
+  check(priorities.rows.every((d,i,rows)=>i===0||rows[i-1].lostPerAttempt>=d.lostPerAttempt),"Rank by actual weighted question losses without double weighting");
+  check(priorities.rows.reduce((s,d)=>s+d.caseCorrect,0)===1 && priorities.rows.reduce((s,d)=>s+d.caseTotal,0)===result.cases.reduce((s,c)=>s+c.total,0),"Report case evidence separately under primary domains");
+  check(fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part==="part-1"?"part-2":"part-1").rows.every(d=>d.action==="no-evidence"&&d.accuracy===null),"Do not mix parts or assign accuracy without evidence");
+  const complete={...history[0],mcq:{...history[0].mcq,answered:100,correct:100,domains:history[0].mcq.domains.map(d=>({...d,answered:d.total,correct:d.total}))}};
+  const completeHistory=Array.from({length:4},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i}));
+  const recent=fullExamLogic.fullReviewPriorities(completeHistory,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(recent.attempts===3 && recent.rows.reduce((s,d)=>s+d.total,0)===300 && recent.rows.every(d=>d.action==="maintain"&&d.accuracy===100),"Use at most three recent attempts and preserve complete correct evidence");
+  const errorRows=complete.mcq.domains.map((d,i)=>i===0?{...d,correct:d.total-1}:d);
+  const incompleteRows=complete.mcq.domains.map((d,i)=>i===0?{...d,answered:d.total-1,correct:d.total-1}:d);
+  const target=errorRows[0].id;
+  const synth=rows=>Array.from({length:3},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i,mcq:{total:100,answered:rows.reduce((s,d)=>s+d.answered,0),correct:rows.reduce((s,d)=>s+d.correct,0),domains:rows}}));
+  check(fullExamLogic.fullReviewPriorities(synth(errorRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-errors","Sufficient observed errors trigger error review");
+  check(fullExamLogic.fullReviewPriorities(synth(incompleteRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-completion","Sufficient correct responses with omissions trigger completion review");
+
   const many=Array.from({length:40},(_,i)=>({...history[0],startedAt:history[0].startedAt+i+1,caseStartedAt:history[0].caseStartedAt+i+1,finishedAt:history[0].finishedAt+i+1}));
   check(fullExamLogic.recordFullResult(many,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===30,"Cap completed history");
 
