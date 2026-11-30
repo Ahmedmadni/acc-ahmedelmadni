@@ -5,17 +5,17 @@ import { CASE_STORAGE_KEY, caseRevision, readCaseState, finishCaseState, validCa
 import { CMA_DOMAINS, type CmaPart } from "@/data/cma-topics";
 
 const button = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] focus-visible:outline-2 focus-visible:outline-[#A88765]";
-function correctLabel(task: CaseTask, lang: "ar" | "en") {
+export function correctLabel(task: CaseTask, lang: "ar" | "en") {
   if (task.kind === "number") return <bdi>{task.correct} {task.unit[lang]}</bdi>;
   if (task.kind === "choice") return task.choices[task.correct][lang];
   if (task.kind === "multiple") return task.correct.map(i => task.choices[i][lang]).join(" · ");
   if (task.kind === "match") return <ul>{task.rows.map((row,i) => <li key={i}>{row[lang]} — {task.choices[task.correct[i]][lang]}</li>)}</ul>;
   return <ul>{task.rows.map((row,i) => <li key={i}>{row.label[lang]}: <bdi>{row.correct} {row.unit[lang]}</bdi></li>)}</ul>;
 }
-function StructuredResponse({ task, value, lang, disabled, onChange }: { task: Extract<CaseTask, { kind: "multiple" | "match" | "table" }>; value: string; lang: "ar" | "en"; disabled: boolean; onChange: (value: string) => void }) {
+export function StructuredResponse({ task, value, lang, disabled, onChange, promptPrefix = "case-prompt-" }: { task: Extract<CaseTask, { kind: "multiple" | "match" | "table" }>; value: string; lang: "ar" | "en"; disabled: boolean; onChange: (value: string) => void; promptPrefix?: string }) {
   const ar = lang === "ar";
   const values = readCaseArray(value);
-  if (task.kind === "multiple") return <div className="mt-2 grid gap-2" role="group" aria-labelledby={"case-prompt-" + task.id}>
+  if (task.kind === "multiple") return <div className="mt-2 grid gap-2" role="group" aria-labelledby={promptPrefix + task.id}>
     {task.choices.map((choice,i) => <label key={i} className="flex min-h-11 items-center gap-2 rounded-lg border border-[#A88765]/40 p-2">
       <input type="checkbox" data-case-multiple={i} disabled={disabled} checked={values.includes(i)} onChange={event => onChange(JSON.stringify(event.target.checked ? [...values,i] : values.filter(v => v !== i)))} className="size-4 shrink-0 accent-[#76543F]" />
       <span>{choice[lang]}</span>
