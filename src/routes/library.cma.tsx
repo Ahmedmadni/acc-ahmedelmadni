@@ -53,6 +53,7 @@ import {
   type CmaStudyUnit,
 } from "@/data/cma-topics";
 import { useLibLang } from "@/lib/library-language-context";
+import { CmaWeeklyReports } from "@/components/library/CmaWeeklyReports";
 
 const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
 
@@ -267,6 +268,8 @@ function CmaPage() {
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
+
+        <CmaWeeklyReports lang={lang} fullHistory={fullHistory} />
 
         <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">
