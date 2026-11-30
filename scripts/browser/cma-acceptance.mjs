@@ -321,7 +321,8 @@ try {
       await controls.locator('[data-case-task="control"] [data-case-choice="2"]').click();
       await controls.locator('[data-case-task="conclusion"] [data-case-choice="0"]').click();
       await controls.locator('[data-case-match="0"]').selectOption("2");
-      assert.equal(await controls.locator('[data-case-match="1"] option[value="2"]').isDisabled(), true);
+      await controls.locator('[data-case-match="1"] option[value="2"][disabled]').waitFor({ state: "attached" });
+      assert.equal(await controls.locator('[data-case-match="1"] option[value="2"]').evaluate(option => option.disabled), true);
       await controls.locator('[data-case-match="1"]').selectOption("1");
       await controls.locator('[data-case-match="2"]').selectOption("0");
       await controls.getByRole("button", { name: "Submit case", exact: true }).click();
