@@ -47,6 +47,8 @@ function readPracticeModule(name) {
   vm.runInNewContext(code, { module, exports: module.exports, require: (specifier) => {
     if (specifier === "./cma-source-review.shared") return readPracticeModule("cma-source-review.shared");
     if (specifier === "./cma-case-practice.shared") return readPracticeModule("cma-case-practice.shared");
+    if (specifier === "./cma-case-session.shared") return readPracticeModule("cma-case-session.shared");
+    if (specifier === "./cma-mock-exam.shared") return readPracticeModule("cma-mock-exam.shared");
     throw new Error("Unexpected practice import: " + specifier);
   } }, { filename });
   return module.exports;
@@ -129,6 +131,85 @@ check(historicalCase.session === null && historicalCase.history.length === 1, "C
 check(caseSession.readCaseState(JSON.stringify({...completedCase, history:[{...completedCase.history[0],correct:6}]}), CMA_PRACTICE_CASES).history.length === 0, "Reject invalid history totals");
 check(caseSession.finishCaseState({...restoredCase, history:Array(30).fill(completedCase.history[0])}, CMA_PRACTICE_CASES, 2000).history.length === 30, "Limit history to 30");
 console.log("Validated case draft restoration, content revision guard, partial structured answers and one-time result history");
+
+const fullExamLogic = readPracticeModule("cma-full-exam.shared");
+const fullTopicDomains = new Map(CMA_TOPICS.map(t => [t.id,t.domain]));
+const fullMockLogic = readPracticeModule("cma-mock-exam.shared");
+for (const part of ["part-1","part-2"]) {
+  const now = 10000;
+  const exam = fullExamLogic.createFullExam(CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains,part,now,()=>.5);
+  const preview = fullMockLogic.buildMockDeck(CMA_LOCAL_QUESTIONS,fullTopicDomains,CMA_DOMAINS.filter(d=>d.part===part),100,()=>.5);
+  if (!preview.questions.length) {
+    check(exam === null,"Reject insufficient bank rather than silently changing blueprint");
+    continue;
+  }
+  check(exam && exam.ids.length===100 && new Set(exam.ids).size===100 && exam.caseIds.length===2 && new Set(exam.caseIds).size===2,"Full exam requires 100 unique scored questions and two unique cases");
+  const restore = value => fullExamLogic.readFullExam(JSON.stringify(value),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(restore(exam)?.mcqDeadline===now+fullExamLogic.MCQ_DURATION,"Restore original MCQ deadline");
+  check(fullExamLogic.advanceFullExam(exam,exam.mcqDeadline-1)===exam,"Do not advance early");
+  check(restore({...exam,mcqDeadline:exam.mcqDeadline+1})===null,"Reject altered MCQ deadline");
+  check(restore({...exam,caseAnswers:{[exam.caseIds[0]]:{}}})===null,"Reject case answers before case stage");
+  check(restore({...exam,answers:{unknown:0}})===null,"Reject unknown MCQ answer");
+  check(restore({...exam,ids:[...exam.ids.slice(1),exam.ids[1]]})===null,"Reject repeated MCQ IDs");
+  const q=preview.questions[0];
+  const marked={...exam,answers:{[q.id]:q.answerIndex},flags:[q.id],index:3};
+  check(restore(marked)?.answers[q.id]===q.answerIndex,"Restore selected answer");
+  const early=fullExamLogic.advanceFullExam(marked,now+5000,true);
+  check(fullExamLogic.fullExamPhase(early)==="cases" && early.caseDeadline===now+5000+fullExamLogic.CASE_DURATION && early.finishedAt===null,"Early MCQ submit starts fixed 60-minute case stage");
+  const chosen=CMA_PRACTICE_CASES.find(c=>c.id===early.caseIds[0]);
+  const task=chosen.tasks[0];
+  const answered={...early,caseAnswers:{[chosen.id]:{[task.id]:correctCaseInput(task)}}};
+  check(restore(answered)?.caseAnswers[chosen.id][task.id]===correctCaseInput(task),"Restore case response");
+  const ended=fullExamLogic.advanceFullExam(answered,early.caseDeadline+1000);
+  check(ended.finishedAt===early.caseDeadline && fullExamLogic.advanceFullExam(ended,early.caseDeadline+5000,true)===ended,"Expire and lock final result");
+  const result=fullExamLogic.summarizeFullExam(ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
+  check(result.mcq.correct===1 && result.mcq.answered===1 && result.mcq.total===100 && result.cases.reduce((sum,c)=>sum+c.correct,0)===1,"Separate raw MCQ and case scores");
+  const history=fullExamLogic.recordFullResult([],ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
+  check(history.length===1 && history[0].mcq.correct===1 && history[0].cases.reduce((sum,c)=>sum+c.correct,0)===1,"Snapshot separate full exam scores");
+  check(fullExamLogic.recordFullResult(history,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Repeated completion must not duplicate history");
+  check(fullExamLogic.recordFullResult(history,early,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Unfinished exams must not enter history");
+  const restoredStorage=fullExamLogic.readFullExamStorage(JSON.stringify({exam:ended,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(restoredStorage.exam?.finishedAt===ended.finishedAt && restoredStorage.history.length===1,"Restore completed exam and score snapshot");
+  const historyOnly=fullExamLogic.readFullExamStorage(JSON.stringify({exam:null,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(historyOnly.exam===null && historyOnly.history.length===1,"New practice must preserve past results");
+  const legacy=fullExamLogic.readFullExamStorage(JSON.stringify(ended),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(legacy.exam?.finishedAt===ended.finishedAt && legacy.history.length===0,"Restore legacy direct exam storage");
+  const invalidHistory=[{...history[0],mcq:{...history[0].mcq,correct:2}},history[0],history[0]];
+  check(fullExamLogic.readFullHistory(invalidHistory,CMA_DOMAINS,CMA_PRACTICE_CASES).length===1,"Reject impossible totals and duplicates");
+  const nextHistory={...history[0],startedAt:history[0].startedAt+1,caseStartedAt:history[0].caseStartedAt+1,finishedAt:history[0].finishedAt+1,mcq:{...history[0].mcq,correct:2}};
+  const trend=fullExamLogic.summarizeFullHistory([nextHistory,history[0]],part);
+  check(trend.attempts===2 && trend.mcqChange===1 && trend.mcqWeighted===1.5,"Chronological MCQ change and weighted accuracy");
+  check(fullExamLogic.summarizeFullHistory(history,part==="part-1"?"part-2":"part-1").attempts===0,"Do not mix exam parts");
+  check(fullExamLogic.summarizeFullHistory(history,part).mcqChange===null,"Do not invent change from one result");
+  const priorities=fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(priorities.attempts===1 && priorities.rows.length===6,"Review analysis covers all six domains");
+  check(priorities.rows.reduce((s,d)=>s+d.total,0)===100 && priorities.rows.reduce((s,d)=>s+d.unanswered,0)===99 && priorities.rows.reduce((s,d)=>s+d.wrong,0)===0,"Distinguish unanswered items from incorrect responses");
+  check(priorities.rows.every(d=>d.action==="more-evidence"),"Do not diagnose a knowledge gap from fewer than ten answers");
+  check(priorities.rows.every((d,i,rows)=>i===0||rows[i-1].lostPerAttempt>=d.lostPerAttempt),"Rank by actual weighted question losses without double weighting");
+  check(priorities.rows.reduce((s,d)=>s+d.caseCorrect,0)===1 && priorities.rows.reduce((s,d)=>s+d.caseTotal,0)===result.cases.reduce((s,c)=>s+c.total,0),"Report case evidence separately under primary domains");
+  check(fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part==="part-1"?"part-2":"part-1").rows.every(d=>d.action==="no-evidence"&&d.accuracy===null),"Do not mix parts or assign accuracy without evidence");
+  const complete={...history[0],mcq:{...history[0].mcq,answered:100,correct:100,domains:history[0].mcq.domains.map(d=>({...d,answered:d.total,correct:d.total}))}};
+  const completeHistory=Array.from({length:4},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i}));
+  const recent=fullExamLogic.fullReviewPriorities(completeHistory,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(recent.attempts===3 && recent.rows.reduce((s,d)=>s+d.total,0)===300 && recent.rows.every(d=>d.action==="maintain"&&d.accuracy===100),"Use at most three recent attempts and preserve complete correct evidence");
+  const errorRows=complete.mcq.domains.map((d,i)=>i===0?{...d,correct:d.total-1}:d);
+  const incompleteRows=complete.mcq.domains.map((d,i)=>i===0?{...d,answered:d.total-1,correct:d.total-1}:d);
+  const target=errorRows[0].id;
+  const synth=rows=>Array.from({length:3},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i,mcq:{total:100,answered:rows.reduce((s,d)=>s+d.answered,0),correct:rows.reduce((s,d)=>s+d.correct,0),domains:rows}}));
+  check(fullExamLogic.fullReviewPriorities(synth(errorRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-errors","Sufficient observed errors trigger error review");
+  check(fullExamLogic.fullReviewPriorities(synth(incompleteRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-completion","Sufficient correct responses with omissions trigger completion review");
+
+  const many=Array.from({length:40},(_,i)=>({...history[0],startedAt:history[0].startedAt+i+1,caseStartedAt:history[0].caseStartedAt+i+1,finishedAt:history[0].finishedAt+i+1}));
+  check(fullExamLogic.recordFullResult(many,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===30,"Cap completed history");
+
+  const late=fullExamLogic.advanceFullExam(exam,exam.mcqDeadline+fullExamLogic.CASE_DURATION+1000);
+  check(late.caseStartedAt===exam.mcqDeadline && late.finishedAt===exam.mcqDeadline+fullExamLogic.CASE_DURATION,"Closed page must not extend either phase");
+  check(restore({...early,caseDeadline:early.caseDeadline+1})===null,"Reject altered case deadline");
+  const altered=CMA_PRACTICE_CASES.map(c=>c.id===chosen.id?{...c,title:{...c.title,en:c.title.en+" revision"}}:c);
+  check(fullExamLogic.readFullExam(JSON.stringify(early),CMA_LOCAL_QUESTIONS,altered,CMA_DOMAINS,fullTopicDomains)===null,"Reject changed case revision");
+}
+console.log("Validated comprehensive practice sampling, deadlines, phase expiry, restoration, separate scoring and revision guard");
+
 
 
 const practice = readPracticeModule("cma-practice-progress.shared");
