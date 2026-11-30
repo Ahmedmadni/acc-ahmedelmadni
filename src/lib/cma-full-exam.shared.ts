@@ -148,13 +148,15 @@ export function readFullHistory(value: unknown, domains: readonly Domain[], case
   for (const row of value.slice(0, FULL_HISTORY_LIMIT)) {
     if (!row || (row.part!=="part-1"&&row.part!=="part-2") || !stamp(row.startedAt) || !stamp(row.caseStartedAt) || !stamp(row.finishedAt) ||
       row.caseStartedAt<row.startedAt || row.caseStartedAt>row.startedAt+MCQ_DURATION || row.finishedAt<row.caseStartedAt || row.finishedAt>row.caseStartedAt+CASE_DURATION ||
-      !validScore(row.mcq,100) || row.mcq.total!==100 || !Array.isArray(row.mcq.domains) || !Array.isArray(row.cases) || row.cases.length!==2) continue;
+      !row.mcq || !Array.isArray(row.mcq.domains) || !Array.isArray(row.cases) || row.cases.length!==2) continue;
+    const breakdownInput: unknown[] = row.mcq.domains;
+    if (!validScore(row.mcq,100) || row.mcq.total!==100) continue;
     const domainIds = new Set(domains.filter(d=>d.part===row.part).map(d=>d.id));
     const caseIds = new Set(cases.filter(c=>c.part===row.part).map(c=>c.id));
     const breakdown: FullExamHistory["mcq"]["domains"] = [];
     const caseScores: FullExamHistory["cases"] = [];
-    for (const d of row.mcq.domains) {
-      if (!d || !domainIds.has(d.id) || breakdown.some(x=>x.id===d.id) || !validScore(d,100)) break;
+    for (const d of breakdownInput) {
+      if (!object(d) || typeof d.id!=="string" || !domainIds.has(d.id) || breakdown.some(x=>x.id===d.id) || !validScore(d,100)) break;
       breakdown.push({id:d.id,...copyScore(d)});
     }
     for (const c of row.cases) {
@@ -162,7 +164,7 @@ export function readFullHistory(value: unknown, domains: readonly Domain[], case
       caseScores.push({id:c.id,...copyScore(c)});
     }
     const key = row.part+":"+row.startedAt;
-    if (seen.has(key) || breakdown.length!==row.mcq.domains.length || !sameTotals(breakdown,row.mcq) || caseScores.length!==2) continue;
+    if (seen.has(key) || breakdown.length!==breakdownInput.length || !sameTotals(breakdown,row.mcq) || caseScores.length!==2) continue;
     seen.add(key);
     rows.push({part:row.part,startedAt:row.startedAt,caseStartedAt:row.caseStartedAt,finishedAt:row.finishedAt,mcq:{...copyScore(row.mcq),domains:breakdown},cases:caseScores});
   }
