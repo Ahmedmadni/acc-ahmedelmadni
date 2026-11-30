@@ -4,7 +4,6 @@ export type DigitalServiceDetail = {
   intro: { ar: string; en: string };
   features: { ar: string; en: string }[];
   scope: { ar: string; en: string };
-  pricing: { status: "awaiting-owner"; amount: null };
 };
 
 export const DIGITAL_SERVICE_DETAILS: DigitalServiceDetail[] = [
@@ -42,7 +41,6 @@ export const DIGITAL_SERVICE_DETAILS: DigitalServiceDetail[] = [
       ar: "يتحدد نطاق العمل بحسب عدد الصفحات، وتجهيز المحتوى، والحاجة إلى إدارة المحتوى أو ربط خدمات خارجية.",
       en: "Scope depends on page count, content preparation, content management needs and external integrations.",
     },
-    pricing: { status: "awaiting-owner", amount: null },
   },
   {
     serviceId: "mobile-app-design",
@@ -78,7 +76,6 @@ export const DIGITAL_SERVICE_DETAILS: DigitalServiceDetail[] = [
       ar: "يتحدد النطاق بحسب المنصات المستهدفة، وعدد الشاشات، والوظائف، والتكاملات؛ ويُتفق على متطلبات النشر بصورة مستقلة.",
       en: "Scope depends on target platforms, screen count, features and integrations; publishing requirements are agreed separately.",
     },
-    pricing: { status: "awaiting-owner", amount: null },
   },
   {
     serviceId: "ecommerce-design",
@@ -108,6 +105,5 @@ export const DIGITAL_SERVICE_DETAILS: DigitalServiceDetail[] = [
       ar: "يتحدد النطاق بحسب منصة المتجر، وعدد المنتجات، وطرق الدفع والشحن، وأي ربط محاسبي مطلوب.",
       en: "Scope depends on the store platform, product count, payment and shipping methods, and any required accounting integration.",
     },
-    pricing: { status: "awaiting-owner", amount: null },
   },
 ];

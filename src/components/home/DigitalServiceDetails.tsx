@@ -49,17 +49,6 @@ export function DigitalServiceDetails({ lang }: { lang: Lang }) {
                 <p className="mt-4 max-w-lg text-sm leading-8 text-ink-muted sm:text-base">
                   {service.intro[lang]}
                 </p>
-                <div className="mt-7 border-s-2 border-brand ps-4">
-                  <p className="text-xs text-ink-muted">{ar ? "السعر" : "Price"}</p>
-                  <p className="mt-1 text-lg font-semibold">
-                    {ar ? "اطلب عرض سعر" : "Request a quote"}
-                  </p>
-                  <p className="mt-2 text-xs leading-6 text-ink-muted">
-                    {ar
-                      ? "لم تُعلن أسعار ثابتة لهذه الخدمة بعد."
-                      : "Fixed prices for this service have not been published yet."}
-                  </p>
-                </div>
                 <Button
                   asChild
                   variant="editorial"
@@ -67,7 +56,7 @@ export function DigitalServiceDetails({ lang }: { lang: Lang }) {
                   className="mt-6 h-auto min-h-12 whitespace-normal border border-brand/50 px-5 py-3"
                 >
                   <Link to="/request-service" search={{ service: service.serviceId }}>
-                    {ar ? "اطلب عرض سعر لمشروعك" : "Get a quote for your project"}
+                    {ar ? "اطلب الخدمة" : "Request this service"}
                     <Arrow aria-hidden="true" />
                   </Link>
                 </Button>
@@ -88,13 +77,13 @@ export function DigitalServiceDetails({ lang }: { lang: Lang }) {
                   ))}
                 </ul>
                 <h4 className="mt-6 text-sm font-semibold">
-                  {ar ? "ما الذي يحدد تكلفة مشروعك؟" : "What determines your project cost?"}
+                  {ar ? "نطاق العمل" : "Project scope"}
                 </h4>
                 <p className="mt-2 text-sm leading-7 text-ink-muted">{service.scope[lang]}</p>
                 <p className="mt-3 text-xs leading-6 text-ink-muted">
                   {ar
-                    ? "يتحدد ما يشمله العرض قبل التنفيذ. تُوضّح تكاليف النطاق والاستضافة واشتراكات المنصات والخدمات الخارجية بصورة مستقلة عند الحاجة."
-                    : "The included deliverables are agreed before implementation. Domain, hosting, platform subscriptions and external service costs are itemised separately where needed."}
+                    ? "تُحدّد المخرجات ومتطلبات النطاق والاستضافة والمنصات والخدمات الخارجية قبل بدء التنفيذ."
+                    : "Deliverables and requirements for the domain, hosting, platforms and external services are agreed before implementation."}
                 </p>
               </div>
             </div>

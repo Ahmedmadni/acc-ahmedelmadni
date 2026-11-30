@@ -14,11 +14,10 @@ describe("Digital service request contracts", () => {
     });
   }
 
-  test("No unapproved amount is offered for any digital service", () => {
+  test("Digital services do not publish pricing data", () => {
     expect(DIGITAL_SERVICE_DETAILS).toHaveLength(3);
     for (const detail of DIGITAL_SERVICE_DETAILS) {
-      expect(detail.pricing.status).toBe("awaiting-owner");
-      expect(detail.pricing.amount).toBeNull();
+      expect(Object.hasOwn(detail, "pricing")).toBe(false);
     }
   });
 });
