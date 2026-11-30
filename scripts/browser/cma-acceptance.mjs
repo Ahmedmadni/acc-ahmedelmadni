@@ -355,14 +355,14 @@ try {
       await full.locator('[data-full-choice="0"]').click();
       await full.getByRole("button",{name:"Flag for review",exact:true}).click();
       await full.getByRole("button",{name:"Next",exact:true}).click();
-      const fullBefore = await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")));
+      const fullBefore = await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")).exam);
       await page.reload({waitUntil:"domcontentloaded"});
       await main.waitFor({state:"visible"});
       await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
       await full.locator(":scope > summary").click();
       await full.locator('[data-full-phase="mcq"]').waitFor();
       assert.equal(await full.locator("[data-full-question]").getAttribute("data-full-question"),fullBefore.ids[1]);
-      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")).mcqDeadline),fullBefore.mcqDeadline);
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cma-comprehensive-practice-v1")).exam.mcqDeadline),fullBefore.mcqDeadline);
       assert.equal(await full.locator('[data-full-nav="0"]').getAttribute("data-flagged"),"true");
       page.once("dialog",dialog=>dialog.accept());
       await full.getByRole("button",{name:"Submit MCQs and start cases",exact:true}).click();
@@ -379,6 +379,21 @@ try {
       assert.equal(await full.locator("[data-full-case-nav]").count(),0);
       await full.getByRole("button",{name:"Review cases",exact:true}).click();
       assert.ok(await full.locator("[data-full-solution]").count()>=8);
+      await full.locator("[data-full-history] > summary").click();
+      await full.locator('[data-full-history-trend][data-attempts="1"]').waitFor();
+      assert.equal(await full.locator("[data-full-history-row]").count(),1);
+      await full.getByRole("button",{name:"New comprehensive practice",exact:true}).click();
+      assert.equal(await full.locator("[data-full-history-row]").count(),1);
+      await page.reload({waitUntil:"domcontentloaded"});
+      await main.waitFor({state:"visible"});
+      await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
+      if (!(await full.locator("[data-full-history] > summary").isVisible())) await full.locator(":scope > summary").click();
+      if (!(await full.locator("[data-full-history-row]").isVisible())) await full.locator("[data-full-history] > summary").click();
+      await full.locator('[data-full-history-trend][data-attempts="1"]').waitFor();
+      assert.equal(await full.locator("[data-full-history-row]").count(),1);
+      await full.getByRole("combobox",{name:"History part",exact:true}).selectOption("part-2");
+      await full.locator('[data-full-history-trend][data-attempts="0"]').waitFor();
+
 
 
 
