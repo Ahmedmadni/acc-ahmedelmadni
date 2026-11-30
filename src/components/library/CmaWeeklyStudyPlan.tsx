@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CMA_STUDY_ACTIVITY_EVENT } from "@/lib/cma-central-progress.shared";
 import { CmaStudyTimer } from "@/components/library/CmaStudyTimer";
 import { CMA_DOMAINS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { createWeeklyStudyPlan, localStudyWeek, readWeeklyStudyPlan, DAILY_STUDY_MINUTES, type DailyStudyTask, type WeeklyStudyDay, type StudyPriority } from "@/lib/cma-study-priority.shared";
@@ -52,7 +53,7 @@ export function CmaWeeklyStudyPlan({ lang, part, tasks, dailyMinutes, onSelectDo
   const save = (next: WeeklyStudyDay[]) => {
     setPlan(next);
     try {
-      window.localStorage.setItem(key, JSON.stringify(next));
+      window.localStorage.setItem(key, JSON.stringify(next)); window.dispatchEvent(new Event(CMA_STUDY_ACTIVITY_EVENT));
       setStorageAvailable(true);
     } catch { setStorageAvailable(false); }
   };
