@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CMA_PRACTICE_CASES, type CaseTask } from "@/data/cma-interactive-cases";
 import { gradeCase, gradeCaseTask, readCaseArray } from "@/lib/cma-case-practice.shared";
+import { CASE_STORAGE_KEY, caseRevision, readCaseState, finishCaseState, validCaseDraft, type CaseState } from "@/lib/cma-case-session.shared";
 import { CMA_DOMAINS, type CmaPart } from "@/data/cma-topics";
 
 const button = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] focus-visible:outline-2 focus-visible:outline-[#A88765]";
@@ -47,22 +48,47 @@ function StructuredResponse({ task, value, lang, disabled, onChange }: { task: E
 export function CmaCasePractice({ lang }: { lang: "ar" | "en" }) {
   const ar = lang === "ar";
   const [part, setPart] = useState<CmaPart>("part-1");
-  const [caseId, setCaseId] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [state, setState] = useState<CaseState>({ session: null, history: [] });
+  const stateRef = useRef<CaseState>({ session: null, history: [] });
+  const [ready, setReady] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const save = (next: CaseState) => {
+    stateRef.current = next;
+    setState(next);
+    try { window.localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(next)); setStorageAvailable(true); }
+    catch { setStorageAvailable(false); }
+  };
+  useEffect(() => {
+    try {
+      const restored = readCaseState(window.localStorage.getItem(CASE_STORAGE_KEY), CMA_PRACTICE_CASES);
+      stateRef.current = restored;
+      setState(restored);
+      const item = CMA_PRACTICE_CASES.find(c => c.id === restored.session?.caseId);
+      if (item) setPart(item.part);
+    } catch { setStorageAvailable(false); }
+    setReady(true);
+  }, []);
   const cases = CMA_PRACTICE_CASES.filter(item => item.part === part);
-  const current = cases.find(item => item.id === caseId);
+  const current = cases.find(item => item.id === state.session?.caseId);
+  const answers = state.session?.answers ?? {};
+  const submitted = state.session?.submittedAt != null;
   const result = current ? gradeCase(current.tasks, answers) : null;
-  const reset = () => { setCaseId(null); setAnswers({}); setSubmitted(false); };
+  const reset = () => save({ ...stateRef.current, session: null });
+  const setAnswer = (task: CaseTask, value: string) => {
+    const previous = stateRef.current;
+    if (!previous.session || previous.session.submittedAt !== null || !current || previous.session.caseId !== current.id || !validCaseDraft(task, value)) return;
+    save({ ...previous, session: { ...previous.session, answers: { ...previous.session.answers, [task.id]: value } } });
+  };
   return <details data-cma-case-practice dir={ar ? "rtl" : "ltr"} className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6">
     <summary className="cursor-pointer font-bold text-[#76543F]">{ar ? "تدريب الحالات التطبيقية التفاعلي" : "Interactive case-based practice"}</summary>
-    <p className="mt-2 text-sm leading-7">{ar ? "حالات تدريبية مستقلة تشمل الاختيار الفردي والمتعدد والمطابقة والجداول والإجابات الرقمية، مع تصحيح بعد التسليم. لا تمثل محاكاة رسمية كاملة أو درجة CMA. لا تُحفظ جلسة الحالة عند إعادة تحميل الصفحة." : "Independent practice cases combine single and multiple selection, matching, tables and numeric responses with feedback after submission. Not a full official simulation or CMA scaled score. Reloading clears the case session."}</p>
-    {!current ? <>
+    <p className="mt-2 text-sm leading-7">{ar ? "حالات تدريبية مستقلة تشمل الاختيار الفردي والمتعدد والمطابقة والجداول والإجابات الرقمية، مع تصحيح بعد التسليم. لا تمثل محاكاة رسمية كاملة أو درجة CMA. تُحفظ الجلسة والإجابات على هذا المتصفح." : "Independent practice cases combine single and multiple selection, matching, tables and numeric responses with feedback after submission. Not a full official simulation or CMA scaled score. The session and answers are saved on this browser."}</p>
+    {!storageAvailable && <p role="status" className="mt-2 text-xs text-red-800">{ar ? "تعذر الوصول إلى التخزين المحلي؛ قد لا تُستعاد التغييرات." : "Local storage is unavailable or unreadable; changes may not resume."}</p>}
+    {!ready ? <p className="mt-3 text-sm">{ar ? "جارٍ استعادة الحالة…" : "Restoring case practice…"}</p> : !current ? <>
       <label className="mt-3 block text-sm font-bold">{ar ? "جزء الاختبار" : "Exam part"}
         <select value={part} onChange={event => { setPart(event.target.value as CmaPart); reset(); }} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2"><option value="part-1">{ar ? "الجزء الأول" : "Part 1"}</option><option value="part-2">{ar ? "الجزء الثاني" : "Part 2"}</option></select>
       </label>
       <p data-case-domain-count={cases.length} className="mt-3 text-sm font-bold">{ar ? "تغطية المجالات" : "Domain coverage"}: {cases.length}/6</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">{cases.map(item => <button key={item.id} data-case-start={item.id} data-case-domain={item.domain} type="button" className={button + " bg-white text-start"} onClick={() => { reset(); setCaseId(item.id); }}><span className="block text-xs text-[#76543F]">{CMA_DOMAINS.find(domain => domain.id === item.domain)?.[lang]}</span><span className="mt-1 block">{item.title[lang]} · {item.tasks.length} {ar ? "مهام" : "tasks"}</span></button>)}</div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">{cases.map(item => <button key={item.id} data-case-start={item.id} data-case-domain={item.domain} type="button" className={button + " bg-white text-start"} onClick={() => save({ ...stateRef.current, session: { caseId: item.id, revision: caseRevision(item), startedAt: Date.now(), submittedAt: null, answers: {} } })}><span className="block text-xs text-[#76543F]">{CMA_DOMAINS.find(domain => domain.id === item.domain)?.[lang]}</span><span className="mt-1 block">{item.title[lang]} · {item.tasks.length} {ar ? "مهام" : "tasks"}</span></button>)}</div>
     </> : <div data-case-id={current.id} className="mt-4 rounded-xl bg-white p-3 sm:p-4">
       <h4 className="font-bold">{current.title[lang]}</h4>
       <p className="mt-2 whitespace-pre-wrap text-sm leading-7">{current.scenario[lang]}</p>
@@ -74,10 +100,10 @@ export function CmaCasePractice({ lang }: { lang: "ar" | "en" }) {
         return <article key={task.id} data-case-task={task.id} className="rounded-lg border border-[#A88765]/25 p-3 text-sm leading-7">
           <p id={"case-prompt-" + task.id} className="font-bold">{index+1}. {task.prompt[lang]}</p>
           {task.kind === "number" ? <>
-            <label className="block mt-2 text-xs">{task.unit[lang]}<input type="text" inputMode="decimal" data-case-number={task.id} aria-labelledby={"case-prompt-" + task.id} aria-invalid={invalid} value={value} disabled={submitted} maxLength={40} onChange={event => setAnswers(previous => ({ ...previous, [task.id]: event.target.value }))} dir="ltr" className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2 text-sm" /></label>
+            <label className="block mt-2 text-xs">{task.unit[lang]}<input type="text" inputMode="decimal" data-case-number={task.id} aria-labelledby={"case-prompt-" + task.id} aria-invalid={invalid} value={value} disabled={submitted} maxLength={40} onChange={event => setAnswer(task, event.target.value)} dir="ltr" className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2 text-sm" /></label>
             <p className="mt-1 text-xs">{ar ? "استخدم الأرقام فقط، والنقطة العشرية أو العلامة ٫." : "Enter numbers only; use a decimal point or Arabic decimal mark."}</p>
             {invalid && <p className="text-xs text-red-800">{ar ? "صيغة رقمية غير صالحة." : "Invalid numeric format."}</p>}
-          </> : task.kind === "choice" ? <div role="group" aria-labelledby={"case-prompt-" + task.id} className="mt-2 grid gap-2">{task.choices.map((choice,i) => <button key={i} type="button" data-case-choice={i} disabled={submitted} aria-pressed={value === String(i)} className={button + " text-start " + (value === String(i) ? "bg-[#E6D8CA]" : "")} onClick={() => setAnswers(previous => ({ ...previous, [task.id]: String(i) }))}>{choice[lang]}</button>)}</div> : <StructuredResponse task={task} value={value} lang={lang} disabled={submitted} onChange={next => setAnswers(previous => ({ ...previous, [task.id]: next }))} />}
+          </> : task.kind === "choice" ? <div role="group" aria-labelledby={"case-prompt-" + task.id} className="mt-2 grid gap-2">{task.choices.map((choice,i) => <button key={i} type="button" data-case-choice={i} disabled={submitted} aria-pressed={value === String(i)} className={button + " text-start " + (value === String(i) ? "bg-[#E6D8CA]" : "")} onClick={() => setAnswer(task, String(i))}>{choice[lang]}</button>)}</div> : <StructuredResponse task={task} value={value} lang={lang} disabled={submitted} onChange={next => setAnswer(task, next)} />}
           {submitted && <div data-case-task-status={status} className="mt-3 rounded-lg bg-[#F5F1EB] p-3">
             <p className="font-bold">{status === "correct" ? (ar ? "صحيح" : "Correct") : status === "incorrect" ? (ar ? "غير صحيح" : "Incorrect") : (ar ? "غير مجاب / غير صالح" : "Unanswered / invalid")}</p>
             <div>{ar ? "الإجابة الصحيحة: " : "Correct answer: "}{correctLabel(task, lang)}</div>
@@ -87,12 +113,20 @@ export function CmaCasePractice({ lang }: { lang: "ar" | "en" }) {
       })}</div>
       {!submitted ? <button type="button" className={button + " mt-3"} onClick={() => {
         if (result && result.answered !== result.total && !window.confirm(ar ? "توجد مهام دون إجابات صالحة. هل تريد التسليم؟" : "Some tasks have no valid response. Submit anyway?")) return;
-        setSubmitted(true);
+        save(finishCaseState(stateRef.current, CMA_PRACTICE_CASES, Date.now()));
       }}>{ar ? "سلّم الحالة" : "Submit case"}</button> : <div data-case-result data-total={result?.total} data-correct={result?.correct} data-answered={result?.answered} className="mt-3 rounded-lg bg-[#F5F1EB] p-3">
         <p className="font-bold">{ar ? "نتيجة تدريب الحالة" : "Case practice result"}: {result?.correct}/{result?.total}</p>
         <p className="text-xs">{ar ? "لكل مهمة نقطة تدريبية واحدة؛ لا تُدمج مع درجات الاختبار التجريبي." : "One practice point per task; separate from mock-exam scores."}</p>
         <button type="button" className={button + " mt-2"} onClick={reset}>{ar ? "حالة جديدة" : "New case"}</button>
       </div>}
     </div>}
+    {ready && <details data-case-history className="mt-4 rounded-xl border border-[#A88765]/25 bg-white p-3">
+      <summary className="cursor-pointer text-sm font-bold">{ar ? "سجل نتائج الحالات" : "Case practice history"} ({state.history.length})</summary>
+      <p className="mt-2 text-xs leading-6">{ar ? "آخر 30 حالة مسلّمة؛ نتائج محفوظة وقت التسليم وليست درجات رسمية." : "Last 30 submitted cases; scores reflect submission time and are not official grades."}</p>
+      {!state.history.length ? <p className="mt-2 text-sm">{ar ? "لا توجد نتائج سابقة." : "No submitted cases yet."}</p> : <div className="mt-2 space-y-2">{state.history.map((row,i) => <article key={row.startedAt + "-" + i} data-case-history-row={row.caseId} data-correct={row.correct} data-total={row.total} className="rounded-lg bg-[#F5F1EB] p-3 text-sm">
+        <p className="font-bold">{CMA_PRACTICE_CASES.find(item => item.id === row.caseId)?.title[lang]} · <bdi>{row.correct}/{row.total}</bdi></p>
+        <time dateTime={new Date(row.submittedAt).toISOString()} className="text-xs">{new Date(row.submittedAt).toLocaleString(ar ? "ar-SA" : "en-US")}</time>
+      </article>)}</div>}
+    </details>}
   </details>;
 }
