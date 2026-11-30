@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { webcrypto } from "node:crypto";
 import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
@@ -9,7 +10,8 @@ function load(name) {
   const module = { exports: {} };
   const filename = path.join(root, name + ".ts");
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  vm.runInNewContext(code, { module, exports: module.exports, TextEncoder, require: specifier => {
+  vm.runInNewContext(code, { module, exports: module.exports, TextEncoder, TextDecoder, crypto:webcrypto, btoa, atob, require: specifier => {
+    if (specifier === "./cma-progress-backup.shared") return load("cma-progress-backup.shared");
     if (specifier === "./cma-source-review.shared") return load("cma-source-review.shared");
     throw new Error("Unexpected dependency: " + specifier);
   } }, { filename });
@@ -113,3 +115,30 @@ assert.equal(inventory[1].valid,false);
 assert.equal(inventory[1].bytes,12);
 assert.ok(inventory.every(row=>!Object.hasOwn(row,"raw")));
 console.log("Validated inventory scope, preview statuses and refusal to overwrite changed records");
+
+const {encryptBackup,decryptBackup,isEncryptedBackup,validBackupPassword,BACKUP_KDF_ITERATIONS,MAX_ENCRYPTED_BYTES}=load("cma-backup-crypto.shared");
+const password="عبارة مرور قوية طويلة 2026";
+const plain=JSON.stringify(backup);
+assert.equal(validBackupPassword("short"),false);
+assert.equal(validBackupPassword(password),true);
+assert.equal(isEncryptedBackup(plain),false);
+const encrypted=await encryptBackup(plain,password);
+const again=await encryptBackup(plain,password);
+const env=JSON.parse(encrypted),env2=JSON.parse(again);
+assert.equal(env.iterations,BACKUP_KDF_ITERATIONS);
+assert.notEqual(env.salt,env2.salt);
+assert.notEqual(env.iv,env2.iv);
+assert.notEqual(env.ciphertext,env2.ciphertext);
+assert.ok(!encrypted.includes("cma-test-a"));
+assert.ok(isEncryptedBackup(encrypted));
+assert.equal(await decryptBackup(encrypted,password),plain);
+await assert.rejects(decryptBackup(encrypted,"different password 2026"));
+const changed=env.ciphertext.replace(/^./,s=>s==="A"?"B":"A");
+await assert.rejects(decryptBackup(JSON.stringify({...env,ciphertext:changed}),password));
+await assert.rejects(decryptBackup(JSON.stringify({...env,iterations:999999999}),password));
+await assert.rejects(decryptBackup(JSON.stringify({...env,version:2}),password));
+await assert.rejects(decryptBackup(" ".repeat(MAX_ENCRYPTED_BYTES+1),password));
+await assert.rejects(encryptBackup(plain,"short"));
+const large="x".repeat(MAX_BACKUP_BYTES);
+assert.equal(await decryptBackup(await encryptBackup(large,password),password),large);
+console.log("Validated authenticated encrypted backup, random salt and IV, Arabic passphrases, bounded KDF and large payload");
