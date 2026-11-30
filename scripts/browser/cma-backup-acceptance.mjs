@@ -15,6 +15,10 @@ try{
   await page.evaluate(({key,id})=>{localStorage.setItem(key,JSON.stringify({[id]:{first:0,latest:0,attempts:1}}));localStorage.setItem("test-unrelated","keep");},{key,id});
   const backup=page.locator("[data-cma-progress-backup]");
   await backup.locator(":scope > summary").click();
+  const inventory=backup.locator("[data-progress-inventory]");
+  await inventory.locator(":scope > summary").click();
+  await inventory.locator('[data-inventory-category="practice"][data-count="1"][data-invalid="0"]').waitFor();
+
   const downloadPromise=page.waitForEvent("download");
   await backup.getByRole("button",{name:"Download progress backup",exact:true}).click();
   const download=await downloadPromise;
@@ -33,10 +37,16 @@ try{
   assert.equal(await backup.locator("[data-backup-preview]").count(),0);
   await setFile({...baseBackup,entries:[{key,value:{[id]:{first:0,latest:1,attempts:2}}}]});
   await backup.locator('[data-backup-preview][data-entries="1"]').waitFor();
+  await backup.locator('[data-restore-diff][data-replace="1"][data-new="0"][data-unchanged="0"]').waitFor();
   assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),1);
   page.once("dialog",d=>d.dismiss());
   await backup.getByRole("button",{name:"Restore and reload",exact:true}).click();
   assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),1);
+  await page.evaluate(({key,id})=>localStorage.setItem(key,JSON.stringify({[id]:{first:0,latest:0,attempts:3}})),{key,id});
+  page.once("dialog",d=>d.accept());
+  await backup.getByRole("button",{name:"Restore and reload",exact:true}).click();
+  await backup.getByText("Records changed since preview.",{exact:false}).waitFor();
+  assert.equal(await page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))[id].attempts,{key,id}),3);
   page.once("dialog",d=>d.accept());
   await Promise.all([page.waitForNavigation({waitUntil:"domcontentloaded"}),backup.getByRole("button",{name:"Restore and reload",exact:true}).click()]);
   await page.getByText("Autosaved",{exact:true}).waitFor({state:"attached",timeout:60000});
