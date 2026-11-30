@@ -2076,6 +2076,17 @@ const examWeek=createWeeklyStudyPlan(examTasks,weekDates,weekBudgets);
 check(readWeeklyStudyPlan(JSON.stringify(examWeek),weekDates,examTasks.map(t=>t.id))!==null,"Persist new remediation actions in weekly plan");
 check(examWeek.every((day,i)=>day.tasks.reduce((s,t)=>s+t.minutes,0)===weekBudgets[i]),"Exam-driven week respects rest days and budgets");
 console.log("Validated exam-driven remediation plan, separate scoring scales, and weekly action persistence");
+const {summarizeWeeklyCompletion,summarizeFlashcards}=readPracticeModule("cma-central-progress.shared");
+check(summarizeWeeklyCompletion(null)===null,"Missing schedule is not a zero-percent schedule");
+const emptyWeek=summarizeWeeklyCompletion([{date:"2026-11-29",tasks:[]}]);
+check(emptyWeek.planned===0&&emptyWeek.percent===null,"Rest-only schedule has no completion denominator");
+const overviewWeek=summarizeWeeklyCompletion([{date:"2026-11-29",tasks:[{id:"a",minutes:15,done:true},{id:"b",minutes:45,done:false}]}]);
+check(overviewWeek.completed===15&&overviewWeek.planned===60&&overviewWeek.percent===25&&overviewWeek.tasks===2&&overviewWeek.done===1,"Use completed planned minutes, not task count or recorded timer time");
+const overviewFlash=summarizeFlashcards(JSON.stringify({reviewed:["a","a","unknown"],difficult:["b","unknown"],due:{a:2000,b:1000,c:500,unknown:2000}}),["a","b","c"],1000);
+check(overviewFlash.total===3&&overviewFlash.reviewed===1&&overviewFlash.difficult===1&&overviewFlash.due===2,"Count known unique cards and treat exact deadline as due");
+check(summarizeFlashcards(null,["a","b"],1000).due===2,"New cards are due, not reviewed");
+console.log("Validated independent overview metrics, rest-day denominators and flashcard counts");
+
 
 const timerLogic = readPracticeModule("cma-study-timer.shared");
 const sampleTimer = { domain: "a", elapsedMs: 60000, startedAt: 1000 };
