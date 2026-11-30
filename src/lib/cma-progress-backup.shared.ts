@@ -50,11 +50,37 @@ export function parseBackup(raw:string,isAllowed:(key:string)=>boolean,validate:
 }
 /** Restore only keys explicitly contained in the validated backup; missing keys are untouched.
  * A write failure triggers rollback. Browser storage is not transactional across tabs. */
-export function restoreBackup(storage:BackupStorage,backup:ProgressBackup){
+export type RestorePreview = {key:string;raw:string|null;status:"new"|"replace"|"unchanged"}[];
+/** Capture only the target keys. The raw values are kept in memory, never displayed. */
+export function previewRestore(storage:BackupStorage,backup:ProgressBackup):RestorePreview{
+  return backup.entries.map(entry=>{
+    const raw=storage.getItem(entry.key);
+    let status:RestorePreview[number]["status"]=raw===null?"new":"replace";
+    if(raw!==null)try{if(equalBackupValue(JSON.parse(raw),entry.value))status="unchanged";}catch{/* malformed existing record will be replaced */}
+    return {key:entry.key,raw,status};
+  });
+}
+export function inspectProgress(storage:BackupStorage,isAllowed:(key:string)=>boolean,validate:ValidateEntry){
+  const records:{key:string;bytes:number;valid:boolean}[]=[];
+  for(let i=0;i<storage.length;i++){
+    const key=storage.key(i);
+    if(!key||!isAllowed(key))continue;
+    const raw=storage.getItem(key);
+    if(raw===null)continue;
+    let valid=false;
+    try{valid=validate(key,JSON.parse(raw));}catch{/* report incompatible record */}
+    records.push({key,bytes:new TextEncoder().encode(raw).length,valid});
+  }
+  return records.sort((a,b)=>a.key.localeCompare(b.key));
+}
+export function restoreBackup(storage:BackupStorage,backup:ProgressBackup,expected?:RestorePreview){
   const before=backup.entries.map(entry=>({key:entry.key,raw:storage.getItem(entry.key)}));
+  if(expected&&(expected.length!==before.length||before.some(row=>!expected.some(old=>old.key===row.key&&old.raw===row.raw))))return {ok:false,rollbackFailed:false,conflict:true};
   const written:string[]=[];
   try{
     for(const entry of backup.entries){
+      const previous=before.find(row=>row.key===entry.key)!;
+      if(previous.raw!==null){try{if(equalBackupValue(JSON.parse(previous.raw),entry.value))continue;}catch{/* replace invalid JSON */}}
       storage.setItem(entry.key,JSON.stringify(entry.value));
       written.push(entry.key);
     }
@@ -64,7 +90,7 @@ export function restoreBackup(storage:BackupStorage,backup:ProgressBackup){
       const previous=before.find(row=>row.key===key)!;
       try{if(previous.raw===null)storage.removeItem(key);else storage.setItem(key,previous.raw);}catch{rollbackFailed=true;}
     }
-    return {ok:false,rollbackFailed};
+    return {ok:false,rollbackFailed,conflict:false};
   }
-  return {ok:true,rollbackFailed:false};
+  return {ok:true,rollbackFailed:false,conflict:false};
 }
