@@ -381,6 +381,12 @@ try {
       assert.ok(await full.locator("[data-full-solution]").count()>=8);
       await full.locator("[data-full-history] > summary").click();
       await full.locator('[data-full-history-trend][data-attempts="1"]').waitFor();
+      const reviewPriorities=full.locator("[data-full-review-priorities]");
+      await reviewPriorities.locator('[data-full-priority-domain][data-action="more-evidence"]').first().waitFor();
+      assert.equal(await reviewPriorities.locator("[data-full-priority-domain]").count(),6);
+      const missed=await reviewPriorities.locator("[data-full-priority-domain]").evaluateAll(nodes=>nodes.reduce((s,n)=>s+Number(n.getAttribute("data-unanswered")),0));
+      assert.equal(missed,99);
+
       assert.equal(await full.locator("[data-full-history-row]").count(),1);
       await full.getByRole("button",{name:"New comprehensive practice",exact:true}).click();
       assert.equal(await full.locator("[data-full-history-row]").count(),1);
@@ -393,6 +399,8 @@ try {
       assert.equal(await full.locator("[data-full-history-row]").count(),1);
       await full.getByRole("combobox",{name:"History part",exact:true}).selectOption("part-2");
       await full.locator('[data-full-history-trend][data-attempts="0"]').waitFor();
+      await reviewPriorities.locator("[data-full-priority-domain]").first().waitFor({state:"detached"});
+      assert.equal(await reviewPriorities.getAttribute("data-attempts"),"0");
 
 
 
