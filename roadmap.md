@@ -1,5 +1,8 @@
 # Homepage
 
+- [x] Add individual website, mobile application and e-commerce detail sections with bilingual scope and existing service-request links.
+- [ ] Publish owner-approved prices for the three digital services; waiting for the owner's amounts and pricing basis.
+
 - [x] Expand “What I Offer” with bilingual website, mobile app, and e-commerce services; verified details, preselected request links, and desktop/tablet/mobile presentation.
 - [x] Add bilingual accounting + vibe-coding expertise section; verified Arabic/English, service link, reduced motion and desktop/tablet/mobile presentation.
 
