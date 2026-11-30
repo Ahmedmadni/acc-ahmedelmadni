@@ -2057,6 +2057,26 @@ check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, dailyTasks.map(task
 check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, ["b"]) === null, "Reject unknown domain");
 check(readWeeklyStudyPlan(JSON.stringify(weekly), localStudyWeek(new Date(2026, 11, 6, 12)), dailyTasks.map(task => task.id)) === null, "Reject wrong week");
 console.log("Validated weekly planning, local week boundaries, rotation and saved task validation");
+const { createExamReviewTasks } = readPracticeModule("cma-study-priority.shared");
+const examRows=[
+  {id:"a",weight:20,total:40,answered:30,wrong:6,unanswered:10,lostPerAttempt:8,caseTotal:5,caseAnswered:5,caseCorrect:1},
+  {id:"b",weight:30,total:60,answered:8,wrong:2,unanswered:52,lostPerAttempt:27,caseTotal:0,caseAnswered:0,caseCorrect:0},
+  {id:"c",weight:10,total:20,answered:18,wrong:0,unanswered:2,lostPerAttempt:1,caseTotal:0,caseAnswered:0,caseCorrect:0},
+];
+check(createExamReviewTasks(examRows,0).length===0,"No exam plan without completed evidence");
+const examTasks=createExamReviewTasks(examRows,2);
+check(examTasks[0].priority===8 && examTasks[0].action==="review-exam-errors" && examTasks[1].priority===27 && examTasks[1].action==="collect-exam-evidence" && examTasks[2].action==="review-exam-completion","Distinguish knowledge errors, small samples and omissions; use losses without double weighting");
+const caseOnly=createExamReviewTasks(examRows.map(r=>({...r,answered:r.total,wrong:0,unanswered:0,lostPerAttempt:0})),2);
+check(caseOnly[0].priority===2 && caseOnly[0].action==="practice-case-tasks" && caseOnly[1].priority===0,"Use case losses separately only if no MCQ loss");
+for(const minutes of DAILY_STUDY_MINUTES){
+  const plan=createDailyStudyPlan(examTasks,minutes);
+  check(plan.reduce((s,t)=>s+t.minutes,0)===minutes&&plan[0].id==="b","Exam-driven daily plan respects budget and priority");
+}
+const examWeek=createWeeklyStudyPlan(examTasks,weekDates,weekBudgets);
+check(readWeeklyStudyPlan(JSON.stringify(examWeek),weekDates,examTasks.map(t=>t.id))!==null,"Persist new remediation actions in weekly plan");
+check(examWeek.every((day,i)=>day.tasks.reduce((s,t)=>s+t.minutes,0)===weekBudgets[i]),"Exam-driven week respects rest days and budgets");
+console.log("Validated exam-driven remediation plan, separate scoring scales, and weekly action persistence");
+
 const timerLogic = readPracticeModule("cma-study-timer.shared");
 const sampleTimer = { domain: "a", elapsedMs: 60000, startedAt: 1000 };
 check(timerLogic.studyElapsed(sampleTimer, 31000) === 90000, "Running timer uses elapsed timestamps");
