@@ -164,6 +164,26 @@ for (const part of ["part-1","part-2"]) {
   check(ended.finishedAt===early.caseDeadline && fullExamLogic.advanceFullExam(ended,early.caseDeadline+5000,true)===ended,"Expire and lock final result");
   const result=fullExamLogic.summarizeFullExam(ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
   check(result.mcq.correct===1 && result.mcq.answered===1 && result.mcq.total===100 && result.cases.reduce((sum,c)=>sum+c.correct,0)===1,"Separate raw MCQ and case scores");
+  const history=fullExamLogic.recordFullResult([],ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
+  check(history.length===1 && history[0].mcq.correct===1 && history[0].cases.reduce((sum,c)=>sum+c.correct,0)===1,"Snapshot separate full exam scores");
+  check(fullExamLogic.recordFullResult(history,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Repeated completion must not duplicate history");
+  check(fullExamLogic.recordFullResult(history,early,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Unfinished exams must not enter history");
+  const restoredStorage=fullExamLogic.readFullExamStorage(JSON.stringify({exam:ended,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(restoredStorage.exam?.finishedAt===ended.finishedAt && restoredStorage.history.length===1,"Restore completed exam and score snapshot");
+  const historyOnly=fullExamLogic.readFullExamStorage(JSON.stringify({exam:null,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(historyOnly.exam===null && historyOnly.history.length===1,"New practice must preserve past results");
+  const legacy=fullExamLogic.readFullExamStorage(JSON.stringify(ended),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(legacy.exam?.finishedAt===ended.finishedAt && legacy.history.length===0,"Restore legacy direct exam storage");
+  const invalidHistory=[{...history[0],mcq:{...history[0].mcq,correct:2}},history[0],history[0]];
+  check(fullExamLogic.readFullHistory(invalidHistory,CMA_DOMAINS,CMA_PRACTICE_CASES).length===1,"Reject impossible totals and duplicates");
+  const nextHistory={...history[0],startedAt:history[0].startedAt+1,caseStartedAt:history[0].caseStartedAt+1,finishedAt:history[0].finishedAt+1,mcq:{...history[0].mcq,correct:2}};
+  const trend=fullExamLogic.summarizeFullHistory([nextHistory,history[0]],part);
+  check(trend.attempts===2 && trend.mcqChange===1 && trend.mcqWeighted===1.5,"Chronological MCQ change and weighted accuracy");
+  check(fullExamLogic.summarizeFullHistory(history,part==="part-1"?"part-2":"part-1").attempts===0,"Do not mix exam parts");
+  check(fullExamLogic.summarizeFullHistory(history,part).mcqChange===null,"Do not invent change from one result");
+  const many=Array.from({length:40},(_,i)=>({...history[0],startedAt:history[0].startedAt+i+1,caseStartedAt:history[0].caseStartedAt+i+1,finishedAt:history[0].finishedAt+i+1}));
+  check(fullExamLogic.recordFullResult(many,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===30,"Cap completed history");
+
   const late=fullExamLogic.advanceFullExam(exam,exam.mcqDeadline+fullExamLogic.CASE_DURATION+1000);
   check(late.caseStartedAt===exam.mcqDeadline && late.finishedAt===exam.mcqDeadline+fullExamLogic.CASE_DURATION,"Closed page must not extend either phase");
   check(restore({...early,caseDeadline:early.caseDeadline+1})===null,"Reject altered case deadline");
