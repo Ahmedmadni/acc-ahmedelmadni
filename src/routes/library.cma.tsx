@@ -31,6 +31,7 @@ import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard"
 import { CmaTimedMock } from "@/components/library/CmaTimedMock";
 import { CmaCasePractice } from "@/components/library/CmaCasePractice";
 import { CmaComprehensiveExam } from "@/components/library/CmaComprehensiveExam";
+import type { FullExamHistory } from "@/lib/cma-full-exam.shared";
 import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CmaPart2OnlineBank } from "@/components/library/CmaPart2OnlineBank";
@@ -117,6 +118,7 @@ export const Route = createFileRoute("/library/cma")({
 function CmaPage() {
   const lang = useLibLang();
   const [part, setPart] = useState<CmaPart>("part-1");
+  const [fullHistory,setFullHistory]=useState<FullExamHistory[]>([]);
   const [studyUnit, setStudyUnit] = useState<"all" | CmaStudyUnit>("all");
   const [domain, setDomain] = useState<"all" | CmaDomain>("all");
   const [query, setQuery] = useState("");
@@ -260,8 +262,8 @@ function CmaPage() {
 
         <CmaTimedMock lang={lang} />
         <CmaCasePractice lang={lang} />
-        <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} />
-        <CmaPracticeDashboard lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
+        <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} onHistoryChange={setFullHistory} />
+        <CmaPracticeDashboard fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />

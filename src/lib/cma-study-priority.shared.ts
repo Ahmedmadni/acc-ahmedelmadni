@@ -1,5 +1,5 @@
 export type StudyEvidence = { eligible: number; answered: number; firstCorrect: number; latestCorrect: number; needsReview: number };
-export type StudyPriority = "no-bank" | "collect-evidence" | "review-mistakes" | "consolidate" | "maintain";
+export type StudyPriority = "no-bank" | "collect-evidence" | "review-mistakes" | "consolidate" | "maintain" | "review-exam-errors" | "review-exam-completion" | "collect-exam-evidence" | "practice-case-tasks";
 
 /** A transparent study heuristic, not an estimate of exam readiness. */
 export function studyRecommendation(weight: number, evidence: StudyEvidence) {
@@ -72,7 +72,7 @@ export function readWeeklyStudyPlan(raw: string | null, dates: readonly string[]
   const rows = raw ? JSON.parse(raw) : null;
   if (!Array.isArray(rows) || rows.length !== 7 || dates.length !== 7) return null;
   const ids = new Set(validIds);
-  const actions = new Set(["no-bank", "collect-evidence", "review-mistakes", "consolidate", "maintain"]);
+  const actions = new Set(["no-bank", "collect-evidence", "review-mistakes", "consolidate", "maintain", "review-exam-errors", "review-exam-completion", "collect-exam-evidence", "practice-case-tasks"]);
   for (let i = 0; i < 7; i++) {
     const day = rows[i];
     if (!day || day.date !== dates[i] || !Array.isArray(day.tasks) || day.tasks.length > 3) return null;
@@ -88,4 +88,23 @@ export function readWeeklyStudyPlan(raw: string | null, dates: readonly string[]
     if (minutes !== 0 && !DAILY_STUDY_MINUTES.some(value => value === minutes)) return null;
   }
   return rows;
+}
+
+export type ExamPlanEvidence = {
+  id: string; weight: number; total: number; answered: number; wrong: number; unanswered: number;
+  lostPerAttempt: number; caseTotal: number; caseAnswered: number; caseCorrect: number;
+};
+/** Keep the two scoring scales separate. MCQ loss drives the plan when present;
+ * case-task losses drive a separate fallback only when MCQ losses are zero. */
+export function createExamReviewTasks(rows: readonly ExamPlanEvidence[], attempts: number): DailyStudyTask[] {
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 3) return [];
+  const hasMcqLoss = rows.some(row => row.lostPerAttempt > 0);
+  return rows.map(row => {
+    const caseLoss = row.caseTotal - row.caseCorrect;
+    const action: StudyPriority = hasMcqLoss && row.lostPerAttempt > 0
+      ? row.answered < 10 ? "collect-exam-evidence" : row.wrong > 0 ? "review-exam-errors" : "review-exam-completion"
+      : !hasMcqLoss && caseLoss > 0 ? "practice-case-tasks"
+      : row.answered < 10 ? "collect-exam-evidence" : "maintain";
+    return {id:row.id,weight:row.weight,priority:hasMcqLoss ? row.lostPerAttempt : caseLoss/attempts,action};
+  });
 }

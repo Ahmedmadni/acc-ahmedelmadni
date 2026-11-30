@@ -8,7 +8,11 @@ const labels: Record<StudyPriority, { ar: string; en: string }> = {
   "collect-evidence": { ar: "حل أسئلة إضافية", en: "Answer more questions" },
   "review-mistakes": { ar: "راجع الأخطاء", en: "Review mistakes" },
   "consolidate": { ar: "ثبّت المفاهيم", en: "Consolidate concepts" },
-  "maintain": { ar: "مراجعة دورية", en: "Periodic review" },
+  "review-exam-errors": { ar: "راجع أخطاء الاختبار الشامل وتدرب على المفاهيم", en: "Review comprehensive exam errors and practice concepts" },
+    "review-exam-completion": { ar: "تدرّب على إكمال الأسئلة ضمن الوقت", en: "Practice completing questions within the time limit" },
+    "collect-exam-evidence": { ar: "أكمل عينة تدريبية أكبر قبل تقييم الاستيعاب", en: "Complete a larger sample before assessing understanding" },
+    "practice-case-tasks": { ar: "راجع الحالات التطبيقية وتدرّب على المهام", en: "Review and practice case tasks" },
+    "maintain": { ar: "مراجعة دورية", en: "Periodic review" },
 };
 
 export function CmaWeeklyStudyPlan({ lang, part, tasks, dailyMinutes, onSelectDomain }: {

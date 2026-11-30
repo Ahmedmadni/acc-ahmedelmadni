@@ -4,7 +4,9 @@ import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { summarizePracticeProgress, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
 import { CmaWeeklyStudyPlan } from "@/components/library/CmaWeeklyStudyPlan";
 
-import { studyRecommendation, createDailyStudyPlan, DAILY_STUDY_MINUTES, type StudyPriority } from "@/lib/cma-study-priority.shared";
+import { CMA_PRACTICE_CASES } from "@/data/cma-interactive-cases";
+import { fullReviewPriorities, type FullExamHistory } from "@/lib/cma-full-exam.shared";
+import { createExamReviewTasks, studyRecommendation, createDailyStudyPlan, DAILY_STUDY_MINUTES, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
 const domainByTopic = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const questionsByDomain = CMA_DOMAINS.map(domain => ({
@@ -12,21 +14,30 @@ const questionsByDomain = CMA_DOMAINS.map(domain => ({
   questions: CMA_LOCAL_QUESTIONS.filter(question => domainByTopic.get(question.topicId) === domain.id),
 }));
 
-export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void }) {
+export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain, fullHistory }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void; fullHistory: readonly FullExamHistory[] }) {
   const ar = lang === "ar";
   const rows = useMemo(() => questionsByDomain.map(({ domain, questions }) => ({ domain, ...summarizePracticeProgress(questions, progress) })), [progress]);
   const totals = useMemo(() => summarizePracticeProgress(CMA_LOCAL_QUESTIONS, progress), [progress]);
   const [part, setPart] = useState<CmaPart>("part-1");
   const recommendations = useMemo(() => rows.filter(row => row.domain.part === part).map(row => ({ ...row, recommendation: studyRecommendation(row.domain.weight, row) })).sort((a, b) => b.recommendation.priority - a.recommendation.priority || b.domain.weight - a.domain.weight), [rows, part]);
   const [dailyMinutes, setDailyMinutes] = useState(60);
-  const dailyPlan = useMemo(() => createDailyStudyPlan(recommendations.map(row => ({
-    id: row.domain.id, weight: row.domain.weight, priority: row.recommendation.priority, action: row.recommendation.action,
-  })), dailyMinutes), [recommendations, dailyMinutes]);
+  const [planSource,setPlanSource]=useState<"auto"|"topics"|"exam">("auto");
+  const examEvidence=useMemo(()=>fullReviewPriorities(fullHistory,CMA_DOMAINS,CMA_PRACTICE_CASES,part),[fullHistory,part]);
+  const examTasks=useMemo(()=>createExamReviewTasks(examEvidence.rows,examEvidence.attempts),[examEvidence]);
+  const useExam=examTasks.length>0&&planSource!=="topics";
+  const planTasks=useMemo(()=>useExam?examTasks:recommendations.map(row=>({
+    id:row.domain.id,weight:row.domain.weight,priority:row.recommendation.priority,action:row.recommendation.action,
+  })),[useExam,examTasks,recommendations]);
+  const dailyPlan=useMemo(()=>createDailyStudyPlan(planTasks,dailyMinutes),[planTasks,dailyMinutes]);
   const actionLabels: Record<StudyPriority, { ar: string; en: string }> = {
     "no-bank": { ar: "راجع الشرح؛ لا توجد أسئلة قابلة للتقييم", en: "Study the guide; no scored questions available" },
     "collect-evidence": { ar: "حل أسئلة إضافية لتكوين عينة أولية", en: "Answer more questions to build an initial sample" },
     "review-mistakes": { ar: "راجع الأخطاء الحالية ثم أعد الحل", en: "Review current mistakes and retry" },
     "consolidate": { ar: "ثبّت المفاهيم ووسّع تغطية الأسئلة", en: "Consolidate concepts and expand question coverage" },
+    "review-exam-errors": { ar: "راجع أخطاء الاختبار الشامل وتدرب على المفاهيم", en: "Review comprehensive exam errors and practice concepts" },
+    "review-exam-completion": { ar: "تدرّب على إكمال الأسئلة ضمن الوقت", en: "Practice completing questions within the time limit" },
+    "collect-exam-evidence": { ar: "أكمل عينة تدريبية أكبر قبل تقييم الاستيعاب", en: "Complete a larger sample before assessing understanding" },
+    "practice-case-tasks": { ar: "راجع الحالات التطبيقية وتدرّب على المهام", en: "Review and practice case tasks" },
     "maintain": { ar: "حافظ على المراجعة الدورية", en: "Maintain periodic review" },
   };
   const pct = (correct: number, answered: number) => answered ? Math.round(100 * correct / answered) + "%" : "—";
@@ -50,6 +61,17 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, 
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={ar ? "جزء الاختبار" : "Exam part"}>
             {(["part-1", "part-2"] as const).map(value => <button key={value} type="button" aria-pressed={part === value} onClick={() => setPart(value)} className={"min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold " + (part === value ? "bg-[#76543F] text-white" : "bg-white")}>{ar ? "الجزء " : "Part "}{value === "part-1" ? 1 : 2}</button>)}
           </div>
+          <div data-study-plan-source={useExam?"exam":"topics"} className="mt-3 rounded-lg border border-[#A88765]/25 p-3">
+            <label className="block text-sm font-bold">{ar?"مصدر خطة المذاكرة":"Study plan source"}
+              <select value={planSource} onChange={event=>setPlanSource(event.target.value as "auto"|"topics"|"exam")} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2">
+                <option value="auto">{ar?"تلقائي (الاختبارات الشاملة عند توفرها)":"Automatic (comprehensive exams when available)"}</option>
+                <option value="topics">{ar?"تدريب الموضوعات":"Topic practice"}</option>
+                <option value="exam">{ar?"نتائج الاختبارات الشاملة":"Comprehensive exam results"}</option>
+              </select>
+            </label>
+            <p className="mt-2 text-xs leading-6">{useExam?(ar?"الخطة تستند إلى آخر ثلاث محاولات مكتملة كحد أقصى للجزء المحدد. تُرتب خسائر الاختيار من متعدد أولًا، وتستخدم مهام الحالات عند عدم وجود خسائر في الاختيار من متعدد؛ لا تُدمج الدرجتان.":"Uses up to three recent completed attempts for this part. MCQ losses rank first; case tasks guide the plan when MCQ losses are zero. The two scores are not combined."):(ar?"الخطة تستند إلى تقدم تدريب الموضوعات؛ لا توجد نتيجة شاملة مستخدمة.":"Uses topic practice progress; no comprehensive result is used.")}</p>
+            <p className="mt-1 text-xs">{ar?"لا تتغير الخطة الأسبوعية المحفوظة حتى تعيد إنشاءها.":"The saved weekly plan stays unchanged until you regenerate it."}</p>
+          </div>
           <section data-cma-daily-plan className="mt-4 rounded-xl border border-[#A88765]/25 bg-[#F5F1EB] p-3">
             <h5 className="text-sm font-bold">{ar ? "خطة مذاكرة اليوم" : "Today's study plan"}</h5>
             <label className="mt-2 block text-sm">{ar ? "الوقت المتاح بالدقائق" : "Available minutes"}
@@ -70,7 +92,7 @@ export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, 
               })}
             </ol>
           </section>
-          <CmaWeeklyStudyPlan key={part} lang={lang} part={part} dailyMinutes={dailyMinutes} tasks={recommendations.map(row => ({ id: row.domain.id, weight: row.domain.weight, priority: row.recommendation.priority, action: row.recommendation.action }))} onSelectDomain={onSelectDomain} />
+          <CmaWeeklyStudyPlan key={part} lang={lang} part={part} dailyMinutes={dailyMinutes} tasks={planTasks} onSelectDomain={onSelectDomain} />
           <ol className="mt-3 space-y-2">
             {recommendations.map(row => <li key={row.domain.id} data-priority-domain={row.domain.id} data-action={row.recommendation.action} className="rounded-lg border border-[#A88765]/20 p-3">
               <p className="text-sm font-bold">{row.domain[lang]} <bdi>({row.domain.weight}%)</bdi></p>
