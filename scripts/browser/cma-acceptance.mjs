@@ -401,6 +401,23 @@ try {
       await full.locator('[data-full-history-trend][data-attempts="0"]').waitFor();
       await reviewPriorities.locator("[data-full-priority-domain]").first().waitFor({state:"detached"});
       assert.equal(await reviewPriorities.getAttribute("data-attempts"),"0");
+      if (!(await priority.isVisible())) await practiceDashboard.locator(":scope > summary").click();
+      await priority.locator('[data-study-plan-source="exam"]').waitFor();
+      const sourceSelect=priority.getByRole("combobox",{name:"Study plan source",exact:true});
+      await priority.locator('[data-cma-daily-plan] [data-plan-total="60"]').waitFor();
+      const savedWeekBefore=await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith("cma-weekly-plan-v1:part-1:")).map(k=>[k,localStorage.getItem(k)]));
+      assert.ok(savedWeekBefore.length>0);
+      await sourceSelect.selectOption("topics");
+      await priority.locator('[data-study-plan-source="topics"]').waitFor();
+      await sourceSelect.selectOption("exam");
+      await priority.locator('[data-study-plan-source="exam"]').waitFor();
+      assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith("cma-weekly-plan-v1:part-1:")).map(k=>[k,localStorage.getItem(k)])),savedWeekBefore);
+      await sourceSelect.selectOption("auto");
+      await priority.getByRole("button",{name:"Part 2",exact:true}).click();
+      await priority.locator('[data-study-plan-source="topics"]').waitFor();
+      await priority.getByRole("button",{name:"Part 1",exact:true}).click();
+      await priority.locator('[data-study-plan-source="exam"]').waitFor();
+
 
 
 
