@@ -126,6 +126,17 @@ try {
       await reports.locator('[data-week-report][data-current="true"][data-plan-status="missing"]').waitFor();
       await reports.getByRole("button",{name:"Part 1",exact:true}).click();
       await reports.locator('[data-week-report][data-current="true"][data-completed="15"]').waitFor();
+      assert.equal(await reports.locator("[data-week-chart]").count(),4);
+      assert.equal(await reports.locator('[data-week-chart="completion"] [data-trend-week]').count(),12);
+      assert.equal(await reports.locator('[data-week-chart="mcq"] [data-current="true"]').getAttribute("data-value"),"missing");
+      const printWindowPromise=page.waitForEvent("popup");
+      await reports.locator("[data-week-report-print]").click();
+      const printWindow=await printWindowPromise;
+      await printWindow.getByRole("heading",{name:"CMA weekly study report",exact:true}).waitFor();
+      assert.equal(await printWindow.locator("tbody tr").count(),12);
+      await printWindow.getByRole("button",{name:"Print / Save as PDF",exact:true}).waitFor();
+      await printWindow.close();
+
       await reports.locator(":scope > summary").click();
 
 
