@@ -66,7 +66,7 @@ export function weeklyTrendPoints(rows: readonly WeeklyReport[]) {
     mcq:rate(row.mcqCorrect,row.mcqTotal),cases:rate(row.caseCorrect,row.caseTotal)}));
 }
 
-const escapeReport=(value:unknown)=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]!));
+const escapeReport=(value:unknown)=>String(value).replace(/[&<>"']/g,ch=>(({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"} as Record<string,string>)[ch] ?? ch));
 export function printableWeeklyReport(rows:readonly WeeklyReport[],part:Part,lang:"ar"|"en",generatedAt:Date):string {
   const ar=lang==="ar";
   const t=(en:string,arabic:string)=>ar?arabic:en;
