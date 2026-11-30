@@ -28,6 +28,7 @@ import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
+import { CmaCentralProgress } from "@/components/library/CmaCentralProgress";
 import { CmaTimedMock } from "@/components/library/CmaTimedMock";
 import { CmaCasePractice } from "@/components/library/CmaCasePractice";
 import { CmaComprehensiveExam } from "@/components/library/CmaComprehensiveExam";
@@ -53,6 +54,7 @@ import {
   type CmaStudyUnit,
 } from "@/data/cma-topics";
 import { useLibLang } from "@/lib/library-language-context";
+import { CmaWeeklyReports } from "@/components/library/CmaWeeklyReports";
 
 const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
 
@@ -119,6 +121,7 @@ function CmaPage() {
   const lang = useLibLang();
   const [part, setPart] = useState<CmaPart>("part-1");
   const [fullHistory,setFullHistory]=useState<FullExamHistory[]>([]);
+  const [studyPart,setStudyPart]=useState<CmaPart>("part-1");
   const [studyUnit, setStudyUnit] = useState<"all" | CmaStudyUnit>("all");
   const [domain, setDomain] = useState<"all" | CmaDomain>("all");
   const [query, setQuery] = useState("");
@@ -260,13 +263,15 @@ function CmaPage() {
           </div>
         </header>
 
+        <CmaCentralProgress lang={lang} part={studyPart} setPart={setStudyPart} progress={practiceProgress.progress} practiceReady={practiceProgress.ready} practiceStorage={practiceProgress.storageAvailable} fullHistory={fullHistory} />
         <CmaTimedMock lang={lang} />
         <CmaCasePractice lang={lang} />
         <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} onHistoryChange={setFullHistory} />
-        <CmaPracticeDashboard fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
+        <CmaPracticeDashboard part={studyPart} setPart={setStudyPart} fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
         <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
 
         <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
+        <CmaWeeklyReports lang={lang} fullHistory={fullHistory} />
 
         <aside className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-sm leading-7 text-[#3A332D] sm:p-6">
           <p className="font-black text-[#76543F]">
