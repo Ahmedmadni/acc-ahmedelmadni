@@ -19,7 +19,7 @@
     "ifrs:check-pages": "node scripts/check-ifrs-page-coverage.mjs",
     "ifrs:check-study": "node scripts/check-ifrs-study-expansions.mjs",
     "ifrs:check-content": "node scripts/check-ifrs-question-coverage.mjs && node scripts/check-ifrs-question-integrity.mjs && node --test scripts/tests/ifrs-answer-index.test.mjs scripts/tests/ifrs-normalize.test.mjs && node scripts/check-ifrs-guide-coverage.mjs && node scripts/check-ifrs-page-coverage.mjs && node scripts/check-ifrs-study-expansions.mjs",
-    "cma:check-content": "node scripts/check-cma-content.mjs && node scripts/check-cma-mock.mjs && node scripts/check-cma-mock-session.mjs",
+    "cma:check-content": "node scripts/check-cma-content.mjs && node scripts/check-cma-mock.mjs && node scripts/check-cma-mock-session.mjs && node scripts/check-cma-weekly-reports.mjs",
     "cv:check": "node --test scripts/tests/cv-download.test.mjs",
     "portfolio:check": "node --test scripts/tests/portfolio-operational.test.mjs"
   },
