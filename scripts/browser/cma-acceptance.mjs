@@ -417,6 +417,24 @@ try {
       await priority.locator('[data-study-plan-source="topics"]').waitFor();
       await priority.getByRole("button",{name:"Part 1",exact:true}).click();
       await priority.locator('[data-study-plan-source="exam"]').waitFor();
+      const overview=page.locator("[data-cma-central-progress]");
+      await overview.locator('[data-overview-exam][data-attempts="1"]').waitFor();
+      await overview.locator('[data-overview-topics][data-answered="1"]').waitFor();
+      await overview.locator('[data-overview-week][data-completed="15"]').waitFor();
+      assert.ok(Number(await overview.locator("[data-overview-week]").getAttribute("data-logged-ms"))>=1000);
+      await overview.getByRole("button",{name:"Part 2",exact:true}).click();
+      await overview.locator('[data-overview-exam][data-attempts="0"]').waitFor();
+      await overview.locator('[data-overview-topics][data-answered="0"]').waitFor();
+      await overview.getByRole("button",{name:"Part 1",exact:true}).click();
+      await overview.locator('[data-overview-week][data-completed="15"]').waitFor();
+      await overview.getByRole("button",{name:"Open weekly plan",exact:true}).click();
+      const overviewWeek=practiceDashboard.locator("[data-cma-weekly-plan]");
+      await overviewWeek.locator('[data-weekly-completed="15"]').waitFor();
+      await overviewWeek.locator('[data-weekly-task]').first().uncheck();
+      await overview.locator('[data-overview-week][data-completed="0"]').waitFor();
+      await overviewWeek.locator('[data-weekly-task]').first().check();
+      await overview.locator('[data-overview-week][data-completed="15"]').waitFor();
+
 
 
 
