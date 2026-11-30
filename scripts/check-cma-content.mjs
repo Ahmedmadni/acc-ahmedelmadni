@@ -46,6 +46,7 @@ function readPracticeModule(name) {
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   vm.runInNewContext(code, { module, exports: module.exports, require: (specifier) => {
     if (specifier === "./cma-source-review.shared") return readPracticeModule("cma-source-review.shared");
+    if (specifier === "./cma-case-practice.shared") return readPracticeModule("cma-case-practice.shared");
     throw new Error("Unexpected practice import: " + specifier);
   } }, { filename });
   return module.exports;
@@ -107,6 +108,28 @@ check(parseCaseNumber("١٠٣٬٢٠٠") === 103200 && parseCaseNumber("۱٫۶۷"
 for (const invalid of ["", "1,2", "1e3", "SAR 100", "NaN", "1.2.3", "1 2"]) check(parseCaseNumber(invalid) === null, "Reject malformed input: "+invalid);
 check(gradeCase(CMA_PRACTICE_CASES[0].tasks, { production: "0", purchase: "1,2" }).answered === 1, "Invalid input must not count as answered");
 console.log("Validated twelve bilingual interactive cases, 51 tasks, numeric and structured grading");
+const caseSession = readPracticeModule("cma-case-session.shared");
+const draftCase = CMA_PRACTICE_CASES.find(c => c.id === "p1-budget-01");
+const draft = { caseId: draftCase.id, revision: caseSession.caseRevision(draftCase), startedAt: 1000, submittedAt: null, answers: {production:"٨٬٤٠٠",purchase:"103,", "budget-table":JSON.stringify(["25200","","","25800"])} };
+const draftState = { session: draft, history: [] };
+const restoredCase = caseSession.readCaseState(JSON.stringify(draftState), CMA_PRACTICE_CASES);
+check(restoredCase.session?.answers.purchase === "103," && restoredCase.session?.answers["budget-table"] === draft.answers["budget-table"], "Incomplete numeric drafts and tables must survive restore");
+check(caseSession.readCaseState(JSON.stringify({...draftState, session:{...draft, revision:"old"}}), CMA_PRACTICE_CASES).session === null, "Reject stale case revision");
+check(caseSession.readCaseState(JSON.stringify({...draftState, session:{...draft, answers:{unknown:"1"}}}), CMA_PRACTICE_CASES).session === null, "Reject unknown task IDs");
+check(caseSession.validCaseDraft(match, "[2,null,0]") && !caseSession.validCaseDraft(match, "[2,2,0]"), "Preserve partial matches, reject duplicates");
+check(caseSession.validCaseDraft(multi, "[0,2]") && !caseSession.validCaseDraft(multi, "[0,null]"), "Preserve partial selections, reject malformed selections");
+check(!caseSession.validCaseDraft(table, '["25200"]') && !caseSession.validCaseDraft(table, '["25200",1,"2000","25800"]'), "Reject malformed table drafts");
+const completedCase = caseSession.finishCaseState(restoredCase, CMA_PRACTICE_CASES, 2000);
+check(completedCase.history.length === 1 && completedCase.history[0].correct === 1 && completedCase.history[0].answered === 1 && completedCase.history[0].total === 5, "Snapshot actual case result once");
+check(caseSession.finishCaseState(completedCase, CMA_PRACTICE_CASES, 3000) === completedCase, "Repeated submit must not duplicate history");
+check(caseSession.readCaseState(JSON.stringify(completedCase), CMA_PRACTICE_CASES).session?.submittedAt === 2000, "Restore submitted case");
+const revised = CMA_PRACTICE_CASES.map(c => c.id === draftCase.id ? {...c, title:{...c.title,en:c.title.en+" revised"}} : c);
+const historicalCase = caseSession.readCaseState(JSON.stringify(completedCase), revised);
+check(historicalCase.session === null && historicalCase.history.length === 1, "Changed content invalidates active session but retains historical score");
+check(caseSession.readCaseState(JSON.stringify({...completedCase, history:[{...completedCase.history[0],correct:6}]}), CMA_PRACTICE_CASES).history.length === 0, "Reject invalid history totals");
+check(caseSession.finishCaseState({...restoredCase, history:Array(30).fill(completedCase.history[0])}, CMA_PRACTICE_CASES, 2000).history.length === 30, "Limit history to 30");
+console.log("Validated case draft restoration, content revision guard, partial structured answers and one-time result history");
+
 
 const practice = readPracticeModule("cma-practice-progress.shared");
 const sample = { id: "sample", answerIndex: 1, choices: { en: ["A", "B"], ar: ["أ", "ب"] } };
