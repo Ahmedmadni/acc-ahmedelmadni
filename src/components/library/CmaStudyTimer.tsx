@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CMA_STUDY_ACTIVITY_EVENT } from "@/lib/cma-central-progress.shared";
 import { CMA_DOMAINS, type CmaPart } from "@/data/cma-topics";
 import { localStudyWeek } from "@/lib/cma-study-priority.shared";
 import { STUDY_TIMER_KEY, MAX_STUDY_MS, readStudyTimer, studyElapsed, finishStudyTimer, sumStudyLog, type StudyTimerState } from "@/lib/cma-study-timer.shared";
@@ -35,7 +36,7 @@ export function CmaStudyTimer({ lang, part, plannedMinutes }: { lang: "ar" | "en
   const save = (next: StudyTimerState) => {
     setState(next);
     setNow(Date.now());
-    try { window.localStorage.setItem(STUDY_TIMER_KEY, JSON.stringify(next)); setStorageAvailable(true); }
+    try { window.localStorage.setItem(STUDY_TIMER_KEY, JSON.stringify(next)); window.dispatchEvent(new Event(CMA_STUDY_ACTIVITY_EVENT)); setStorageAvailable(true); }
     catch { setStorageAvailable(false); }
   };
   const timer = state.timer;
