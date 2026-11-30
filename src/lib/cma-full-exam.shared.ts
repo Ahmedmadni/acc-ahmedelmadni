@@ -156,12 +156,16 @@ export function readFullHistory(value: unknown, domains: readonly Domain[], case
     const breakdown: FullExamHistory["mcq"]["domains"] = [];
     const caseScores: FullExamHistory["cases"] = [];
     for (const d of breakdownInput) {
-      if (!object(d) || typeof d.id!=="string" || !domainIds.has(d.id) || breakdown.some(x=>x.id===d.id) || !validScore(d,100)) break;
-      breakdown.push({id:d.id,...copyScore(d)});
+      if (!object(d) || typeof d.id!=="string") break;
+      const id=d.id;
+      if (!domainIds.has(id) || breakdown.some(x=>x.id===id) || !validScore(d,100)) break;
+      breakdown.push({id,...copyScore(d)});
     }
     for (const c of row.cases) {
-      if (!c || !caseIds.has(c.id) || caseScores.some(x=>x.id===c.id) || !validScore(c,100)) break;
-      caseScores.push({id:c.id,...copyScore(c)});
+      if (!object(c) || typeof c.id!=="string") break;
+      const id=c.id;
+      if (!caseIds.has(id) || caseScores.some(x=>x.id===id) || !validScore(c,100)) break;
+      caseScores.push({id,...copyScore(c)});
     }
     const key = row.part+":"+row.startedAt;
     if (seen.has(key) || breakdown.length!==breakdownInput.length || !sameTotals(breakdown,row.mcq) || caseScores.length!==2) continue;
