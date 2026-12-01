@@ -1,6 +1,6 @@
 import { CMA_TOPICS, type CmaStudyUnit } from "@/data/cma-topics";
 import type { CmaLocalQuestion } from "@/data/cma-question-bank";
-import { hasCompleteArabic, type GleimSourceRecord } from "@/data/cma-gleim-source.shared";
+import { hasCompleteArabic, assertGleimSourceRecords, type GleimRawRecord } from "@/data/cma-gleim-source.shared";
 
 const topics = new Map(CMA_TOPICS.map((topic) => [topic.id, topic]));
 
@@ -101,7 +101,8 @@ const pendingAnswerConsistencyReviews = new Set(["14.6.21", "15.6.28", "15.6.58"
 const pendingStandaloneContextReviews = new Set(["14.5.10"]);
 
 /** Source-language items retain their English text while Arabic translation is reviewed. */
-export function mapGleimVolume2(records: readonly GleimSourceRecord[]): CmaLocalQuestion[] {
+export function mapGleimVolume2(records: readonly GleimRawRecord[]): CmaLocalQuestion[] {
+assertGleimSourceRecords(records);
 return records.map((item) => {
   const topic = topics.get(item.topicId);
   const hasArabic = hasCompleteArabic(item);
