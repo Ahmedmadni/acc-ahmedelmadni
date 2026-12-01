@@ -1,0 +1,106 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { chromium } from "playwright";
+
+const base = new URL(process.env.CMA_SMOKE_URL ?? "http://127.0.0.1:4174");
+const browser = await chromium.launch({ headless: true });
+const results = [];
+const outDir = "artifacts/cma-production-transfer";
+fs.mkdirSync(outDir, { recursive: true });
+
+async function snapshot(page) {
+  return page.evaluate(() => {
+    const entries = performance.getEntriesByType("resource").filter(entry => {
+      try { return new URL(entry.name).origin === location.origin; } catch { return false; }
+    });
+    const sum = (items, key) => items.reduce((total, entry) => total + entry[key], 0);
+    const sourceUnits = entries.flatMap(entry => {
+      const match = new URL(entry.name).pathname.match(/cma-gleim-2025-vol[12]-unit-(\d+)[^/]*\.(?:json|js)$/);
+      return match ? [Number(match[1])] : [];
+    });
+    const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
+      /cma-(?:questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
+    const navigation = performance.getEntriesByType("navigation")[0];
+    return {
+      elapsedMs: Math.round(performance.now()),
+      resourceCount: entries.length,
+      resourceTransferBytes: sum(entries, "transferSize"),
+      resourceEncodedBodyBytes: sum(entries, "encodedBodySize"),
+      resourceDecodedBodyBytes: sum(entries, "decodedBodySize"),
+      jsTransferBytes: sum(entries.filter(entry => new URL(entry.name).pathname.endsWith(".js")), "transferSize"),
+      documentTransferBytes: navigation?.transferSize ?? null,
+      sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
+      questionDataModules,
+    };
+  });
+}
+
+try {
+  for (const width of [360, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "en-US" });
+    await context.addInitScript(() => performance.setResourceTimingBufferSize(10000));
+    await context.route("**/*", route => {
+      try {
+        if (new URL(route.request().url()).origin === base.origin) return route.continue();
+      } catch {}
+      return route.abort();
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(new URL("/library/cma", base).href, { waitUntil: "domcontentloaded" });
+      await page.locator("[data-study-main]").waitFor({ state: "visible", timeout: 60000 });
+      await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
+
+      const cold = await snapshot(page);
+      assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
+      assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
+
+      await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
+      await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
+      await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor({ timeout: 60000 });
+      const unit1 = await snapshot(page);
+      assert.deepEqual(unit1.sourceUnits, [1], "Opening Unit 1 must fetch only publisher Unit 1");
+      assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-units-1-2")));
+      assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-mcq-vol-1-1-6")));
+      assert.ok(!unit1.questionDataModules.some(path => /cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)));
+      assert.ok(!unit1.questionDataModules.some(path => /cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)));
+
+      const examsGroup = page.locator('[data-cma-tool-group="exams"]');
+      await examsGroup.locator(":scope > summary").click();
+      const mock = page.locator("[data-cma-timed-mock]");
+      await mock.locator(":scope > summary").click();
+      assert.equal(await mock.getAttribute("data-bank-status"), "idle", "Opening mock history must not fetch a part bank");
+      const beforePart2 = await snapshot(page);
+      await mock.getByLabel("Exam part").selectOption("part-2");
+      await mock.getByRole("button", { name: "Start mock practice", exact: true }).click();
+      await page.locator('[data-cma-timed-mock][data-bank-part="part-2"][data-bank-status="ready"]').waitFor({ timeout: 60000 });
+      await mock.locator("[data-mock-question]").waitFor({ timeout: 60000 });
+      const part2 = await snapshot(page);
+      assert.deepEqual(part2.sourceUnits, beforePart2.sourceUnits, "Part 2 mock must not request Part 1 publisher units");
+
+      page.once("dialog", dialog => dialog.accept());
+      await mock.getByRole("button", { name: "Submit mock", exact: true }).click();
+      await mock.locator("[data-mock-result]").waitFor({ timeout: 60000 });
+      await mock.getByRole("button", { name: "New mock practice", exact: true }).click();
+      await mock.getByLabel("Exam part").selectOption("part-1");
+      await mock.getByRole("button", { name: "Start mock practice", exact: true }).click();
+      await page.locator('[data-cma-timed-mock][data-bank-part="part-1"][data-bank-status="ready"]').waitFor({ timeout: 60000 });
+      await mock.locator("[data-mock-question]").waitFor({ timeout: 60000 });
+      const part1 = await snapshot(page);
+      assert.ok(part1.sourceUnits.length >= 20, "Part 1 mock must load all 20 publisher units");
+      assert.ok(part1.resourceTransferBytes > part2.resourceTransferBytes, "Part 1 mock should transfer more source data than Part 2");
+
+      results.push({ width, cold, unit1, part2, part1,
+        part1IncrementalTransferBytes: part1.resourceTransferBytes - part2.resourceTransferBytes });
+      await context.close();
+    } catch (error) {
+      await page.screenshot({ path: `${outDir}/failure-${width}.png`, fullPage: true }).catch(() => {});
+      fs.writeFileSync(`${outDir}/failure-${width}.json`, JSON.stringify({ width, error: String(error) }, null, 2));
+      throw error;
+    }
+  }
+  fs.writeFileSync(`${outDir}/results.json`, JSON.stringify(results, null, 2));
+  console.log(JSON.stringify(results, null, 2));
+} finally {
+  await browser.close();
+}
