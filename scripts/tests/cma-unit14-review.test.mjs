@@ -66,7 +66,7 @@ test("Unit 14: translated source reflows and Montero context remain held from sc
   assert.equal(montero?.kind, "missing-context");
   const predecessor = records.find((q) => keyOf(q) === "14.5.9");
   assert.ok(predecessor?.stemAr, "Montero prior case must remain in source");
-  const adapter = source("src/data/cma-questions-gleim-2025-vol2.ts");
+  const adapter = source("src/data/cma-gleim-vol2-mapper.ts");
   assert.match(adapter, /pendingStandaloneContextReviews\s*=\s*new Set\(\["14\.5\.10"\]\)/);
   assert.match(adapter, /sourceLayoutReview:\s*item\.sourceTextStatus/);
   for (const review of CMA_UNIT14_REVIEW_HOLDS) {
