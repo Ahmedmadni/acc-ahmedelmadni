@@ -130,7 +130,13 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.ok(source.includes("selected && unitReady"));
   assert.ok(source.includes("!unitBank.isPlaceholderData"));
   assert.ok(source.includes(".filter(q => q.topicId === selected.id)"));
-  assert.ok(source.includes("!reviewTarget || !selected || !unitReady"));
+  assert.ok(source.includes("selected.id !== reviewTarget.topicId"));
+  assert.ok(source.includes("if (!unitReady) return"));
+  assert.ok(source.includes("questions.findIndex(q => q.id === reviewTarget.id && isCmaScorableQuestion(q))"));
+  assert.ok(source.includes("setVisibleQuestions(index + 1)"));
+  assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.find\(entry => entry\.id === questionId\)/);
+  const mistakeReview = read("src/components/library/CmaMistakeReview.tsx");
+  assert.ok(mistakeReview.includes("onReview(question)"));
   assert.ok(source.includes("unitBank.refetch()"));
   assert.ok(source.includes("questionsByTopic.get(item.id)?.length"));
   assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.filter\(\(q\) => q\.topicId === item\.id\)/);
