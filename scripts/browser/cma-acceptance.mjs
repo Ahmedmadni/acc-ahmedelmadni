@@ -191,6 +191,7 @@ try {
       assert.equal(await priority.locator("[data-priority-domain]").count(), 6);
       await priority.getByRole("button", { name: "Part 1", exact: true }).click();
       await priority.locator('[data-priority-domain="external-reporting"]').getByRole("button", { name: "Open study guide", exact: true }).click();
+      await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"][aria-busy="false"]').waitFor();
       const practiceQuestion = page.locator('[data-practice-question="cma-su1-accrual-income"][data-scorable="true"]');
       await practiceQuestion.locator('[data-practice-choice="0"]').click();
       await practiceDashboard.locator('[data-practice-totals][data-answered="1"][data-first-correct="0"][data-latest-correct="0"][data-attempts="1"]').waitFor();
@@ -204,6 +205,7 @@ try {
       await mistakeReview.getByRole("combobox", { name: "Filter by domain", exact: true }).selectOption("external-reporting");
       await mistake.getByRole("button", { name: "Retry question", exact: true }).click();
       await page.waitForFunction(() => document.activeElement?.id === "cma-practice-cma-su1-accrual-income");
+      assert.equal(await page.locator('[data-cma-unit-bank="1"]').getAttribute("data-bank-status"),"ready");
       assert.equal(await practiceQuestion.locator('[data-practice-choice="1"]').isEnabled(), true);
       const personalized = mistakeReview.locator("[data-cma-personalized-quiz]");
       await personalized.getByRole("combobox", { name: "Maximum questions", exact: true }).selectOption("5");
