@@ -77,7 +77,8 @@ test("ICMA 2024 Part 2 official retired bank is published and credited, without 
   ]) assert.equal(fs.existsSync(path.resolve(root, removed)), false);
   const sourceBank = read("src/data/cma-question-bank-supplemental.ts");
   const aggregate = read("src/data/cma-question-bank.ts");
-  assert.match(sourceBank, /\.\.\.CMA_ICMA_2024_PART2_QUESTIONS/);
+  assert.doesNotMatch(sourceBank, /CMA_ICMA_2024_PART2_QUESTIONS/);
+  assert.match(aggregate, /\.\.\.CMA_ICMA_2024_PART2_QUESTIONS/);
   assert.match(aggregate, /\.\.\.CMA_PRE_SOURCE_QUESTIONS/);
   const mapped = read("src/data/cma-icma-2024-part2.ts");
   assert.match(mapped, /ICMA CMA Exam Support Package/);
