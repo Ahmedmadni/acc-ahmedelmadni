@@ -32,6 +32,10 @@ function load(relative) {
 const { mockQuotas, buildMockDeck, indexMockPool, mockPoolCoverage, scoreMock, MOCK_SIZES } = load("lib/cma-mock-exam.shared.ts");
 const { CMA_TOPICS, CMA_DOMAINS } = load("data/cma-topics.ts");
 const {loadGleimUnit}=load("data/cma-gleim-unit-loader.ts");
+const {assertGleimSourceRecords}=load("data/cma-gleim-source.shared.ts");
+assert.doesNotThrow(()=>assertGleimSourceRecords([{unit:1,section:1,number:1},{unit:1,section:1,number:2,sourceTextStatus:"reconstructed"},{unit:1,section:1,number:3,sourceTextStatus:"table-reflowed"}]));
+assert.throws(()=>assertGleimSourceRecords([{unit:1,section:1,number:4,sourceTextStatus:"unexpected"}]),/Unknown Gleim source text status/);
+
 assert.equal(jsonReads.length,0,"Importing the unit loader must not read any question JSON");
 const firstUnit=loadGleimUnit(1);
 assert.equal(loadGleimUnit(1),firstUnit,"Concurrent requests share one promise");
