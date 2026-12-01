@@ -70,6 +70,7 @@ try {
       assert.equal(await page.locator("[data-cma-practice-dashboard],[data-cma-mistake-review],[data-cma-review-dashboard]").count(),0,"Fresh visits must not mount study tools");
       const initialToolNodes=await nav.locator("*").count();
       const initialTransfer = await transferSnapshot(page);
+      assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
       await examsGroup.locator(":scope > summary").click();
@@ -567,7 +568,7 @@ try {
 
 
 
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, expanded: expandedTransfer }, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, expanded: expandedTransfer, part2Mock: part2MockTransfer }, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
