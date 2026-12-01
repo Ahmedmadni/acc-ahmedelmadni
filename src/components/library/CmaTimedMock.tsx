@@ -132,7 +132,7 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
     commit(finishMockState(stateRef.current, partBank.data, topicDomains, Date.now()));
   };
 
-  return <details data-cma-timed-mock className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar ? "rtl" : "ltr"}>
+  return <details data-cma-timed-mock data-bank-part={part} data-bank-status={!bankRequested ? "idle" : partBank.isError ? "error" : partBank.isPending ? "loading" : partBank.data ? "ready" : "idle"} className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar ? "rtl" : "ltr"}>
     <summary className="cursor-pointer font-bold text-[#76543F]">{ar ? "اختبار تجريبي مؤقت" : "Timed mock practice"}</summary>
     <p className="mt-2 text-sm leading-7">{ar ? "تدريب مستقل لأسئلة الاختيار من متعدد وفق أوزان المجالات في المكتبة، بمدة تدريبية 1.8 دقيقة للسؤال. لا يشمل الحالات التطبيقية، ولا يمثل محاكاة كاملة أو درجة رسمية. تُحفظ الجلسة محليًا ويستمر الوقت عند إغلاق الصفحة." : "Independent multiple-choice practice using the library's domain weights, with a practice allowance of 1.8 minutes per question. It excludes case-based tasks and is not a full official exam or scaled score. The session is saved locally and the clock continues while the page is closed."}</p>
     {!storageAvailable && <p role="status" className="mt-2 text-xs text-red-800">{ar ? "تعذر التخزين المحلي؛ قد لا تُستعاد الجلسة." : "Local storage is unavailable; the session may not resume."}</p>}
