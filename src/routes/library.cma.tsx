@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { loadCmaStudyUnit } from "@/data/cma-study-unit-loader";
 import {
   BookOpenText,
   ClipboardList,
@@ -83,9 +85,6 @@ const icma2024Part2Count = CMA_LOCAL_QUESTIONS.filter((q) => q.id.startsWith("IM
 const englishPart1SourceCount = CMA_LOCAL_QUESTIONS.filter((q) =>
   q.id.startsWith("cma-gleim-2025-") && q.sourceLanguage === "en",
 ).length;
-const monteroPriorCase = CMA_LOCAL_QUESTIONS.find((q) =>
-  q.id === "cma-gleim-2025-vol2-su14-s5-q009",
-);
 
 export const Route = createFileRoute("/library/cma")({
   head: () => {
@@ -173,12 +172,28 @@ function CmaPage() {
       ? CMA_PART2_BEGINNER_NOTES[selected.id]
       : CMA_PART1_BEGINNER_NOTES[selected.id]
     : null;
-  const questions = selected
-    ? (questionsByTopic.get(selected.id) ?? [])
-    : [];
+  const selectedUnit = selected?.studyUnit ?? null;
+  const unitBank = useQuery({
+    queryKey: ["cma-curriculum-unit-v1", selectedUnit],
+    queryFn: () => {
+      if (selectedUnit === null) throw Error("No CMA study unit selected");
+      return loadCmaStudyUnit(selectedUnit);
+    },
+    enabled: selectedUnit !== null,
+    staleTime: Infinity,
+    retry: false,
+    placeholderData: undefined,
+  });
+  const unitReady = selectedUnit !== null && unitBank.data !== undefined && !unitBank.isPlaceholderData;
+  const questions = useMemo(() => selected && unitReady
+    ? (unitBank.data ?? []).filter(q => q.topicId === selected.id)
+    : [], [selected, unitReady, unitBank.data]);
+  const monteroPriorCase = unitReady
+    ? unitBank.data?.find(q => q.id === "cma-gleim-2025-vol2-su14-s5-q009")
+    : undefined;
 
   useEffect(() => {
-    if (!reviewTarget || !selected) return;
+    if (!reviewTarget || !selected || !unitReady) return;
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById("cma-practice-" + reviewTarget);
       if (target) {
@@ -188,7 +203,7 @@ function CmaPage() {
       setReviewTarget(null);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [reviewTarget, selected, visibleQuestions]);
+  }, [reviewTarget, selected, visibleQuestions, unitReady]);
 
   const openMistake = (questionId: string) => {
     const question = CMA_LOCAL_QUESTIONS.find(entry => entry.id === questionId);
@@ -854,7 +869,14 @@ function CmaPage() {
               <CircleHelp className="size-5 text-[#76543F]" />
               {lang === "ar" ? "المرحلة 3 · تدرب على أسئلة هذا الموضوع" : "Step 3 · Practice this topic"}
             </h4>
-            <div className="mt-4 space-y-4">
+            <div className="mt-4 space-y-4" data-cma-unit-bank={String(selectedUnit)} data-bank-status={unitReady ? "ready" : unitBank.isError ? "error" : "loading"} aria-busy={!unitReady && !unitBank.isError}>
+              {!unitReady && (unitBank.isError ? (
+                <div role="alert" className="rounded-2xl border border-[#A88765]/30 bg-white p-4 text-sm">
+                  <p>{lang === "ar" ? "تعذر تحميل أسئلة الوحدة. لم تتغير إجاباتك." : "Unable to load this unit's questions. Your answers have not changed."}</p>
+                  <button type="button" className="mt-2 min-h-11 rounded-lg border border-[#A88765]/40 px-3 font-bold" onClick={() => void unitBank.refetch()}>{lang === "ar" ? "إعادة المحاولة" : "Retry"}</button>
+                </div>
+              ) : <p role="status" className="rounded-2xl bg-white p-4 text-sm">{lang === "ar" ? "جارٍ تحميل أسئلة الوحدة…" : "Loading unit questions…"}</p>)}
+              {unitReady && questions.length === 0 && <p className="rounded-2xl bg-white p-4 text-sm">{lang === "ar" ? "لا توجد أسئلة لهذا الموضوع." : "No questions for this topic."}</p>}
               {questions.slice(0, visibleQuestions).map((q, index) => (
                 <CmaTranslatedQuestion key={q.id} question={q} lang={lang} revealExplanation={answers[q.id] !== undefined}>
                   {(view) => (
