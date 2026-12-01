@@ -115,7 +115,7 @@ try {
       await mock.getByRole("button", { name: "Start mock practice", exact: true }).click();
       const mockQuestion = mock.locator("[data-mock-question]");
       await mockQuestion.waitFor();
-      await mock.locator('[data-bank-part="part-2"][data-bank-status="ready"]').waitFor();
+      await page.locator('[data-cma-timed-mock][data-bank-part="part-2"][data-bank-status="ready"]').waitFor();
       const part2MockTransfer=await transferSnapshot(page);
       assert.deepEqual(part2MockTransfer.sourceUnits,sourceUnitsBeforePart2Mock,"Part 2 mock must not fetch additional Part 1 publisher units");
       const firstMockId = await mockQuestion.getAttribute("data-mock-question");
