@@ -118,11 +118,11 @@ assert.equal(fs.readFileSync(metadataPath,"utf8"),generatedMetadata,
   "Curriculum metadata is stale; regenerate with node scripts/check-cma-mock.mjs --write-curriculum-metadata");
 console.log("Verified compact curriculum metadata: "+Buffer.byteLength(generatedMetadata)+" bytes");
 const {bankMockCoverage}=load("lib/cma-bank-coverage.ts");
-const topicDomains=new Map(CMA_TOPICS.map(topic=>[topic.id,topic.domain]));
+const coverageTopicDomains=new Map(CMA_TOPICS.map(topic=>[topic.id,topic.domain]));
 for(const part of ["part-1","part-2"]){
   const domains=CMA_DOMAINS.filter(domain=>domain.part===part);
   const questions=CMA_LOCAL_QUESTIONS.filter(question=>CMA_TOPICS.find(topic=>topic.id===question.topicId)?.part===part);
-  const pool=indexMockPool(questions,topicDomains,domains.map(domain=>domain.id));
+  const pool=indexMockPool(questions,coverageTopicDomains,domains.map(domain=>domain.id));
   for(const size of MOCK_SIZES){
     const expected=mockPoolCoverage(pool,domains,size);
     assert.equal(JSON.stringify(bankMockCoverage(part,size)),JSON.stringify(expected),"Compact mock coverage parity: "+part+" / "+size);
