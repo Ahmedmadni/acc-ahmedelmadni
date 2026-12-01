@@ -40,14 +40,28 @@ try {
       const navSize=await nav.boundingBox();
       assert.ok(navSize&&navSize.height<230,"Collapsed tool launcher must occupy at most two compact rows");
       assert.equal(await page.locator("[data-cma-central-progress]").isVisible(),false);
+      assert.equal(await page.locator("[data-cma-central-progress],[data-cma-weekly-reports],[data-cma-progress-backup]").count(),0,"Unvisited tools must not mount");
+      const initialToolNodes=await nav.locator("*").count();
+
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
       await examsGroup.locator(":scope > summary").click();
       await page.locator("[data-cma-timed-mock] > summary").waitFor();
       await examsGroup.locator(":scope > summary").click();
       assert.equal(await page.locator("[data-cma-timed-mock]").isVisible(),false);
       // Expand groups for the existing cross-tool regression suite. No component is remounted.
-      const expandTools=()=>groups.evaluateAll(nodes=>nodes.forEach(node=>{node.open=true;}));
+      const expandTools=async()=>{
+        await groups.evaluateAll(nodes=>nodes.forEach(node=>{node.open=true;}));
+        await page.locator("[data-cma-central-progress]").waitFor();
+        await page.locator("[data-cma-weekly-reports]").waitFor();
+        await page.locator("[data-cma-progress-backup]").waitFor();
+      };
       await expandTools();
+      const initializedToolNodes=await nav.locator("*").count();
+      assert.ok(initializedToolNodes>initialToolNodes,"Demand loading must add tool markup only after opening");
+      const progressGroup=page.locator('[data-cma-tool-group="progress"]');
+      await progressGroup.locator(":scope > summary").click();
+      assert.equal(await page.locator("[data-cma-central-progress]").count(),1,"Visited tools retain state when collapsed");
+      await progressGroup.locator(":scope > summary").click();
       const dock = page.locator('aside[aria-label="Study Notebook"]');
       if (width < 900) {
         await page.getByRole("button", { name: "Open notebook", exact: true }).click();
@@ -513,7 +527,7 @@ try {
 
 
 
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
