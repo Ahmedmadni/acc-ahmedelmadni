@@ -16,7 +16,7 @@ import {
   Search,
   XCircle,
 } from "lucide-react";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
+import { CMA_LOCAL_QUESTIONS, type CmaLocalQuestion } from "@/data/cma-question-bank";
 import { indexCmaQuestionsByTopic } from "@/lib/cma-topic-index.shared";
 import { CMA_PART2_PRACTICE_SOURCES } from "@/data/cma-part2-practice-sources";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
@@ -137,7 +137,7 @@ function CmaPage() {
   const practiceProgress = useCmaPracticeProgress();
   const [revealedTasks, setRevealedTasks] = useState<Record<string, boolean>>({});
   const [visibleQuestions, setVisibleQuestions] = useState(12);
-  const [reviewTarget, setReviewTarget] = useState<string | null>(null);
+  const [reviewTarget, setReviewTarget] = useState<{ id: string; topicId: string } | null>(null);
   const [showUnitReview, setShowUnitReview] = useState(false);
   const [progressVisited,setProgressVisited]=useState(false);
   const [dataVisited,setDataVisited]=useState(false);
@@ -193,9 +193,23 @@ function CmaPage() {
     : undefined;
 
   useEffect(() => {
-    if (!reviewTarget || !selected || !unitReady) return;
+    if (!reviewTarget) return;
+    if (!selected || selected.id !== reviewTarget.topicId) {
+      setReviewTarget(null);
+      return;
+    }
+    if (!unitReady) return;
+    const index = questions.findIndex(q => q.id === reviewTarget.id && isCmaScorableQuestion(q));
+    if (index < 0) {
+      setReviewTarget(null);
+      return;
+    }
+    if (index >= visibleQuestions) {
+      setVisibleQuestions(index + 1);
+      return;
+    }
     const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById("cma-practice-" + reviewTarget);
+      const target = document.getElementById("cma-practice-" + reviewTarget.id);
       if (target) {
         target.focus({ preventScroll: true });
         target.scrollIntoView({ block: "start" });
@@ -203,15 +217,12 @@ function CmaPage() {
       setReviewTarget(null);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [reviewTarget, selected, visibleQuestions, unitReady]);
+  }, [reviewTarget, selected, visibleQuestions, unitReady, questions]);
 
-  const openMistake = (questionId: string) => {
-    const question = CMA_LOCAL_QUESTIONS.find(entry => entry.id === questionId);
-    if (!question || !isCmaScorableQuestion(question)) return;
-    const topic = CMA_TOPICS.find(entry => entry.id === question.topicId);
+  const openMistake = (question: CmaLocalQuestion) => {
+    if (!isCmaScorableQuestion(question)) return;
+    const topic = CMA_TOPICS.find(entry => entry.id === question.topicId && entry.studyUnit === question.studyUnit);
     if (!topic) return;
-    const index = (questionsByTopic.get(topic.id) ?? []).findIndex(entry => entry.id === questionId);
-    if (index < 0) return;
     setPart(topic.part);
     setStudyUnit("all");
     setDomain(topic.domain);
@@ -219,9 +230,9 @@ function CmaPage() {
     setSelectedId(topic.id);
     setAnswers({});
     setRevealedTasks({});
-    setVisibleQuestions(Math.max(12, index + 1));
+    setVisibleQuestions(12);
     setShowUnitReview(false);
-    setReviewTarget(questionId);
+    setReviewTarget({ id: question.id, topicId: topic.id });
   };
 
   const openStudyDomain = (id: CmaDomain) => {

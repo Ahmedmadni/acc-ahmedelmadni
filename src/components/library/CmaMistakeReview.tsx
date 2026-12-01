@@ -7,7 +7,7 @@ import { listPracticeMistakes, type PracticeProgress } from "@/lib/cma-practice-
 const topics = new Map(CMA_TOPICS.map(topic => [topic.id, topic]));
 const PAGE_SIZE = 12;
 
-export function CmaMistakeReview({ lang, progress, ready, onReview, onAnswer }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; onReview: (questionId: string) => void; onAnswer: (question: CmaLocalQuestion, choice: number) => void }) {
+export function CmaMistakeReview({ lang, progress, ready, onReview, onAnswer }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; onReview: (question: CmaLocalQuestion) => void; onAnswer: (question: CmaLocalQuestion, choice: number) => void }) {
   const ar = lang === "ar";
   const [domain, setDomain] = useState<CmaDomain | "all">("all");
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -35,7 +35,7 @@ export function CmaMistakeReview({ lang, progress, ready, onReview, onAnswer }: 
               return <article key={question.id} data-mistake-id={question.id} className="min-w-0 rounded-xl border border-[#A88765]/25 bg-white p-3 sm:p-4">
                 <p className="text-xs font-bold text-[#76543F]">{topic[ar ? "titleAr" : "titleEn"]} · {ar ? "المحاولات" : "Attempts"}: {progress[question.id].attempts}</p>
                 <p className="mt-2 break-words text-sm leading-7" dir={sourceEnglish || !ar ? "ltr" : "rtl"}>{question.question[sourceEnglish ? "en" : lang]}</p>
-                <button type="button" className="mt-3 min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] focus-visible:outline-2 focus-visible:outline-[#A88765]" onClick={() => onReview(question.id)}>{ar ? "أعد حل السؤال" : "Retry question"}</button>
+                <button type="button" className="mt-3 min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] focus-visible:outline-2 focus-visible:outline-[#A88765]" onClick={() => onReview(question)}>{ar ? "أعد حل السؤال" : "Retry question"}</button>
               </article>;
             })}
             {filtered.length > limit && <button type="button" className="min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold" onClick={() => setLimit(value => value + PAGE_SIZE)}>{ar ? "عرض المزيد" : "Show more"} ({filtered.length - limit})</button>}
