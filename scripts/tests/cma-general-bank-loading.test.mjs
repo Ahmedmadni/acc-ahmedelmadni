@@ -37,6 +37,8 @@ test("Lesson loader dynamically imports only unit-scoped supplemental groups",()
   assert.doesNotMatch(loader,/import \{ CMA_(?:MORE_QUESTIONS|QUESTIONS_UNIT|PART2_)/);
   assert.match(loader,/await import\("@\/data\/cma-questions-units-1-2"\)/);
   assert.match(loader,/await import\("@\/data\/cma-part2-questions-1-7"\)/);
+  assert.match(loader,/await import\("@\/data\/cma-questions-mcq-vol-1-1-6"\)/);
+  assert.doesNotMatch(loader,/import\("@\/data\/cma-questions-mcq-vol-1"\)/);
   assert.doesNotMatch(supplemental,/import \{ CMA_(?:MORE_QUESTIONS|QUESTIONS_UNIT|PART2_)/);
   assert.match(supplemental,/export \{ CMA_PRE_SOURCE_QUESTIONS \}/);
   assert.match(inline,/export const CMA_PRE_SOURCE_QUESTIONS/);
