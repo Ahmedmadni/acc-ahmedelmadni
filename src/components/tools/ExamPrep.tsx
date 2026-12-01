@@ -147,6 +147,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     retry:false,
   });
   const cmaReady=cmaBank.data!==undefined;
+  const builtInCount=useMemo(()=>new Set([...BUILT_IN_QUESTIONS,...(cmaBank.data??[])].map(q=>q.id)).size,[cmaBank.data]);
   const cmaBlocked=cmaBankRequired&&!cmaReady;
   const remote = dbQuery.data?.questions ?? EMPTY_QUESTIONS;
   const adminQuery = useQuery({
@@ -496,7 +497,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         </span>
         <span>·</span>
         <span>
-          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{cmaReady?BUILT_IN_QUESTIONS.length+(cmaBank.data?.length??0):"—"}</b>
+          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{cmaReady?builtInCount:"—"}</b>
         </span>
         {local.length > 0 && (
           <>
