@@ -15,7 +15,7 @@ async function snapshot(page) {
     });
     const sum = (items, key) => items.reduce((total, entry) => total + entry[key], 0);
     const sourceUnits = entries.flatMap(entry => {
-      const match = new URL(entry.name).pathname.match(/cma-gleim-2025-vol[12]-unit-(\d+)[^/]*\.(?:json|js)$/);
+      const match = new URL(entry.name).pathname.match(/cma-gleim-2025-vol[12]-unit-(\d+)[^/]*\.(?:json|m?js)$/);
       return match ? [Number(match[1])] : [];
     });
     const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
