@@ -71,8 +71,10 @@ test("ICMA 2024 Part 2 official retired bank is published and credited, without 
     "src/components/library/CmaPrivateBank.tsx",
     "src/lib/cma-private-bank.ts",
   ]) assert.equal(fs.existsSync(path.resolve(root, removed)), false);
-  const sourceBank = read("src/data/cma-question-bank.ts");
-  assert.match(sourceBank, /CMA_ICMA_2024_PART2_QUESTIONS/);
+  const sourceBank = read("src/data/cma-question-bank-supplemental.ts");
+  const aggregate = read("src/data/cma-question-bank.ts");
+  assert.match(sourceBank, /\.\.\.CMA_ICMA_2024_PART2_QUESTIONS/);
+  assert.match(aggregate, /\.\.\.CMA_PRE_SOURCE_QUESTIONS/);
   const mapped = read("src/data/cma-icma-2024-part2.ts");
   assert.match(mapped, /ICMA CMA Exam Support Package/);
   assert.match(mapped, /raw\.answerIndex/);
@@ -118,7 +120,14 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.equal(indexCmaQuestionsByTopic([]).size, 0);
   const source = read("src/routes/library.cma.tsx");
   assert.ok(source.includes("indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS)"));
-  assert.ok(source.includes("questionsByTopic.get(selected.id)"));
+  assert.ok(source.includes('queryKey: ["cma-curriculum-unit-v1", selectedUnit]'));
+  assert.ok(source.includes("enabled: selectedUnit !== null"));
+  assert.ok(source.includes("return loadCmaStudyUnit(selectedUnit)"));
+  assert.ok(source.includes("selected && unitReady"));
+  assert.ok(source.includes("!unitBank.isPlaceholderData"));
+  assert.ok(source.includes(".filter(q => q.topicId === selected.id)"));
+  assert.ok(source.includes("!reviewTarget || !selected || !unitReady"));
+  assert.ok(source.includes("unitBank.refetch()"));
   assert.ok(source.includes("questionsByTopic.get(item.id)?.length"));
   assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.filter\(\(q\) => q\.topicId === item\.id\)/);
 });
