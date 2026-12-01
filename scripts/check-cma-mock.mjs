@@ -76,6 +76,14 @@ for(const unit of completeUnits){
 }
 assert.equal(completeCount,CMA_LOCAL_QUESTIONS.length,"Every question belongs to exactly one supported unit");
 console.log("Verified complete ordered unit pools across both CMA parts: "+completeCount+" questions");
+const {loadCmaPartQuestions}=load("data/cma-study-unit-loader.ts");
+const topicPart=new Map(CMA_TOPICS.map(topic=>[topic.id,topic.part]));
+for(const part of ["part-1","part-2"]){
+  const actual=await loadCmaPartQuestions(part);
+  const expected=CMA_LOCAL_QUESTIONS.filter(question=>topicPart.get(question.topicId)===part);
+  assert.equal(JSON.stringify(actual),JSON.stringify(expected),"Part-level loader must preserve exact aggregate order and content: "+part);
+}
+console.log("Verified exact part-level parity for Part 1 and Part 2");
 // Compact, content-free index for the next migration: derive counts from the
 // canonical bank, not manually entered totals. No question text or keys.
 const topicCounts=Object.fromEntries(CMA_TOPICS.map(topic=>[topic.id,0]));
