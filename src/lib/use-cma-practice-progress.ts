@@ -4,7 +4,13 @@ import validationIndex from "@/data/cma-practice-validation-index.json";
 import { CMA_PRACTICE_KEY, readPracticeProgressFromIndex, recordPracticeAnswer, type PracticeProgress, type PracticeValidationRow } from "@/lib/cma-practice-progress.shared";
 
 // Shape and exact order are verified against the canonical bank in CI.
-const practiceIndex = validationIndex as PracticeValidationRow[];
+const practiceIndex: PracticeValidationRow[] = validationIndex.map((row) => {
+  if (!Array.isArray(row) || row.length !== 2 || typeof row[0] !== "string" ||
+    typeof row[1] !== "number" || !Number.isSafeInteger(row[1]) || row[1] < 2) {
+    throw new Error("Invalid CMA practice validation index");
+  }
+  return [row[0], row[1]] as const;
+});
 
 export function useCmaPracticeProgress() {
   const [progress, setProgress] = useState<PracticeProgress>({});
