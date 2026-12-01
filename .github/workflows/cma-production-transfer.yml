@@ -12,7 +12,7 @@ on:
       - "package.json"
       - "vite.config.ts"
   push:
-    branches: ["codex/cma-production-transfer-20261201"]
+    branches: [main, "codex/cma-production-transfer-20261201"]
     paths:
       - "src/data/cma-*.ts"
       - "src/data/cma-*.json"
