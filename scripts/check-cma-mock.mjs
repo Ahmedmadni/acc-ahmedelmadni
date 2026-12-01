@@ -94,7 +94,14 @@ for(const q of CMA_LOCAL_QUESTIONS){
 }
 assert.equal(Object.values(topicCounts).reduce((sum,n)=>sum+n,0),summary.total);
 assert.equal(summary.staticSourceArabicCount+summary.englishPart1SourceCount,legacySource.length);
-console.log("CMA_CURRICULUM_METADATA="+JSON.stringify({summary,topicCounts}));
+const metadataPath=path.resolve(root,"src/data/cma-curriculum-metadata.json");
+const generatedMetadata=JSON.stringify({summary,topicCounts},null,2)+"\n";
+if(process.argv.includes("--write-curriculum-metadata")){
+  fs.writeFileSync(metadataPath,generatedMetadata,"utf8");
+}
+assert.equal(fs.readFileSync(metadataPath,"utf8"),generatedMetadata,
+  "Curriculum metadata is stale; regenerate with node scripts/check-cma-mock.mjs --write-curriculum-metadata");
+console.log("Verified compact curriculum metadata: "+Buffer.byteLength(generatedMetadata)+" bytes");
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
