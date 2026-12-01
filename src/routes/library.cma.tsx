@@ -34,10 +34,9 @@ import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
 import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
-import { CmaTimedMock } from "@/components/library/CmaTimedMock";
-import { CmaCasePractice } from "@/components/library/CmaCasePractice";
-import { CmaComprehensiveExam } from "@/components/library/CmaComprehensiveExam";
-import type { FullExamHistory } from "@/lib/cma-full-exam.shared";
+import { FULL_EXAM_KEY, type FullExamHistory } from "@/lib/cma-full-exam.shared";
+import { MOCK_STORAGE_KEY } from "@/lib/cma-mock-session.shared";
+import { CASE_STORAGE_KEY } from "@/lib/cma-case-session.shared";
 import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
@@ -61,6 +60,9 @@ import { useLibLang } from "@/lib/library-language-context";
 
 import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
 
+const CmaTimedMock = lazy(()=>import("@/components/library/CmaTimedMock").then(module=>({default:module.CmaTimedMock})));
+const CmaCasePractice = lazy(()=>import("@/components/library/CmaCasePractice").then(module=>({default:module.CmaCasePractice})));
+const CmaComprehensiveExam = lazy(()=>import("@/components/library/CmaComprehensiveExam").then(module=>({default:module.CmaComprehensiveExam})));
 const CmaCentralProgress = lazy(()=>import("@/components/library/CmaCentralProgress").then(module=>({default:module.CmaCentralProgress})));
 const CmaWeeklyReports = lazy(()=>import("@/components/library/CmaWeeklyReports").then(module=>({default:module.CmaWeeklyReports})));
 const CmaProgressBackup = lazy(()=>import("@/components/library/CmaProgressBackup").then(module=>({default:module.CmaProgressBackup})));
@@ -130,7 +132,17 @@ function CmaPage() {
   const [visibleQuestions, setVisibleQuestions] = useState(12);
   const [reviewTarget, setReviewTarget] = useState<{ id: string; topicId: string } | null>(null);
   const [showUnitReview, setShowUnitReview] = useState(false);
+  const [examsVisited,setExamsVisited]=useState(false);
   const [progressVisited,setProgressVisited]=useState(false);
+  useEffect(() => {
+    // Restore any saved exam, including historical scores, even if the group stays closed.
+    // Do not parse or rewrite persisted data here: the exam tools own validation and expiry.
+    try {
+      if ([MOCK_STORAGE_KEY, CASE_STORAGE_KEY, FULL_EXAM_KEY].some(key=>window.localStorage.getItem(key)!==null)) setExamsVisited(true);
+    } catch {
+      // Storage may be blocked. The tools remain available on demand.
+    }
+  }, []);
   const [dataVisited,setDataVisited]=useState(false);
 
   const domains = CMA_DOMAINS.filter((item) => item.part === part);
@@ -289,16 +301,18 @@ function CmaPage() {
         </header>
 
         <nav data-cma-tool-nav aria-label={lang === "ar" ? "أدوات الدراسة" : "Study tools"} className="mt-3 grid grid-cols-2 items-start gap-2 sm:mt-4 lg:grid-cols-4" dir={lang === "ar" ? "rtl" : "ltr"}>
-          <details data-cma-tool-group="exams" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+          <details data-cma-tool-group="exams" data-tool-loaded={examsVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setExamsVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
               <ClipboardList aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
               <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "الاختبارات" : "Practice & exams"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "مؤقتة · حالات · شامل" : "Mock · cases · full"}</span></span>
               <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
             </summary>
             <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              {examsVisited&&<CmaDeferredTool lang={lang}>
               <CmaTimedMock lang={lang} />
               <CmaCasePractice lang={lang} />
               <CmaComprehensiveExam lang={lang} onSelectDomain={openStudyDomain} onHistoryChange={setFullHistory} />
+              </CmaDeferredTool>}
             </div>
           </details>
           <details data-cma-tool-group="study" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
