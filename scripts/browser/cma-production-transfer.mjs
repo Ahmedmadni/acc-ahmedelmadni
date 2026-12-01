@@ -52,6 +52,8 @@ try {
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
 
       const cold = await snapshot(page);
+      assert.ok(cold.documentTransferBytes > 0, "Production document transfer must be measurable");
+      assert.ok(cold.resourceTransferBytes > 0, "Production resource transfer must be measurable");
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
 
