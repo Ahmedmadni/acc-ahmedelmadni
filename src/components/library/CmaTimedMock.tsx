@@ -20,11 +20,12 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
   const [state, setState] = useState<MockState>(initialState);
   const stateRef = useRef<MockState>(initialState);
   const [ready, setReady] = useState(false);
-  const [restorePartReady, setRestorePartReady] = useState(false);
+  const [bankRequested, setBankRequested] = useState(false);
+  const [startRequested, setStartRequested] = useState(false);
   const partBank = useQuery({
     queryKey: ["cma-mock-part-bank-v1", part],
     queryFn: () => loadCmaPartQuestions(part),
-    enabled: restorePartReady,
+    enabled: bankRequested,
     staleTime: Infinity,
     retry: 1,
   });
@@ -59,14 +60,24 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
       const raw = window.localStorage.getItem(MOCK_STORAGE_KEY);
       const stored = raw ? JSON.parse(raw) : null;
       const savedPart = stored?.session?.part;
-      if (savedPart === "part-1" || savedPart === "part-2") setPart(savedPart);
+      const time = Date.now();
+      setNow(time);
+      if (savedPart === "part-1" || savedPart === "part-2") {
+        setPart(savedPart);
+        setBankRequested(true);
+      } else {
+        const restored = readMockState(raw, [], topicDomains, CMA_DOMAINS);
+        commit(restored);
+        setReady(true);
+      }
     } catch {
       setStorageAvailable(false);
+      setNow(Date.now());
+      setReady(true);
     }
-    setRestorePartReady(true);
   }, []);
   useEffect(() => {
-    if (!restorePartReady || partBank.isPending) return;
+    if (!bankRequested || partBank.isPending) return;
     if (partBank.isError || !partBank.data) {
       setReady(true);
       return;
@@ -82,7 +93,18 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
       setNow(Date.now());
     }
     setReady(true);
-  }, [restorePartReady, partBank.data, partBank.isPending, partBank.isError]);
+  }, [bankRequested, partBank.data, partBank.isPending, partBank.isError]);
+  useEffect(() => {
+    if (!startRequested || !partBank.data) return;
+    const deck = buildMockDeck(partBank.data, topicDomains, domains, size).questions;
+    if (deck.length === size) {
+      const time = Date.now();
+      setNow(time);
+      setReview(false);
+      commit({ ...stateRef.current, session: { part, ids: deck.map(question => question.id), startedAt: time, deadline: time + size * MOCK_MS_PER_QUESTION, answers: {}, flags: [], index: 0, finishedAt: null } });
+    }
+    setStartRequested(false);
+  }, [startRequested, partBank.data, domains, size, part]);
   useEffect(() => {
     if (!session || session.finished) return;
     const tick = () => {
@@ -99,13 +121,9 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
     return () => { window.clearInterval(interval); window.removeEventListener("focus", tick); };
   }, [session?.deadline, session?.finished, partBank.data]);
   const start = () => {
-    if (!partBank.data) return;
-    const deck = buildMockDeck(partBank.data, topicDomains, domains, size).questions;
-    if (deck.length !== size) return;
-    const time = Date.now();
-    setNow(time);
-    setReview(false);
-    commit({ ...stateRef.current, session: { part, ids: deck.map(question => question.id), startedAt: time, deadline: time + size * MOCK_MS_PER_QUESTION, answers: {}, flags: [], index: 0, finishedAt: null } });
+    if (!preview.available || startRequested) return;
+    setStartRequested(true);
+    setBankRequested(true);
   };
   const submit = () => {
     if (!session || session.finished) return;
@@ -129,8 +147,8 @@ export function CmaTimedMock({ lang }: { lang: "ar" | "en" }) {
       </div>
       <p className="mt-3 text-sm">{ar ? "الوقت المتاح" : "Time allowance"}: <bdi>{size * 1.8}</bdi> {ar ? "دقيقة" : "min"}</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">{preview.coverage.map(row => <div key={row.id} data-mock-quota={row.id} data-count={row.count} className="rounded-lg border border-[#A88765]/20 bg-white p-2 text-xs">{domainName(row.id, lang)}: {row.count} {ar ? "سؤال" : "questions"}{row.available < row.count && <span className="block text-red-800">{ar ? "المتاح" : "Available"}: {row.available}</span>}</div>)}</div>
-      {partBank.isPending && <p role="status" className="mt-2 text-xs">{ar ? "جارٍ تحميل أسئلة هذا الجزء…" : "Loading this part’s question bank…"}</p>}
-      <button type="button" className={control + " mt-3"} disabled={!preview.available || !partBank.data} onClick={start}>{ar ? "ابدأ الاختبار" : "Start mock practice"}</button>
+      {bankRequested && partBank.isPending && <p role="status" className="mt-2 text-xs">{ar ? "جارٍ تحميل أسئلة هذا الجزء…" : "Loading this part’s question bank…"}</p>}
+      <button type="button" className={control + " mt-3"} disabled={!preview.available || startRequested} onClick={start}>{ar ? "ابدأ الاختبار" : "Start mock practice"}</button>
       {!preview.available && <p role="status" className="mt-2 text-xs">{ar ? "عدد الأسئلة المعتمدة غير كافٍ للتوزيع المطلوب. اختر عددًا أقل." : "Not enough scored questions for this blueprint. Choose a smaller size."}</p>}
     </> : session.finished && result ? <div data-mock-result data-total={result.total} data-correct={result.correct} data-answered={result.answered} className="mt-4 rounded-xl bg-white p-4">
       <h4 className="font-bold">{ar ? "نتيجة التدريب" : "Practice result"}</h4>
