@@ -28,3 +28,14 @@ test("Timed mock loads only the selected part and coverage avoids question conte
   assert.match(coverage,/scorableTopicCounts/);
   assert.match(loader,/export async function loadCmaPartQuestions/);
 });
+
+test("Comprehensive exam loads only the selected part and preserves saved-session validation",()=>{
+  const exam=readFileSync(new URL("../../src/components/library/CmaComprehensiveExam.tsx",import.meta.url),"utf8");
+  assert.doesNotMatch(exam,/CMA_LOCAL_QUESTIONS/);
+  assert.match(exam,/loadCmaPartQuestions\(part\)/);
+  assert.match(exam,/readFullExamStorage\(raw,partBank\.data/);
+  assert.match(exam,/createFullExam\(partBank\.data/);
+  assert.match(exam,/summarizeFullExam\(exam,partBank\.data/);
+  assert.match(exam,/recordFullResult\(historyRef\.current,next,partBank\.data/);
+  assert.match(exam,/data-bank-status=/);
+});
