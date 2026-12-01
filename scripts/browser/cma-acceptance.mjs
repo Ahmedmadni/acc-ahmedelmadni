@@ -22,7 +22,7 @@ async function transferSnapshot(page) {
       return match ? [Number(match[1])] : [];
     });
     const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
-      /cma-(?:questions-|part2-(?:questions|practice)-|icma-2024)/.test(path)))].sort();
+      /cma-(?:questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
     const navigation = performance.getEntriesByType("navigation")[0];
     return {
       elapsedMs: Math.round(performance.now()),
@@ -74,10 +74,16 @@ try {
       const initialToolNodes=await nav.locator("*").count();
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
-      assert.ok(initialTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Initial lesson should fetch its own supplemental group");
-      assert.ok(initialTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Initial lesson should fetch only the selected MCQ source range");
-      assert.ok(!initialTransfer.questionDataModules.some(path=>/cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)),"Initial lesson must not fetch unrelated Part 2 or late-unit question groups");
-      assert.ok(!initialTransfer.questionDataModules.some(path=>/cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)),"Initial lesson must not fetch unrelated MCQ unit ranges");
+      assert.equal(initialTransfer.questionDataModules.length,0,"Cold curriculum visit must not fetch any question group before a topic is selected");
+      await page.getByRole("button",{name:"Study Unit 1",exact:true}).click();
+      await page.getByRole("button",{name:"Open guide and questions",exact:true}).first().click();
+      await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor();
+      const lessonTransfer=await transferSnapshot(page);
+      assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");
+      assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Unit 1 should fetch its supplemental group");
+      assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Unit 1 should fetch its MCQ source range");
+      assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)),"Unit 1 must not fetch unrelated Part 2 or late-unit question groups");
+      assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)),"Unit 1 must not fetch unrelated MCQ unit ranges");
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
       await examsGroup.locator(":scope > summary").click();
@@ -578,7 +584,7 @@ try {
 
 
 
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, expanded: expandedTransfer, part2Mock: part2MockTransfer }, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, lesson: lessonTransfer, expanded: expandedTransfer, part2Mock: part2MockTransfer }, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
