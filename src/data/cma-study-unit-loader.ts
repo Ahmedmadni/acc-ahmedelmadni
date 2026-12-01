@@ -64,7 +64,9 @@ async function loadUnitSupplemental(unit: CmaStudyUnit): Promise<readonly CmaLoc
     else if (unit === 13) groups.push((await import("@/data/cma-questions-unit-13")).CMA_QUESTIONS_UNIT_13);
     else if (unit === 14) groups.push((await import("@/data/cma-questions-unit-14")).CMA_QUESTIONS_UNIT_14);
     else groups.push((await import("@/data/cma-questions-units-15-20")).CMA_QUESTIONS_UNITS_15_20);
-    if (unit <= 10) groups.push((await import("@/data/cma-questions-mcq-vol-1")).CMA_QUESTIONS_MCQ_VOL_1);
+    if (unit <= 6) groups.push((await import("@/data/cma-questions-mcq-vol-1-1-6")).CMA_MCQ_VOL_1_1_6);
+    else if (unit <= 8) groups.push((await import("@/data/cma-questions-mcq-vol-1-7-8")).CMA_MCQ_VOL_1_7_8);
+    else if (unit <= 10) groups.push((await import("@/data/cma-questions-mcq-vol-1-9-10")).CMA_MCQ_VOL_1_9_10);
   } else {
     const n = Number(unit.slice(3));
     if (n <= 7) {
@@ -116,7 +118,7 @@ async function loadPartSupplemental(part: CmaPart): Promise<readonly CmaLocalQue
   if (part === "part-1") {
     const [
       unit12, unit34, unit56, unit7, unit8, unit9, unit10, unit11, unit12Only,
-      unit13, unit14, units15to20, mcq,
+      unit13, unit14, units15to20, mcq16, mcq78, mcq910,
     ] = await Promise.all([
       import("@/data/cma-questions-units-1-2"),
       import("@/data/cma-questions-units-3-4"),
@@ -130,7 +132,9 @@ async function loadPartSupplemental(part: CmaPart): Promise<readonly CmaLocalQue
       import("@/data/cma-questions-unit-13"),
       import("@/data/cma-questions-unit-14"),
       import("@/data/cma-questions-units-15-20"),
-      import("@/data/cma-questions-mcq-vol-1"),
+      import("@/data/cma-questions-mcq-vol-1-1-6"),
+      import("@/data/cma-questions-mcq-vol-1-7-8"),
+      import("@/data/cma-questions-mcq-vol-1-9-10"),
     ]);
     return [
       ...CMA_PRE_SOURCE_QUESTIONS,
@@ -146,7 +150,9 @@ async function loadPartSupplemental(part: CmaPart): Promise<readonly CmaLocalQue
       ...unit13.CMA_QUESTIONS_UNIT_13,
       ...unit14.CMA_QUESTIONS_UNIT_14,
       ...units15to20.CMA_QUESTIONS_UNITS_15_20,
-      ...mcq.CMA_QUESTIONS_MCQ_VOL_1,
+      ...mcq16.CMA_MCQ_VOL_1_1_6,
+      ...mcq78.CMA_MCQ_VOL_1_7_8,
+      ...mcq910.CMA_MCQ_VOL_1_9_10,
     ].filter(belongsToPart(part));
   }
   const [questions17, practice17, questions815, practice815, outline, independent, icma] = await Promise.all([
