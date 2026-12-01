@@ -1115,6 +1115,7 @@ function CmaPage() {
               type="button"
               aria-expanded={showUnitReview}
               aria-controls="cma-part2-all-questions"
+              disabled={!unitReady}
               onClick={() => setShowUnitReview((open) => !open)}
               className="mt-4 min-h-11 rounded-full border border-[#A88765] bg-[#F5F1EB] px-5 py-2 text-sm font-bold text-[#1C1B19] transition hover:bg-[#e7dccd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]"
             >
@@ -1125,12 +1126,13 @@ function CmaPage() {
           </section>
         )}
 
-        {part === "part-2" && selected?.part === "part-2" && showUnitReview && (
+        {part === "part-2" && selected?.part === "part-2" && showUnitReview && unitReady && unitBank.data && (
           <CmaDeferredTool lang={lang} key={selected.studyUnit}>
           <CmaPart2OnlineBank
             key={selected.studyUnit}
             lang={lang}
             studyUnit={selected.studyUnit}
+            questions={unitBank.data}
           />
           </CmaDeferredTool>
         )}
