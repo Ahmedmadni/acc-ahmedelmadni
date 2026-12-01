@@ -21,6 +21,8 @@ async function transferSnapshot(page) {
       const match = new URL(entry.name).pathname.match(/cma-gleim-2025-vol[12]-unit-(\d+)\.json$/);
       return match ? [Number(match[1])] : [];
     });
+    const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
+      /cma-(?:questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
     const navigation = performance.getEntriesByType("navigation")[0];
     return {
       elapsedMs: Math.round(performance.now()),
@@ -30,6 +32,7 @@ async function transferSnapshot(page) {
       resourceDecodedBodyBytes: sum(entries, "decodedBodySize"),
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
+      questionDataModules,
     };
   });
 }
@@ -71,6 +74,16 @@ try {
       const initialToolNodes=await nav.locator("*").count();
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
+      assert.equal(initialTransfer.questionDataModules.length,0,"Cold curriculum visit must not fetch any question group before a topic is selected");
+      await page.getByRole("button",{name:"Study Unit 1",exact:true}).click();
+      await page.getByRole("button",{name:"Open guide and questions",exact:true}).first().click();
+      await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor();
+      const lessonTransfer=await transferSnapshot(page);
+      assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");
+      assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Unit 1 should fetch its supplemental group");
+      assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Unit 1 should fetch its MCQ source range");
+      assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)),"Unit 1 must not fetch unrelated Part 2 or late-unit question groups");
+      assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)),"Unit 1 must not fetch unrelated MCQ unit ranges");
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
       await examsGroup.locator(":scope > summary").click();
@@ -468,8 +481,10 @@ try {
       assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
       const full = page.locator("[data-cma-comprehensive]");
       await full.locator(":scope > summary").click();
+      assert.equal(await full.getAttribute("data-bank-status"),"idle","Opening exam history must not fetch question content");
       await full.getByRole("button",{name:"Start comprehensive practice",exact:true}).click();
       await full.locator('[data-full-phase="mcq"]').waitFor();
+      await page.locator('[data-cma-comprehensive][data-bank-status="ready"]').waitFor();
       assert.equal(await full.locator("[data-full-nav]").count(),100);
       await full.locator('[data-full-choice="0"]').click();
       await full.getByRole("button",{name:"Flag for review",exact:true}).click();
@@ -569,7 +584,7 @@ try {
 
 
 
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, expanded: expandedTransfer, part2Mock: part2MockTransfer }, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, lesson: lessonTransfer, expanded: expandedTransfer, part2Mock: part2MockTransfer }, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});

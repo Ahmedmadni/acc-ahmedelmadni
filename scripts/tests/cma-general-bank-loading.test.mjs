@@ -28,3 +28,31 @@ test("Timed mock loads only the selected part and coverage avoids question conte
   assert.match(coverage,/scorableTopicCounts/);
   assert.match(loader,/export async function loadCmaPartQuestions/);
 });
+
+test("Lesson loader dynamically imports only unit-scoped supplemental groups",()=>{
+  const loader=readFileSync(new URL("../../src/data/cma-study-unit-loader.ts",import.meta.url),"utf8");
+  const supplemental=readFileSync(new URL("../../src/data/cma-question-bank-supplemental.ts",import.meta.url),"utf8");
+  const inline=readFileSync(new URL("../../src/data/cma-question-bank-supplemental-inline.ts",import.meta.url),"utf8");
+  const aggregate=readFileSync(new URL("../../src/data/cma-question-bank.ts",import.meta.url),"utf8");
+  assert.doesNotMatch(loader,/import \{ CMA_(?:MORE_QUESTIONS|QUESTIONS_UNIT|PART2_)/);
+  assert.match(loader,/await import\("@\/data\/cma-questions-units-1-2"\)/);
+  assert.match(loader,/import\("@\/data\/cma-part2-questions-1-7"\)/);
+  assert.match(loader,/await import\("@\/data\/cma-questions-mcq-vol-1-1-6"\)/);
+  assert.doesNotMatch(loader,/import\("@\/data\/cma-questions-mcq-vol-1"\)/);
+  assert.doesNotMatch(supplemental,/import \{ CMA_(?:MORE_QUESTIONS|QUESTIONS_UNIT|PART2_)/);
+  assert.match(supplemental,/export \{ CMA_PRE_SOURCE_QUESTIONS \}/);
+  assert.match(inline,/export const CMA_PRE_SOURCE_QUESTIONS/);
+  assert.match(aggregate,/\.\.\.CMA_MORE_QUESTIONS_1_2/);
+  assert.match(aggregate,/\.\.\.CMA_ICMA_2024_PART2_QUESTIONS/);
+});
+
+test("Comprehensive exam loads only the selected part and preserves saved-session validation",()=>{
+  const exam=readFileSync(new URL("../../src/components/library/CmaComprehensiveExam.tsx",import.meta.url),"utf8");
+  assert.doesNotMatch(exam,/CMA_LOCAL_QUESTIONS/);
+  assert.match(exam,/loadCmaPartQuestions\(part\)/);
+  assert.match(exam,/readFullExamStorage\(raw,partBank\.data/);
+  assert.match(exam,/createFullExam\(partBank\.data/);
+  assert.match(exam,/summarizeFullExam\(exam,partBank\.data/);
+  assert.match(exam,/recordFullResult\(historyRef\.current,next,partBank\.data/);
+  assert.match(exam,/data-bank-status=/);
+});
