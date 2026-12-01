@@ -110,13 +110,14 @@ try {
       const mock = page.locator("[data-cma-timed-mock]");
       await mock.locator(":scope > summary").click();
       assert.equal(await mock.getAttribute("data-bank-status"),"idle","Opening mock history must not fetch question content");
+      const sourceUnitsBeforePart2Mock=(await transferSnapshot(page)).sourceUnits;
       await mock.getByLabel("Exam part").selectOption("part-2");
       await mock.getByRole("button", { name: "Start mock practice", exact: true }).click();
       const mockQuestion = mock.locator("[data-mock-question]");
       await mockQuestion.waitFor();
       await mock.locator('[data-bank-part="part-2"][data-bank-status="ready"]').waitFor();
       const part2MockTransfer=await transferSnapshot(page);
-      assert.equal(part2MockTransfer.sourceUnits.length,0,"Part 2 mock must not fetch Part 1 publisher units");
+      assert.deepEqual(part2MockTransfer.sourceUnits,sourceUnitsBeforePart2Mock,"Part 2 mock must not fetch additional Part 1 publisher units");
       const firstMockId = await mockQuestion.getAttribute("data-mock-question");
       await mockQuestion.locator('[data-mock-choice="0"]').click();
       await mock.getByRole("button", { name: "Flag for review", exact: true }).click();
