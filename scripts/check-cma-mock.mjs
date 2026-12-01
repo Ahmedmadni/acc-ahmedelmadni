@@ -6,10 +6,16 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cache = new Map();
+const jsonReads=[];
+let failJsonOnce=null;
 function load(relative) {
   const file = path.resolve(root, "src", relative);
   if (cache.has(file)) return cache.get(file).exports;
-  if (file.endsWith(".json")) return { default: JSON.parse(fs.readFileSync(file, "utf8")) };
+  if (file.endsWith(".json")) {
+    jsonReads.push(relative);
+    if(failJsonOnce===relative){failJsonOnce=null;throw Error("Simulated unit load failure");}
+    return { default: JSON.parse(fs.readFileSync(file, "utf8")) };
+  }
   const module = { exports: {} };
   cache.set(file, module);
   const code = ts.transpileModule(fs.readFileSync(file, "utf8"), {
@@ -25,7 +31,29 @@ function load(relative) {
 }
 const { mockQuotas, buildMockDeck, indexMockPool, mockPoolCoverage, scoreMock, MOCK_SIZES } = load("lib/cma-mock-exam.shared.ts");
 const { CMA_TOPICS, CMA_DOMAINS } = load("data/cma-topics.ts");
+const {loadGleimUnit}=load("data/cma-gleim-unit-loader.ts");
+assert.equal(jsonReads.length,0,"Importing the unit loader must not read any question JSON");
+const firstUnit=loadGleimUnit(1);
+assert.equal(loadGleimUnit(1),firstUnit,"Concurrent requests share one promise");
+const firstRows=await firstUnit;
+assert.equal(jsonReads.length,1);
+assert.equal(jsonReads[0],"data/cma-gleim-2025-vol1-unit-1.json");
+assert.ok(firstRows.length>0&&firstRows.every(q=>q.studyUnit===1));
+await assert.rejects(loadGleimUnit(0),/Unknown Gleim study unit/);
+await assert.rejects(loadGleimUnit(21),/Unknown Gleim study unit/);
+await assert.rejects(loadGleimUnit(1.5),/Unknown Gleim study unit/);
+failJsonOnce="data/cma-gleim-2025-vol2-unit-11.json";
+await assert.rejects(loadGleimUnit(11),/Simulated unit load failure/);
+const retry=await loadGleimUnit(11);
+assert.ok(retry.length>0&&retry.every(q=>q.studyUnit===11));
+const allUnits=[];
+for(let unit=1;unit<=20;unit++)allUnits.push(...await loadGleimUnit(unit));
+assert.equal(allUnits.length,2443);
+assert.equal(new Set(allUnits.map(q=>q.id)).size,2443);
 const { CMA_LOCAL_QUESTIONS } = load("data/cma-question-bank.ts");
+const legacySource=CMA_LOCAL_QUESTIONS.filter(q=>q.id.startsWith("cma-gleim-2025-vol"));
+assert.equal(JSON.stringify(allUnits),JSON.stringify(legacySource),"Independent unit load must preserve all legacy question fields and source order");
+console.log("Validated independent source loading for 20 units, 2,443 records, concurrent caching, retry, and complete aggregate parity");
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
