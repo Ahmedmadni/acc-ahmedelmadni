@@ -22,7 +22,6 @@ import {
 import { SEED_QUESTIONS, TRACKS, type ExamQuestion, type ExamTrack } from "@/lib/exam-bank";
 import { extractExamQuestions } from "@/lib/exam.functions";
 import { IFRS_LOCAL_QUESTIONS } from "@/data/ifrs-question-bank";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
 import { getCmaUnit14SourceReview } from "@/lib/cma-unit14-source-review";
@@ -39,7 +38,6 @@ const BUILT_IN_QUESTIONS: ExamQuestion[] = (() => {
   const m = new Map<string, ExamQuestion>();
   for (const q of SEED_QUESTIONS) m.set(q.id, q);
   for (const q of IFRS_LOCAL_QUESTIONS) m.set(q.id, { ...q, track: "IFRS" });
-  for (const q of CMA_LOCAL_QUESTIONS) m.set(q.id, { ...q, track: "CMA" });
   return [...m.values()];
 })();
 const EMPTY_QUESTIONS: ExamQuestion[] = [];
@@ -138,6 +136,19 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     staleTime: 60_000,
   });
 
+  // The general quiz opens on IFRS; do not fetch the CMA bank until it is needed.
+  // Admin extraction also needs the complete bank for duplicate checking.
+  const cmaBankRequired=track==="CMA"||(mode==="upload"&&isAdmin);
+  const cmaBank=useQuery({
+    queryKey:["built-in-cma-bank"],
+    queryFn:async()=> (await import("@/data/cma-question-bank")).CMA_LOCAL_QUESTIONS,
+    enabled:cmaBankRequired,
+    staleTime:Infinity,
+    retry:false,
+  });
+  const cmaReady=cmaBank.data!==undefined;
+  const builtInCount=useMemo(()=>new Set([...BUILT_IN_QUESTIONS,...(cmaBank.data??[])].map(q=>q.id)).size,[cmaBank.data]);
+  const cmaBlocked=cmaBankRequired&&!cmaReady;
   const remote = dbQuery.data?.questions ?? EMPTY_QUESTIONS;
   const adminQuery = useQuery({
     queryKey: ["exam-questions-admin", isAdmin],
@@ -151,11 +162,12 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   const allQuestions = useMemo(() => {
     const map = new Map<string, ExamQuestion>();
     for (const q of BUILT_IN_QUESTIONS) map.set(q.id, q);
+    for (const q of cmaBank.data??[]) map.set(q.id, { ...q, track: "CMA" });
     // Imported or cached records must not override built-in source holds or keys.
     for (const q of remote) if (!map.has(q.id)) map.set(q.id, q);
     for (const q of local) if (!map.has(q.id)) map.set(q.id, q);
     return Array.from(map.values());
-  }, [remote, local]);
+  }, [remote, local, cmaBank.data]);
 
   const trackCounts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -168,13 +180,14 @@ export function ExamPrep({ lang }: { lang: Lang }) {
       allQuestions.filter(
         (q) =>
           q.track === track &&
+          (track !== "CMA" || cmaReady) &&
           (track !== "CMA" ||
             cmaUnit === "all" ||
             q.examDomain === (typeof cmaUnit === "string" && cmaUnit.startsWith("p2-")
               ? `Part 2 — Study Unit ${cmaUnit.slice(3)}`
               : `Part 1 — Study Unit ${cmaUnit}`)),
       ),
-    [allQuestions, track, cmaUnit],
+    [allQuestions, track, cmaUnit, cmaReady],
   );
   // Source-layout issues are excluded from graded CMA sessions unless opted into for review.
   const { eligible: pool, excluded: sourceReviewExcluded } = useMemo(
@@ -201,7 +214,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     setCurrent((c) => (c - 1 + pool.length) % Math.max(pool.length, 1));
   }
   function pick(i: number) {
-    if (revealed || !q || !Number.isInteger(i) || i < 0 || i >= q.choices.en.length) return;
+    if (cmaBlocked || revealed || !q || !Number.isInteger(i) || i < 0 || i >= q.choices.en.length) return;
     setAttempts(previous => Object.hasOwn(previous, q.id) ? previous : { ...previous, [q.id]: i });
   }
   function resetScore() {
@@ -243,6 +256,10 @@ export function ExamPrep({ lang }: { lang: Lang }) {
             ? "إدارة بنك الأسئلة متاحة للمديرين فقط."
             : "Question bank management is restricted to admins.",
       });
+      return;
+    }
+    if (!cmaReady) {
+      setUploadMsg({kind:"err",text:lang==="ar"?"حمّل بنك CMA الكامل أولًا للتحقق من التكرار.":"Load the complete CMA bank before checking duplicates."});
       return;
     }
     if (uploadText.trim().length < 20) {
@@ -391,7 +408,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                   : "text-[#f3d28a] hover:bg-white/5"
               }`}
             >
-              {t} <span className="opacity-70">({trackCounts[t] ?? 0})</span>
+              {t} <span className="opacity-70">({t==="CMA"&&!cmaReady?"…":trackCounts[t] ?? 0})</span>
             </button>
           ))}
         </div>
@@ -480,7 +497,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         </span>
         <span>·</span>
         <span>
-          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{BUILT_IN_QUESTIONS.length}</b>
+          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{cmaReady?builtInCount:"—"}</b>
         </span>
         {local.length > 0 && (
           <>
@@ -492,7 +509,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         )}
         <span>·</span>
         <span>
-          {lang === "ar" ? "الإجمالي:" : "Total:"} <b>{allQuestions.length}</b>
+          {lang === "ar" ? "الإجمالي:" : "Total:"} <b>{cmaReady?allQuestions.length:"—"}</b>
         </span>
         {isAdmin && local.length > 0 && (
           <button
@@ -505,7 +522,11 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         )}
       </div>
 
-      {mode === "quiz" && (
+      {cmaBlocked&&<div data-cma-bank-load role="status" className="rounded-xl border border-[#d7aa52]/30 p-4 text-sm text-[var(--fg-soft)]">
+        {cmaBank.isError?(lang==="ar"?"تعذر تحميل بنك CMA.":"Unable to load the CMA bank."):(lang==="ar"?"جارٍ تحميل بنك CMA…":"Loading the CMA bank…")}
+        {cmaBank.isError&&<button type="button" className="ms-3 rounded-lg border border-[#d7aa52]/40 px-3 py-2 font-bold" onClick={()=>void cmaBank.refetch()}>{lang==="ar"?"إعادة المحاولة":"Retry"}</button>}
+      </div>}
+      {mode === "quiz" && !cmaBlocked && (
         <>
           <div className="grid gap-3 sm:grid-cols-4">
             <StatTile label={lang === "ar" ? "المسار" : "Track"} value={track} />
@@ -771,7 +792,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
 
           <div className="flex flex-wrap items-center gap-3">
             <button
-              disabled={!isAdmin || loading || uploadText.trim().length < 20}
+              disabled={!isAdmin || loading || !cmaReady || uploadText.trim().length < 20}
               onClick={runExtract}
               className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-[#f3d28a] to-[#b8862e] px-4 py-2 text-sm font-bold text-[#04101f] disabled:opacity-50"
             >
