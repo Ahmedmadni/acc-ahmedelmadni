@@ -89,3 +89,15 @@ for(const size of MOCK_SIZES){
   if(preview.available)assert.ok(calls>before);
 }
 console.log("Verified reusable indexed coverage, exact parity across both parts and sizes, first eligible duplicate semantics, and actual deck randomization");
+
+const {indexCmaQuestionsByDomain}=load("lib/cma-topic-index.shared.ts");
+const domainIndex=indexCmaQuestionsByDomain(CMA_LOCAL_QUESTIONS,topicDomains);
+for(const domain of CMA_DOMAINS){
+  const expected=CMA_LOCAL_QUESTIONS.filter(question=>topicDomains.get(question.topicId)===domain.id);
+  const indexed=domainIndex.get(domain.id)??[];
+  assert.equal(indexed.length,expected.length);
+  assert.ok(expected.every((question,i)=>indexed[i]===question),"Domain index preserves order and original question identity");
+}
+const unmapped={...sample,topicId:"unknown"};
+assert.equal(indexCmaQuestionsByDomain([sample,unmapped],topics).get("a").length,1);
+console.log("Verified single-pass domain indexing against the original per-domain filters");
