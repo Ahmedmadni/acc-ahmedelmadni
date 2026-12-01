@@ -92,7 +92,7 @@ test("Unit 15 Wave 8: independent exact-currency labor variance computations", (
   assert.ok(q(35).choicesAr[3].includes("كفاءة عمل غير ملائم"));
 });
 test("Unit 15 Wave 8: eight dubious tables and variance explanations remain unscored and untranslated", () => {
-  const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+  const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
   const checker=read("scripts/check-cma-content.mjs");
   for(const [n,page] of holds){
     const row=q(n);

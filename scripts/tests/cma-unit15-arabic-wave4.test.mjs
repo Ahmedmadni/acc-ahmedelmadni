@@ -92,7 +92,7 @@ test("Unit 15 Wave 4: independently computed flexible-budget decisions agree wit
     "Do not misrepresent straight-line depreciation as volume-variable");
 });
 test("Unit 15 §2 PDF table anomalies Q25 and Q32 are still untranslated and blocked", () => {
-  const adapter = readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts", import.meta.url), "utf8");
+  const adapter = readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts", import.meta.url), "utf8");
   const checker = readFileSync(new URL("../../scripts/check-cma-content.mjs", import.meta.url), "utf8");
   for (const number of [25, 32]) {
     const row = q(2, number);

@@ -39,7 +39,7 @@ test("Unit 16 Wave 1: source inventory, 20 Arabic drafts and original answer loc
 test("Unit 16 Wave 1: responsibility center distinctions and controllability",()=>{
  for(const [n,expected] of [[1,"Net revenue minus controllable"],[6,"specialized support"],[9,"Cost center"],[10,"Profit center"],[11,"Investment center"],[15,"choose its markets"],[16,"invested capital"],[21,"Variable computer operational"],[22,"significant influence"]])
   assert.ok(q(n).choices[q(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page,status] of [[4,849,"source"],[19,862,"inferred"]]){
   const held=q(n);
   assert.equal(held.page,page);assert.equal(held.answerStatus,status);
@@ -110,7 +110,7 @@ test("Unit 16 Wave 3: common cost allocation arithmetic and source holds",()=>{
  assert.ok(share(employees)<Math.min(share(revenues),share(margin),1/3));
  for(const [n,expected] of [[35,"Profit center"],[36,"Indirect costs"],[39,"Earnings per share"],[41,"Cause and effect"],[45,"$5,000 to each"],[47,"Stand-alone"],[49,"$10,700"],[53,"Number of employees"]])
   assert.ok(q(n).choices[q(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page,index] of [[42,880,1],[46,884,0]]){
   const held=q(n);
   assert.equal(held.page,page);assert.equal(held.answerIndex,index);
@@ -158,7 +158,7 @@ test("Unit 16 Wave 4: customer profitability and controllable performance",()=>{
  const held=q2(10);
  assert.equal(held.page,899);assert.equal(held.answerIndex,3);
  assert.equal(held.stemAr,undefined);assert.equal(held.choicesAr,undefined);assert.equal(held.explanationAr,undefined);
- assert.ok(read("src/data/cma-questions-gleim-2025-vol2.ts").includes('"16.2.10"'));
+ assert.ok(read("src/data/cma-gleim-vol2-mapper.ts").includes('"16.2.10"'));
  assert.ok(held.stem.includes("$100,00")&&held.explanation.includes("$200,000.0"));
 });
 
@@ -204,7 +204,7 @@ test("Unit 16 Wave 5: ROI and residual income calculations and assumption counte
  assert.ok(ri(150,1000,.1)>0&&roi(200+150,1000+1000)<roi(200,1000));
  for(const [n,expected] of [[1,"Target return"],[2,"$(5,000)"],[4,"16.67%"],[6,"Desirable investment"],[12,"Residual income"],[14,"$25,150,000"]])
   assert.ok(q3(n).choices[q3(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page] of [[9,913],[10,914],[11,915]]){
   const held=q3(n);
   assert.equal(held.page,page);assert.equal(held.answerIndex,3);
@@ -256,7 +256,7 @@ test("Unit 16 Wave 6: independent ROI/RI decisions, asset funding counterexample
  assert.equal(100/sum(before),100/sum(after));
  for(const [n,expected] of [[17,"$170,400"],[18,"Division B"],[19,"B, C, and D"],[20,"South"],[21,"$155,000"],[24,"13.6%"],[27,"$50,000"]])
   assert.ok(q3(n).choices[q3(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page,index] of [[26,928,1],[30,932,1]]){
   const held=q3(n);
   assert.equal(held.page,page);assert.equal(held.answerIndex,index);
@@ -312,7 +312,7 @@ test("Unit 16 Wave 7: ROI and RI projects, constrained investments, incentives a
  const held=q3(43);
  assert.equal(held.page,949);assert.equal(held.answerIndex,0);
  assert.equal(held.stemAr,undefined);assert.equal(held.choicesAr,undefined);assert.equal(held.explanationAr,undefined);
- assert.ok(read("src/data/cma-questions-gleim-2025-vol2.ts").includes('"16.3.43"'));
+ assert.ok(read("src/data/cma-gleim-vol2-mapper.ts").includes('"16.3.43"'));
 });
 
 const wave8=new Map([
@@ -357,7 +357,7 @@ test("Unit 16 Wave 8: independent residual income, ROI comparisons and inflation
  const held=q3(53);
  assert.equal(held.page,960);assert.equal(held.answerIndex,0);
  assert.equal(held.stemAr,undefined);assert.equal(held.choicesAr,undefined);assert.equal(held.explanationAr,undefined);
- assert.ok(read("src/data/cma-questions-gleim-2025-vol2.ts").includes('"16.3.53"'));
+ assert.ok(read("src/data/cma-gleim-vol2-mapper.ts").includes('"16.3.53"'));
 });
 
 const wave9=new Map([
@@ -388,7 +388,7 @@ test("Unit 16 Wave 9: scorecard perspectives, external analysis and ambiguous me
  const held=q4(9);
  assert.equal(held.page,969);assert.equal(held.answerIndex,0);
  assert.equal(held.stemAr,undefined);assert.equal(held.choicesAr,undefined);assert.equal(held.explanationAr,undefined);
- assert.ok(read("src/data/cma-questions-gleim-2025-vol2.ts").includes('"16.4.9"'));
+ assert.ok(read("src/data/cma-gleim-vol2-mapper.ts").includes('"16.4.9"'));
  // Source Q12 itself identifies lead time as a possible customer measure.
  assert.ok(q4(12).explanation.includes("lead time"));
  assert.ok(held.choices[1].includes("15 minutes"));
@@ -429,7 +429,7 @@ test("Unit 16 Wave 10: bargaining range, idle capacity and scoring gates",()=>{
  assert.equal((46-21)*4500,112500);
  for(const [n,expected] of [[4,"suboptimal decisions"],[5,"Profit center"],[6,"Between $20 and $50"],[7,"absorption-costing"],[8,"$7.00"],[9,"correctly price"],[10,"external customers"],[11,"$21"],[12,"goal congruence"],[14,"Market-based"]])
   assert.ok(q5(n).choices[q5(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page,index] of [[1,974,2],[2,975,3],[3,976,1],[13,984,1]]){
   const held=q5(n);
   assert.equal(held.page,page);assert.equal(held.answerIndex,index);
@@ -476,7 +476,7 @@ test("Unit 16 Wave 11: transfer prices, capacity and complete hold inventory",()
  assert.ok(1300-400+400>1200);
  for(const [n,expected] of [[15,"Transfer price"],[16,"Market price"],[17,"market price"],[18,"long term competitiveness"],[19,"Market-based"],[20,"supplying division"],[23,"Market-based"],[24,"commissions and collection costs"],[26,"easy to implement"],[27,"$8"],[29,"$50"],[30,"$11"],[31,"variable costs plus"],[32,"simple and quick"]])
   assert.ok(q5(n).choices[q5(n).answerIndex].replace(/\s+/g," ").includes(expected),String(n));
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  for(const [n,page,index] of [[21,993,2],[22,994,3],[25,996,0],[28,999,0],[33,1003,1],[34,1005,2]]){
   const held=q5(n);
   assert.equal(held.page,page);assert.equal(held.answerIndex,index);
@@ -492,7 +492,7 @@ test("Unit 16 Wave 11: transfer prices, capacity and complete hold inventory",()
 import { CMA_UNIT16_REVIEW_HOLDS, getCmaUnit16SourceReview } from "../../src/lib/cma-unit16-source-review.ts";
 
 test("Unit 16 bilingual review ledger exactly matches the 23 scoring holds",()=>{
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  const explicit=new Set();
  for(const name of ["pendingSourceLayouts","pendingAnswerConsistencyReviews","pendingAnswerRoundingReviews","pendingStandaloneContextReviews"]){
   const match=adapter.match(new RegExp("const "+name+"\\s*=\\s*new Set\\(\\[([\\s\\S]*?)\\]\\)"));
