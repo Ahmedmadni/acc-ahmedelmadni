@@ -32,12 +32,9 @@ import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
 import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
-import { CmaReviewDashboard } from "@/components/library/CmaReviewDashboard";
-import { CmaPracticeDashboard } from "@/components/library/CmaPracticeDashboard";
 import { FULL_EXAM_KEY, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 import { MOCK_STORAGE_KEY } from "@/lib/cma-mock-session.shared";
 import { CASE_STORAGE_KEY } from "@/lib/cma-case-session.shared";
-import { CmaMistakeReview } from "@/components/library/CmaMistakeReview";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
 import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
 import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
@@ -63,6 +60,9 @@ import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
 const CmaTimedMock = lazy(()=>import("@/components/library/CmaTimedMock").then(module=>({default:module.CmaTimedMock})));
 const CmaCasePractice = lazy(()=>import("@/components/library/CmaCasePractice").then(module=>({default:module.CmaCasePractice})));
 const CmaComprehensiveExam = lazy(()=>import("@/components/library/CmaComprehensiveExam").then(module=>({default:module.CmaComprehensiveExam})));
+const CmaPracticeDashboard = lazy(()=>import("@/components/library/CmaPracticeDashboard").then(module=>({default:module.CmaPracticeDashboard})));
+const CmaMistakeReview = lazy(()=>import("@/components/library/CmaMistakeReview").then(module=>({default:module.CmaMistakeReview})));
+const CmaReviewDashboard = lazy(()=>import("@/components/library/CmaReviewDashboard").then(module=>({default:module.CmaReviewDashboard})));
 const CmaCentralProgress = lazy(()=>import("@/components/library/CmaCentralProgress").then(module=>({default:module.CmaCentralProgress})));
 const CmaWeeklyReports = lazy(()=>import("@/components/library/CmaWeeklyReports").then(module=>({default:module.CmaWeeklyReports})));
 const CmaProgressBackup = lazy(()=>import("@/components/library/CmaProgressBackup").then(module=>({default:module.CmaProgressBackup})));
@@ -133,6 +133,7 @@ function CmaPage() {
   const [reviewTarget, setReviewTarget] = useState<{ id: string; topicId: string } | null>(null);
   const [showUnitReview, setShowUnitReview] = useState(false);
   const [examsVisited,setExamsVisited]=useState(false);
+  const [studyVisited,setStudyVisited]=useState(false);
   const [progressVisited,setProgressVisited]=useState(false);
   useEffect(() => {
     // Restore any saved exam, including historical scores, even if the group stays closed.
@@ -315,16 +316,18 @@ function CmaPage() {
               </CmaDeferredTool>}
             </div>
           </details>
-          <details data-cma-tool-group="study" className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
+          <details data-cma-tool-group="study" data-tool-loaded={studyVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setStudyVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
               <BookOpenText aria-hidden="true" className="size-5 shrink-0 text-[#76543F]" />
               <span className="min-w-0 flex-1"><span className="block text-xs font-bold sm:text-sm">{lang === "ar" ? "المذاكرة والمراجعة" : "Study & review"}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#6B6259] sm:text-xs">{lang === "ar" ? "خطة · أخطاء · بطاقات" : "Plan · mistakes · cards"}</span></span>
               <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#76543F] transition-transform group-open:rotate-180" />
             </summary>
             <div className="border-t border-[#A88765]/20 p-2 sm:p-3 [&>details]:mt-2 [&>section]:mt-2 [&>aside]:mt-2">
+              {studyVisited&&<CmaDeferredTool lang={lang}>
               <CmaPracticeDashboard part={studyPart} setPart={setStudyPart} fullHistory={fullHistory} lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} storageAvailable={practiceProgress.storageAvailable} onSelectDomain={openStudyDomain} />
               <CmaMistakeReview lang={lang} progress={practiceProgress.progress} ready={practiceProgress.ready} onReview={openMistake} onAnswer={practiceProgress.record} />
               <CmaReviewDashboard lang={lang} onSelectDomain={openStudyDomain} />
+              </CmaDeferredTool>}
             </div>
           </details>
           <details data-cma-tool-group="progress" data-tool-loaded={progressVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setProgressVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
