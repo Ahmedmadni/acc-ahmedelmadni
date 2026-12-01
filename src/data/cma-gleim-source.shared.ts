@@ -26,3 +26,12 @@ export function hasCompleteArabic(item: Pick<GleimSourceRecord, "choices" | "ste
   );
 }
 
+/** JSON imports widen literal strings. Validate the source-status boundary before mapping. */
+export type GleimRawRecord = Omit<GleimSourceRecord,"sourceTextStatus"> & {sourceTextStatus?:string};
+export function assertGleimSourceRecords(records:readonly GleimRawRecord[]):asserts records is readonly GleimSourceRecord[]{
+  for(const record of records){
+    if(record.sourceTextStatus!==undefined&&record.sourceTextStatus!=="reconstructed"&&record.sourceTextStatus!=="table-reflowed"){
+      throw Error("Unknown Gleim source text status: "+record.unit+"."+record.section+"."+record.number);
+    }
+  }
+}
