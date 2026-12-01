@@ -116,11 +116,11 @@ for(const invalid of [{first:sampleCount,latest:0,attempts:2},{first:0,latest:-1
   assert.equal(Object.keys(readPracticeProgressFromIndex(JSON.stringify({[sampleId]:invalid}),validationRows)).length,0);
 }
 assert.equal(Object.keys(readPracticeProgressFromIndex('{"unknown":{"first":0,"latest":0,"attempts":1}}',validationRows)).length,0);
-// Emit bounded lines so the next migration can capture the exact verified index without manually inventing IDs.
-for(let offset=0;offset<validationRows.length;offset+=80){
-  console.log("CMA_PRACTICE_VALIDATION_CHUNK="+JSON.stringify({offset,rows:validationRows.slice(offset,offset+80)}));
-}
-console.log("CMA_PRACTICE_VALIDATION_TOTAL="+validationRows.length);
+const practiceIndexPath=path.resolve(root,"src/data/cma-practice-validation-index.json");
+const generatedPracticeIndex=JSON.stringify(validationRows)+"\n";
+if(process.argv.includes("--write-practice-index"))fs.writeFileSync(practiceIndexPath,generatedPracticeIndex,"utf8");
+assert.equal(fs.readFileSync(practiceIndexPath,"utf8"),generatedPracticeIndex,"Practice validation index is stale; regenerate with node scripts/check-cma-mock.mjs --write-practice-index");
+console.log("Verified practice validation index: "+validationRows.length+" scored questions, "+Buffer.byteLength(generatedPracticeIndex)+" bytes");
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
