@@ -36,18 +36,26 @@ const {assertGleimSourceRecords}=load("data/cma-gleim-source.shared.ts");
 assert.doesNotThrow(()=>assertGleimSourceRecords([{unit:1,section:1,number:1},{unit:1,section:1,number:2,sourceTextStatus:"reconstructed"},{unit:1,section:1,number:3,sourceTextStatus:"table-reflowed"}]));
 assert.throws(()=>assertGleimSourceRecords([{unit:1,section:1,number:4,sourceTextStatus:"unexpected"}]),/Unknown Gleim source text status/);
 
-assert.equal(jsonReads.length,0,"Importing the unit loader must not read any question JSON");
+assert.equal(jsonReads.length,0,"Importing the publisher unit loader must not read any question JSON");
+const publisherReads=()=>jsonReads.filter(name=>/^data\/cma-gleim-2025-vol[12]-unit-\d+\.json$/.test(name));
+const {loadCmaStudyUnit}=load("data/cma-study-unit-loader.ts");
+assert.equal(publisherReads().length,0,"Importing supplemental questions must not load any publisher unit");
+const part2Rows=await loadCmaStudyUnit("p2-1");
+assert.ok(part2Rows.length>0);
+assert.equal(publisherReads().length,0,"Part 2 must not request any Part 1 publisher unit");
+await assert.rejects(loadCmaStudyUnit("p2-16"),/Unknown CMA study unit/);
+await assert.rejects(loadCmaStudyUnit(21),/Unknown CMA study unit/);
 const firstUnit=loadGleimUnit(1);
 assert.equal(loadGleimUnit(1),firstUnit,"Concurrent requests share one promise");
 const firstRows=await firstUnit;
-assert.equal(jsonReads.length,1);
-assert.equal(jsonReads[0],"data/cma-gleim-2025-vol1-unit-1.json");
+assert.equal(publisherReads().length,1);
+assert.equal(publisherReads()[0],"data/cma-gleim-2025-vol1-unit-1.json");
 assert.ok(firstRows.length>0&&firstRows.every(q=>q.studyUnit===1));
 await assert.rejects(loadGleimUnit(0),/Unknown Gleim study unit/);
 await assert.rejects(loadGleimUnit(21),/Unknown Gleim study unit/);
 await assert.rejects(loadGleimUnit(1.5),/Unknown Gleim study unit/);
 failJsonOnce="data/cma-gleim-2025-vol2-unit-11.json";
-await assert.rejects(loadGleimUnit(11),/Simulated unit load failure/);
+await assert.rejects(loadCmaStudyUnit(11),/Simulated unit load failure/);
 const retry=await loadGleimUnit(11);
 assert.ok(retry.length>0&&retry.every(q=>q.studyUnit===11));
 const allUnits=[];
@@ -58,6 +66,16 @@ const { CMA_LOCAL_QUESTIONS } = load("data/cma-question-bank.ts");
 const legacySource=CMA_LOCAL_QUESTIONS.filter(q=>q.id.startsWith("cma-gleim-2025-vol"));
 assert.equal(JSON.stringify(allUnits),JSON.stringify(legacySource),"Independent unit load must preserve all legacy question fields and source order");
 console.log("Validated independent source loading for 20 units, 2,443 records, concurrent caching, retry, and complete aggregate parity");
+const completeUnits=[...Array.from({length:20},(_,index)=>index+1),...Array.from({length:15},(_,index)=>"p2-"+(index+1))];
+let completeCount=0;
+for(const unit of completeUnits){
+  const expected=CMA_LOCAL_QUESTIONS.filter(q=>q.studyUnit===unit);
+  const actual=await loadCmaStudyUnit(unit);
+  assert.equal(JSON.stringify(actual),JSON.stringify(expected),"Complete unit parity: "+unit);
+  completeCount+=actual.length;
+}
+assert.equal(completeCount,CMA_LOCAL_QUESTIONS.length,"Every question belongs to exactly one supported unit");
+console.log("Verified complete ordered unit pools across both CMA parts: "+completeCount+" questions");
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
