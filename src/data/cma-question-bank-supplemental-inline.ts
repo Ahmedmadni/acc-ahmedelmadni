@@ -1,6 +1,8 @@
 import type { ExamQuestion } from "@/lib/exam-bank";
 import type { CmaStudyUnit } from "@/data/cma-topics";
 
+export type CmaLocalQuestion = ExamQuestion & { topicId: string; studyUnit: CmaStudyUnit };
+
 export const CMA_PRE_SOURCE_QUESTIONS: CmaLocalQuestion[] = [
   {
     id: "cma-su1-accrual-income",
