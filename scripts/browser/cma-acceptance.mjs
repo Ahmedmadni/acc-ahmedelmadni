@@ -41,7 +41,7 @@ try {
       assert.ok(navSize&&navSize.height<230,"Collapsed tool launcher must occupy at most two compact rows");
       assert.equal(await page.locator("[data-cma-central-progress]").isVisible(),false);
       assert.equal(await page.locator("[data-cma-central-progress],[data-cma-weekly-reports],[data-cma-progress-backup]").count(),0,"Unvisited tools must not mount");
-      assert.equal(await page.locator("[data-cma-timed-mock],[data-cma-case-practice],[data-cma-comprehensive-exam]").count(),0,"Fresh visits must not mount exam tools");
+      assert.equal(await page.locator("[data-cma-timed-mock],[data-cma-case-practice],[data-cma-comprehensive]").count(),0,"Fresh visits must not mount exam tools");
       const initialToolNodes=await nav.locator("*").count();
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
