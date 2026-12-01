@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { BookOpenText, CheckCircle2, Search, XCircle } from "lucide-react";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
+import type { CmaLocalQuestion } from "@/data/cma-question-bank";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain, type CmaStudyUnit } from "@/data/cma-topics";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
@@ -10,10 +10,6 @@ type Language = "ar" | "en";
 
 const part2Topics = CMA_TOPICS.filter((topic) => topic.part === "part-2");
 const topicById = new Map(part2Topics.map((topic) => [topic.id, topic]));
-const bank = CMA_LOCAL_QUESTIONS.filter((question) => {
-  const topicId = "topicId" in question ? question.topicId : undefined;
-  return typeof topicId === "string" && topicById.has(topicId);
-});
 const domains = CMA_DOMAINS.filter((item) => item.part === "part-2");
 const PAGE_SIZE = 12;
 
@@ -22,14 +18,14 @@ const PAGE_SIZE = 12;
  * No local JSON file, account, database, uploads or server AI calls are required.
  * The site owner confirms that republication permission for ICMA question text was obtained.
  */
-export function CmaPart2OnlineBank({ lang, studyUnit }: { lang: Language; studyUnit: CmaStudyUnit }) {
+export function CmaPart2OnlineBank({ lang, studyUnit, questions }: { lang: Language; studyUnit: CmaStudyUnit; questions: readonly CmaLocalQuestion[] }) {
   const [domain, setDomain] = useState<"all" | CmaDomain>("all");
   const [topicId, setTopicId] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const unitTopics = useMemo(() => part2Topics.filter((topic) => topic.studyUnit === studyUnit), [studyUnit]);
-  const unitBank = useMemo(() => bank.filter((question) => question.studyUnit === studyUnit), [studyUnit]);
+  const unitBank = useMemo(() => questions.filter((question) => question.studyUnit === studyUnit && topicById.get(question.topicId)?.studyUnit === studyUnit), [questions, studyUnit]);
   const unitDomains = domains.filter((item) => unitTopics.some((topic) => topic.domain === item.id));
   const unitIcmaCount = unitBank.filter((question) => question.id.startsWith("IMA2024-P2-")).length;
   const unitOriginalCount = unitBank.length - unitIcmaCount;
