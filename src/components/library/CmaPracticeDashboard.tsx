@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaDomain, type CmaPart } from "@/data/cma-topics";
 import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
+import { indexCmaQuestionsByDomain } from "@/lib/cma-topic-index.shared";
 import { summarizePracticeProgress, type PracticeProgress } from "@/lib/cma-practice-progress.shared";
 import { CmaWeeklyStudyPlan } from "@/components/library/CmaWeeklyStudyPlan";
 
@@ -9,10 +10,8 @@ import { fullReviewPriorities, type FullExamHistory } from "@/lib/cma-full-exam.
 import { createExamReviewTasks, studyRecommendation, createDailyStudyPlan, DAILY_STUDY_MINUTES, type StudyPriority } from "@/lib/cma-study-priority.shared";
 
 const domainByTopic = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
-const questionsByDomain = CMA_DOMAINS.map(domain => ({
-  domain,
-  questions: CMA_LOCAL_QUESTIONS.filter(question => domainByTopic.get(question.topicId) === domain.id),
-}));
+const bankByDomain=indexCmaQuestionsByDomain(CMA_LOCAL_QUESTIONS,domainByTopic);
+const questionsByDomain=CMA_DOMAINS.map(domain=>({domain,questions:bankByDomain.get(domain.id)??[]}));
 
 export function CmaPracticeDashboard({ lang, progress, ready, storageAvailable, onSelectDomain, fullHistory, part, setPart }: { lang: "ar" | "en"; progress: PracticeProgress; ready: boolean; storageAvailable: boolean; onSelectDomain: (domain: CmaDomain) => void; fullHistory: readonly FullExamHistory[]; part:CmaPart; setPart:(part:CmaPart)=>void }) {
   const ar = lang === "ar";
