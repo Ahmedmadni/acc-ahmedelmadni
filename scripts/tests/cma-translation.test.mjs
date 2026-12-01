@@ -30,7 +30,7 @@ test("preserves source numbers in every field and option", () => {
 
 test("CMA Unit 14 remaining English-first questions have source-review score gates",()=>{
   const rows=JSON.parse(readFileSync(new URL("../../src/data/cma-gleim-2025-vol2-unit-14.json",import.meta.url),"utf8"));
-  const adapter=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const adapter=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   const newHolds=[[1,4],[1,5],[1,6],[3,9],[4,15],[6,3],[6,4]];
   assert.equal(rows.filter(q=>!q.stemAr).length,15);
   for(const [section,number] of newHolds){
@@ -1037,7 +1037,7 @@ test("CMA Unit 14 §6 Q31 broken PDF-derived options remain unscored and unmodif
   assert.equal(q.stemAr,undefined);
   assert.equal(q.choicesAr,undefined);
   assert.equal(q.explanationAr,undefined);
-  const mappedSource=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const mappedSource=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   assert.match(mappedSource,/"14\.6\.31"/);
   assert.equal(isCmaScorableQuestion({sourceLayoutReview:true}),false);
   const {eligible,excluded}=splitCmaQuizSourceReview(
@@ -1132,7 +1132,7 @@ test("CMA Unit 14 section 6 question 21: rounded EBIT/source key conflict is not
   assert.equal(q.stemAr,undefined);
   assert.equal(q.choicesAr,undefined);
   assert.equal(q.explanationAr,undefined);
-  const mapping=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const mapping=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   const consistencyReviewSet=mapping.match(/pendingAnswerConsistencyReviews\s*=\s*new Set\(\[([^\]]*)\]\)/);
   assert.ok(consistencyReviewSet,"Missing consistency review set");
   const consistencyReviewIds=JSON.parse("["+consistencyReviewSet[1]+"]");
@@ -1284,7 +1284,7 @@ test("CMA Unit 14 §5 Q10 shows its preceding Montero case and remains unscored"
   assert.equal(78000*.70+60000*.20+66000*.09,72540);
   assert.equal(36000*.98+14400/1.2,47280);
   assert.equal(22000-(72540-47280),-3260);
-  const adapter=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const adapter=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   assert.match(adapter,/pendingStandaloneContextReviews\s*=\s*new Set\(\["14\.5\.10"\]\)/);
   const {eligible,excluded}=splitCmaQuizSourceReview([
     {id:"14.5.10",sourceLayoutReview:true},
@@ -1364,7 +1364,7 @@ test("CMA Unit 14 source explanations §4 Q30 and §6 Q10 remain excluded from s
   assert.ok(margin.explanation.includes("($46,000,000 + = .15"));
   assert.equal(collection.stemAr,undefined);
   assert.equal(margin.stemAr,undefined);
-  const adapter=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const adapter=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   assert.match(adapter,/"14\.4\.30",\s*"14\.6\.10"/);
   const {eligible,excluded}=splitCmaQuizSourceReview([
     {id:"14.4.30",sourceLayoutReview:true},
@@ -1493,7 +1493,7 @@ test("CMA Unit 14 wave 12: production and August cash drafts retain numeric sour
 test("CMA Unit 14 truncated material solution and interleaved sales columns remain unscored pending PDF page review",()=>{
   const rows=JSON.parse(readFileSync(new URL("../../src/data/cma-gleim-2025-vol2-unit-14.json",import.meta.url),"utf8"));
   const cases=[[2,14,356,"42,00","explanation"],[4,5,428,"The forecast for both","stem"],[4,6,429,"The forecast for both","stem"]];
-  const adapter=readFileSync(new URL("../../src/data/cma-questions-gleim-2025-vol2.ts",import.meta.url),"utf8");
+  const adapter=readFileSync(new URL("../../src/data/cma-gleim-vol2-mapper.ts",import.meta.url),"utf8");
   assert.match(adapter,/"14\.2\.14", "14\.4\.5", "14\.4\.6"/);
   for(const [section,number,page,fragment,field] of cases){
     const q=rows.find(x=>x.section===section&&x.number===number);
@@ -1598,7 +1598,7 @@ test("Topic practice uses neutral feedback and Volume 2 explicitly holds inferre
   assert.ok(source.includes("const provisional = revealed && !scorable"));
   assert.ok(source.includes("!isCmaScorableQuestion(q) ? ("));
   assert.ok(source.includes("isCmaScorableQuestion(q) && <CmaAnswerSupport"));
-  const adapter = await readFile("src/data/cma-questions-gleim-2025-vol2.ts","utf8");
+  const adapter = await readFile("src/data/cma-gleim-vol2-mapper.ts","utf8");
   assert.match(adapter, /sourceLayoutReview:[^\n]*item\.answerStatus === "inferred"/);
 });
 
