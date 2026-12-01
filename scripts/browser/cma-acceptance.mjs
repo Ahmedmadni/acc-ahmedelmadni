@@ -75,6 +75,7 @@ try {
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
       assert.ok(initialTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Initial lesson should fetch its own supplemental group");
+      assert.ok(initialTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Initial lesson should fetch only the selected MCQ source range");
       assert.ok(!initialTransfer.questionDataModules.some(path=>/cma-(?:part2-(?:questions|practice)-|questions-units-15-20)/.test(path)),"Initial lesson must not fetch unrelated Part 2 or late-unit question groups");
       assert.ok(!initialTransfer.questionDataModules.some(path=>/cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)),"Initial lesson must not fetch unrelated MCQ unit ranges");
 
