@@ -11,6 +11,8 @@ on:
       - "scripts/browser/cma-production-transfer.mjs"
       - "package.json"
       - "vite.config.ts"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
   push:
     branches: [main, "codex/cma-production-transfer-20261201"]
     paths:
@@ -22,6 +24,8 @@ on:
       - "scripts/browser/cma-production-transfer.mjs"
       - "package.json"
       - "vite.config.ts"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
   workflow_dispatch:
 
 permissions:
