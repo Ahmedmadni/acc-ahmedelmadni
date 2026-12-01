@@ -48,7 +48,6 @@ try {
     const page = await context.newPage();
     try {
       await page.goto(new URL("/library/cma", base).href, { waitUntil: "domcontentloaded" });
-      await page.locator("[data-study-main]").waitFor({ state: "visible", timeout: 60000 });
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
 
       const cold = await snapshot(page);
