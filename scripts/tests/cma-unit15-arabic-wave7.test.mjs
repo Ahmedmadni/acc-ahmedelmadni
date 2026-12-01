@@ -113,7 +113,7 @@ test("CMA Unit 15 wave 7: independently verify price, quantity, budget and norma
   assert.ok(question(46).choicesAr[1].includes("5%"),"JIT source answer about poor-quality materials");
 });
 test("CMA Unit 15 wave 7: §3 damaged source table or disputed variance remains English-first and review-held", () => {
-  const adapter = read("src/data/cma-questions-gleim-2025-vol2.ts");
+  const adapter = read("src/data/cma-gleim-vol2-mapper.ts");
   const checker = read("scripts/check-cma-content.mjs");
   for (const [n,[page,sourceMarker]] of holds) {
     const q = question(n);
