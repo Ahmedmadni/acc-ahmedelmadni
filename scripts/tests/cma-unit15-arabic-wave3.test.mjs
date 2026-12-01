@@ -98,7 +98,7 @@ test("Short publisher lead-ins are not duplicates when the original four choices
 });
 
 test("Unit 15 §2 Q25/Q32 damaged imported PDF columns remain English-first and unscored", () => {
-  const adapter = read("src/data/cma-questions-gleim-2025-vol2.ts");
+  const adapter = read("src/data/cma-gleim-vol2-mapper.ts");
   const checker = read("scripts/check-cma-content.mjs");
   const held = [
     { number: 25, page: 596, text: "$1.360 U" },
