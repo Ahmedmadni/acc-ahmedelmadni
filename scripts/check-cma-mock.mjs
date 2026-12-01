@@ -95,7 +95,14 @@ for(const q of CMA_LOCAL_QUESTIONS){
 assert.equal(Object.values(topicCounts).reduce((sum,n)=>sum+n,0),summary.total);
 assert.equal(summary.staticSourceArabicCount+summary.englishPart1SourceCount,legacySource.length);
 const metadataPath=path.resolve(root,"src/data/cma-curriculum-metadata.json");
-const generatedMetadata=JSON.stringify({summary,topicCounts},null,2)+"\n";
+const { isCmaScorableQuestion } = load("lib/cma-source-review.shared.ts");
+const scorableTopicCounts=Object.fromEntries(CMA_TOPICS.map(topic=>[topic.id,0]));
+for(const question of CMA_LOCAL_QUESTIONS){
+  if(isCmaScorableQuestion(question))scorableTopicCounts[question.topicId]++;
+}
+assert.equal(Object.values(scorableTopicCounts).reduce((sum,count)=>sum+count,0),CMA_LOCAL_QUESTIONS.filter(isCmaScorableQuestion).length);
+console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
+const generatedMetadata=JSON.stringify({summary,topicCounts,scorableTopicCounts},null,2)+"\n";
 if(process.argv.includes("--write-curriculum-metadata")){
   fs.writeFileSync(metadataPath,generatedMetadata,"utf8");
 }
