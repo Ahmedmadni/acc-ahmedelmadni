@@ -11,6 +11,17 @@ on:
       - "scripts/browser/cma-production-transfer.mjs"
       - "package.json"
       - "vite.config.ts"
+  push:
+    branches: ["codex/cma-production-transfer-20261201"]
+    paths:
+      - "src/data/cma-*.ts"
+      - "src/data/cma-*.json"
+      - "src/lib/cma-*.ts"
+      - "src/components/library/Cma*.tsx"
+      - "src/routes/library.cma.tsx"
+      - "scripts/browser/cma-production-transfer.mjs"
+      - "package.json"
+      - "vite.config.ts"
   workflow_dispatch:
 
 permissions:
