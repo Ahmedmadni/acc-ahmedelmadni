@@ -123,7 +123,10 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.equal(index.get("missing"), undefined);
   assert.equal(indexCmaQuestionsByTopic([]).size, 0);
   const source = read("src/routes/library.cma.tsx");
-  assert.ok(source.includes("indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS)"));
+  assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS/);
+  assert.ok(source.includes('import curriculumMetadata from "@/data/cma-curriculum-metadata.json"'));
+  const metadata = JSON.parse(read("src/data/cma-curriculum-metadata.json"));
+  assert.equal(Object.values(metadata.topicCounts).reduce((sum, count) => sum + count, 0), metadata.summary.total);
   assert.ok(source.includes('queryKey: ["cma-curriculum-unit-v1", selectedUnit]'));
   assert.ok(source.includes("enabled: selectedUnit !== null"));
   assert.ok(source.includes("return loadCmaStudyUnit(selectedUnit)"));
@@ -138,6 +141,6 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   const mistakeReview = read("src/components/library/CmaMistakeReview.tsx");
   assert.ok(mistakeReview.includes("onReview(question)"));
   assert.ok(source.includes("unitBank.refetch()"));
-  assert.ok(source.includes("questionsByTopic.get(item.id)?.length"));
+  assert.ok(source.includes("topicQuestionCounts[item.id] ?? 0"));
   assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.filter\(\(q\) => q\.topicId === item\.id\)/);
 });
