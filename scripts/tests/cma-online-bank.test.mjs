@@ -120,7 +120,14 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.equal(indexCmaQuestionsByTopic([]).size, 0);
   const source = read("src/routes/library.cma.tsx");
   assert.ok(source.includes("indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS)"));
-  assert.ok(source.includes("questionsByTopic.get(selected.id)"));
+  assert.ok(source.includes('queryKey: ["cma-curriculum-unit-v1", selectedUnit]'));
+  assert.ok(source.includes("enabled: selectedUnit !== null"));
+  assert.ok(source.includes("return loadCmaStudyUnit(selectedUnit)"));
+  assert.ok(source.includes("selected && unitReady"));
+  assert.ok(source.includes("!unitBank.isPlaceholderData"));
+  assert.ok(source.includes(".filter(q => q.topicId === selected.id)"));
+  assert.ok(source.includes("!reviewTarget || !selected || !unitReady"));
+  assert.ok(source.includes("unitBank.refetch()"));
   assert.ok(source.includes("questionsByTopic.get(item.id)?.length"));
   assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.filter\(\(q\) => q\.topicId === item\.id\)/);
 });
