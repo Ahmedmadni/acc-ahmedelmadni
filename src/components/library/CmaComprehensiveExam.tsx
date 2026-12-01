@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
+import { useQuery } from "@tanstack/react-query";
+import { loadCmaPartQuestions } from "@/data/cma-study-unit-loader";
 import { CMA_DOMAINS, CMA_TOPICS, type CmaPart, type CmaDomain } from "@/data/cma-topics";
 import { CMA_PRACTICE_CASES, type CaseTask } from "@/data/cma-interactive-cases";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
@@ -10,7 +11,6 @@ import { gradeCase, gradeCaseTask } from "@/lib/cma-case-practice.shared";
 import { bankMockCoverage } from "@/lib/cma-bank-coverage";
 import { FULL_EXAM_KEY, createFullExam, advanceFullExam, readFullExamStorage, fullExamPhase, summarizeFullExam, recordFullResult, summarizeFullHistory, fullReviewPriorities, type FullExam, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 
-const bank = new Map(CMA_LOCAL_QUESTIONS.map(q => [q.id,q]));
 const caseBank = new Map(CMA_PRACTICE_CASES.map(c => [c.id,c]));
 const topics = new Map(CMA_TOPICS.map(t => [t.id,t.domain]));
 const button = "min-h-11 rounded-lg border border-[#A88765]/40 px-3 py-2 text-sm font-bold text-[#604831] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[#A88765]";
@@ -37,6 +37,11 @@ function FullCaseTask({task, value, lang, disabled, showSolution, onChange}: {ta
 export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang:"ar"|"en";onSelectDomain:(id:CmaDomain)=>void;onHistoryChange:(history:FullExamHistory[])=>void}) {
   const ar=lang==="ar";
   const [part,setPart]=useState<CmaPart>("part-1");
+  const [bankRequested,setBankRequested]=useState(false);
+  const [startRequested,setStartRequested]=useState(false);
+  const partBank=useQuery({queryKey:["cma-full-exam-part-bank-v1",part],queryFn:()=>loadCmaPartQuestions(part),enabled:bankRequested,staleTime:Infinity,retry:1});
+  const bank=partBank.data??[];
+  const bankById=useMemo(()=>new Map(bank.map(question=>[question.id,question])),[bank]);
   const [exam,setExam]=useState<FullExam|null>(null);
   const ref=useRef<FullExam|null>(null);
   const [history,setHistory]=useState<FullExamHistory[]>([]);
@@ -52,7 +57,8 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
   const save=(next:FullExam|null)=>{
     ref.current=next;
     setExam(next);
-    const nextHistory=recordFullResult(historyRef.current,next,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,topics);
+    if(!partBank.data)return;
+    const nextHistory=recordFullResult(historyRef.current,next,partBank.data,CMA_PRACTICE_CASES,topics);
     if(nextHistory.length!==historyRef.current.length || nextHistory[0]!==historyRef.current[0]){
       historyRef.current=nextHistory;
       setHistory(nextHistory);
@@ -68,16 +74,44 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     setNow(time);
     try {
       const raw=window.localStorage.getItem(FULL_EXAM_KEY);
-      const restored=readFullExamStorage(raw,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,topics);
+      const value=raw?JSON.parse(raw):null;
+      const storedExam=value&&Object.hasOwn(value,"exam")?value.exam:value;
+      if(storedExam?.part==="part-1"||storedExam?.part==="part-2"){
+        setPart(storedExam.part);
+        setHistoryPart(storedExam.part);
+        setBankRequested(true);
+      }else{
+        const restored=readFullExamStorage(raw,[],CMA_PRACTICE_CASES,CMA_DOMAINS,topics);
+        historyRef.current=restored.history;
+        setHistory(restored.history);
+        onHistoryChange(restored.history);
+        if(raw && (!Object.hasOwn(value??{},"exam") || value.exam!==null))setInvalidSaved(true);
+        setReady(true);
+      }
+    } catch {setStorage(false);setReady(true);}
+  },[]);
+  useEffect(()=>{
+    if(!bankRequested||partBank.isPending)return;
+    if(partBank.isError||!partBank.data){setReady(true);return;}
+    const time=Date.now();
+    try {
+      const raw=window.localStorage.getItem(FULL_EXAM_KEY);
+      const restored=readFullExamStorage(raw,partBank.data,CMA_PRACTICE_CASES,CMA_DOMAINS,topics);
       historyRef.current=restored.history;
       setHistory(restored.history);
       onHistoryChange(restored.history);
-      if(restored.exam) {setPart(restored.exam.part);setHistoryPart(restored.exam.part);save(advanceFullExam(restored.exam,time));}
-      else if(raw && !Object.hasOwn(JSON.parse(raw),"exam")) setInvalidSaved(true);
-      else if(raw && JSON.parse(raw).exam!==null) setInvalidSaved(true);
+      if(restored.exam){setPart(restored.exam.part);setHistoryPart(restored.exam.part);save(advanceFullExam(restored.exam,time));}
+      else if(raw && (!Object.hasOwn(JSON.parse(raw)??{},"exam") || JSON.parse(raw).exam!==null))setInvalidSaved(true);
     } catch {setStorage(false);}
     setReady(true);
-  },[]);
+  },[bankRequested,partBank.data,partBank.isPending,partBank.isError]);
+  useEffect(()=>{
+    if(!startRequested||!partBank.data)return;
+    const time=Date.now();
+    const next=createFullExam(partBank.data,CMA_PRACTICE_CASES,CMA_DOMAINS,topics,part,time);
+    if(next){setNow(time);setInvalidSaved(false);setReview("none");setHistoryPart(part);save(next);}
+    setStartRequested(false);
+  },[startRequested,partBank.data,part]);
   const phase=exam?fullExamPhase(exam):null;
   useEffect(()=>{
     if(!phase||phase==="finished") return;
@@ -93,8 +127,8 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     return()=>{window.clearInterval(timer);window.removeEventListener("focus",tick);};
   },[phase,exam?.mcqDeadline,exam?.caseDeadline]);
   const preview=useMemo(()=>bankMockCoverage(part,100),[part]);
-  const result=useMemo(()=>exam&&phase==="finished"?summarizeFullExam(exam,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,topics):null,[exam,phase]);
-  const question=exam?bank.get(exam.ids[exam.index]):undefined;
+  const result=useMemo(()=>exam&&phase==="finished"&&partBank.data?summarizeFullExam(exam,partBank.data,CMA_PRACTICE_CASES,topics):null,[exam,phase,partBank.data]);
+  const question=exam?bankById.get(exam.ids[exam.index]):undefined;
   const item=exam?caseBank.get(exam.caseIds[exam.caseIndex]):undefined;
   const caseAnswers=item&&exam?exam.caseAnswers[item.id]??{}:{};
   const currentCaseResult=item?gradeCase(item.tasks,caseAnswers):null;
@@ -121,15 +155,15 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     if(!latest||fullExamPhase(latest)!==expected)return;
     save(advanceFullExam(latest,Date.now(),true));
   };
-  return <details data-cma-comprehensive className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar?"rtl":"ltr"}>
+  return <details data-cma-comprehensive data-bank-part={part} data-bank-status={!bankRequested?"idle":partBank.isError?"error":partBank.isPending?"loading":partBank.data?"ready":"idle"} className="mt-7 rounded-3xl border border-[#A88765]/30 bg-[#F5F1EB] p-5 text-[#40382F] sm:p-6" dir={ar?"rtl":"ltr"}>
     <summary className="cursor-pointer font-bold text-[#76543F]">{ar?"الاختبار الشامل المؤقت":"Comprehensive timed practice"}</summary>
     <p className="mt-2 text-sm leading-7">{ar?"تدريب مستقل: 100 سؤال خلال 180 دقيقة ثم حالتان خلال 60 دقيقة. لا ينتقل الوقت المتبقي بين المرحلتين. تُقفل المرحلة السابقة ويستمر المؤقت عند إغلاق الصفحة. تُعرض نتائج تدريبية منفصلة دون درجة رسمية أو شرط انتقال رسمي.":"Independent practice: 100 MCQs in 180 minutes, then two cases in 60 minutes. Unused time does not carry over. Previous stages lock and the clock continues when the page closes. Separate raw practice results, not an official scaled score or official progression gate."}</p>
     {!storage&&<p role="status" className="mt-2 text-xs text-red-800">{ar?"تعذر التخزين المحلي؛ قد لا تستعاد الجلسة.":"Local storage is unavailable; the session may not resume."}</p>}
     {invalidSaved&&!exam&&<p role="status" className="mt-2 text-xs">{ar?"تعذر استعادة الاختبار السابق بسبب تغير المحتوى أو بيانات غير صالحة.":"The prior exam could not be restored because content changed or saved data was invalid."}</p>}
-    {!ready?<p className="mt-3 text-sm">{ar?"جارٍ الاستعادة…":"Restoring practice…"}</p>:!exam?<div className="mt-3">
+    {!ready?<p className="mt-3 text-sm">{ar?"جارٍ الاستعادة…":"Restoring practice…"}</p>:partBank.isError?<div role="alert" className="mt-3 rounded-lg border border-red-300 bg-white p-3 text-sm">{ar?"تعذر تحميل بنك هذا الجزء. لم يتم تعديل الاختبار المحفوظ.":"Unable to load this part. The saved exam has not been changed."}<button type="button" className={button+" mt-2"} onClick={()=>void partBank.refetch()}>{ar?"إعادة المحاولة":"Retry"}</button></div>:!exam?<div className="mt-3">
       <label className="block text-sm font-bold">{ar?"جزء الاختبار":"Exam part"}<select value={part} onChange={e=>setPart(e.target.value as CmaPart)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2"><option value="part-1">{ar?"الجزء الأول":"Part 1"}</option><option value="part-2">{ar?"الجزء الثاني":"Part 2"}</option></select></label>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">{preview.coverage.map(row=><p key={row.id} className="rounded-lg bg-white p-2 text-xs">{CMA_DOMAINS.find(d=>d.id===row.id)?.[lang]}: {row.count}{row.available<row.count&&<span className="text-red-800"> ({ar?"متاح":"Available"}: {row.available})</span>}</p>)}</div>
-      <button type="button" className={button+" mt-3"} disabled={!preview.available||CMA_PRACTICE_CASES.filter(c=>c.part===part).length<2} onClick={()=>{const time=Date.now();const next=createFullExam(CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,topics,part,time);if(next){setNow(time);setInvalidSaved(false);setReview("none");setHistoryPart(part);save(next);}}}>{ar?"ابدأ الاختبار الشامل":"Start comprehensive practice"}</button>
+      {bankRequested&&partBank.isPending&&<p role="status" className="mt-2 text-xs">{ar?"جارٍ تحميل أسئلة هذا الجزء…":"Loading this part’s question bank…"}</p>}<button type="button" className={button+" mt-3"} disabled={!preview.available||CMA_PRACTICE_CASES.filter(c=>c.part===part).length<2||startRequested} onClick={()=>{setStartRequested(true);setBankRequested(true);}}>{ar?"ابدأ الاختبار الشامل":"Start comprehensive practice"}</button>
     </div>:<section data-full-phase={phase} className="mt-4 rounded-xl bg-white p-3 sm:p-4">
       {phase!=="finished"&&<><p className="font-bold">{phase==="mcq"?(ar?"المرحلة الأولى · الاختيار من متعدد":"Stage 1 · MCQs"):(ar?"المرحلة الثانية · الحالات التطبيقية":"Stage 2 · Cases")}</p><p role="timer" data-full-remaining={Math.ceil(remaining/1000)} className="mt-1 text-2xl font-bold tabular-nums" dir="ltr">{duration(remaining)}</p></>}
       {phase==="mcq"&&question&&<>
@@ -163,7 +197,7 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
         <p className="mt-2 text-xs">{ar?"نتيجتان خام منفصلتان دون دمج أو تحويل إلى درجة CMA رسمية.":"Separate raw results without combining or converting to an official CMA score."}</p>
         <div className="mt-3 space-y-1">{result.mcq.domains.map(row=><p key={row.id} className="text-sm">{CMA_DOMAINS.find(d=>d.id===row.id)?.[lang]} · {row.correct}/{row.total}</p>)}{result.cases.map(row=><p key={row.id} className="text-sm font-bold">{caseBank.get(row.id)?.title[lang]} · {row.correct}/{row.total}</p>)}</div>
         <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setReview(review==="mcq"?"none":"mcq")}>{ar?"راجع الأسئلة":"Review MCQs"}</button><button type="button" className={button} onClick={()=>setReview(review==="cases"?"none":"cases")}>{ar?"راجع الحالتين":"Review cases"}</button><button type="button" className={button} onClick={()=>{setReview("none");save(null);}}>{ar?"اختبار شامل جديد":"New comprehensive practice"}</button></div>
-        {review==="mcq"&&<div className="mt-3 space-y-3">{exam.ids.map((id,i)=>{const q=bank.get(id);return q?<CmaTranslatedQuestion key={id} question={q} lang={lang} revealExplanation>{view=><article className="rounded border border-[#A88765]/25 p-3 text-sm leading-7"><p className="font-bold">{i+1}. {exam.answers[id]===q.answerIndex?(ar?"صحيح":"Correct"):exam.answers[id]===undefined?(ar?"غير مجاب":"Unanswered"):(ar?"غير صحيح":"Incorrect")}</p><CmaReadableText text={view.question} direction={view.direction}/><p>{ar?"إجابتك":"Your answer"}: {view.choices[exam.answers[id]]??"—"}</p><p>{ar?"الصحيح":"Correct answer"}: {view.choices[q.answerIndex]}</p><CmaReadableText text={view.explanation} direction={view.direction}/>{view.control}</article>}</CmaTranslatedQuestion>:null;})}</div>}
+        {review==="mcq"&&<div className="mt-3 space-y-3">{exam.ids.map((id,i)=>{const q=bankById.get(id);return q?<CmaTranslatedQuestion key={id} question={q} lang={lang} revealExplanation>{view=><article className="rounded border border-[#A88765]/25 p-3 text-sm leading-7"><p className="font-bold">{i+1}. {exam.answers[id]===q.answerIndex?(ar?"صحيح":"Correct"):exam.answers[id]===undefined?(ar?"غير مجاب":"Unanswered"):(ar?"غير صحيح":"Incorrect")}</p><CmaReadableText text={view.question} direction={view.direction}/><p>{ar?"إجابتك":"Your answer"}: {view.choices[exam.answers[id]]??"—"}</p><p>{ar?"الصحيح":"Correct answer"}: {view.choices[q.answerIndex]}</p><CmaReadableText text={view.explanation} direction={view.direction}/>{view.control}</article>}</CmaTranslatedQuestion>:null;})}</div>}
         {review==="cases"&&<div className="mt-3 space-y-3">{exam.caseIds.map(id=>{const c=caseBank.get(id);return c?<section key={id}><h5 className="font-bold">{c.title[lang]}</h5><p className="text-sm leading-7">{c.scenario[lang]}</p>{c.tasks.map(task=><FullCaseTask key={id+task.id} task={task} value={exam.caseAnswers[id]?.[task.id]??""} lang={lang} disabled showSolution onChange={()=>{}}/>)}</section>:null;})}</div>}
       </div>}
       {phase!=="finished"&&<button type="button" className={button+" mt-3"} onClick={()=>{if(window.confirm(ar?"إلغاء الاختبار وحذف الجلسة الحالية؟":"Discard the current comprehensive practice?"))save(null);}}>{ar?"إلغاء الاختبار":"Discard practice"}</button>}
