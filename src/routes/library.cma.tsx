@@ -16,8 +16,8 @@ import {
   Search,
   XCircle,
 } from "lucide-react";
-import { CMA_LOCAL_QUESTIONS, type CmaLocalQuestion } from "@/data/cma-question-bank";
-import { indexCmaQuestionsByTopic } from "@/lib/cma-topic-index.shared";
+import type { CmaLocalQuestion } from "@/data/cma-question-bank";
+import curriculumMetadata from "@/data/cma-curriculum-metadata.json";
 import { CMA_PART2_PRACTICE_SOURCES } from "@/data/cma-part2-practice-sources";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
@@ -66,25 +66,16 @@ const CmaWeeklyReports = lazy(()=>import("@/components/library/CmaWeeklyReports"
 const CmaProgressBackup = lazy(()=>import("@/components/library/CmaProgressBackup").then(module=>({default:module.CmaProgressBackup})));
 const CmaPart2OnlineBank = lazy(()=>import("@/components/library/CmaPart2OnlineBank").then(module=>({default:module.CmaPart2OnlineBank})));
 
-const questionsByTopic = indexCmaQuestionsByTopic(CMA_LOCAL_QUESTIONS);
-
-const bilingualQuestionCount = CMA_LOCAL_QUESTIONS.filter((q) =>
-  !q.id.startsWith("cma-gleim-2025-") && q.sourceLanguage !== "en",
-).length;
-const staticSourceArabicCount = CMA_LOCAL_QUESTIONS.filter((q) =>
-  q.id.startsWith("cma-gleim-2025-") && q.sourceLanguage !== "en",
-).length;
-const original2019Part2Count = CMA_LOCAL_QUESTIONS.filter((q) =>
-  q.id.startsWith("cma-p2-2019-concept-"),
-).length;
-const original2026Part2Count = CMA_LOCAL_QUESTIONS.filter((q) =>
-  q.id.startsWith("cma-p2-2026-independent-"),
-).length;
-const newEnglishPart2Count = original2019Part2Count + original2026Part2Count;
-const icma2024Part2Count = CMA_LOCAL_QUESTIONS.filter((q) => q.id.startsWith("IMA2024-P2-")).length;
-const englishPart1SourceCount = CMA_LOCAL_QUESTIONS.filter((q) =>
-  q.id.startsWith("cma-gleim-2025-") && q.sourceLanguage === "en",
-).length;
+const {
+  total: totalQuestionCount,
+  bilingualQuestionCount,
+  staticSourceArabicCount,
+  newEnglishPart2Count,
+  icma2024Part2Count,
+  englishPart1SourceCount,
+} = curriculumMetadata.summary;
+const topicQuestionCounts: Readonly<Record<string, number>> = curriculumMetadata.topicCounts;
+const publisherQuestionCount = staticSourceArabicCount + englishPart1SourceCount;
 
 export const Route = createFileRoute("/library/cma")({
   head: () => {
@@ -258,19 +249,19 @@ function CmaPage() {
         <header data-cma-compact-header className="rounded-2xl border border-[#A88765]/25 bg-[#1C1B19] p-4 sm:p-6">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c9a986]"><GraduationCap className="size-4" /> CMA · Parts 1 &amp; 2 · A–F</span>
           <h2 className="mt-2 font-display text-2xl font-black leading-tight text-[#FCFBF9] sm:text-3xl">{lang === "ar" ? "منهج CMA" : "CMA curriculum"}</h2>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[#c9a986]"><span>{CMA_TOPICS.length} {lang === "ar" ? "موضوعًا منشورًا" : "published topics"}</span><span>{CMA_LOCAL_QUESTIONS.length} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}</span></div>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[#c9a986]"><span>{CMA_TOPICS.length} {lang === "ar" ? "موضوعًا منشورًا" : "published topics"}</span><span>{totalQuestionCount} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}</span></div>
           <details className="mt-3 text-xs text-[#BDB4AA]"><summary className="cursor-pointer font-semibold text-[#c9a986]">{lang === "ar" ? "تفاصيل المنهج ومصادر الأسئلة" : "Curriculum and question source details"}</summary>
           <p className="mt-2 max-w-3xl text-xs leading-6 text-[#BDB4AA]">
             {lang === "ar"
-              ? `أدلة مفصلة وحالات للجزء الأول ووحدات 1–15 من الجزء الثاني، و${bilingualQuestionCount} سؤالًا أصليًا ثنائي اللغة، و2,443 سؤالًا من بنوك الجزء الأول 2025 (منها ${staticSourceArabicCount} مترجمًا إلى العربية داخل الموقع)، و${newEnglishPart2Count} سؤالًا تدريبيًا أصليًا بالإنجليزية للجزء الثاني، بالإضافة إلى ${icma2024Part2Count} سؤالًا رسميًا سابقًا من حزمة ICMA لعام 2024 مع نسبتها إلى المعهد. ترجمة الأسئلة على الأجهزة المدعومة مع خيار خارجي دون استدعاءات ذكاء اصطناعي مدفوعة؛ ومراجعة جداول المصدر مستمرة.`
-              : `Detailed guides and cases for Part 1 and Part 2 Units 1–15, ${bilingualQuestionCount} original bilingual questions, 2,443 Part 1 2025 source-bank questions (${staticSourceArabicCount} with Arabic text built into the site), plus ${newEnglishPart2Count} independently authored Part 2 English questions and ${icma2024Part2Count} credited official retired questions from the ICMA 2024 support package. Supported desktop browsers can translate locally with an external fallback; table review remains in progress.`}
+              ? `أدلة مفصلة وحالات للجزء الأول ووحدات 1–15 من الجزء الثاني، و${bilingualQuestionCount} سؤالًا تدريبيًا ثنائي اللغة، و${publisherQuestionCount.toLocaleString("en-US")} سؤالًا من بنوك الجزء الأول 2025 (منها ${staticSourceArabicCount} مترجمًا إلى العربية داخل الموقع)، و${newEnglishPart2Count} سؤالًا تدريبيًا أصليًا بالإنجليزية للجزء الثاني، بالإضافة إلى ${icma2024Part2Count} سؤالًا رسميًا سابقًا من حزمة ICMA لعام 2024 مع نسبتها إلى المعهد. ترجمة الأسئلة على الأجهزة المدعومة مع خيار خارجي دون استدعاءات ذكاء اصطناعي مدفوعة؛ ومراجعة جداول المصدر مستمرة.`
+              : `Detailed guides and cases for Part 1 and Part 2 Units 1–15, ${bilingualQuestionCount} bilingual practice questions, ${publisherQuestionCount.toLocaleString("en-US")} Part 1 2025 source-bank questions (${staticSourceArabicCount} with Arabic text built into the site), plus ${newEnglishPart2Count} independently authored Part 2 English questions and ${icma2024Part2Count} credited official retired questions from the ICMA 2024 support package. Supported desktop browsers can translate locally with an external fallback; table review remains in progress.`}
           </p>
           <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-[#c9a986]">
             <span>
               {CMA_TOPICS.length} {lang === "ar" ? "موضوعات منشورة" : "published topics"}
             </span>
             <span>
-              {CMA_LOCAL_QUESTIONS.length} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}
+              {totalQuestionCount} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}
             </span>
             <span>
               {staticSourceArabicCount}{" "}
@@ -518,7 +509,7 @@ function CmaPage() {
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               {filtered.map((item) => {
-                const count = (questionsByTopic.get(item.id)?.length ?? 0);
+                const count = (topicQuestionCounts[item.id] ?? 0);
                 return (
                   <article
                     key={item.id}
