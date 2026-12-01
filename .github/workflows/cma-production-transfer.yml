@@ -1,0 +1,63 @@
+name: CMA production transfer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/data/cma-*.ts"
+      - "src/data/cma-*.json"
+      - "src/lib/cma-*.ts"
+      - "src/components/library/Cma*.tsx"
+      - "src/routes/library.cma.tsx"
+      - "scripts/browser/cma-production-transfer.mjs"
+      - "package.json"
+      - "vite.config.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: cma-production-smoke-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build production application
+        run: npm run build
+      - name: Install isolated Playwright dependency
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - name: Install Chromium
+        run: scripts/browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start production preview
+        run: |
+          nohup npm run preview -- --host 127.0.0.1 --port 4174 --strictPort > /tmp/cma-production-preview.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4174/library/cma >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/cma-production-preview.log
+          exit 1
+      - name: Measure production transfer by part
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/cma-production-transfer.mjs
+      - name: Upload production transfer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cma-production-transfer
+          path: |
+            artifacts/cma-production-transfer/
+            /tmp/cma-production-preview.log
+          if-no-files-found: warn
