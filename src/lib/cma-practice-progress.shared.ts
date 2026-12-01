@@ -9,20 +9,32 @@ function validChoice(question: PracticeQuestion, choice: unknown): choice is num
   return typeof choice === "number" && Number.isInteger(choice) && choice >= 0 && choice < question.choices.en.length;
 }
 
-export function readPracticeProgress(raw: string | null, questions: readonly PracticeQuestion[]): PracticeProgress {
+/** Only scored question IDs and English choice counts are needed to validate saved attempts. */
+export type PracticeValidationRow = readonly [id: string, choiceCount: number];
+
+export function practiceValidationIndex(questions: readonly PracticeQuestion[]): PracticeValidationRow[] {
+  return questions.filter(isCmaScorableQuestion).map(question => [question.id, question.choices.en.length]);
+}
+
+export function readPracticeProgressFromIndex(raw: string | null, index: readonly PracticeValidationRow[]): PracticeProgress {
   const source: unknown = raw ? JSON.parse(raw) : {};
   if (!source || typeof source !== "object" || Array.isArray(source)) return {};
   const result: PracticeProgress = {};
   const records = source as Record<string, unknown>;
-  for (const question of questions) {
-    if (!isCmaScorableQuestion(question) || !Object.hasOwn(records, question.id)) continue;
-    const value = records[question.id] as Partial<PracticeRecord> | null;
-    if (!value || !validChoice(question, value.first) || !validChoice(question, value.latest) ||
+  for (const [id, choiceCount] of index) {
+    if (!Object.hasOwn(records, id)) continue;
+    const value = records[id] as Partial<PracticeRecord> | null;
+    const valid = (choice: unknown): choice is number => typeof choice === "number" && Number.isInteger(choice) && choice >= 0 && choice < choiceCount;
+    if (!value || !valid(value.first) || !valid(value.latest) ||
       typeof value.attempts !== "number" || !Number.isSafeInteger(value.attempts) || value.attempts < 1 ||
       (value.attempts === 1 && value.first !== value.latest)) continue;
-    result[question.id] = { first: value.first, latest: value.latest, attempts: value.attempts };
+    result[id] = { first: value.first, latest: value.latest, attempts: value.attempts };
   }
   return result;
+}
+
+export function readPracticeProgress(raw: string | null, questions: readonly PracticeQuestion[]): PracticeProgress {
+  return readPracticeProgressFromIndex(raw, practiceValidationIndex(questions));
 }
 
 export function recordPracticeAnswer(progress: PracticeProgress, question: PracticeQuestion, choice: number): PracticeProgress {
