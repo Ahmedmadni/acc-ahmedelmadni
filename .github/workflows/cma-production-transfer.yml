@@ -39,6 +39,9 @@ jobs:
       CI: "true"
       VITE_SUPABASE_URL: http://127.0.0.1:54321
       VITE_SUPABASE_ANON_KEY: cma-production-smoke-key
+      VITE_SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
