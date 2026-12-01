@@ -104,7 +104,7 @@ test("Unit 15 Wave 9: §5 mix and yield formulas and 250,000-ounce zero-yield ca
   assert.equal(q(5,12).choices[q(5,12).answerIndex],"$0");
 });
 test("Unit 15 Wave 9: five corrupt source-table records remain English-first and excluded from graded exams",()=>{
-  const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+  const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
   const checker=read("scripts/check-cma-content.mjs");
   for(const [n,page] of sec5Holds){
     const row=q(5,n);
@@ -446,7 +446,7 @@ test("Unit 15 Wave 16: independent sales volume, quantity, mix, price and operat
 import { CMA_UNIT15_REVIEW_HOLDS, getCmaUnit15SourceReview } from "../../src/lib/cma-unit15-source-review.ts";
 
 test("Unit 15 review ledger exactly matches all 47 unscored source exceptions",()=>{
- const adapter=read("src/data/cma-questions-gleim-2025-vol2.ts");
+ const adapter=read("src/data/cma-gleim-vol2-mapper.ts");
  const explicit=new Set();
  for(const setName of ["pendingSourceLayouts","pendingAnswerConsistencyReviews","pendingAnswerRoundingReviews","pendingStandaloneContextReviews"]){
   const match=adapter.match(new RegExp("const "+setName+"\\s*=\\s*new Set\\(\\[([\\s\\S]*?)\\]\\)"));
