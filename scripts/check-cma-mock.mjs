@@ -102,6 +102,25 @@ if(process.argv.includes("--write-curriculum-metadata")){
 assert.equal(fs.readFileSync(metadataPath,"utf8"),generatedMetadata,
   "Curriculum metadata is stale; regenerate with node scripts/check-cma-mock.mjs --write-curriculum-metadata");
 console.log("Verified compact curriculum metadata: "+Buffer.byteLength(generatedMetadata)+" bytes");
+const {practiceValidationIndex,readPracticeProgressFromIndex}=load("lib/cma-practice-progress.shared.ts");
+const validationRows=practiceValidationIndex(CMA_LOCAL_QUESTIONS);
+assert.equal(new Set(validationRows.map(([id])=>id)).size,validationRows.length);
+assert.equal(validationRows.length,CMA_LOCAL_QUESTIONS.filter(q=>q.sourceLayoutReview!==true).length);
+assert.ok(validationRows.every(([id,count])=>typeof id==="string"&&Number.isSafeInteger(count)&&count>=2));
+const allAttempts=Object.fromEntries(CMA_LOCAL_QUESTIONS.map(q=>[q.id,{first:0,latest:q.choices.en.length-1,attempts:2}]));
+const validAttempts=readPracticeProgressFromIndex(JSON.stringify(allAttempts),validationRows);
+assert.equal(Object.keys(validAttempts).length,validationRows.length);
+for(const q of CMA_LOCAL_QUESTIONS)assert.equal(Object.hasOwn(validAttempts,q.id),q.sourceLayoutReview!==true);
+const [sampleId,sampleCount]=validationRows[0];
+for(const invalid of [{first:sampleCount,latest:0,attempts:2},{first:0,latest:-1,attempts:2},{first:0,latest:1,attempts:1},{first:0,latest:0,attempts:0},{first:0,latest:0,attempts:1.5}]){
+  assert.equal(Object.keys(readPracticeProgressFromIndex(JSON.stringify({[sampleId]:invalid}),validationRows)).length,0);
+}
+assert.equal(Object.keys(readPracticeProgressFromIndex('{"unknown":{"first":0,"latest":0,"attempts":1}}',validationRows)).length,0);
+// Emit bounded lines so the next migration can capture the exact verified index without manually inventing IDs.
+for(let offset=0;offset<validationRows.length;offset+=80){
+  console.log("CMA_PRACTICE_VALIDATION_CHUNK="+JSON.stringify({offset,rows:validationRows.slice(offset,offset+80)}));
+}
+console.log("CMA_PRACTICE_VALIDATION_TOTAL="+validationRows.length);
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
