@@ -76,6 +76,25 @@ for(const unit of completeUnits){
 }
 assert.equal(completeCount,CMA_LOCAL_QUESTIONS.length,"Every question belongs to exactly one supported unit");
 console.log("Verified complete ordered unit pools across both CMA parts: "+completeCount+" questions");
+// Compact, content-free index for the next migration: derive counts from the
+// canonical bank, not manually entered totals. No question text or keys.
+const topicCounts=Object.fromEntries(CMA_TOPICS.map(topic=>[topic.id,0]));
+const summary={total:0,bilingualQuestionCount:0,staticSourceArabicCount:0,newEnglishPart2Count:0,icma2024Part2Count:0,englishPart1SourceCount:0};
+for(const q of CMA_LOCAL_QUESTIONS){
+  assert.ok(Object.hasOwn(topicCounts,q.topicId),"Unknown question topic: "+q.id);
+  topicCounts[q.topicId]++;
+  summary.total++;
+  const publisher=q.id.startsWith("cma-gleim-2025-");
+  if(publisher){
+    if(q.sourceLanguage==="en")summary.englishPart1SourceCount++;
+    else summary.staticSourceArabicCount++;
+  }else if(q.sourceLanguage!=="en")summary.bilingualQuestionCount++;
+  if(q.id.startsWith("cma-p2-2019-concept-")||q.id.startsWith("cma-p2-2026-independent-"))summary.newEnglishPart2Count++;
+  if(q.id.startsWith("IMA2024-P2-"))summary.icma2024Part2Count++;
+}
+assert.equal(Object.values(topicCounts).reduce((sum,n)=>sum+n,0),summary.total);
+assert.equal(summary.staticSourceArabicCount+summary.englishPart1SourceCount,legacySource.length);
+console.log("CMA_CURRICULUM_METADATA="+JSON.stringify({summary,topicCounts}));
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
 const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
