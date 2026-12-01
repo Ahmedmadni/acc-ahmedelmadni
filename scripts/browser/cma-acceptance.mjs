@@ -466,8 +466,10 @@ try {
       assert.equal(await cases.locator("[data-case-history-row]").count(), 4);
       const full = page.locator("[data-cma-comprehensive]");
       await full.locator(":scope > summary").click();
+      assert.equal(await full.getAttribute("data-bank-status"),"idle","Opening exam history must not fetch question content");
       await full.getByRole("button",{name:"Start comprehensive practice",exact:true}).click();
       await full.locator('[data-full-phase="mcq"]').waitFor();
+      await full.locator('[data-bank-status="ready"]').waitFor();
       assert.equal(await full.locator("[data-full-nav]").count(),100);
       await full.locator('[data-full-choice="0"]').click();
       await full.getByRole("button",{name:"Flag for review",exact:true}).click();
