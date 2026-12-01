@@ -11,6 +11,8 @@ on:
       - "scripts/browser/cma-production-transfer.mjs"
       - "package.json"
       - "vite.config.ts"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
   push:
     branches: [main, "codex/cma-production-transfer-20261201"]
     paths:
@@ -22,6 +24,8 @@ on:
       - "scripts/browser/cma-production-transfer.mjs"
       - "package.json"
       - "vite.config.ts"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +39,9 @@ jobs:
       CI: "true"
       VITE_SUPABASE_URL: http://127.0.0.1:54321
       VITE_SUPABASE_ANON_KEY: cma-production-smoke-key
+      VITE_SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,11 +55,12 @@ jobs:
         run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
       - name: Install Chromium
         run: scripts/browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Start production preview
+      - name: Start built Cloudflare worker locally
         run: |
-          nohup npm run preview -- --host 127.0.0.1 --port 4174 --strictPort > /tmp/cma-production-preview.log 2>&1 &
+          test -f .output/server/wrangler.json
+          nohup npx wrangler dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4174 > /tmp/cma-production-preview.log 2>&1 &
           for attempt in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:4174/library/cma >/dev/null; then
+            if curl -fsS --max-time 5 http://127.0.0.1:4174/library/cma >/dev/null; then
               exit 0
             fi
             sleep 2
