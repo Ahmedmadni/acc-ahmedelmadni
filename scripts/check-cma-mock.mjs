@@ -76,6 +76,14 @@ for(const unit of completeUnits){
 }
 assert.equal(completeCount,CMA_LOCAL_QUESTIONS.length,"Every question belongs to exactly one supported unit");
 console.log("Verified complete ordered unit pools across both CMA parts: "+completeCount+" questions");
+const {loadCmaPartQuestions}=load("data/cma-study-unit-loader.ts");
+const topicPart=new Map(CMA_TOPICS.map(topic=>[topic.id,topic.part]));
+for(const part of ["part-1","part-2"]){
+  const actual=await loadCmaPartQuestions(part);
+  const expected=CMA_LOCAL_QUESTIONS.filter(question=>topicPart.get(question.topicId)===part);
+  assert.equal(JSON.stringify(actual),JSON.stringify(expected),"Part-level loader must preserve exact aggregate order and content: "+part);
+}
+console.log("Verified exact part-level parity for Part 1 and Part 2");
 // Compact, content-free index for the next migration: derive counts from the
 // canonical bank, not manually entered totals. No question text or keys.
 const topicCounts=Object.fromEntries(CMA_TOPICS.map(topic=>[topic.id,0]));
@@ -95,7 +103,14 @@ for(const q of CMA_LOCAL_QUESTIONS){
 assert.equal(Object.values(topicCounts).reduce((sum,n)=>sum+n,0),summary.total);
 assert.equal(summary.staticSourceArabicCount+summary.englishPart1SourceCount,legacySource.length);
 const metadataPath=path.resolve(root,"src/data/cma-curriculum-metadata.json");
-const generatedMetadata=JSON.stringify({summary,topicCounts},null,2)+"\n";
+const { isCmaScorableQuestion } = load("lib/cma-source-review.shared.ts");
+const scorableTopicCounts=Object.fromEntries(CMA_TOPICS.map(topic=>[topic.id,0]));
+for(const question of CMA_LOCAL_QUESTIONS){
+  if(isCmaScorableQuestion(question))scorableTopicCounts[question.topicId]++;
+}
+assert.equal(Object.values(scorableTopicCounts).reduce((sum,count)=>sum+count,0),CMA_LOCAL_QUESTIONS.filter(isCmaScorableQuestion).length);
+console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
+const generatedMetadata=JSON.stringify({summary,topicCounts,scorableTopicCounts},null,2)+"\n";
 if(process.argv.includes("--write-curriculum-metadata")){
   fs.writeFileSync(metadataPath,generatedMetadata,"utf8");
 }

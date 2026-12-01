@@ -14,3 +14,17 @@ test("General exam tool defers CMA and gates scoring and duplicate checks on the
   assert.ok(source.indexOf("for (const q of cmaBank.data??[])")<source.indexOf("for (const q of remote) if (!map.has(q.id))"));
   assert.ok(source.includes("cmaBank.refetch()"));
 });
+
+test("Timed mock loads only the selected part and coverage avoids question content",()=>{
+  const mock=readFileSync(new URL("../../src/components/library/CmaTimedMock.tsx",import.meta.url),"utf8");
+  const coverage=readFileSync(new URL("../../src/lib/cma-bank-coverage.ts",import.meta.url),"utf8");
+  const loader=readFileSync(new URL("../../src/data/cma-study-unit-loader.ts",import.meta.url),"utf8");
+  assert.doesNotMatch(mock,/CMA_LOCAL_QUESTIONS/);
+  assert.match(mock,/loadCmaPartQuestions\(part\)/);
+  assert.match(mock,/readMockState\(window\.localStorage\.getItem\(MOCK_STORAGE_KEY\), partBank\.data/);
+  assert.match(mock,/finishMockState\(stateRef\.current, partBank\.data/);
+  assert.match(mock,/buildMockDeck\(partBank\.data/);
+  assert.doesNotMatch(coverage,/CMA_LOCAL_QUESTIONS/);
+  assert.match(coverage,/scorableTopicCounts/);
+  assert.match(loader,/export async function loadCmaPartQuestions/);
+});
