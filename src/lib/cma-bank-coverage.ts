@@ -2,11 +2,12 @@ import { CMA_DOMAINS, CMA_TOPICS, type CmaPart } from "@/data/cma-topics";
 import curriculumMetadata from "@/data/cma-curriculum-metadata.json";
 import { mockQuotas } from "@/lib/cma-mock-exam.shared";
 
+const scorableTopicCounts: Readonly<Record<string, number>> = curriculumMetadata.scorableTopicCounts;
 const scorableByDomain = new Map<string, number>();
 for (const topic of CMA_TOPICS) {
   scorableByDomain.set(
     topic.domain,
-    (scorableByDomain.get(topic.domain) ?? 0) + (curriculumMetadata.scorableTopicCounts[topic.id] ?? 0),
+    (scorableByDomain.get(topic.domain) ?? 0) + (scorableTopicCounts[topic.id] ?? 0),
   );
 }
 
