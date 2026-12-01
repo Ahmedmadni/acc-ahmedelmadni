@@ -1,9 +1,9 @@
 import { mapGleimVolume1 } from "@/data/cma-gleim-vol1-mapper";
 import { mapGleimVolume2 } from "@/data/cma-gleim-vol2-mapper";
-import type { GleimSourceRecord } from "@/data/cma-gleim-source.shared";
+import type { GleimRawRecord } from "@/data/cma-gleim-source.shared";
 import type { CmaLocalQuestion } from "@/data/cma-question-bank";
 
-type UnitModule = {default: readonly GleimSourceRecord[]};
+type UnitModule = {default: readonly GleimRawRecord[]};
 // Explicit import paths allow the bundler to discover every source unit.
 // Do not import the synchronous volume aggregates here.
 const unitImports: Record<number, () => Promise<UnitModule>> = {
