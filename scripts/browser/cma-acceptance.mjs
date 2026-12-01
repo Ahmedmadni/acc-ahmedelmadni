@@ -9,6 +9,30 @@ const output = "artifacts/cma-browser";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const evidence = [];
+
+// Vite development-server baseline, not a production bundle or network-speed benchmark.
+// Resource Timing records completed browser transfers, including module preloads.
+async function transferSnapshot(page) {
+  return page.evaluate(() => {
+    const entries = performance.getEntriesByType("resource").filter(entry =>
+      new URL(entry.name).origin === location.origin);
+    const sum = (items, key) => items.reduce((total, entry) => total + entry[key], 0);
+    const sourceUnits = entries.flatMap(entry => {
+      const match = new URL(entry.name).pathname.match(/cma-gleim-2025-vol[12]-unit-(\d+)\.json$/);
+      return match ? [Number(match[1])] : [];
+    });
+    const navigation = performance.getEntriesByType("navigation")[0];
+    return {
+      elapsedMs: Math.round(performance.now()),
+      resourceCount: entries.length,
+      resourceTransferBytes: sum(entries, "transferSize"),
+      resourceEncodedBodyBytes: sum(entries, "encodedBodySize"),
+      resourceDecodedBodyBytes: sum(entries, "decodedBodySize"),
+      documentTransferBytes: navigation?.transferSize ?? null,
+      sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
+    };
+  });
+}
 try {
   for (const width of [360, 768, 900, 1024, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "en-US" });
@@ -20,6 +44,7 @@ try {
         const url = new URL(route.request().url());
         return url.origin === base.origin ? route.continue() : route.abort();
       });
+      await context.addInitScript(() => performance.setResourceTimingBufferSize(10000));
       page = await context.newPage();
       page.on("pageerror", error => browserErrors.push(error.message));
       const started = Date.now();
@@ -42,6 +67,7 @@ try {
       assert.equal(await page.locator("[data-cma-central-progress]").isVisible(),false);
       assert.equal(await page.locator("[data-cma-central-progress],[data-cma-weekly-reports],[data-cma-progress-backup]").count(),0,"Unvisited tools must not mount");
       const initialToolNodes=await nav.locator("*").count();
+      const initialTransfer = await transferSnapshot(page);
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
       await examsGroup.locator(":scope > summary").click();
@@ -57,6 +83,7 @@ try {
       };
       await expandTools();
       const initializedToolNodes=await nav.locator("*").count();
+      const expandedTransfer = await transferSnapshot(page);
       assert.ok(initializedToolNodes>initialToolNodes,"Demand loading must add tool markup only after opening");
       const progressGroup=page.locator('[data-cma-tool-group="progress"]');
       await progressGroup.locator(":scope > summary").click();
@@ -527,7 +554,7 @@ try {
 
 
 
-      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, smokeElapsedMs: Date.now() - started });
+      evidence.push({ width, height: 900, locale: "en-US", noteRestored: true, languageSwitch: true, flashcards: true, reviewDashboard: true, practiceProgress: true, mistakeReview: true, personalizedPractice: true, personalizedResume: true, historyTrend: true, initialToolNodes, initializedToolNodes, deferredToolMounting: true, transferBaseline: { server: "vite-dev", initial: initialTransfer, expanded: expandedTransfer }, smokeElapsedMs: Date.now() - started });
     } catch (error) {
       if (page) {
         await page.screenshot({ path: output + "/failure-" + width + ".png" }).catch(() => {});
