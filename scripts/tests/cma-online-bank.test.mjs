@@ -12,7 +12,10 @@ test("CMA Part 2 shows bundled original question bank, not a private file picker
   const component = read("src/components/library/CmaPart2OnlineBank.tsx");
   assert.match(page, /<CmaPart2OnlineBank[\s\S]*?studyUnit=\{selected\.studyUnit\}/);
   assert.doesNotMatch(page, /CmaPrivateBank/);
-  assert.match(component, /CMA_LOCAL_QUESTIONS/);
+  assert.doesNotMatch(component, /CMA_LOCAL_QUESTIONS/);
+  assert.match(page, /questions=\{unitBank\.data\}/);
+  assert.match(page, /showUnitReview && unitReady && unitBank\.data/);
+  assert.match(page, /disabled=\{!unitReady\}/);
   assert.match(component, /CMA_TOPICS/);
   assert.match(component, /topic\.part === "part-2"/);
   assert.match(component, /get.*topic|topicById/);
@@ -46,6 +49,7 @@ test("Optional Part 2 full review includes only questions belonging to the curre
   assert.match(component, /studyUnit: CmaStudyUnit/);
   assert.match(component, /question\.studyUnit === studyUnit/);
   assert.match(component, /topic\.studyUnit === studyUnit/);
+  assert.match(component, /topicById\.get\(question\.topicId\)\?\.studyUnit === studyUnit/);
   assert.match(component, /unitBank\.filter/);
   assert.match(component, /unitBank\.length/);
   assert.match(page, /studyUnit=\{selected\.studyUnit\}/);
