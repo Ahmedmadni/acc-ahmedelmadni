@@ -42,6 +42,7 @@ try {
       assert.equal(await page.locator("[data-cma-central-progress]").isVisible(),false);
       assert.equal(await page.locator("[data-cma-central-progress],[data-cma-weekly-reports],[data-cma-progress-backup]").count(),0,"Unvisited tools must not mount");
       assert.equal(await page.locator("[data-cma-timed-mock],[data-cma-case-practice],[data-cma-comprehensive]").count(),0,"Fresh visits must not mount exam tools");
+      assert.equal(await page.locator("[data-cma-practice-dashboard],[data-cma-mistake-review],[data-cma-review-dashboard]").count(),0,"Fresh visits must not mount study tools");
       const initialToolNodes=await nav.locator("*").count();
 
       const examsGroup=page.locator('[data-cma-tool-group="exams"]');
@@ -54,6 +55,8 @@ try {
       const expandTools=async()=>{
         await groups.evaluateAll(nodes=>nodes.forEach(node=>{node.open=true;}));
         await page.locator("[data-cma-timed-mock] > summary").waitFor();
+        await page.locator("[data-cma-practice-dashboard] > summary").waitFor();
+        await page.locator("[data-cma-mistake-review] > summary").waitFor();
         await page.locator("[data-cma-central-progress]").waitFor();
         await page.locator("[data-cma-weekly-reports]").waitFor();
         await page.locator("[data-cma-progress-backup]").waitFor();
