@@ -7,7 +7,7 @@ import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestio
 import { correctLabel, StructuredResponse } from "@/components/library/CmaCasePractice";
 import { validCaseDraft } from "@/lib/cma-case-session.shared";
 import { gradeCase, gradeCaseTask } from "@/lib/cma-case-practice.shared";
-import { buildMockDeck } from "@/lib/cma-mock-exam.shared";
+import { bankMockCoverage } from "@/lib/cma-bank-coverage";
 import { FULL_EXAM_KEY, createFullExam, advanceFullExam, readFullExamStorage, fullExamPhase, summarizeFullExam, recordFullResult, summarizeFullHistory, fullReviewPriorities, type FullExam, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 
 const bank = new Map(CMA_LOCAL_QUESTIONS.map(q => [q.id,q]));
@@ -92,8 +92,7 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     tick();
     return()=>{window.clearInterval(timer);window.removeEventListener("focus",tick);};
   },[phase,exam?.mcqDeadline,exam?.caseDeadline]);
-  const domains=useMemo(()=>CMA_DOMAINS.filter(d=>d.part===part),[part]);
-  const preview=useMemo(()=>buildMockDeck(CMA_LOCAL_QUESTIONS,topics,domains,100,()=>.5),[domains]);
+  const preview=useMemo(()=>bankMockCoverage(part,100),[part]);
   const result=useMemo(()=>exam&&phase==="finished"?summarizeFullExam(exam,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,topics):null,[exam,phase]);
   const question=exam?bank.get(exam.ids[exam.index]):undefined;
   const item=exam?caseBank.get(exam.caseIds[exam.caseIndex]):undefined;
@@ -130,7 +129,7 @@ export function CmaComprehensiveExam({lang,onSelectDomain,onHistoryChange}:{lang
     {!ready?<p className="mt-3 text-sm">{ar?"جارٍ الاستعادة…":"Restoring practice…"}</p>:!exam?<div className="mt-3">
       <label className="block text-sm font-bold">{ar?"جزء الاختبار":"Exam part"}<select value={part} onChange={e=>setPart(e.target.value as CmaPart)} className="mt-1 block min-h-11 w-full rounded-lg border border-[#A88765]/40 bg-white p-2"><option value="part-1">{ar?"الجزء الأول":"Part 1"}</option><option value="part-2">{ar?"الجزء الثاني":"Part 2"}</option></select></label>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">{preview.coverage.map(row=><p key={row.id} className="rounded-lg bg-white p-2 text-xs">{CMA_DOMAINS.find(d=>d.id===row.id)?.[lang]}: {row.count}{row.available<row.count&&<span className="text-red-800"> ({ar?"متاح":"Available"}: {row.available})</span>}</p>)}</div>
-      <button type="button" className={button+" mt-3"} disabled={preview.questions.length!==100||CMA_PRACTICE_CASES.filter(c=>c.part===part).length<2} onClick={()=>{const time=Date.now();const next=createFullExam(CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,topics,part,time);if(next){setNow(time);setInvalidSaved(false);setReview("none");setHistoryPart(part);save(next);}}}>{ar?"ابدأ الاختبار الشامل":"Start comprehensive practice"}</button>
+      <button type="button" className={button+" mt-3"} disabled={!preview.available||CMA_PRACTICE_CASES.filter(c=>c.part===part).length<2} onClick={()=>{const time=Date.now();const next=createFullExam(CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,topics,part,time);if(next){setNow(time);setInvalidSaved(false);setReview("none");setHistoryPart(part);save(next);}}}>{ar?"ابدأ الاختبار الشامل":"Start comprehensive practice"}</button>
     </div>:<section data-full-phase={phase} className="mt-4 rounded-xl bg-white p-3 sm:p-4">
       {phase!=="finished"&&<><p className="font-bold">{phase==="mcq"?(ar?"المرحلة الأولى · الاختيار من متعدد":"Stage 1 · MCQs"):(ar?"المرحلة الثانية · الحالات التطبيقية":"Stage 2 · Cases")}</p><p role="timer" data-full-remaining={Math.ceil(remaining/1000)} className="mt-1 text-2xl font-bold tabular-nums" dir="ltr">{duration(remaining)}</p></>}
       {phase==="mcq"&&question&&<>

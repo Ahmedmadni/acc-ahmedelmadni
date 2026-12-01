@@ -23,10 +23,11 @@ function load(relative) {
   } }, { filename: file });
   return module.exports;
 }
-const { mockQuotas, buildMockDeck, scoreMock, MOCK_SIZES } = load("lib/cma-mock-exam.shared.ts");
+const { mockQuotas, buildMockDeck, indexMockPool, mockPoolCoverage, scoreMock, MOCK_SIZES } = load("lib/cma-mock-exam.shared.ts");
 const { CMA_TOPICS, CMA_DOMAINS } = load("data/cma-topics.ts");
 const { CMA_LOCAL_QUESTIONS } = load("data/cma-question-bank.ts");
 const topicDomains = new Map(CMA_TOPICS.map(topic => [topic.id, topic.domain]));
+const { bankMockCoverage } = load("lib/cma-bank-coverage.ts");
 for (const part of ["part-1", "part-2"]) {
   const domains = CMA_DOMAINS.filter(domain => domain.part === part);
   for (const size of MOCK_SIZES) {
@@ -34,6 +35,9 @@ for (const part of ["part-1", "part-2"]) {
     assert.equal(quotas.reduce((sum, row) => sum + row.count, 0), size);
     if (size === 100) for (const row of quotas) assert.equal(row.count, domains.find(domain => domain.id === row.id).weight);
     const { questions, coverage } = buildMockDeck(CMA_LOCAL_QUESTIONS, topicDomains, domains, size, () => .5);
+    const indexed=bankMockCoverage(part,size);
+    assert.equal(JSON.stringify(indexed.coverage),JSON.stringify(coverage));
+    assert.equal(indexed.available,questions.length===size);
     if (coverage.some(row => row.available < row.count)) {
       assert.equal(questions.length, 0, "Shortage must disable the exact blueprint");
       console.log(part, size, "unavailable", JSON.stringify(coverage.filter(row => row.available < row.count)));
@@ -61,3 +65,39 @@ assert.equal(insufficient.coverage[0].available, 1);
 assert.equal(scoreMock([sample, held], { sample: 9, held: 1 }, topics).answered, 0);
 assert.equal(scoreMock([sample, held], { sample: 1, held: 1 }, topics).total, 1);
 console.log("Mock sampling, source exclusions, duplicate IDs, shortages and invalid choice scoring validated");
+
+const pool=indexMockPool([sample,sample,held,{...sample,id:"invalid-key",answerIndex:99},{...sample,id:"unmapped",topicId:"missing"}],topics,["a"]);
+assert.equal(pool.get("a").length,1);
+assert.equal(mockPoolCoverage(pool,[{id:"a",weight:100}],20).available,false);
+assert.equal(mockPoolCoverage(pool,[{id:"a",weight:100}],21).coverage.length,0);
+assert.equal(mockPoolCoverage(pool,[{id:"a",weight:100}],21).available,false);
+const acrossTopics=new Map([["topic","a"],["other","b"]]);
+const first={...sample,topicId:"other"};
+const second={...sample,topicId:"topic"};
+assert.equal(indexMockPool([first,second],acrossTopics,["a"]).get("a")[0],second);
+assert.equal(indexMockPool([first,second],acrossTopics,["a","b"]).get("b")[0],first);
+assert.equal(indexMockPool([first,second],acrossTopics,["a","b"]).has("a"),false);
+let calls=0;
+const indexedPool=indexMockPool(CMA_LOCAL_QUESTIONS,topicDomains,CMA_DOMAINS.filter(d=>d.part==="part-1").map(d=>d.id));
+for(const size of MOCK_SIZES){
+  const domains=CMA_DOMAINS.filter(d=>d.part==="part-1");
+  const before=calls;
+  const preview=mockPoolCoverage(indexedPool,domains,size);
+  assert.equal(calls,before);
+  const actual=buildMockDeck(CMA_LOCAL_QUESTIONS,topicDomains,domains,size,()=>{calls++;return .5});
+  assert.equal(JSON.stringify(preview.coverage),JSON.stringify(actual.coverage));
+  if(preview.available)assert.ok(calls>before);
+}
+console.log("Verified reusable indexed coverage, exact parity across both parts and sizes, first eligible duplicate semantics, and actual deck randomization");
+
+const {indexCmaQuestionsByDomain}=load("lib/cma-topic-index.shared.ts");
+const domainIndex=indexCmaQuestionsByDomain(CMA_LOCAL_QUESTIONS,topicDomains);
+for(const domain of CMA_DOMAINS){
+  const expected=CMA_LOCAL_QUESTIONS.filter(question=>topicDomains.get(question.topicId)===domain.id);
+  const indexed=domainIndex.get(domain.id)??[];
+  assert.equal(indexed.length,expected.length);
+  assert.ok(expected.every((question,i)=>indexed[i]===question),"Domain index preserves order and original question identity");
+}
+const unmapped={...sample,topicId:"unknown"};
+assert.equal(indexCmaQuestionsByDomain([sample,unmapped],topics).get("a").length,1);
+console.log("Verified single-pass domain indexing against the original per-domain filters");

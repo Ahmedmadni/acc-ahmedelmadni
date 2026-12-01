@@ -25,25 +25,36 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
   }
   return result;
 }
+/** Preserve source order and the first eligible occurrence of each question ID.
+ * Build once for a fixed set of domains, independently of the requested exam size. */
+export function indexMockPool<T extends MockQuestion>(questions: readonly T[], topicDomains: ReadonlyMap<string,string>, domainIds: readonly string[]) {
+  const allowed=new Set(domainIds);
+  const pool=new Map<string,T[]>();
+  const seen=new Set<string>();
+  for(const question of questions){
+    if(!isCmaScorableQuestion(question)||seen.has(question.id)||!Number.isInteger(question.answerIndex)||
+      question.answerIndex<0||question.answerIndex>=question.choices.en.length||question.choices.en.length<2)continue;
+    const domain=topicDomains.get(question.topicId);
+    if(!domain||!allowed.has(domain))continue;
+    seen.add(question.id);
+    const entries=pool.get(domain);
+    if(entries)entries.push(question);
+    else pool.set(domain,[question]);
+  }
+  return pool;
+}
+/** Coverage does not construct or shuffle a deck. */
+export function mockPoolCoverage<T extends MockQuestion>(pool:ReadonlyMap<string,readonly T[]>,domains:readonly MockDomain[],count:number){
+  const coverage=mockQuotas(domains,count).map(quota=>({...quota,available:pool.get(quota.id)?.length??0}));
+  return {coverage,available:coverage.length>0&&coverage.every(row=>row.available>=row.count)};
+}
 /** No substitution across domains; a shortage is visible rather than silently changing the blueprint. */
 export function buildMockDeck<T extends MockQuestion>(questions: readonly T[], topicDomains: ReadonlyMap<string, string>, domains: readonly MockDomain[], count: number, random = Math.random) {
-  const quotas = mockQuotas(domains, count);
-  const pool = new Map<string, T[]>();
-  const seen = new Set<string>();
-  for (const question of questions) {
-    if (!isCmaScorableQuestion(question) || seen.has(question.id) || !Number.isInteger(question.answerIndex) ||
-        question.answerIndex < 0 || question.answerIndex >= question.choices.en.length ||
-        question.choices.en.length < 2) continue;
-    const domain = topicDomains.get(question.topicId);
-    if (!domain || !quotas.some(row => row.id === domain)) continue;
-    seen.add(question.id);
-    const entries = pool.get(domain) ?? [];
-    entries.push(question);
-    pool.set(domain, entries);
-  }
-  const coverage = quotas.map(quota => ({ ...quota, available: pool.get(quota.id)?.length ?? 0 }));
-  if (!quotas.length || coverage.some(row => row.available < row.count)) return { questions: [] as T[], coverage };
-  return { questions: shuffle(coverage.flatMap(row => shuffle(pool.get(row.id) ?? [], random).slice(0, row.count)), random), coverage };
+  const quotas=mockQuotas(domains,count);
+  const pool=indexMockPool(questions,topicDomains,quotas.map(row=>row.id));
+  const {coverage,available}=mockPoolCoverage(pool,domains,count);
+  if(!available)return {questions:[] as T[],coverage};
+  return {questions:shuffle(coverage.flatMap(row=>shuffle(pool.get(row.id)??[],random).slice(0,row.count)),random),coverage};
 }
 export function scoreMock<T extends MockQuestion>(questions: readonly T[], answers: Readonly<Record<string, number>>, topicDomains: ReadonlyMap<string, string>) {
   const domains = new Map<string, { total: number; answered: number; correct: number }>();
