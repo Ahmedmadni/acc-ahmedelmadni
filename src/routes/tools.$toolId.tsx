@@ -18,16 +18,18 @@ import {
   Handshake,
 } from "lucide-react";
 import { CalculatorById } from "@/components/tools/Calculators";
-import { labelByCategory, toolById, TOOLS } from "@/lib/tools-registry";
 import { exportToolReportPdf } from "@/lib/pdf-export";
 import type { Lang } from "@/lib/i18n";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/tools/$toolId")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { labelByCategory, toolById, TOOLS } = await import("@/lib/tools-registry");
     const tool = toolById(params.toolId);
     if (!tool) throw notFound();
-    return { tool };
+    const related = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 3);
+    const categoryLabel = { ar: labelByCategory(tool.category, "ar"), en: labelByCategory(tool.category, "en") };
+    return { tool, related, categoryLabel };
   },
   head: ({ loaderData, params }) => {
     const tool = loaderData?.tool;
@@ -116,7 +118,7 @@ function InfoBlock({
 }
 
 function ToolDetailPage() {
-  const { tool } = Route.useLoaderData();
+  const { tool, related, categoryLabel } = Route.useLoaderData();
   const [lang, setLang] = useSiteLang();
   const [copied, setCopied] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -132,8 +134,6 @@ function ToolDetailPage() {
   }, [lang]);
 
   const isRTL = lang === "ar";
-
-  const related = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 3);
 
   const onShare = async () => {
     if (typeof window === "undefined") return;
@@ -233,7 +233,7 @@ function ToolDetailPage() {
 
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-[#A88765]/40 bg-[#A88765]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#c9a986]">
-            {labelByCategory(tool.category, lang)}
+            {categoryLabel[lang]}
           </span>
           {tool.standard && (
             <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#D8D1C8]">
