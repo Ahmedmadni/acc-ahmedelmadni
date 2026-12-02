@@ -69,3 +69,21 @@ test("Tool details resolve their registry only when the tool route loads", () =>
   assert.match(tool, /categoryLabel\[lang\]/);
   assert.match(tool, /head: \(\{ loaderData, params \}\)/);
 });
+
+test("Deferred Supabase authentication preserves the generated middleware contract", () => {
+  const start = source("src/start.ts");
+  const generated = source("src/integrations/supabase/auth-attacher.ts");
+  const deferred = source("src/lib/deferred-supabase-auth.ts");
+  assert.match(start, /functionMiddleware: \[attachDeferredSupabaseAuth\]/);
+  assert.doesNotMatch(deferred, /import \{ supabase \} from/);
+  assert.match(deferred, /await import\("@\/integrations\/supabase\/client"\)/);
+  const authContract = /const \{ data \} = await supabase\.auth\.getSession\(\);[\s\S]*?const token = data\.session\?\.access_token;[\s\S]*?return next\(\{\s*headers: token \? \{ Authorization: `Bearer \$\{token\}` \} : \{\},/;
+  assert.match(generated, authContract);
+  assert.match(deferred, authContract);
+  const guard = source("src/routes/_authenticated/route.tsx");
+  assert.match(guard, /beforeLoad: async \(\) => \{\s*const \{ supabase \} = await import\("@\/integrations\/supabase\/client"\)/);
+  assert.match(guard, /if \(error \|\| !data\.user\) throw redirect\(\{ to: "\/auth" \}\)/);
+  const article = source("src/routes/knowledge.$categorySlug.$articleSlug.tsx");
+  assert.match(article, /loader: async \(\{ params \}\) => \{\s*const \{ supabase: loaderClient \} = await import\("@\/integrations\/supabase\/client"\)/);
+  assert.match(article, /await loaderClient\s*\.from\("kb_articles"\)/);
+});
