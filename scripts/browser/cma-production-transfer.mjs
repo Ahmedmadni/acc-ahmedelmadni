@@ -19,7 +19,7 @@ async function snapshot(page) {
       return match ? [Number(match[1])] : [];
     });
     const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
-      /cma-(?:questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
+      /cma-(?:question-bank-supplemental|questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
     const topResources = entries.map(entry => ({
       path: new URL(entry.name).pathname,
       transferBytes: entry.transferSize,
