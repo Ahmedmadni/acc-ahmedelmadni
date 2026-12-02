@@ -56,3 +56,15 @@ test("Comprehensive exam loads only the selected part and preserves saved-sessio
   assert.match(exam,/recordFullResult\(historyRef\.current,next,partBank\.data/);
   assert.match(exam,/data-bank-status=/);
 });
+
+test("Curriculum defers full lesson content and preserves metadata navigation",()=>{
+  const route=readFileSync(new URL("../../src/routes/library.cma.tsx",import.meta.url),"utf8");
+  const lesson=readFileSync(new URL("../../src/data/cma-lesson-content.ts",import.meta.url),"utf8");
+  assert.doesNotMatch(route,/import\s*\{[^}]*CMA_TOPIC_GUIDES[^}]*\}\s*from/);
+  assert.doesNotMatch(route,/import\s*\{[^}]*CMA_PART[12]_BEGINNER_NOTES[^}]*\}\s*from/);
+  assert.match(route,/queryFn: \(\) => import\("@\/data\/cma-lesson-content"\)/);
+  assert.match(route,/enabled: selected !== null/);
+  assert.match(route,/guideTopicIds\.has\(entry\.id\)/);
+  assert.match(route,/lessonContent\.refetch\(\)/);
+  assert.match(lesson,/export \{ CMA_TOPIC_GUIDES, CMA_STUDY_UNIT_CASES \}/);
+});

@@ -40,6 +40,8 @@ async function snapshot(page) {
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
       questionDataModules,
+      lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
+        /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
   });
 }
@@ -66,11 +68,15 @@ try {
       assert.ok(cold.topResources.every((resource,index,all)=>index===0||all[index-1].transferBytes>=resource.transferBytes),"Top resources must be sorted by transfer size");
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
+      assert.equal(cold.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
 
       await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
       await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
       await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor({ timeout: 60000 });
+      await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
+      await page.getByRole("heading",{name:"Core concepts",exact:true}).waitFor();
       const unit1 = await snapshot(page);
+      assert.ok(unit1.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.deepEqual(unit1.sourceUnits, [1], "Opening Unit 1 must fetch only publisher Unit 1");
       assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-units-1-2")));
       assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-mcq-vol-1-1-6")));

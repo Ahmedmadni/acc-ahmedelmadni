@@ -29,19 +29,11 @@ import { getCmaUnit17SourceReview } from "@/lib/cma-unit17-source-review";
 import { getCmaUnit18SourceReview } from "@/lib/cma-unit18-source-review";
 import { getCmaUnit19SourceReview } from "@/lib/cma-unit19-source-review";
 import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
-import { CmaAnswerSupport } from "@/components/library/CmaAnswerSupport";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
-import { CmaDomainFlashcards } from "@/components/library/CmaDomainFlashcards";
 import { FULL_EXAM_KEY, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 import { MOCK_STORAGE_KEY } from "@/lib/cma-mock-session.shared";
 import { CASE_STORAGE_KEY } from "@/lib/cma-case-session.shared";
 import { useCmaPracticeProgress } from "@/lib/use-cma-practice-progress";
-import { CMA_STUDY_UNIT_CASES, CMA_TOPIC_GUIDES } from "@/data/cma-guides";
-import { CMA_PART2_BEGINNER_NOTES } from "@/data/cma-part2-beginner-notes";
-import { CMA_PART1_BEGINNER_NOTES } from "@/data/cma-part1-beginner-notes";
-import { CMA_DOMAIN_GLOSSARY } from "@/data/cma-learning-glossary";
-import { CMA_DOMAIN_REVISION } from "@/data/cma-domain-revision";
-import { CMA_EDITORIAL_CLARIFICATIONS } from "@/data/cma-editorial-clarifications";
 import {
   CMA_DOMAINS,
   CMA_EXAM_FORMAT_URL,
@@ -57,6 +49,8 @@ import { useLibLang } from "@/lib/library-language-context";
 
 import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
 
+const CmaAnswerSupport = lazy(()=>import("@/components/library/CmaAnswerSupport").then(module=>({default:module.CmaAnswerSupport})));
+const CmaDomainFlashcards = lazy(()=>import("@/components/library/CmaDomainFlashcards").then(module=>({default:module.CmaDomainFlashcards})));
 const CmaTimedMock = lazy(()=>import("@/components/library/CmaTimedMock").then(module=>({default:module.CmaTimedMock})));
 const CmaCasePractice = lazy(()=>import("@/components/library/CmaCasePractice").then(module=>({default:module.CmaCasePractice})));
 const CmaComprehensiveExam = lazy(()=>import("@/components/library/CmaComprehensiveExam").then(module=>({default:module.CmaComprehensiveExam})));
@@ -78,6 +72,8 @@ const {
 } = curriculumMetadata.summary;
 const topicQuestionCounts: Readonly<Record<string, number>> = curriculumMetadata.topicCounts;
 const publisherQuestionCount = staticSourceArabicCount + englishPart1SourceCount;
+const guideTopicIds = new Set(curriculumMetadata.guideTopicIds);
+const linkedCaseCount = curriculumMetadata.linkedCaseCount;
 
 export const Route = createFileRoute("/library/cma")({
   head: () => {
@@ -169,12 +165,20 @@ function CmaPage() {
     );
   }, [part, studyUnit, domain, query]);
   const selected = filtered.find((item) => item.id === selectedId) ?? null;
-  const guide = selected ? CMA_TOPIC_GUIDES[selected.id] : null;
-  const editorial = selected ? CMA_EDITORIAL_CLARIFICATIONS[selected.id] : null;
-  const beginnerNote = selected
+  const lessonContent = useQuery({
+    queryKey: ["cma-lesson-content-v1"],
+    queryFn: () => import("@/data/cma-lesson-content"),
+    enabled: selected !== null,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const lesson = lessonContent.data;
+  const guide = selected && lesson ? lesson.CMA_TOPIC_GUIDES[selected.id] : null;
+  const editorial = selected && lesson ? lesson.CMA_EDITORIAL_CLARIFICATIONS[selected.id] : null;
+  const beginnerNote = selected && lesson
     ? selected.part === "part-2"
-      ? CMA_PART2_BEGINNER_NOTES[selected.id]
-      : CMA_PART1_BEGINNER_NOTES[selected.id]
+      ? lesson.CMA_PART2_BEGINNER_NOTES[selected.id]
+      : lesson.CMA_PART1_BEGINNER_NOTES[selected.id]
     : null;
   const selectedUnit = selected?.studyUnit ?? null;
   const unitBank = useQuery({
@@ -242,7 +246,7 @@ function CmaPage() {
   const openStudyDomain = (id: CmaDomain) => {
           const item = CMA_DOMAINS.find(entry => entry.id === id);
           if (!item) return;
-          const topic = CMA_TOPICS.find(entry => entry.domain === id && CMA_TOPIC_GUIDES[entry.id]);
+          const topic = CMA_TOPICS.find(entry => entry.domain === id && guideTopicIds.has(entry.id));
           setPart(item.part);
           setStudyUnit("all");
           setDomain(id);
@@ -357,8 +361,8 @@ function CmaPage() {
           </p>
           <p className="mt-2">
             {lang === "ar"
-              ? `من نافذة سبتمبر/أكتوبر 2026، يتضمن كل جزء 100 سؤال اختيار متعدد ومجموعتي حالات في معظم المناطق بدل المقالات؛ تستمر المقالات في الصين وتايوان واليابان وفق توجيه IMA. لم يتغير مخطط المحتوى أو أهداف التعلم. تتضمن الصفحة أسئلة اختيار متعدد و${CMA_STUDY_UNIT_CASES.length} حالات مترابطة للتطبيق؛ هذه الحالات تدريب أصلي وليست محاكاة رسمية لأنواع الأسئلة التفاعلية.`
-              : `From the September/October 2026 window, each part has 100 MCQs and two case-based sets in most regions instead of essays; IMA retains essays in China, Taiwan and Japan. The content outline and learning outcomes are unchanged. This page offers MCQs and ${CMA_STUDY_UNIT_CASES.length} linked original practice cases, not an official simulation of the interactive item types.`}
+              ? `من نافذة سبتمبر/أكتوبر 2026، يتضمن كل جزء 100 سؤال اختيار متعدد ومجموعتي حالات في معظم المناطق بدل المقالات؛ تستمر المقالات في الصين وتايوان واليابان وفق توجيه IMA. لم يتغير مخطط المحتوى أو أهداف التعلم. تتضمن الصفحة أسئلة اختيار متعدد و${linkedCaseCount} حالات مترابطة للتطبيق؛ هذه الحالات تدريب أصلي وليست محاكاة رسمية لأنواع الأسئلة التفاعلية.`
+              : `From the September/October 2026 window, each part has 100 MCQs and two case-based sets in most regions instead of essays; IMA retains essays in China, Taiwan and Japan. The content outline and learning outcomes are unchanged. This page offers MCQs and ${linkedCaseCount} linked original practice cases, not an official simulation of the interactive item types.`}
           </p>
           <a
             className="mt-2 inline-flex items-center gap-1 font-bold text-[#76543F] underline"
@@ -554,7 +558,7 @@ function CmaPage() {
                     <p className="mt-3 flex-1 text-sm leading-7 text-[#6B6259]">
                       {lang === "ar" ? item.summaryAr : item.summaryEn}
                     </p>
-                    {!CMA_TOPIC_GUIDES[item.id] && (
+                    {!guideTopicIds.has(item.id) && (
                       <span className="mt-3 text-xs font-bold text-[#76543F]">
                         {lang === "ar" ? "بنك أسئلة · الشرح قادم" : "Question bank · guide pending"}
                       </span>
@@ -613,6 +617,7 @@ function CmaPage() {
         {selected && (
           <section
             id="cma-study-guide"
+            data-cma-lesson-status={lesson ? "ready" : lessonContent.isError ? "error" : "loading"}
             className="mt-7 rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-6 text-[#1C1B19] sm:p-9"
             aria-label={
               lang === "ar" ? `تدريب ${selected.titleAr}` : `${selected.titleEn} practice`
@@ -635,10 +640,17 @@ function CmaPage() {
                   ? `جليم، الجزء الثاني، الوحدة ${String(selected.studyUnit).replace("p2-", "")}، القسم ${selected.section}، شرح 2024 ص ${selected.guidePages} · ${selected.losRef}`
                   : `Gleim Part 2, Study Unit ${String(selected.studyUnit).replace("p2-", "")}, §${selected.section}, 2024 outline pp. ${selected.guidePages} · ${selected.losRef}`
                 : lang === "ar"
-                  ? `جليم، الجزء الأول، الوحدة ${selected.studyUnit}، القسم ${selected.section}${guide ? `، شرح 2024${selected.guidePages ? ` ص ${selected.guidePages}` : ""}` : ""}، بنك الأسئلة 2025 ص ${selected.sourcePages} · ${selected.losRef}`
-                  : `Gleim Part 1, Study Unit ${selected.studyUnit}, §${selected.section}${guide ? `, 2024 outline${selected.guidePages ? ` pp. ${selected.guidePages}` : ""}` : ""}, 2025 MCQ bank pp. ${selected.sourcePages} · ${selected.losRef}`}
+                  ? `جليم، الجزء الأول، الوحدة ${selected.studyUnit}، القسم ${selected.section}${guideTopicIds.has(selected.id) ? `، شرح 2024${selected.guidePages ? ` ص ${selected.guidePages}` : ""}` : ""}، بنك الأسئلة 2025 ص ${selected.sourcePages} · ${selected.losRef}`
+                  : `Gleim Part 1, Study Unit ${selected.studyUnit}, §${selected.section}${guideTopicIds.has(selected.id) ? `, 2024 outline${selected.guidePages ? ` pp. ${selected.guidePages}` : ""}` : ""}, 2025 MCQ bank pp. ${selected.sourcePages} · ${selected.losRef}`}
             </p>
-            {guide ? (
+            {!lesson ? (
+              lessonContent.isError ? (
+                <div role="alert" className="mt-6 rounded-2xl border border-[#A88765]/30 bg-white p-4 text-sm">
+                  <p>{lang === "ar" ? "تعذر تحميل الشرح. لم تتغير إجاباتك أو تقدمك." : "Unable to load the lesson. Your answers and progress are unchanged."}</p>
+                  <button type="button" className="mt-2 min-h-11 rounded-lg border border-[#A88765]/40 px-3 font-bold" onClick={()=>void lessonContent.refetch()}>{lang === "ar" ? "إعادة تحميل الشرح" : "Retry lesson"}</button>
+                </div>
+              ) : <p role="status" className="mt-6 rounded-2xl bg-white p-4 text-sm">{lang === "ar" ? "جارٍ تحميل الشرح…" : "Loading lesson content…"}</p>
+            ) : guide ? (
               <>
                 {beginnerNote && (
                   <div className="mt-6 rounded-2xl border border-[#A88765]/30 bg-white p-5 sm:p-6" dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -684,7 +696,7 @@ function CmaPage() {
                       : "Key terms for understanding this topic (expand)"}
                   </summary>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {CMA_DOMAIN_GLOSSARY[selected.domain].map((term) => (
+                    {lesson.CMA_DOMAIN_GLOSSARY[selected.domain].map((term) => (
                       <div key={term.en} className="rounded-xl border border-[#A88765]/15 bg-[#F5F1EB] p-4">
                         <dt className="text-sm font-black leading-7 text-[#40382F]">
                           {lang === "ar" ? term.ar : term.en}
@@ -721,7 +733,7 @@ function CmaPage() {
                       <div key={key} className="rounded-xl border border-[#A88765]/15 bg-[#F5F1EB] p-3 sm:p-4">
                         <dt className="text-sm font-bold leading-7 text-[#40382F]">{title}</dt>
                         <dd className="mt-1 text-sm leading-7 text-[#554C44]">
-                          <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain][key][lang]} />
+                          <CmaFormulaText text={lesson.CMA_DOMAIN_REVISION[selected.domain][key][lang]} />
                         </dd>
                       </div>
                     ))}
@@ -729,7 +741,7 @@ function CmaPage() {
                   <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
                     <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "قارن بين المفاهيم" : "Compare the concepts"}</h5>
                     <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-                      {([CMA_DOMAIN_REVISION[selected.domain].comparison.first, CMA_DOMAIN_REVISION[selected.domain].comparison.second]).map((concept) => (
+                      {([lesson.CMA_DOMAIN_REVISION[selected.domain].comparison.first, lesson.CMA_DOMAIN_REVISION[selected.domain].comparison.second]).map((concept) => (
                         <div key={concept.title.en} className="min-w-0 rounded-lg bg-[#F5F1EB] p-3">
                           <dt className="text-sm font-bold leading-7 text-[#40382F]">{concept.title[lang]}</dt>
                           <dd className="mt-1 text-sm leading-7 text-[#554C44]"><CmaFormulaText text={concept.description[lang]} /></dd>
@@ -738,24 +750,24 @@ function CmaPage() {
                     </dl>
                     <p className="mt-3 text-sm leading-7 text-[#604831]">
                       <span className="font-bold">{lang === "ar" ? "الفرق الأساسي: " : "Key distinction: "}</span>
-                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].comparison.distinction[lang]} />
+                      <CmaFormulaText text={lesson.CMA_DOMAIN_REVISION[selected.domain].comparison.distinction[lang]} />
                     </p>
                   </div>
                   <div className="mt-4 rounded-xl border border-[#A88765]/25 p-3 sm:p-4">
                     <h5 className="text-sm font-bold text-[#40382F]">{lang === "ar" ? "اختبر فهمك" : "Check your understanding"}</h5>
                     <p className="mt-2 text-sm leading-7 text-[#554C44]">
-                      <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].prompt[lang]} />
+                      <CmaFormulaText text={lesson.CMA_DOMAIN_REVISION[selected.domain].prompt[lang]} />
                     </p>
                     <details key={selected.domain + lang} className="mt-3">
                       <summary className="cursor-pointer text-sm font-bold text-[#76543F]">
                         {lang === "ar" ? "عرض الحل بعد المحاولة" : "Reveal solution after trying"}
                       </summary>
                       <p className="mt-2 text-sm leading-7 text-[#554C44]">
-                        <CmaFormulaText text={CMA_DOMAIN_REVISION[selected.domain].answer[lang]} />
+                        <CmaFormulaText text={lesson.CMA_DOMAIN_REVISION[selected.domain].answer[lang]} />
                       </p>
                     </details>
                   </div>
-                  <CmaDomainFlashcards key={selected.domain + lang} domain={selected.domain} lang={lang} />
+                  <CmaDeferredTool lang={lang} key={selected.domain + lang}><CmaDomainFlashcards domain={selected.domain} lang={lang} /></CmaDeferredTool>
                   <p className="mt-3 text-xs leading-6 text-[#76543F]">
                     {lang === "ar" ? "ملخص تعليمي للمجال وليس بديلًا عن دراسة الموضوع كاملًا." : "A domain-level study aid, not a substitute for the full lesson."}
                   </p>
@@ -1023,7 +1035,7 @@ function CmaPage() {
                             : "Provisional comparison only: source data, layout or answer key still needs review. This is not a scored result."}
                         </p>
                       )}
-                      {isCmaScorableQuestion(q) && <CmaAnswerSupport question={q} lang={lang} isCorrect={answers[q.id] === q.answerIndex} />}
+                      {isCmaScorableQuestion(q) && <CmaDeferredTool lang={lang}><CmaAnswerSupport question={q} lang={lang} isCorrect={answers[q.id] === q.answerIndex} /></CmaDeferredTool>}
                       {q.answerStatus === "inferred" && (
                         <p className="mt-2 text-xs text-[#76543F]">
                           {lang === "ar"
@@ -1065,7 +1077,7 @@ function CmaPage() {
           </section>
         )}
 
-        {CMA_STUDY_UNIT_CASES.filter(
+        {(lesson?.CMA_STUDY_UNIT_CASES ?? []).filter(
             (item) => selected !== null && item.studyUnit === selected.studyUnit,
           ).map((item) => (
             <section

@@ -110,7 +110,11 @@ for(const question of CMA_LOCAL_QUESTIONS){
 }
 assert.equal(Object.values(scorableTopicCounts).reduce((sum,count)=>sum+count,0),CMA_LOCAL_QUESTIONS.filter(isCmaScorableQuestion).length);
 console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
-const generatedMetadata=JSON.stringify({summary,topicCounts,scorableTopicCounts},null,2)+"\n";
+const {CMA_TOPIC_GUIDES,CMA_STUDY_UNIT_CASES}=load("data/cma-guides.ts");
+const guideTopicIds=Object.keys(CMA_TOPIC_GUIDES).sort();
+const linkedCaseCount=CMA_STUDY_UNIT_CASES.length;
+assert.deepEqual(guideTopicIds,Object.keys(topicCounts).sort(),"Every curriculum topic retains its bilingual guide");
+const generatedMetadata=JSON.stringify({summary,topicCounts,scorableTopicCounts,guideTopicIds,linkedCaseCount},null,2)+"\n";
 if(process.argv.includes("--write-curriculum-metadata")){
   fs.writeFileSync(metadataPath,generatedMetadata,"utf8");
 }
