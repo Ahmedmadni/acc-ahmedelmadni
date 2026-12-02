@@ -57,3 +57,15 @@ test("OAuth handles callback errors, code redirects, session restoration and thr
   assert.match(auth, /console\.error\("Google sign-in failed"/);
   assert.match(auth, /finally \{\s*setLoading\(false\)/);
 });
+
+test("Tool details resolve their registry only when the tool route loads", () => {
+  const tool = source("src/routes/tools.$toolId.tsx");
+  assert.doesNotMatch(tool, /import\s*\{[^}]*toolById[^}]*\}\s*from\s*"@\/lib\/tools-registry"/);
+  assert.match(tool, /loader: async \(\{ params \}\) => \{\s*const \{ labelByCategory, toolById, TOOLS \} = await import\("@\/lib\/tools-registry"\)/);
+  assert.match(tool, /const tool = toolById\(params\.toolId\);\s*if \(!tool\) throw notFound\(\)/);
+  assert.match(tool, /TOOLS\.filter\(\(t\) => t\.category === tool\.category && t\.id !== tool\.id\)\.slice\(0, 3\)/);
+  assert.match(tool, /return \{ tool, related, categoryLabel \}/);
+  assert.match(tool, /const \{ tool, related, categoryLabel \} = Route\.useLoaderData\(\)/);
+  assert.match(tool, /categoryLabel\[lang\]/);
+  assert.match(tool, /head: \(\{ loaderData, params \}\)/);
+});
