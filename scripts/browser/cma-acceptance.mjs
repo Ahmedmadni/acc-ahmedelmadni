@@ -33,6 +33,8 @@ async function transferSnapshot(page) {
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
       questionDataModules,
+      lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
+        /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
   });
 }
@@ -75,10 +77,14 @@ try {
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
       assert.equal(initialTransfer.questionDataModules.length,0,"Cold curriculum visit must not fetch any question group before a topic is selected");
+      assert.equal(initialTransfer.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
       await page.getByRole("button",{name:"Study Unit 1",exact:true}).click();
       await page.getByRole("button",{name:"Open guide and questions",exact:true}).first().click();
       await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor();
+      await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
+      await page.getByRole("heading",{name:"Core concepts",exact:true}).waitFor();
       const lessonTransfer=await transferSnapshot(page);
+      assert.ok(lessonTransfer.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");
       assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Unit 1 should fetch its supplemental group");
       assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Unit 1 should fetch its MCQ source range");
