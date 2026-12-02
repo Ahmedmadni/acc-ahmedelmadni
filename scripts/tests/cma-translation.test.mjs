@@ -1597,7 +1597,7 @@ test("Topic practice uses neutral feedback and Volume 2 explicitly holds inferre
   assert.ok(source.includes("const wrong = revealed && scorable"));
   assert.ok(source.includes("const provisional = revealed && !scorable"));
   assert.ok(source.includes("!isCmaScorableQuestion(q) ? ("));
-  assert.ok(source.includes("isCmaScorableQuestion(q) && <CmaAnswerSupport"));
+  assert.ok(source.includes("isCmaScorableQuestion(q) && <CmaDeferredTool lang={lang}><CmaAnswerSupport"));
   const adapter = await readFile("src/data/cma-gleim-vol2-mapper.ts","utf8");
   assert.match(adapter, /sourceLayoutReview:[^\n]*item\.answerStatus === "inferred"/);
 });
