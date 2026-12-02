@@ -31,12 +31,12 @@ test("Both parts follow topic selection, guide and examples, then topic question
   const explanation = page.indexOf("guide.lessonSections?.map");
   const workedExample = page.indexOf("guide.practicalCase.titleAr");
   const topicQuestions = page.indexOf("questions.slice(0, visibleQuestions)");
-  const cases = page.indexOf("CMA_STUDY_UNIT_CASES.filter");
+  const cases = page.indexOf("(lesson?.CMA_STUDY_UNIT_CASES ?? []).filter");
   const unitReview = page.indexOf("<CmaPart2OnlineBank");
   const externalSources = page.indexOf("CMA_PART2_PRACTICE_SOURCES.map");
   assert.ok(topicList > 0 && topicList < lesson && lesson < explanation);
   assert.ok(explanation < workedExample && workedExample < topicQuestions);
-  assert.ok(topicQuestions < cases && cases < unitReview && unitReview < externalSources);
+  assert.ok(topicQuestions > 0 && topicQuestions < cases && cases < unitReview && unitReview < externalSources);
   assert.doesNotMatch(page.slice(0, topicList), /<CmaPart2OnlineBank/);
   assert.match(page, /selected\?\.part === "part-2" && showUnitReview/);
   assert.match(page, /setShowUnitReview\(false\)/);
