@@ -68,3 +68,11 @@ test("Curriculum defers full lesson content and preserves metadata navigation",(
   assert.match(route,/lessonContent\.refetch\(\)/);
   assert.match(lesson,/export \{ CMA_TOPIC_GUIDES, CMA_STUDY_UNIT_CASES \}/);
 });
+
+test("IFRS standard data is not eagerly imported into unrelated curriculum routes",()=>{
+  const route=readFileSync(new URL("../../src/routes/library.standards_.$standardSlug.tsx",import.meta.url),"utf8");
+  assert.doesNotMatch(route,/import\s*\{\s*getStandardLearningPage\s*\}\s*from/);
+  assert.match(route,/loader: async \(\{ params \}\) => \{\s*const \{ getStandardLearningPage \} = await import\("@\/data\/ifrs-standard-pages"\);/);
+  assert.match(route,/const page = getStandardLearningPage\(params.standardSlug\);\s*if \(!page\) throw notFound\(\);\s*return \{ page \};/);
+  assert.match(route,/head: \(\{ loaderData \}\)/);
+});

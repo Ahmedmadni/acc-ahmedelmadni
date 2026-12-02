@@ -24,12 +24,12 @@ import { IfrsExternalStudySources } from "@/components/library/IfrsExternalStudy
 import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
-import { getStandardLearningPage } from "@/data/ifrs-standard-pages";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getStandardLearningPage } = await import("@/data/ifrs-standard-pages");
     const page = getStandardLearningPage(params.standardSlug);
     if (!page) throw notFound();
     return { page };

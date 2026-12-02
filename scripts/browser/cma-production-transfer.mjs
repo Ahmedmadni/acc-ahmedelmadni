@@ -7,9 +7,16 @@ const browser = await chromium.launch({ headless: true });
 const results = [];
 const outDir = "artifacts/cma-production-transfer";
 fs.mkdirSync(outDir, { recursive: true });
+const profilePath = `${outDir}/client-bundle-profile.json`;
+const profile = fs.existsSync(profilePath) ? JSON.parse(fs.readFileSync(profilePath, "utf8")) : null;
+if (process.env.CI === "true") assert.ok(profile, "Production CI must provide the client module profile");
+const ifrsStudyChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
+  /src\/data\/ifrs-(?:book2-study-expansions|standard-study-expansions|standard-pages)\.ts$/.test(module.id)
+  && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+if (profile) assert.ok(ifrsStudyChunks.length > 0, "The IFRS study content must remain in the production build");
 
 async function snapshot(page) {
-  return page.evaluate(() => {
+  return page.evaluate((ifrsStudyChunks) => {
     const entries = performance.getEntriesByType("resource").filter(entry => {
       try { return new URL(entry.name).origin === location.origin; } catch { return false; }
     });
@@ -40,10 +47,11 @@ async function snapshot(page) {
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
       questionDataModules,
+      ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
-  });
+  }, ifrsStudyChunks);
 }
 
 try {
@@ -69,6 +77,7 @@ try {
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
       assert.equal(cold.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
+      assert.deepEqual(cold.ifrsStudyContentChunks, [], "Cold CMA must not fetch unrelated IFRS study content");
 
       await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
       await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
@@ -108,7 +117,31 @@ try {
       assert.ok(part1.sourceUnits.length >= 20, "Part 1 mock must load all 20 publisher units");
       assert.ok(part1.resourceTransferBytes > part2.resourceTransferBytes, "Part 1 mock should transfer more source data than Part 2");
 
-      results.push({ width, cold, unit1, part2, part1,
+      // A direct SSR request can render from serialized loader data without fetching
+      // the client loader's chunk. Verify that direct entry works independently.
+      await page.goto(new URL("/library/standards/ifrs-16", base).href, {waitUntil:"domcontentloaded"});
+      await page.getByRole("heading", {name:"Leases",exact:true,level:1}).waitFor({timeout:60000});
+      await page.locator("#questions").waitFor({timeout:60000});
+      assert.match(await page.title(), /IFRS 16.*Leases/);
+      const ifrs16Direct=await snapshot(page);
+
+      // A fresh CMA document followed by real client-side navigation must execute
+      // the asynchronous loader and request the IFRS module in the browser.
+      await page.goto(new URL("/library/cma", base).href, {waitUntil:"domcontentloaded"});
+      await page.getByText("Autosaved", {exact:true}).waitFor({state:"attached",timeout:60000});
+      await page.evaluate(()=>{window.__ifrsNavigationProbe = true;});
+      await page.locator('a[href="/library/standards"]').first().click();
+      await page.waitForURL("**/library/standards");
+      await page.locator('a[href="/library/standards/ifrs-16"]').first().click();
+      await page.waitForURL("**/library/standards/ifrs-16");
+      await page.getByRole("heading",{name:"Leases",exact:true,level:1}).waitFor({timeout:60000});
+      await page.locator("#questions").waitFor({timeout:60000});
+      assert.equal(await page.evaluate(()=>window.__ifrsNavigationProbe),true,"Navigation must stay within the hydrated client");
+      assert.match(await page.title(), /IFRS 16.*Leases/);
+      if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),ifrsStudyChunks,{timeout:60000});
+      const ifrs16=await snapshot(page);
+      if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
+      results.push({ width, cold, unit1, part2, part1, ifrs16Direct, ifrs16,
         part1IncrementalTransferBytes: part1.resourceTransferBytes - part2.resourceTransferBytes });
       await context.close();
     } catch (error) {
