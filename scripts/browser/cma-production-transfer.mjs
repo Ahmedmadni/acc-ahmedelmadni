@@ -20,9 +20,18 @@ async function snapshot(page) {
     });
     const questionDataModules = [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
       /cma-(?:questions-|part2-(?:questions|practice)-(?:1-7|8-15)|icma-2024)/.test(path)))].sort();
+    const topResources = entries.map(entry => ({
+      path: new URL(entry.name).pathname,
+      transferBytes: entry.transferSize,
+      encodedBodyBytes: entry.encodedBodySize,
+      decodedBodyBytes: entry.decodedBodySize,
+      initiatorType: entry.initiatorType,
+      durationMs: Math.round(entry.duration),
+    })).sort((a, b) => b.transferBytes - a.transferBytes).slice(0, 15);
     const navigation = performance.getEntriesByType("navigation")[0];
     return {
       elapsedMs: Math.round(performance.now()),
+      topResources,
       resourceCount: entries.length,
       resourceTransferBytes: sum(entries, "transferSize"),
       resourceEncodedBodyBytes: sum(entries, "encodedBodySize"),
@@ -53,6 +62,8 @@ try {
       const cold = await snapshot(page);
       assert.ok(cold.documentTransferBytes > 0, "Production document transfer must be measurable");
       assert.ok(cold.resourceTransferBytes > 0, "Production resource transfer must be measurable");
+      assert.ok(cold.topResources.length > 0, "Top resource breakdown must be available");
+      assert.ok(cold.topResources.every((resource,index,all)=>index===0||all[index-1].transferBytes>=resource.transferBytes),"Top resources must be sorted by transfer size");
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
 
