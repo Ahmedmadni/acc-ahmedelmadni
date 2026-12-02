@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { loadCmaStudyUnit } from "@/data/cma-study-unit-loader";
 import {
   BookOpenText,
   ClipboardList,
@@ -183,8 +182,9 @@ function CmaPage() {
   const selectedUnit = selected?.studyUnit ?? null;
   const unitBank = useQuery({
     queryKey: ["cma-curriculum-unit-v1", selectedUnit],
-    queryFn: () => {
+    queryFn: async () => {
       if (selectedUnit === null) throw Error("No CMA study unit selected");
+      const { loadCmaStudyUnit } = await import("@/data/cma-study-unit-loader");
       return loadCmaStudyUnit(selectedUnit);
     },
     enabled: selectedUnit !== null,
