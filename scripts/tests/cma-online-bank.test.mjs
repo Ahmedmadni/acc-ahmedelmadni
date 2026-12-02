@@ -131,6 +131,8 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.ok(source.includes('queryKey: ["cma-curriculum-unit-v1", selectedUnit]'));
   assert.ok(source.includes("enabled: selectedUnit !== null"));
   assert.ok(source.includes("return loadCmaStudyUnit(selectedUnit)"));
+  assert.doesNotMatch(source, /import\s*\{\s*loadCmaStudyUnit\s*\}\s*from/);
+  assert.ok(source.includes('await import("@/data/cma-study-unit-loader")'));
   assert.ok(source.includes("selected && unitReady"));
   assert.ok(source.includes("!unitBank.isPlaceholderData"));
   assert.ok(source.includes(".filter(q => q.topicId === selected.id)"));
