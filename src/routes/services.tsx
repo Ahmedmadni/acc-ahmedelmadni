@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { BadgeCheck } from "lucide-react";
 import { SubPageShell } from "@/components/SubPageShell";
-import { RequestService } from "@/routes/request-service";
+import { RequestService } from "@/components/home/RequestService";
 import type { Lang } from "@/lib/i18n";
 import { useMotionSafe } from "@/lib/motion";
 import {
