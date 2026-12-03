@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { Suspense, lazy, useState } from "react";
 import { SubPageShell } from "@/components/SubPageShell";
-import { Experience, SkillModal, Skills } from "@/routes/index";
+import { Experience, Skills } from "@/components/home/ProfileSections";
+const SkillModal = lazy(() => import("@/components/home/SkillModal"));
 import type { SkillItem } from "@/components/home/SkillModal";
 
 const CinematicAbout = lazy(() => import("@/components/about/CinematicAbout"));
