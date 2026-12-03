@@ -24,7 +24,6 @@ import { NOTEBOOK_FORMULA_PRESETS, insertFlowFormula, insertFlowTable,
   notebookFlowParagraph, notebookTableTemplate, splitNotebookFlowForNextPage, splitNotebookFlowTableRows,
   splitNotebookJournalRows, reviewNotebookJournalsAcrossPages, type NotebookJournalReviewByBlock,
   type NotebookFlowCursor, type NotebookFlowTableTemplate } from "@/lib/study-notebook-flow";
-import { exportStudyNotebookPdf, NotebookPdfOverflowError } from "@/lib/study-notebook-pdf";
 import { NOTEBOOK_STICKER_GROUPS, notebookImageToDataUrl } from "@/lib/study-notebook-stickers";
 import { createStudyWidget, STUDY_WIDGET_TEMPLATES, studyWidgetSearchText,
   type StudyWidgetTemplate } from "@/lib/study-notebook-widgets";
@@ -1165,12 +1164,15 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
     if (exportingPdf) return;
     setExportingPdf(true);
     setRestoreMessage("");
+    let pdfModule: typeof import("@/lib/study-notebook-pdf") | undefined;
     try {
+      pdfModule = await import("@/lib/study-notebook-pdf");
+      const { exportStudyNotebookPdf } = pdfModule;
       await exportStudyNotebookPdf(allPages ? sectionPages : [current],
         `${section}-study-notebook-${allPages ? "all" : "page-" + (currentIndex + 1)}.pdf`, sectionPages);
       setRestoreMessage(lang === "ar" ? "تم تصدير ملف PDF إلى جهازك." : "PDF saved to your device.");
     } catch (error) {
-      setRestoreMessage(error instanceof NotebookPdfOverflowError
+      setRestoreMessage(pdfModule && error instanceof pdfModule.NotebookPdfOverflowError
         ? error.message
         : lang === "ar"
           ? "تعذر إنشاء PDF. جرّب عدد صفحات أقل أو تأكد من توفر مساحة كافية."
