@@ -1073,7 +1073,10 @@ test("Rich-note overflow UI offers deliberate continuation without moving ink an
   assert.match(pdf,/data-notebook-print-text/);
   assert.match(pdf,/content\.scrollHeight > content\.clientHeight \+ 2/);
   assert.match(pdf,/throw new NotebookPdfOverflowError\(index \+ 1, page\.direction\)/);
-  assert.match(paper,/error instanceof NotebookPdfOverflowError/);
+  assert.match(paper,/pdfModule && error instanceof pdfModule\.NotebookPdfOverflowError/);
+  assert.doesNotMatch(paper,/import\s*\{[^}]*exportStudyNotebookPdf[^}]*\}\s*from\s*"@\/lib\/study-notebook-pdf"/);
+  assert.match(paper,/pdfModule = await import\("@\/lib\/study-notebook-pdf"\)/);
+  assert.match(paper,/const \{ exportStudyNotebookPdf \} = pdfModule/);
   const exporter=await loadTypeScript("src/lib/study-notebook-pdf.ts", {
     "@/lib/study-notebook":notebook,
     "@/lib/study-notebook-widgets":notebookWidgets,
