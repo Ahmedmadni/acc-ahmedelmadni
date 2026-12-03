@@ -20,6 +20,9 @@ on:
       - "src/data/ifrs-*.ts"
       - "src/components/library/Ifrs*.tsx"
       - "scripts/browser/cma-production-transfer.mjs"
+      - "scripts/browser/cma-notebook-pdf-transfer.mjs"
+      - "src/components/library/StudyNotebook.tsx"
+      - "src/lib/study-notebook-pdf.ts"
       - "package.json"
       - "vite.config.ts"
       - "wrangler.jsonc"
@@ -44,6 +47,9 @@ on:
       - "src/data/ifrs-*.ts"
       - "src/components/library/Ifrs*.tsx"
       - "scripts/browser/cma-production-transfer.mjs"
+      - "scripts/browser/cma-notebook-pdf-transfer.mjs"
+      - "src/components/library/StudyNotebook.tsx"
+      - "src/lib/study-notebook-pdf.ts"
       - "package.json"
       - "vite.config.ts"
       - "wrangler.jsonc"
@@ -108,6 +114,10 @@ jobs:
         env:
           CMA_SMOKE_URL: http://127.0.0.1:4174
         run: node scripts/browser/cma-production-transfer.mjs
+      - name: Verify on-demand notebook PDF export
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/cma-notebook-pdf-transfer.mjs
       - name: Upload production transfer evidence
         if: always()
         uses: actions/upload-artifact@v4
