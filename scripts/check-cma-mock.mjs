@@ -150,7 +150,7 @@ console.log("CMA_SOURCE_REVIEW_INVENTORY="+JSON.stringify(inventorySummary));
 if(process.argv.includes("--write-source-review-inventory")) {
   const output=path.resolve(root,"artifacts/cma-source-review");
   fs.mkdirSync(output,{recursive:true});
-  fs.writeFileSync(path.join(output,"inventory.json"),JSON.stringify(reviewInventory,null,2)+"\\n");
+  fs.writeFileSync(path.join(output,"inventory.json"),JSON.stringify(reviewInventory,null,2)+"\n");
 }
 
 const {CMA_TOPIC_GUIDES,CMA_STUDY_UNIT_CASES}=load("data/cma-guides.ts");
