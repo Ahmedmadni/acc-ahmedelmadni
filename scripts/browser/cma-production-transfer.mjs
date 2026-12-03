@@ -18,9 +18,12 @@ if (profile) assert.ok(ifrsStudyChunks.length > 0, "The IFRS study content must 
 const supabaseChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
   /node_modules\/@supabase\//.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(supabaseChunks.length > 0, "Supabase must remain available in the production build");
+const homeChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
+  /src\\/routes\\/index\\.lazy\\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+if (profile) assert.ok(homeChunks.length > 0, "Homepage component must remain in a separate production chunk");
 
 async function snapshot(page) {
-  return page.evaluate(({ifrsStudyChunks,supabaseChunks}) => {
+  return page.evaluate(({ifrsStudyChunks,supabaseChunks,homeChunks}) => {
     const entries = performance.getEntriesByType("resource").filter(entry => {
       try { return new URL(entry.name).origin === location.origin; } catch { return false; }
     });
@@ -53,11 +56,12 @@ async function snapshot(page) {
       questionDataModules,
       sourceReviewModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => /cma-unit(?:1[4-9]|20)-source-review/.test(path)))].sort(),
       supabaseChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => supabaseChunks.includes(path)))].sort(),
+      homeComponentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => homeChunks.includes(path)))].sort(),
       ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
-  }, {ifrsStudyChunks,supabaseChunks});
+  }, {ifrsStudyChunks,supabaseChunks,homeChunks});
 }
 
 try {
@@ -87,6 +91,7 @@ try {
       assert.deepEqual(cold.ifrsStudyContentChunks, [], "Cold CMA must not fetch unrelated IFRS study content");
       console.log("CMA_COLD_AUTH_ISOLATION="+JSON.stringify({width,resourceTransferBytes:cold.resourceTransferBytes,supabaseChunks:cold.supabaseChunks,topResources:cold.topResources}));
       assert.deepEqual(cold.supabaseChunks, [], "Cold CMA must not fetch the Supabase SDK");
+      assert.deepEqual(cold.homeComponentChunks, [], "Cold CMA must not fetch the animated homepage component");
 
       await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
       await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
@@ -158,7 +163,11 @@ try {
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),supabaseChunks,{timeout:60000});
       const auth=await snapshot(page);
       if(profile) assert.ok(auth.supabaseChunks.length>0,"The authentication route must retain access to the SDK");
-      results.push({ width, cold, unit1, part2, part1, ifrs16Direct, ifrs16, auth,
+      await page.goto(new URL("/", base).href, {waitUntil:"domcontentloaded"});
+      await page.locator("main.homepage-layout").waitFor({timeout:60000});
+      const home=await snapshot(page);
+      if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");
+      results.push({ width, cold, unit1, part2, part1, home, ifrs16Direct, ifrs16, auth,
         part1IncrementalTransferBytes: part1.resourceTransferBytes - part2.resourceTransferBytes });
       await context.close();
     } catch (error) {
