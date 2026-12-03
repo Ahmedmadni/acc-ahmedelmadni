@@ -8,6 +8,7 @@ on:
       - 'src/lib/cma-progress-backup*'
       - '.github/workflows/cma-browser-acceptance.yml'
       - 'src/routes/library*.tsx'
+      - 'src/routes/index*.tsx'
       - 'src/components/library/**'
       - 'src/data/cma-*.ts'
       - 'src/data/cma-*.json'
