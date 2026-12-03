@@ -92,8 +92,18 @@ test("Shared home components defer remote queries and safely dispose auth subscr
   const home = source("src/routes/index.tsx");
   assert.doesNotMatch(home, /import\s*\{\s*supabase\s*\}\s*from\s*"@\/integrations\/supabase\/client"/);
   assert.equal((home.match(/const \{ supabase \} = await import\("@\/integrations\/supabase\/client"\)/g) ?? []).length, 3);
-  assert.match(home, /void import\("@\/integrations\/supabase\/client"\)\.then\(\(\{ supabase \}\) => \{\s*if \(!active\) return/);
-  assert.match(home, /return \(\) => \{ active = false; unsubscribe\?\.\(\); \}/);
+  assert.match(home, /void import\("@\/integrations\/supabase\/client"\)\s*\.then\(\(\{ supabase \}\) => \{\s*if \(!active\) return/);
+  assert.match(home, /return \(\) => \{\s*active = false;\s*unsubscribe\?\.\(\);\s*\}/);
   assert.match(home, /supabase\.auth\.getUser\(\)/);
   assert.match(home, /supabase\.auth\.onAuthStateChange/);
+});
+
+test("Software showcase follows vertical document scroll, not a manual horizontal strip", () => {
+  const software = source("src/components/home/SoftwareEcosystem.tsx");
+  assert.match(software, /useScroll\(\{\s*target: sectionRef/);
+  assert.match(software, /useTransform\(scrollYProgress, \[0, 1\], \[0, cardCount - 1\]\)/);
+  assert.match(software, /data-software-sticky className="sticky top-0/);
+  assert.match(software, /data-software-active-id=\{activeSoftware\.id\}/);
+  assert.match(software, /data-software-static/);
+  assert.doesNotMatch(software, /overflow-x-auto|scrollBy\(|snap-mandatory|software-track"/);
 });
