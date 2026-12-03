@@ -97,3 +97,18 @@ test("Shared home components defer remote queries and safely dispose auth subscr
   assert.match(home, /supabase\.auth\.getUser\(\)/);
   assert.match(home, /supabase\.auth\.onAuthStateChange/);
 });
+
+test("Homepage route metadata stays critical while its animated UI is code-split",()=>{
+  const critical=source("src/routes/index.tsx");
+  const lazy=source("src/routes/index.lazy.tsx");
+  assert.match(critical,/createFileRoute\("\/"\)/);
+  assert.match(critical,/head: \(\) => \(\{/);
+  assert.match(critical,/rel: "canonical", href: "https:\/\/ahmedelmadni\.com\/"/);
+  assert.match(critical,/rel: "preload", as: "image", href: profileImg/);
+  assert.doesNotMatch(critical,/motion\/react|function Index\(|ServiceModal|SiteSearch/);
+  assert.match(lazy,/createLazyFileRoute\("\/"\)\(\{ component: Index \}\)/);
+  assert.match(lazy,/function Index\(\)/);
+  assert.match(lazy,/function useIsAdmin\(\)/);
+  assert.match(lazy,/from "motion\/react"/);
+  assert.match(lazy,/<main className="homepage-layout relative z-10">/);
+});
