@@ -1,6 +1,6 @@
 import { useSiteLang } from "@/lib/use-site-lang";
 import { Suspense, lazy, useEffect, useState } from "react";
-import { Navbar, Footer, FloatingSocial } from "@/routes/index";
+import { Navbar, Footer, FloatingSocial } from "@/components/home/SiteChrome";
 import type { Lang } from "@/lib/i18n";
 
 const AIAssistant = lazy(() =>

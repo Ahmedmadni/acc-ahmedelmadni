@@ -21,7 +21,8 @@ test("all portfolio CV entry points use the same native download component", () 
   assert.ok(component.includes('const CV_FILENAME = "Ahmed-Elmadani-CV.pdf"'));
   assert.match(component, /t\.nav\.cv\[lang\]/);
   for (const path of [
-    "src/routes/index.tsx",
+    "src/routes/index.lazy.tsx",
+    "src/components/home/SiteChrome.tsx",
     "src/components/about/CinematicAbout.tsx",
   ]) {
     assert.match(source(path), /<CvDownloadLink\b/);

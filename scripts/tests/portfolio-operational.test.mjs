@@ -6,7 +6,7 @@ const root = (path) => new URL("../../" + path, import.meta.url);
 const source = (path) => readFileSync(root(path), "utf8");
 
 test("footer articles entry routes to the actual library page", () => {
-  const home = source("src/routes/index.tsx");
+  const home = source("src/components/home/SiteChrome.tsx") + "\n" + source("src/components/home/ProfileSections.tsx");
   const articles = source("src/routes/library.articles.tsx");
   assert.match(home, /to: "\/library\/articles",\s*\n\s*label: isAr \? "المقالات والموارد"/);
   assert.doesNotMatch(home, /to: "\/articles"/);
@@ -89,13 +89,38 @@ test("Deferred Supabase authentication preserves the generated middleware contra
 });
 
 test("Shared home components defer remote queries and safely dispose auth subscriptions", () => {
-  const home = source("src/routes/index.tsx");
+  const home = source("src/components/home/SiteChrome.tsx") + "\n" + source("src/components/home/ProfileSections.tsx");
   assert.doesNotMatch(home, /import\s*\{\s*supabase\s*\}\s*from\s*"@\/integrations\/supabase\/client"/);
   assert.equal((home.match(/const \{ supabase \} = await import\("@\/integrations\/supabase\/client"\)/g) ?? []).length, 3);
   assert.match(home, /void import\("@\/integrations\/supabase\/client"\)\s*\.then\(\(\{ supabase \}\) => \{\s*if \(!active\) return/);
   assert.match(home, /return \(\) => \{\s*active = false;\s*unsubscribe\?\.\(\);\s*\}/);
   assert.match(home, /supabase\.auth\.getUser\(\)/);
   assert.match(home, /supabase\.auth\.onAuthStateChange/);
+});
+
+test("Homepage route metadata stays critical while its animated UI is code-split",()=>{
+  const critical=source("src/routes/index.tsx");
+  const lazy=source("src/routes/index.lazy.tsx");
+  assert.match(critical,/createFileRoute\("\/"\)/);
+  assert.match(critical,/head: \(\) => \(\{/);
+  assert.match(critical,/rel: "canonical", href: "https:\/\/ahmedelmadni\.com\/"/);
+  assert.match(critical,/rel: "preload", as: "image", href: profileImg/);
+  assert.doesNotMatch(critical,/motion\/react|function Index\(|ServiceModal|SiteSearch/);
+  assert.match(lazy,/createLazyFileRoute\("\/"\)\(\{ component: Index \}\)/);
+  assert.match(lazy,/function Index\(\)/);
+  assert.match(source("src/components/home/SiteChrome.tsx"),/function useIsAdmin\(\)/);
+  assert.match(lazy,/from "motion\/react"/);
+  assert.match(lazy,/<main className="homepage-layout relative z-10">/);
+});
+
+test("Shared site components never import the home route module",()=>{
+  for(const path of ["src/components/SubPageShell.tsx","src/routes/about.tsx","src/routes/contact.tsx","src/components/home/SiteChrome.tsx","src/components/home/ProfileSections.tsx"]){
+    assert.doesNotMatch(source(path),/from\s+["']@\/routes\/index(?:\.lazy)?["']/);
+  }
+  const chrome=source("src/components/home/SiteChrome.tsx");
+  for(const name of ["Navbar","Footer","FloatingSocial"]) assert.ok(chrome.includes("export function "+name+"("));
+  const profile=source("src/components/home/ProfileSections.tsx");
+  for(const name of ["Experience","Skills","Contact"]) assert.ok(profile.includes("export function "+name+"("));
 });
 
 test("Software showcase follows vertical document scroll, not a manual horizontal strip", () => {
