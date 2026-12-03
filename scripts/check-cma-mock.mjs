@@ -110,6 +110,49 @@ for(const question of CMA_LOCAL_QUESTIONS){
 }
 assert.equal(Object.values(scorableTopicCounts).reduce((sum,count)=>sum+count,0),CMA_LOCAL_QUESTIONS.filter(isCmaScorableQuestion).length);
 console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
+// Audit the effective scoring gate, not translation completeness or inferred correctness.
+// The inventory contains identifiers and recorded evidence only, never stems or keys.
+const reviewLedgers = new Map();
+for (let unit = 14; unit <= 20; unit++) {
+  const ledger = load("lib/cma-unit"+unit+"-source-review.ts");
+  reviewLedgers.set(unit, ledger["getCmaUnit"+unit+"SourceReview"]);
+}
+const heldRows = CMA_LOCAL_QUESTIONS.filter(question => !isCmaScorableQuestion(question));
+const heldInventory = heldRows.map(question => {
+  const ledger = reviewLedgers.get(question.studyUnit)?.(question.id);
+  const source = question.id.startsWith("cma-gleim-2025-vol1-") ? "gleim-vol1"
+    : question.id.startsWith("cma-gleim-2025-vol2-") ? "gleim-vol2"
+    : question.id.startsWith("IMA2024-P2-") ? "icma-2024-part2" : "other";
+  const reasons = [];
+  if (ledger) reasons.push("ledger:"+ledger.kind);
+  if (question.answerStatus === "inferred") reasons.push("inferred-key");
+  if (["table-reflowed","reconstructed"].includes(question.sourceTextStatus)) reasons.push("extraction:"+question.sourceTextStatus);
+  if (question.sourceOptionDuplicate) reasons.push("duplicate-options");
+  if (source === "icma-2024-part2") reasons.push("icma-layout-check");
+  if (!reasons.length) reasons.push("manual-hold-detail-needed");
+  return { id:question.id, unit:question.studyUnit, topicId:question.topicId, source,
+    page:question.sourcePage ?? null, ledgerPage:ledger?.page ?? null, reasons };
+});
+assert.equal(new Set(heldInventory.map(row=>row.id)).size, heldInventory.length, "Every held question has one inventory row");
+assert.equal(heldInventory.length, summary.total - Object.values(scorableTopicCounts).reduce((sum,count)=>sum+count,0));
+const groupReview = (rows, key) => Object.fromEntries([...rows.reduce((counts,row)=>{
+  const value=String(row[key]); counts.set(value,(counts.get(value)??0)+1); return counts;
+},new Map())].sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})));
+const heldByTopic=groupReview(heldInventory,"topicId");
+for(const [topicId,count] of Object.entries(topicCounts)) {
+  assert.equal(heldByTopic[topicId]??0,count-scorableTopicCounts[topicId], "Held inventory topic parity: "+topicId);
+}
+const heldByReason = {};
+for(const row of heldInventory) for(const reason of row.reasons) heldByReason[reason]=(heldByReason[reason]??0)+1;
+const reviewInventory = { total:heldInventory.length, byUnit:groupReview(heldInventory,"unit"), bySource:groupReview(heldInventory,"source"), byReason:heldByReason, reasonsMayOverlap:true, rows:heldInventory };
+const {rows:inventoryRows,...inventorySummary}=reviewInventory;
+console.log("CMA_SOURCE_REVIEW_INVENTORY="+JSON.stringify(inventorySummary));
+if(process.argv.includes("--write-source-review-inventory")) {
+  const output=path.resolve(root,"artifacts/cma-source-review");
+  fs.mkdirSync(output,{recursive:true});
+  fs.writeFileSync(path.join(output,"inventory.json"),JSON.stringify(reviewInventory,null,2)+"\\n");
+}
+
 const {CMA_TOPIC_GUIDES,CMA_STUDY_UNIT_CASES}=load("data/cma-guides.ts");
 const guideTopicIds=Object.keys(CMA_TOPIC_GUIDES).sort();
 const linkedCaseCount=CMA_STUDY_UNIT_CASES.length;
