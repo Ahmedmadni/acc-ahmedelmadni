@@ -487,7 +487,10 @@ test("Unit 15 review ledger exactly matches all 47 unscored source exceptions",(
  assert.equal(getCmaUnit15SourceReview("cma-gleim-2025-vol2-su15-s8-q023")?.kind,"reconstructed");
  for(const path of ["src/routes/library.cma.tsx","src/components/tools/ExamPrep.tsx"]){
   const ui=read(path);
-  assert.match(ui,/getCmaUnit15SourceReview\(q\.id\)\?\.message\[lang\]/);
+  if (path.includes("library.cma.tsx")) {
+      assert.ok(ui.includes('case 15: return (await import("@/lib/cma-unit15-source-review")).getCmaUnit15SourceReview'));
+      assert.match(ui, /sourceReview\.data\?\.\(q\.id\)\?\.message\[lang\]/);
+    } else { assert.match(ui,/getCmaUnit15SourceReview\(q\.id\)\?\.message\[lang\]/); }
   assert.match(ui,/q\.sourceLayoutReview/);
  }
 });
