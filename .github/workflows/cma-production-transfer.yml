@@ -21,6 +21,9 @@ on:
       - "src/data/ifrs-*.ts"
       - "src/components/library/Ifrs*.tsx"
       - "scripts/browser/cma-production-transfer.mjs"
+      - "src/components/home/SoftwareEcosystem.tsx"
+      - "scripts/browser/software-scroll-acceptance.mjs"
+      - "src/components/home/AboutMe.tsx"
       - "scripts/browser/cma-notebook-pdf-transfer.mjs"
       - "src/components/library/StudyNotebook.tsx"
       - "src/lib/study-notebook-pdf.ts"
@@ -49,6 +52,9 @@ on:
       - "src/data/ifrs-*.ts"
       - "src/components/library/Ifrs*.tsx"
       - "scripts/browser/cma-production-transfer.mjs"
+      - "src/components/home/SoftwareEcosystem.tsx"
+      - "scripts/browser/software-scroll-acceptance.mjs"
+      - "src/components/home/AboutMe.tsx"
       - "scripts/browser/cma-notebook-pdf-transfer.mjs"
       - "src/components/library/StudyNotebook.tsx"
       - "src/lib/study-notebook-pdf.ts"
@@ -120,6 +126,10 @@ jobs:
         env:
           CMA_SMOKE_URL: http://127.0.0.1:4174
         run: node scripts/browser/cma-notebook-pdf-transfer.mjs
+      - name: Verify vertical software showcase
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/software-scroll-acceptance.mjs
       - name: Upload production transfer evidence
         if: always()
         uses: actions/upload-artifact@v4

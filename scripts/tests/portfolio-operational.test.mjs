@@ -122,3 +122,13 @@ test("Shared site components never import the home route module",()=>{
   const profile=source("src/components/home/ProfileSections.tsx");
   for(const name of ["Experience","Skills","Contact"]) assert.ok(profile.includes("export function "+name+"("));
 });
+
+test("Software showcase follows vertical document scroll, not a manual horizontal strip", () => {
+  const software = source("src/components/home/SoftwareEcosystem.tsx");
+  assert.match(software, /useScroll\(\{\s*target: sectionRef/);
+  assert.match(software, /useTransform\(scrollYProgress, \[0, 1\], \[0, cardCount - 1\]\)/);
+  assert.match(software, /data-software-sticky className="sticky top-0/);
+  assert.match(software, /data-software-active-id=\{activeSoftware\.id\}/);
+  assert.match(software, /data-software-static/);
+  assert.doesNotMatch(software, /overflow-x-auto|scrollBy\(|snap-mandatory|software-track"/);
+});
