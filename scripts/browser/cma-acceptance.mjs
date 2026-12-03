@@ -33,6 +33,7 @@ async function transferSnapshot(page) {
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
       questionDataModules,
+      sourceReviewModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => /cma-unit(?:1[4-9]|20)-source-review/.test(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
@@ -77,6 +78,7 @@ try {
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
       assert.equal(initialTransfer.questionDataModules.length,0,"Cold curriculum visit must not fetch any question group before a topic is selected");
+      assert.deepEqual(initialTransfer.sourceReviewModules, [], "Cold curriculum must not fetch unit review ledgers");
       assert.equal(initialTransfer.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
       await page.getByRole("button",{name:"Study Unit 1",exact:true}).click();
       await page.getByRole("button",{name:"Open guide and questions",exact:true}).first().click();
@@ -87,6 +89,7 @@ try {
       assert.ok(lessonTransfer.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");
       assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-units-1-2")),"Unit 1 should fetch its supplemental group");
+      assert.deepEqual(lessonTransfer.sourceReviewModules, [], "Unit 1 must not fetch review ledgers for Units 14–20");
       assert.ok(lessonTransfer.questionDataModules.some(path=>path.includes("cma-questions-mcq-vol-1-1-6")),"Unit 1 should fetch its MCQ source range");
       assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)),"Unit 1 must not fetch unrelated Part 2 or late-unit question groups");
       assert.ok(!lessonTransfer.questionDataModules.some(path=>/cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)),"Unit 1 must not fetch unrelated MCQ unit ranges");
