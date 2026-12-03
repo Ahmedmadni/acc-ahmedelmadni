@@ -527,7 +527,10 @@ test("Unit 16 bilingual review ledger exactly matches the 23 scoring holds",()=>
  assert.equal(getCmaUnit16SourceReview("cma-gleim-2025-vol2-su16-s5-q034")?.kind,"compliance-context");
  for(const path of ["src/routes/library.cma.tsx","src/components/tools/ExamPrep.tsx"]){
   const ui=read(path);
-  assert.match(ui,/getCmaUnit16SourceReview\(q\.id\)\?\.message\[lang\]/);
+  if (path.includes("library.cma.tsx")) {
+      assert.ok(ui.includes('case 16: return (await import("@/lib/cma-unit16-source-review")).getCmaUnit16SourceReview'));
+      assert.match(ui, /sourceReview\.data\?\.\(q\.id\)\?\.message\[lang\]/);
+    } else { assert.match(ui,/getCmaUnit16SourceReview\(q\.id\)\?\.message\[lang\]/); }
   assert.match(ui,/q\.sourceLayoutReview/);
  }
 });

@@ -21,13 +21,6 @@ import { CMA_PART2_PRACTICE_SOURCES } from "@/data/cma-part2-practice-sources";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
 import { CmaReadableText } from "@/components/library/CmaReadableText";
 import { isCmaScorableQuestion } from "@/lib/cma-source-review.shared";
-import { getCmaUnit14SourceReview } from "@/lib/cma-unit14-source-review";
-import { getCmaUnit15SourceReview } from "@/lib/cma-unit15-source-review";
-import { getCmaUnit16SourceReview } from "@/lib/cma-unit16-source-review";
-import { getCmaUnit17SourceReview } from "@/lib/cma-unit17-source-review";
-import { getCmaUnit18SourceReview } from "@/lib/cma-unit18-source-review";
-import { getCmaUnit19SourceReview } from "@/lib/cma-unit19-source-review";
-import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
 import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import { FULL_EXAM_KEY, type FullExamHistory } from "@/lib/cma-full-exam.shared";
 import { MOCK_STORAGE_KEY } from "@/lib/cma-mock-session.shared";
@@ -196,6 +189,27 @@ function CmaPage() {
   const questions = useMemo(() => selected && unitReady
     ? (unitBank.data ?? []).filter(q => q.topicId === selected.id)
     : [], [selected, unitReady, unitBank.data]);
+  // The generic unscored warning remains visible even if a detailed ledger fails to load.
+  const sourceReview = useQuery({
+    queryKey: ["cma-source-review-v1", selectedUnit],
+    queryFn: async () => {
+      switch (selectedUnit) {
+        case 14: return (await import("@/lib/cma-unit14-source-review")).getCmaUnit14SourceReview;
+        case 15: return (await import("@/lib/cma-unit15-source-review")).getCmaUnit15SourceReview;
+        case 16: return (await import("@/lib/cma-unit16-source-review")).getCmaUnit16SourceReview;
+        case 17: return (await import("@/lib/cma-unit17-source-review")).getCmaUnit17SourceReview;
+        case 18: return (await import("@/lib/cma-unit18-source-review")).getCmaUnit18SourceReview;
+        case 19: return (await import("@/lib/cma-unit19-source-review")).getCmaUnit19SourceReview;
+        case 20: return (await import("@/lib/cma-unit20-source-review")).getCmaUnit20SourceReview;
+        default: return null;
+      }
+    },
+    enabled: typeof selectedUnit === "number" && selectedUnit >= 14 && selectedUnit <= 20 &&
+      unitReady && questions.some(q => q.sourceLayoutReview),
+    staleTime: Infinity,
+    retry: false,
+    placeholderData: undefined,
+  });
   const monteroPriorCase = unitReady
     ? unitBank.data?.find(q => q.id === "cma-gleim-2025-vol2-su14-s5-q009")
     : undefined;
@@ -944,13 +958,7 @@ function CmaPage() {
                   )}
                   {q.sourceLayoutReview && (
                     <p className="mt-2 rounded-lg border border-amber-500/40 bg-amber-50 p-3 text-xs text-amber-900">
-                      {getCmaUnit14SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit15SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit16SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit17SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit18SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit19SourceReview(q.id)?.message[lang] ??
-                        getCmaUnit20SourceReview(q.id)?.message[lang] ??
+                      {sourceReview.data?.(q.id)?.message[lang] ??
                         (lang === "ar"
                           ? "مراجعة مصدر مطلوبة: قد تحتاج بيانات السؤال أو تنسيقها أو إجابته إلى مطابقة الصفحة الأصلية. المقارنة بمفتاح الإجابة مبدئية وليست درجة معتمدة."
                           : "Source review required: the question data, layout or answer may need comparison with the original page. The answer-key comparison is provisional and unscored.")}

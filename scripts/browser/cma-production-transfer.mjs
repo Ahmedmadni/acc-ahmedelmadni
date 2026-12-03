@@ -51,6 +51,7 @@ async function snapshot(page) {
       documentTransferBytes: navigation?.transferSize ?? null,
       sourceUnits: [...new Set(sourceUnits)].sort((a, b) => a - b),
       questionDataModules,
+      sourceReviewModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => /cma-unit(?:1[4-9]|20)-source-review/.test(path)))].sort(),
       supabaseChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => supabaseChunks.includes(path)))].sort(),
       ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
@@ -81,6 +82,7 @@ try {
       assert.ok(cold.topResources.every((resource,index,all)=>index===0||all[index-1].transferBytes>=resource.transferBytes),"Top resources must be sorted by transfer size");
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
+      assert.deepEqual(cold.sourceReviewModules, [], "Cold curriculum must not fetch unit review ledgers");
       assert.equal(cold.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
       assert.deepEqual(cold.ifrsStudyContentChunks, [], "Cold CMA must not fetch unrelated IFRS study content");
       console.log("CMA_COLD_AUTH_ISOLATION="+JSON.stringify({width,resourceTransferBytes:cold.resourceTransferBytes,supabaseChunks:cold.supabaseChunks,topResources:cold.topResources}));
@@ -95,6 +97,7 @@ try {
       assert.ok(unit1.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.deepEqual(unit1.sourceUnits, [1], "Opening Unit 1 must fetch only publisher Unit 1");
       assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-units-1-2")));
+      assert.deepEqual(unit1.sourceReviewModules, [], "Unit 1 must not fetch review ledgers for Units 14–20");
       assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-mcq-vol-1-1-6")));
       assert.ok(!unit1.questionDataModules.some(path => /cma-(?:part2-(?:questions|practice)-(?:1-7|8-15)|questions-units-15-20)/.test(path)));
       assert.ok(!unit1.questionDataModules.some(path => /cma-questions-mcq-vol-1-(?:7-8|9-10)/.test(path)));
