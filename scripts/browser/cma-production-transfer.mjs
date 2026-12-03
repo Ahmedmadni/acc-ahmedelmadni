@@ -19,7 +19,7 @@ const supabaseChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.som
   /node_modules\/@supabase\//.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(supabaseChunks.length > 0, "Supabase must remain available in the production build");
 const homeChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
-  /src\\/routes\\/index\\.lazy\\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+  /src\/routes\/index\.lazy\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(homeChunks.length > 0, "Homepage component must remain in a separate production chunk");
 
 async function snapshot(page) {
