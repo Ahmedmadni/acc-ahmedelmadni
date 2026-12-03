@@ -1,7 +1,6 @@
 import { useSiteLang } from "@/lib/use-site-lang";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
 import { createContext, useContext, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowLeft,
   Home,
@@ -162,14 +161,9 @@ function LibraryLayout() {
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
         <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9]">
-          <AnimatePresence initial={false}>
             {!focus && (
-              <motion.header
-                key="lib-header"
-                initial={{ y: -80, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -80, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              <header
+                data-library-header
                 className="sticky top-0 z-40 border-b border-[#A88765]/20 bg-[#151412]/85 backdrop-blur-xl"
               >
                 <div className="flex h-16 w-full min-w-0 items-center justify-between gap-2 px-3 sm:px-8 lg:px-16">
@@ -194,18 +188,12 @@ function LibraryLayout() {
                     {lang === "ar" ? "English" : "العربية"}
                   </button>
                 </div>
-              </motion.header>
+              </header>
             )}
-          </AnimatePresence>
 
-          <AnimatePresence initial={false}>
             {!focus && (
-              <motion.div
-                key="lib-tabs"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+              <div
+                data-library-tabs
                 className="w-full px-4 sm:px-8 lg:px-16 mt-6 "
               >
                 <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#A88765]/20 bg-[#1C1B19] p-1.5 backdrop-blur-xl sm:mx-auto sm:w-fit sm:rounded-full">
@@ -227,9 +215,8 @@ function LibraryLayout() {
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
 
           {/* Study content and notebook share one responsive split view.
               This is a sibling panel inside the lesson, never another route/page. */}

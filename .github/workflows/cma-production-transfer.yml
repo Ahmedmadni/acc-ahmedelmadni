@@ -29,6 +29,7 @@ on:
       - "src/lib/study-notebook-pdf.ts"
       - "package.json"
       - "vite.config.ts"
+      - "src/routes/library.tsx"
       - "wrangler.jsonc"
       - ".github/workflows/cma-production-transfer.yml"
   push:
@@ -60,6 +61,7 @@ on:
       - "src/lib/study-notebook-pdf.ts"
       - "package.json"
       - "vite.config.ts"
+      - "src/routes/library.tsx"
       - "wrangler.jsonc"
       - ".github/workflows/cma-production-transfer.yml"
   workflow_dispatch:
