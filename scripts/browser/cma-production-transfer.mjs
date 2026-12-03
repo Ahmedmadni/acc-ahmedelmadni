@@ -23,7 +23,7 @@ const homeChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(mo
 if (profile) assert.ok(homeChunks.length > 0, "Homepage component must remain in a separate production chunk");
 
 const serviceFormChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
-  module.id.endsWith("/src/components/home/RequestService.tsx") && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+  /(?:^|\/)src\/components\/home\/RequestService\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(serviceFormChunks.length > 0, "Service form must remain in the production build");
 
 async function snapshot(page) {
