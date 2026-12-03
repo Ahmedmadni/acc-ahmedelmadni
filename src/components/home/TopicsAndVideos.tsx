@@ -187,7 +187,7 @@ export default function TopicsAndVideos({ lang }: { lang: Lang }) {
         </motion.div>
 
         {/* Featured video + editorial topic index */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:gap-8">
           <motion.div
             initial={m.reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -211,7 +211,7 @@ export default function TopicsAndVideos({ lang }: { lang: Lang }) {
                 <motion.li key={topic.href} variants={m.staggerChild}>
                   <Link
                     to={topic.href}
-                    className="group flex items-start gap-4 border-t border-[#E3DDD5] py-5 transition-colors hover:bg-white/60"
+                    className="group flex items-start gap-4 border-t border-[#E3DDD5] py-3 transition-colors hover:bg-white/60"
                   >
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#E3DDD5] bg-white text-[#A88765] transition-colors duration-300 group-hover:border-[#A88765]/60 group-hover:text-[#7c6045]">
                       <Icon className="size-5" />

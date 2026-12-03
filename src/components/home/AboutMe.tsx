@@ -131,7 +131,7 @@ export function AboutMe({ lang }: { lang: Lang }) {
     >
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-8 lg:px-12">
         <div
-          className="grid items-center gap-14 lg:grid-cols-12 lg:items-end lg:gap-16"
+          className="grid items-center gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
           onPointerMove={parallaxActive ? onPointerMove : undefined}
           onPointerLeave={parallaxActive ? onPointerLeave : undefined}
         >
@@ -173,7 +173,7 @@ export function AboutMe({ lang }: { lang: Lang }) {
               <MapPin className="size-4 text-[#A88765]" />
               {t.hero.location[lang]}
             </motion.div>
-            <motion.div variants={fadeUp(m.reduce, 0.42, 10, 0.4)} className="mt-8">
+            <motion.div variants={fadeUp(m.reduce, 0.42, 10, 0.4)} className="mt-5">
               <motion.span
                 className="inline-block"
                 whileHover={m.reduce ? undefined : { scale: 1.02 }}
@@ -202,14 +202,14 @@ export function AboutMe({ lang }: { lang: Lang }) {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.25 }}
-              className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-14"
+              className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-8"
             >
               {EXPERTISE.map((e, i) => (
                 <motion.div
                   key={e.en}
                   custom={i}
                   variants={expertiseItemVariants(m.reduce)}
-                  className="rounded-2xl border border-[#E3DED7] bg-white px-4 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#A88765]/60 hover:shadow-[0_18px_40px_-24px_rgba(74,48,35,0.5)]"
+                  className="rounded-2xl border border-[#E3DED7] bg-white px-3 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#A88765]/60 hover:shadow-[0_18px_40px_-24px_rgba(74,48,35,0.5)]"
                 >
                   <span className="text-[13px] font-bold leading-snug text-[#1C1B19]">
                     {ar ? e.ar : e.en}
@@ -222,7 +222,7 @@ export function AboutMe({ lang }: { lang: Lang }) {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.4 }}
-              className="mt-8 grid grid-cols-2 gap-4 border-t border-[#E3DED7] pt-6 sm:mt-10 sm:gap-6 sm:pt-8"
+              className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E3DED7] pt-6 sm:mt-6 sm:gap-5 sm:pt-6"
             >
               {[dominant, ...supporting].map((s, i) => (
                 <motion.div key={s.en} variants={statVariants(m.reduce, i * 0.08)}>
@@ -313,7 +313,7 @@ function PortraitTilt({
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: reduce ? 0.3 : 0.8, ease: EASE.emphasis, delay: 0.12 }}
-      className="relative w-full max-w-[17rem] sm:max-w-[20rem] lg:max-w-[23rem]"
+      className="relative w-full max-w-[14rem] sm:max-w-[17rem] lg:max-w-[21rem]"
       style={{ perspective: 1200 }}
     >
       {/* Ambient bronze glow behind the whole card */}

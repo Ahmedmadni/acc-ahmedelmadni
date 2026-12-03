@@ -198,7 +198,7 @@ export default function FeaturedTools({ lang }: { lang: Lang }) {
           whileInView={m.reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: m.reduce ? 0.3 : 0.7, ease: EASE.emphasis }}
-          className="relative mt-10 sm:mt-12"
+          className="relative mt-6 sm:mt-8"
         >
           <Marquee speed={38} direction={-1} gap={14} className="py-1">
             {LANE_A.map((item) => (
@@ -232,7 +232,7 @@ export default function FeaturedTools({ lang }: { lang: Lang }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-10 flex justify-center sm:mt-12"
+          className="mt-6 flex justify-center sm:mt-8"
         >
           <Link
             to="/tools"
@@ -260,15 +260,7 @@ export default function FeaturedTools({ lang }: { lang: Lang }) {
 const chipClass =
   "group flex w-[15rem] shrink-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#1c1a17] to-[#0f0d0b] p-3.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A88765]/50 hover:shadow-[0_24px_60px_-24px_rgba(168,135,101,0.4)] sm:w-[17.5rem] sm:p-4";
 
-function ChipBody({
-  item,
-  ar,
-  Icon,
-}: {
-  item: Item;
-  ar: boolean;
-  Icon: typeof Calculator;
-}) {
+function ChipBody({ item, ar, Icon }: { item: Item; ar: boolean; Icon: typeof Calculator }) {
   return (
     <>
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#d8bd9c] transition-all duration-300 group-hover:border-[#A88765]/60 group-hover:bg-[#A88765]/10 sm:size-11">

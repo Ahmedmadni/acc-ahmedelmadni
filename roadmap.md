@@ -1,5 +1,6 @@
 # Homepage
 
+- [ ] Audit and tighten homepage spacing and section proportions while preserving content; verify desktop/tablet/mobile and bilingual layouts.
 - [x] Compact digital service details into an accessible accordion; verified Arabic/English, keyboard controls, preselected service links and desktop/tablet/mobile layouts.
 - [x] Add individual website, mobile application and e-commerce detail sections with bilingual scope and existing service-request links.
 - [x] Remove pricing and pending-price notices from the three digital services at the owner's request; retain details and service-request links.

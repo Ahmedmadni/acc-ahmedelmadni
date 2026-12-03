@@ -46,7 +46,7 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
       id="digital-expertise"
       aria-labelledby="digital-expertise-heading"
       dir={ar ? "rtl" : "ltr"}
-      className="border-t border-hairline bg-surface-raised px-5 py-16 text-ink sm:px-8 sm:py-20 lg:px-12"
+      className="border-t border-hairline bg-surface-raised px-4 py-16 text-ink sm:px-8 sm:py-20 lg:px-12"
     >
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -54,10 +54,10 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           variants={motionSafe.reveal}
-          className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
+          className="grid items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10"
         >
           <div>
-            <p className="mb-5 flex items-center gap-3 text-sm font-medium text-brand-strong">
+            <p className="mb-3 flex items-center gap-3 text-sm font-medium text-brand-strong">
               <CodeXml className="size-5 shrink-0" aria-hidden="true" />
               {ar ? "المحاسبة × التقنية" : "Accounting × Technology"}
               <span className="ms-auto font-mono text-xs text-ink-muted" dir="ltr">
@@ -73,7 +73,7 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
                 {ar ? "بعقلية رقمية." : "A digital mindset."}
               </span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-8 text-ink-muted sm:text-lg sm:leading-9">
+            <p className="mt-4 max-w-xl text-base leading-7 text-ink-muted sm:leading-8">
               {ar
                 ? "لا أكتفي بقراءة الأرقام؛ أواكب تطوّر التقنية لأحوّلها إلى تقارير أوضح وحلول عملية. أدمج خبرتي المحاسبية مع الفايب كودينج وخبرتي في تصميم المواقع والتطبيقات، ليصبح الناتج دقيقًا في مضمونه، وبسيطًا في فهمه واستخدامه."
                 : "I go beyond reading numbers. I keep pace with technology to turn them into clearer reports and practical solutions, combining my accounting experience with vibe coding and website and application design—so the results are accurate in substance and easy to understand and use."}
@@ -82,7 +82,7 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
               asChild
               variant="editorial"
               size="lg"
-              className="mt-8 h-auto min-h-12 whitespace-normal px-6 py-3"
+              className="mt-5 h-auto min-h-12 whitespace-normal px-6 py-3"
             >
               <Link to="/request-service">
                 {ar ? "لنتحدث عن مشروعك" : "Let’s talk about your project"}
@@ -99,7 +99,7 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
                     ? "مكتب احترافي يعرض التقارير المالية وتصميم المواقع على شاشات واضحة"
                     : "A professional workspace displaying financial reports and website design on clear screens"
                 }
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[3/2] w-full object-cover"
                 loading="lazy"
                 decoding="async"
                 width={1536}
@@ -117,16 +117,16 @@ export function DigitalExpertise({ lang }: { lang: Lang }) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={motionSafe.staggerParent}
-          className="mt-12 grid gap-8 border-t border-hairline pt-8 md:grid-cols-3 lg:mt-16"
+          className="mt-7 grid gap-5 border-t border-hairline pt-6 md:grid-cols-3 lg:mt-8"
         >
           {expertise.map(({ icon: Icon, ...item }, index) => (
             <motion.div key={item.en} variants={motionSafe.staggerChild} className="min-w-0">
-              <div className="mb-4 flex items-center justify-between text-brand-strong">
+              <div className="mb-2 flex items-center justify-between text-brand-strong">
                 <Icon className="size-6" aria-hidden="true" />
                 <span className="font-mono text-xs text-ink-muted">0{index + 1}</span>
               </div>
               <h3 className="text-lg font-semibold leading-8">{ar ? item.ar : item.en}</h3>
-              <p className="mt-3 text-sm leading-7 text-ink-muted">
+              <p className="mt-2 text-sm leading-7 text-ink-muted">
                 {ar ? item.bodyAr : item.bodyEn}
               </p>
             </motion.div>

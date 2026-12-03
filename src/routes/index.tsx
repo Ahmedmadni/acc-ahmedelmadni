@@ -110,24 +110,33 @@ function useIsAdmin() {
   useEffect(() => {
     let active = true;
     let unsubscribe: (() => void) | undefined;
-    void import("@/integrations/supabase/client").then(({ supabase }) => {
-      if (!active) return;
-      const check = async () => {
-        try {
-          const { data } = await supabase.auth.getUser();
-          if (active) setIsAdmin(data.user?.email?.toLowerCase() === ADMIN_EMAIL);
-        } catch {
-          if (active) setIsAdmin(false);
-        }
-      };
-      // Supabase auth callbacks should not await another auth operation.
-      const { data: sub } = supabase.auth.onAuthStateChange(() => {
-        setTimeout(() => { if (active) void check(); }, 0);
+    void import("@/integrations/supabase/client")
+      .then(({ supabase }) => {
+        if (!active) return;
+        const check = async () => {
+          try {
+            const { data } = await supabase.auth.getUser();
+            if (active) setIsAdmin(data.user?.email?.toLowerCase() === ADMIN_EMAIL);
+          } catch {
+            if (active) setIsAdmin(false);
+          }
+        };
+        // Supabase auth callbacks should not await another auth operation.
+        const { data: sub } = supabase.auth.onAuthStateChange(() => {
+          setTimeout(() => {
+            if (active) void check();
+          }, 0);
+        });
+        unsubscribe = () => sub.subscription.unsubscribe();
+        void check();
+      })
+      .catch(() => {
+        if (active) setIsAdmin(false);
       });
-      unsubscribe = () => sub.subscription.unsubscribe();
-      void check();
-    }).catch(() => { if (active) setIsAdmin(false); });
-    return () => { active = false; unsubscribe?.(); };
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
   }, []);
   return isAdmin;
 }
@@ -146,7 +155,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "أحمد المدني | خبرة محاسبية بعقلية رقمية" },
       {
         property: "og:description",
-        content: "خبرة في المحاسبة والتقارير المالية، مع الفايب كودينج وتصميم المواقع والتطبيقات لإنتاج مخرجات دقيقة وسهلة الفهم.",
+        content:
+          "خبرة في المحاسبة والتقارير المالية، مع الفايب كودينج وتصميم المواقع والتطبيقات لإنتاج مخرجات دقيقة وسهلة الفهم.",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -519,7 +529,7 @@ function Index() {
 
       <Navbar lang={lang} onToggle={toggleLang} />
 
-      <main className="relative z-10">
+      <main className="homepage-layout relative z-10">
         <Hero lang={lang} />
         <Suspense fallback={null}>
           <NewsTicker lang={lang} />
@@ -909,7 +919,7 @@ function Hero({ lang }: { lang: Lang }) {
          follows it in flow, so there's no scenario where the two can
          overlap. At `lg`+ the original cinematic full-bleed treatment
          returns, sized to the viewport as before. */
-      className="relative isolate flex w-full flex-col overflow-hidden bg-[#1C1B19] lg:min-h-screen"
+      className="relative isolate flex w-full flex-col overflow-hidden bg-[#1C1B19]"
       style={{ paddingTop: HEADER_H }}
       onPointerMove={parallaxActive ? onHeroPointerMove : undefined}
       onPointerLeave={parallaxActive ? onHeroPointerLeave : undefined}
@@ -919,7 +929,7 @@ function Hero({ lang }: { lang: Lang }) {
           position within the source photo is irrelevant here: since text
           never sits on top of this box, there is no way for it to cover any
           part of the portrait, at any crop. */}
-      <div className="relative h-[46vh] max-h-[480px] min-h-[300px] w-full overflow-hidden lg:hidden">
+      <div className="relative h-[34svh] max-h-[320px] min-h-[220px] w-full overflow-hidden lg:hidden">
         <img
           src={heroImg}
           alt={
@@ -1030,7 +1040,7 @@ function Hero({ lang }: { lang: Lang }) {
       {/* Content — left text zone on desktop; on mobile/tablet it simply
           follows the portrait box above in normal flow (no `items-end`
           pinning it over the image anymore). */}
-      <div className="relative flex w-full flex-1 px-4 pb-14 pt-8 sm:px-8 sm:pb-16 lg:items-center lg:px-12 lg:py-0 xl:px-16">
+      <div className="relative flex w-full flex-1 px-4 pb-8 pt-5 sm:px-8 sm:pb-10 lg:items-center lg:px-12 lg:py-6 xl:px-16">
         {/* Vertical rhythm is deliberately uneven: the badge sits close under
             the headline, the tagline gets room to breathe, and the widest gap
             falls before the CTAs so the call to action reads as its own beat.
@@ -1041,8 +1051,7 @@ function Hero({ lang }: { lang: Lang }) {
         >
           <motion.div
             {...fade(0.05)}
-            className="order-1 mb-5 inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-[#1C1B19]/45 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.01em] text-[#e9d9c3]/90 backdrop-blur-md"
-
+            className="order-1 mb-3 inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-[#1C1B19]/45 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.01em] text-[#e9d9c3]/90 backdrop-blur-md"
           >
             <Star className="size-3.5 text-[#A88765]" />
             {t.hero.badge[lang]}
@@ -1053,20 +1062,18 @@ function Hero({ lang }: { lang: Lang }) {
           <RevealHeadline
             lines={t.hero.headline[lang]}
             className="order-2 font-display text-[clamp(1.85rem,1.3rem_+_2.45vw,3.5rem)] font-bold leading-[1.22] text-[#FCFBF9] [text-wrap:balance]"
-
           />
 
           <motion.p
             {...fade(0.75)}
-            className="order-4 mt-5 max-w-[33rem] text-[15px] leading-[1.85] text-[#FCFBF9]/80 [text-wrap:pretty] sm:order-3 sm:mt-7 sm:text-[16.5px]"
-
+            className="order-4 mt-4 max-w-[33rem] text-[15px] leading-[1.85] text-[#FCFBF9]/80 [text-wrap:pretty] sm:order-3 sm:mt-5 sm:text-[16.5px]"
           >
             {t.hero.tagline[lang]}
           </motion.p>
 
           {/* Search axis — the site's own entry point, placed inside the hero
               so it is on screen with the headline instead of below the fold. */}
-          <motion.div {...fade(0.85)} className="order-3 mt-6 max-w-[34rem] sm:order-4 sm:mt-8">
+          <motion.div {...fade(0.85)} className="order-3 mt-4 max-w-[34rem] sm:order-4 sm:mt-5">
             <Suspense
               fallback={
                 <div className="h-14 w-full rounded-full border border-[#c9a986]/20 bg-[#171512]/70" />
@@ -1076,9 +1083,11 @@ function Hero({ lang }: { lang: Lang }) {
             </Suspense>
           </motion.div>
 
-          <motion.div {...fade(0.95)} className="order-5 mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
+          <motion.div
+            {...fade(0.95)}
+            className="order-5 mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4"
+          >
             <a
-
               href="/#contact"
               onMouseEnter={playHover}
               onClick={playClick}
@@ -1107,8 +1116,7 @@ function Hero({ lang }: { lang: Lang }) {
 
           <motion.div
             {...fade(1.05)}
-            className="order-6 mt-5 flex items-center gap-2 text-[12.5px] text-[#FCFBF9]/65 sm:mt-6"
-
+            className="order-6 mt-4 flex items-center gap-2 text-[12.5px] text-[#FCFBF9]/65 sm:mt-4"
           >
             <MapPin className="size-4 text-[#A88765]" />
             {t.hero.location[lang]}
@@ -1657,7 +1665,7 @@ function Testimonials({ lang }: { lang: Lang }) {
             duration: m.reduce ? 0.3 : 0.8,
             ease: EASE.out,
           }}
-          className="mt-12"
+          className="mt-7 sm:mt-8"
         >
           <div className="relative mx-auto max-w-4xl">
             {/* Decorative quote mark */}
@@ -1669,7 +1677,7 @@ function Testimonials({ lang }: { lang: Lang }) {
             </span>
 
             {/* Testimonial content */}
-            <div className="relative min-h-[22rem] overflow-hidden rounded-[2rem] border border-[#E3DDD5] bg-[#FCFBF9] px-6 py-8 shadow-[0_25px_70px_-40px_rgba(74,48,35,0.45)] sm:min-h-[24rem] sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+            <div className="relative min-h-[18rem] overflow-hidden rounded-[2rem] border border-[#E3DDD5] bg-[#FCFBF9] px-6 py-8 shadow-[0_25px_70px_-40px_rgba(74,48,35,0.45)] sm:min-h-[20rem] sm:px-8 sm:py-8 lg:px-10 lg:py-9">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`${activeIndex}-${lang}`}
@@ -1981,7 +1989,7 @@ export function Contact({
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
         variants={m.staggerParent}
-        className="mt-10"
+        className="mt-7 sm:mt-8"
       >
         <motion.div variants={m.staggerParent} className="grid gap-3 sm:grid-cols-3">
           {primarySocials.map((s, i) => (

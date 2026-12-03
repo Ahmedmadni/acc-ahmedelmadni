@@ -34,7 +34,7 @@ export function ServicesEditorial({
       id="services"
       className="section-statement dark-motif relative overflow-hidden bg-surface py-14 sm:py-18 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-[70rem] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-8 lg:px-12">
         {/* Header */}
         <motion.div
           initial="hidden"
@@ -69,7 +69,7 @@ export function ServicesEditorial({
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={m.staggerParent}
-          className="mt-8 border-b border-white/10"
+          className="mt-6 border-b border-white/10"
         >
           {t.services.items
             .filter(
@@ -86,7 +86,7 @@ export function ServicesEditorial({
                   }}
                   onMouseEnter={playHover}
                   aria-label={`${s[lang]} — ${t.services.learn[lang]}`}
-                  className="group relative block w-full border-t border-white/10 py-3 sm:py-5 text-start transition-colors hover:bg-white/[0.02] focus:outline-none focus-visible:bg-white/[0.04] active:bg-white/[0.03]"
+                  className="group relative block w-full border-t border-white/10 py-3 sm:py-4 text-start transition-colors hover:bg-white/[0.02] focus:outline-none focus-visible:bg-white/[0.04] active:bg-white/[0.03]"
                 >
                   {/* bronze reveal bar */}
                   <span

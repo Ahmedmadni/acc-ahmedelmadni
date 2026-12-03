@@ -1339,7 +1339,7 @@ img {
  * All styles are scoped; study notes never change the surrounding library layout. */
 .study-notebook-paper textarea::placeholder {
   font-family: system-ui, sans-serif;
-  font-size: .72em;
+  font-size: 0.72em;
   letter-spacing: normal;
 }
 .study-notebook-paper {
@@ -1351,7 +1351,9 @@ img {
   user-select: none;
 }
 @media print {
-  .study-notebook-paper { box-shadow: none !important; }
+  .study-notebook-paper {
+    box-shadow: none !important;
+  }
 }
 
 /* Featured projects showcase — dual marquee on desktop, snap slider on touch. */
@@ -1362,20 +1364,46 @@ img {
   padding: 0.25rem 1.25rem 0.75rem;
   -webkit-overflow-scrolling: touch;
 }
-.works-marquee::-webkit-scrollbar { display: none; }
-.works-track { display: flex; gap: 1.25rem; width: max-content; }
-.works-dup { display: none; }
+.works-marquee::-webkit-scrollbar {
+  display: none;
+}
+.works-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+}
+.works-dup {
+  display: none;
+}
 .works-shimmer {
-  background: linear-gradient(100deg,
+  background: linear-gradient(
+    100deg,
     color-mix(in oklab, var(--surface) 6%, transparent) 30%,
     color-mix(in oklab, var(--surface) 14%, transparent) 50%,
-    color-mix(in oklab, var(--surface) 6%, transparent) 70%);
+    color-mix(in oklab, var(--surface) 6%, transparent) 70%
+  );
   background-size: 200% 100%;
   animation: works-shimmer 1.6s linear infinite;
 }
-.works-card:hover { box-shadow: 0 24px 50px -28px color-mix(in oklab, var(--brand) 55%, transparent); }
-@keyframes works-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-@keyframes works-marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.works-card:hover {
+  box-shadow: 0 24px 50px -28px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+@keyframes works-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes works-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .works-marquee {
     direction: ltr;
@@ -1385,12 +1413,46 @@ img {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .works-dup { display: contents; }
-  .works-track { animation: works-marquee-x 70s linear infinite; padding-inline-end: 1.25rem; }
-  .works-track--reverse { animation-direction: reverse; }
+  .works-dup {
+    display: contents;
+  }
+  .works-track {
+    animation: works-marquee-x 70s linear infinite;
+    padding-inline-end: 1.25rem;
+  }
+  .works-track--reverse {
+    animation-direction: reverse;
+  }
   .works-marquee:hover .works-track,
-  .works-marquee:focus-within .works-track { animation-play-state: paused; }
+  .works-marquee:focus-within .works-track {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .works-shimmer { animation: none; }
+  .works-shimmer {
+    animation: none;
+  }
+}
+
+/* Homepage rhythm is scoped so other content pages retain their spacing. */
+.homepage-layout {
+  --homepage-section-space: 2.5rem;
+  --homepage-content-gap: 1.5rem;
+}
+.homepage-layout > section:not(#home):not(#software):has(h2) {
+  padding-block: var(--homepage-section-space);
+}
+@media (min-width: 640px) {
+  .homepage-layout {
+    --homepage-section-space: 3rem;
+    --homepage-content-gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .homepage-layout {
+    --homepage-section-space: 4rem;
+  }
+  .homepage-layout > #home {
+    min-height: max(38rem, calc(100svh - 2.75rem));
+  }
 }
