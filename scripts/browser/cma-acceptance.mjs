@@ -80,6 +80,18 @@ try {
       assert.equal(initialTransfer.questionDataModules.length,0,"Cold curriculum visit must not fetch any question group before a topic is selected");
       assert.deepEqual(initialTransfer.sourceReviewModules, [], "Cold curriculum must not fetch unit review ledgers");
       assert.equal(initialTransfer.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
+      // Focus mode is an immediate layout change; no animated elements should
+      // remain interactive or occupy space while the student is focused.
+      const focusToggle = page.locator('button[title="Focus Mode"]');
+      await focusToggle.click();
+      await page.locator('button[title="Exit Focus"][aria-pressed="true"]').waitFor();
+      assert.equal(await page.locator("[data-library-header], [data-library-tabs]").count(), 0);
+      assert.equal(await page.locator("[data-study-main]").isVisible(), true);
+      await page.getByRole("button", { name: "تبديل لغة الدراسة إلى العربية", exact: true }).waitFor();
+      await page.locator('button[title="Exit Focus"]').click();
+      await page.locator("[data-library-header]").waitFor({state:"visible"});
+      await page.locator("[data-library-tabs]").waitFor({state:"visible"});
+      assert.equal(await focusToggle.getAttribute("aria-pressed"), "false");
       await page.getByRole("button",{name:"Study Unit 1",exact:true}).click();
       await page.getByRole("button",{name:"Open guide and questions",exact:true}).first().click();
       await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor();
