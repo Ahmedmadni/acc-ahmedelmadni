@@ -174,11 +174,11 @@ try {
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),homeChunks,{timeout:60000});
       const home=await snapshot(page);
       if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");
-      for (const path of ["/request-service?service=vat-declaration", "/services?service=vat-declaration", "/contact"]) {
+      for (const path of ["/request-service?service=vat-filing", "/request-service?service=vat-declaration", "/services?service=vat-filing", "/services?service=vat-declaration", "/contact"]) {
         await page.goto(new URL(path, base).href, {waitUntil:"domcontentloaded"});
         const form = page.locator("form#service-form");
         await form.waitFor({timeout:60000});
-        if (path.includes("?service=")) assert.equal(await form.locator("select").first().inputValue(), "vat-declaration");
+        if (path.includes("?service=")) assert.equal(await form.locator("select").first().inputValue(), "vat-filing");
         if (profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),serviceFormChunks,{timeout:60000});
       }
       results.push({ width, cold, unit1, part2, part1, home, ifrs16Direct, ifrs16, auth,

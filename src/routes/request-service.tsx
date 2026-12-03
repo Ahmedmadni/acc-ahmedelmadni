@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { normalizeServiceId } from "@/lib/service-search";
 
 export const Route = createFileRoute("/request-service")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({
-    service: typeof search.service === "string" ? search.service : undefined,
+    service: normalizeServiceId(search.service),
   }),
   head: () => ({
     meta: [

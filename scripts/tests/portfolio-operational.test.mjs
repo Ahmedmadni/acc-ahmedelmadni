@@ -147,3 +147,14 @@ test("Request service route keeps metadata and search validation separate from t
     assert.ok(!source(path).includes('from "@/routes/request-service"'));
   }
 });
+
+
+test("VAT campaign links resolve the catalog ID and preserve the legacy alias", () => {
+  const catalog = source("src/lib/services-catalog.ts");
+  assert.match(catalog, /id: "vat-filing"/);
+  assert.match(source("src/lib/service-search.ts"), /value === "vat-declaration" \? "vat-filing" : value/);
+  for (const path of ["src/routes/request-service.tsx", "src/routes/services.tsx"]) {
+    assert.match(source(path), /service: normalizeServiceId\(search.service\)/);
+  }
+  assert.match(source("src/routes/index.lazy.tsx"), /request-service\?service=vat-filing/);
+});

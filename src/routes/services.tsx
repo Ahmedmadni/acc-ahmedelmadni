@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { normalizeServiceId } from "@/lib/service-search";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { BadgeCheck } from "lucide-react";
@@ -16,7 +17,7 @@ import { playClick, playHover } from "@/lib/sound";
 
 export const Route = createFileRoute("/services")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({
-    service: typeof search.service === "string" ? search.service : undefined,
+    service: normalizeServiceId(search.service),
   }),
   head: () => ({
     meta: [

@@ -338,7 +338,7 @@ function Index() {
                 {/* CTA Buttons */}
                 <div className="flex flex-col gap-2">
                   <a
-                    href="/request-service?service=vat-declaration"
+                    href="/request-service?service=vat-filing"
                     onClick={dismissBanner}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[#c2a079] to-[#7c6045] py-3 text-sm font-black text-[#1C1B19] hover:scale-105 transition-transform shadow-lg shadow-[#4A3023]/30"
                   >
