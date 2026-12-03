@@ -87,3 +87,13 @@ test("Deferred Supabase authentication preserves the generated middleware contra
   assert.match(article, /loader: async \(\{ params \}\) => \{\s*const \{ supabase: loaderClient \} = await import\("@\/integrations\/supabase\/client"\)/);
   assert.match(article, /await loaderClient\s*\.from\("kb_articles"\)/);
 });
+
+test("Shared home components defer remote queries and safely dispose auth subscriptions", () => {
+  const home = source("src/routes/index.tsx");
+  assert.doesNotMatch(home, /import\s*\{\s*supabase\s*\}\s*from\s*"@\/integrations\/supabase\/client"/);
+  assert.equal((home.match(/const \{ supabase \} = await import\("@\/integrations\/supabase\/client"\)/g) ?? []).length, 3);
+  assert.match(home, /void import\("@\/integrations\/supabase\/client"\)\.then\(\(\{ supabase \}\) => \{\s*if \(!active\) return/);
+  assert.match(home, /return \(\) => \{ active = false; unsubscribe\?\.\(\); \}/);
+  assert.match(home, /supabase\.auth\.getUser\(\)/);
+  assert.match(home, /supabase\.auth\.onAuthStateChange/);
+});
