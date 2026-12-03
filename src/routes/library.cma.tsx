@@ -64,6 +64,8 @@ const {
 } = curriculumMetadata.summary;
 const topicQuestionCounts: Readonly<Record<string, number>> = curriculumMetadata.topicCounts;
 const publisherQuestionCount = staticSourceArabicCount + englishPart1SourceCount;
+const scorableQuestionCount = Object.values(curriculumMetadata.scorableTopicCounts).reduce((sum, count) => sum + count, 0);
+const provisionalQuestionCount = totalQuestionCount - scorableQuestionCount;
 const guideTopicIds = new Set(curriculumMetadata.guideTopicIds);
 const linkedCaseCount = curriculumMetadata.linkedCaseCount;
 
@@ -92,7 +94,7 @@ export const Route = createFileRoute("/library/cma")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LearningResource",
-            name: "CMA Part 1 and Part 2 Study Units 1–15",
+            name: "CMA Part 1 Units 1–20 and Part 2 Units 1–15",
             url,
             inLanguage: ["ar-SA", "en"],
             educationalLevel: "Professional",
@@ -284,15 +286,15 @@ function CmaPage() {
           <details className="mt-3 text-xs text-[#BDB4AA]"><summary className="cursor-pointer font-semibold text-[#c9a986]">{lang === "ar" ? "تفاصيل المنهج ومصادر الأسئلة" : "Curriculum and question source details"}</summary>
           <p className="mt-2 max-w-3xl text-xs leading-6 text-[#BDB4AA]">
             {lang === "ar"
-              ? `أدلة مفصلة وحالات للجزء الأول ووحدات 1–15 من الجزء الثاني، و${bilingualQuestionCount} سؤالًا تدريبيًا ثنائي اللغة، و${publisherQuestionCount.toLocaleString("en-US")} سؤالًا من بنوك الجزء الأول 2025 (منها ${staticSourceArabicCount} مترجمًا إلى العربية داخل الموقع)، و${newEnglishPart2Count} سؤالًا تدريبيًا أصليًا بالإنجليزية للجزء الثاني، بالإضافة إلى ${icma2024Part2Count} سؤالًا رسميًا سابقًا من حزمة ICMA لعام 2024 مع نسبتها إلى المعهد. ترجمة الأسئلة على الأجهزة المدعومة مع خيار خارجي دون استدعاءات ذكاء اصطناعي مدفوعة؛ ومراجعة جداول المصدر مستمرة.`
-              : `Detailed guides and cases for Part 1 and Part 2 Units 1–15, ${bilingualQuestionCount} bilingual practice questions, ${publisherQuestionCount.toLocaleString("en-US")} Part 1 2025 source-bank questions (${staticSourceArabicCount} with Arabic text built into the site), plus ${newEnglishPart2Count} independently authored Part 2 English questions and ${icma2024Part2Count} credited official retired questions from the ICMA 2024 support package. Supported desktop browsers can translate locally with an external fallback; table review remains in progress.`}
+              ? `أدلة مفصلة وحالات لوحدات 1–20 من الجزء الأول ووحدات 1–15 من الجزء الثاني، و${bilingualQuestionCount} سؤالًا تدريبيًا ثنائي اللغة، و${publisherQuestionCount.toLocaleString("en-US")} سؤالًا من بنوك الجزء الأول 2025 (منها ${staticSourceArabicCount} مترجمًا إلى العربية داخل الموقع)، و${newEnglishPart2Count} سؤالًا تدريبيًا أصليًا بالإنجليزية للجزء الثاني، بالإضافة إلى ${icma2024Part2Count} سؤالًا رسميًا سابقًا من حزمة ICMA لعام 2024 مع نسبتها إلى المعهد. ترجمة الأسئلة على الأجهزة المدعومة مع خيار خارجي دون استدعاءات ذكاء اصطناعي مدفوعة؛ ومراجعة جداول المصدر مستمرة.`
+              : `Detailed guides and cases for Part 1 Units 1–20 and Part 2 Units 1–15, ${bilingualQuestionCount} bilingual practice questions, ${publisherQuestionCount.toLocaleString("en-US")} Part 1 2025 source-bank questions (${staticSourceArabicCount} with Arabic text built into the site), plus ${newEnglishPart2Count} independently authored Part 2 English questions and ${icma2024Part2Count} credited official retired questions from the ICMA 2024 support package. Supported desktop browsers can translate locally with an external fallback; table review remains in progress.`}
           </p>
           <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-[#c9a986]">
-            <span>
-              {CMA_TOPICS.length} {lang === "ar" ? "موضوعات منشورة" : "published topics"}
+            <span data-cma-scorable-count={scorableQuestionCount}>
+              {scorableQuestionCount.toLocaleString("en-US")} {lang === "ar" ? "سؤالًا مؤهلًا لاحتساب الدرجات" : "questions eligible for scoring"}
             </span>
-            <span>
-              {totalQuestionCount} {lang === "ar" ? "سؤالًا بالمجموع" : "questions total"}
+            <span data-cma-provisional-count={provisionalQuestionCount}>
+              {provisionalQuestionCount.toLocaleString("en-US")} {lang === "ar" ? "سؤالًا تحت مراجعة المصدر لا يدخل في الدرجات" : "source-review questions excluded from scoring"}
             </span>
             <span>
               {staticSourceArabicCount}{" "}
