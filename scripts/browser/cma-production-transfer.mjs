@@ -165,6 +165,7 @@ try {
       if(profile) assert.ok(auth.supabaseChunks.length>0,"The authentication route must retain access to the SDK");
       await page.goto(new URL("/", base).href, {waitUntil:"domcontentloaded"});
       await page.locator("main.homepage-layout").waitFor({timeout:60000});
+      if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),homeChunks,{timeout:60000});
       const home=await snapshot(page);
       if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");
       results.push({ width, cold, unit1, part2, part1, home, ifrs16Direct, ifrs16, auth,
