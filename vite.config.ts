@@ -16,6 +16,7 @@ function cmaClientBundleProfile(): Plugin {
     apply: "build",
     generateBundle(_options, bundle) {
       if (this.environment.name !== "client") return;
+      const normalizeId = (id: string) => id.replaceAll("\\", "/").replace(process.cwd().replaceAll("\\", "/") + "/", "");
       const chunks = Object.values(bundle).flatMap(entry => {
         if (entry.type !== "chunk") return [];
         return [{
@@ -24,16 +25,32 @@ function cmaClientBundleProfile(): Plugin {
           bytes: Buffer.byteLength(entry.code),
           imports: entry.imports,
           dynamicImports: entry.dynamicImports,
-          modules: Object.entries(entry.modules).map(([id, module]) => ({
-            id: id.replaceAll("\\", "/").replace(process.cwd().replaceAll("\\", "/") + "/", ""),
-            renderedBytes: module.renderedLength,
-            originalBytes: module.originalLength,
-          })).sort((a,b) => b.renderedBytes - a.renderedBytes),
+          modules: Object.entries(entry.modules).map(([id, module]) => {
+            const info = this.getModuleInfo(id);
+            return {
+              id: normalizeId(id),
+              renderedBytes: module.renderedLength,
+              originalBytes: module.originalLength,
+              staticImporters: (info?.importers ?? []).map(normalizeId).sort(),
+              dynamicImporters: (info?.dynamicImporters ?? []).map(normalizeId).sort(),
+            };
+          }).sort((a,b) => b.renderedBytes - a.renderedBytes),
         }];
       }).sort((a,b) => b.bytes - a.bytes);
+      // Record direct application-side edges into Supabase, distinguishing
+      // eager dependencies from legitimate on-demand imports.
+      const supabaseEdges = chunks.flatMap(chunk => chunk.modules
+        .filter(module => /(?:node_modules\/@supabase\/|src\/integrations\/supabase\/(?:client|public-client)\.ts)/.test(module.id))
+        .map(module => ({
+          chunk: chunk.fileName,
+          module: module.id,
+          staticImporters: module.staticImporters.filter(id => id.includes("src/") && !id.includes("node_modules/")),
+          dynamicImporters: module.dynamicImporters.filter(id => id.includes("src/") && !id.includes("node_modules/")),
+        }))).filter(edge => edge.staticImporters.length > 0 || edge.dynamicImporters.length > 0);
+      console.log("CMA_SUPABASE_IMPORT_EDGES=" + JSON.stringify(supabaseEdges));
       const reportDir = resolve(process.cwd(), "artifacts/cma-production-transfer");
       mkdirSync(reportDir, { recursive: true });
-      writeFileSync(resolve(reportDir, "client-bundle-profile.json"), JSON.stringify({ chunks }, null, 2));
+      writeFileSync(resolve(reportDir, "client-bundle-profile.json"), JSON.stringify({ chunks, supabaseEdges }, null, 2));
     },
   };
 }
