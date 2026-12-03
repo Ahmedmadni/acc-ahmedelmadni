@@ -93,7 +93,7 @@ test("Shared home components defer remote queries and safely dispose auth subscr
   assert.doesNotMatch(home, /import\s*\{\s*supabase\s*\}\s*from\s*"@\/integrations\/supabase\/client"/);
   assert.equal((home.match(/const \{ supabase \} = await import\("@\/integrations\/supabase\/client"\)/g) ?? []).length, 3);
   assert.match(home, /void import\("@\/integrations\/supabase\/client"\)\s*\.then\(\(\{ supabase \}\) => \{\s*if \(!active\) return/);
-  assert.match(home, /return \(\) => \{ active = false; unsubscribe\?\.\(\); \}/);
+  assert.match(home, /return \(\) => \{\s*active = false;\s*unsubscribe\?\.\(\);\s*\}/);
   assert.match(home, /supabase\.auth\.getUser\(\)/);
   assert.match(home, /supabase\.auth\.onAuthStateChange/);
 });
