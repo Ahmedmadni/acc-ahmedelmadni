@@ -81,7 +81,10 @@ test("Unit 14: translated source reflows and Montero context remain held from sc
 test("CMA library and exam practice use the same bilingual, source-specific warnings", () => {
   for (const path of ["src/routes/library.cma.tsx", "src/components/tools/ExamPrep.tsx"]) {
     const ui = source(path);
-    assert.match(ui, /getCmaUnit14SourceReview\(q\.id\)\?\.message\[lang\]/);
+    if (path.includes("library.cma.tsx")) {
+      assert.ok(ui.includes('case 14: return (await import("@/lib/cma-unit14-source-review")).getCmaUnit14SourceReview'));
+      assert.match(ui, /sourceReview\.data\?\.\(q\.id\)\?\.message\[lang\]/);
+    } else { assert.match(ui, /getCmaUnit14SourceReview\(q\.id\)\?\.message\[lang\]/); }
     assert.match(ui, /q\.sourceLayoutReview/);
   }
 });
