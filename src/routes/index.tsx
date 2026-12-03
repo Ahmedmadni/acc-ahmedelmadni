@@ -102,20 +102,32 @@ const DigitalExpertise = lazy(() =>
 import type { ServiceItem } from "@/components/home/ServiceModal";
 import type { SkillItem } from "@/components/home/SkillModal";
 import { Link as RouterLink, useRouterState } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
 
 const ADMIN_EMAIL = "elmadnim@gmail.com";
 
 function useIsAdmin() {
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
-    const check = async () => {
-      const { data } = await supabase.auth.getUser();
-      setIsAdmin(data.user?.email?.toLowerCase() === ADMIN_EMAIL);
-    };
-    check();
-    const { data: sub } = supabase.auth.onAuthStateChange(() => check());
-    return () => sub.subscription.unsubscribe();
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    void import("@/integrations/supabase/client").then(({ supabase }) => {
+      if (!active) return;
+      const check = async () => {
+        try {
+          const { data } = await supabase.auth.getUser();
+          if (active) setIsAdmin(data.user?.email?.toLowerCase() === ADMIN_EMAIL);
+        } catch {
+          if (active) setIsAdmin(false);
+        }
+      };
+      // Supabase auth callbacks should not await another auth operation.
+      const { data: sub } = supabase.auth.onAuthStateChange(() => {
+        setTimeout(() => { if (active) void check(); }, 0);
+      });
+      unsubscribe = () => sub.subscription.unsubscribe();
+      void check();
+    }).catch(() => { if (active) setIsAdmin(false); });
+    return () => { active = false; unsubscribe?.(); };
   }, []);
   return isAdmin;
 }
@@ -1112,6 +1124,7 @@ export function Experience({ lang }: { lang: Lang }) {
   const { data } = useQuery({
     queryKey: ["public-experience"],
     queryFn: async () => {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase
         .from("experience_items")
         .select("*")
@@ -1368,6 +1381,7 @@ export function Skills({ lang, onOpen }: { lang: Lang; onOpen: (s: SkillItem) =>
   const groupsQ = useQuery({
     queryKey: ["public-skill-groups"],
     queryFn: async () => {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase
         .from("skill_groups")
         .select("*")
@@ -1380,6 +1394,7 @@ export function Skills({ lang, onOpen }: { lang: Lang; onOpen: (s: SkillItem) =>
   const itemsQ = useQuery({
     queryKey: ["public-skill-items"],
     queryFn: async () => {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase
         .from("skill_items")
         .select("*")
