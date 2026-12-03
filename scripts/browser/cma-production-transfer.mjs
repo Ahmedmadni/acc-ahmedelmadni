@@ -83,6 +83,7 @@ try {
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
       assert.equal(cold.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
       assert.deepEqual(cold.ifrsStudyContentChunks, [], "Cold CMA must not fetch unrelated IFRS study content");
+      console.log("CMA_COLD_AUTH_ISOLATION="+JSON.stringify({width,resourceTransferBytes:cold.resourceTransferBytes,supabaseChunks:cold.supabaseChunks,topResources:cold.topResources}));
       assert.deepEqual(cold.supabaseChunks, [], "Cold CMA must not fetch the Supabase SDK");
 
       await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
