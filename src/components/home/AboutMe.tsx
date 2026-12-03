@@ -17,28 +17,9 @@ const PORTRAIT_RATIO = 608 / 1088;
  * behind-figure and in-front-of-figure passes (see `PortraitTilt`). */
 const OCTAGON_PATH = "M16,0 L84,0 L100,10 L100,90 L84,100 L16,100 L0,90 L0,10 Z";
 
-/**
- * Homepage "About Me" — a full personal introduction placed directly after
- * Hero (replaces the old lightweight AboutTeaser band). Editorial layout: a
- * personal statement column paired with a portrait, then a full-width
- * expertise grid + the real experience stats below — a different rhythm
- * from the numbered Services index that follows it. Light cream surface, so
- * the page keeps alternating light/dark against the dark Hero and Services
- * bands on either side of it. All copy is sourced from existing i18n content
- * (`t.about`, `t.hero`, `t.stats`) or from real service areas already listed
- * elsewhere on the site — nothing invented.
- *
- * Motion is deliberately non-uniform (composed, not mechanically staggered):
- * the text column, portrait, expertise grid, and stats each carry their own
- * timing. The text column keeps a subtle ±6px pointer-parallax (fine-pointer,
- * motion-safe only, mirroring Hero's background/foreground parallax), while
- * the portrait gets its own, more pronounced 3D tilt — see `PortraitTilt`.
- *
- * Column order: in this RTL layout the first DOM child lands on the visual
- * right, so the text column stays first (right) and the portrait second
- * (left) to read the way the standard body-copy direction expects.
- */
-
+/** Compact bilingual editorial layout: statement and specialties beside the
+ * portrait, with a separate full-width metrics band. Keep document flow on
+ * narrow screens and retain only the portrait's optional pointer tilt. */
 const EXPERTISE: { ar: string; en: string }[] = [
   { ar: "التقارير المالية", en: "Financial Reporting" },
   { ar: "محاسبة التكاليف", en: "Cost Accounting" },
@@ -93,11 +74,6 @@ function statVariants(reduce: boolean, delay: number) {
 export function AboutMe({ lang }: { lang: Lang }) {
   const ar = lang === "ar";
   const m = useMotionSafe();
-  const [dominant, ...supporting] = t.stats;
-
-  // Subtle section-scoped pointer parallax for the text column — fine-pointer
-  // devices only, never under reduced motion. The portrait has its own,
-  // independent 3D tilt (see `PortraitTilt`) rather than sharing this drift.
   const [pointerCapable, setPointerCapable] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine)");
@@ -106,152 +82,117 @@ export function AboutMe({ lang }: { lang: Lang }) {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-  const parallaxActive = pointerCapable && !m.reduce;
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springOpts = { stiffness: 60, damping: 20, mass: 0.5 };
-  const colAX = useSpring(useTransform(rawX, [-1, 1], [-6, 6]), springOpts);
-  const colAY = useSpring(useTransform(rawY, [-1, 1], [-6, 6]), springOpts);
-
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    rawX.set(((e.clientX - rect.left) / rect.width) * 2 - 1);
-    rawY.set(((e.clientY - rect.top) / rect.height) * 2 - 1);
-  };
-  const onPointerLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-  };
 
   return (
     <section
       id="about-me"
-      className="relative overflow-hidden bg-[#F6F4F0] py-20 sm:py-24 lg:py-28"
+      dir={ar ? "rtl" : "ltr"}
+      aria-labelledby="about-me-title"
+      className="relative overflow-hidden bg-[#F6F4F0] py-10 sm:py-12 lg:py-16"
     >
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-8 lg:px-12">
         <div
-          className="grid items-center gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
-          onPointerMove={parallaxActive ? onPointerMove : undefined}
-          onPointerLeave={parallaxActive ? onPointerLeave : undefined}
+          data-about-layout="intro"
+          className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14"
         >
-          {/* Personal statement + expertise + stats — first in the DOM, so
-              it lands on the visual right in this RTL layout, and now holds
-              *all* the section's content so it reads to the right of the
-              portrait, not just the intro paragraph. */}
           <motion.div
-            initial="hidden"
+            initial={m.reduce ? false : "hidden"}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.35 }}
-            style={parallaxActive ? { x: colAX, y: colAY } : undefined}
-            className="order-2 lg:order-1 lg:col-span-7"
+            viewport={{ once: true, amount: 0.15 }}
+            className="min-w-0 lg:col-span-8"
           >
             <motion.p
               variants={fadeUp(m.reduce, 0, 8, 0.4)}
-              className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#A88765]"
+              className="flex items-center gap-2 text-[13px] font-bold text-[#76543F]"
             >
+              <span aria-hidden className="h-px w-7 shrink-0 bg-[#A88765]" />
               {t.about.title[lang]}
             </motion.p>
             <motion.h2
-              variants={fadeUp(m.reduce, 0.08, 22, 0.6)}
-              className="font-display mt-4 text-[2rem] font-bold leading-[1.3] text-[#1C1B19] sm:text-[2.5rem] lg:text-[2.9rem]"
+              id="about-me-title"
+              variants={fadeUp(m.reduce, 0.08, 14, 0.5)}
+              className="font-display mt-3 max-w-[44rem] text-[clamp(1.65rem,1.3rem_+_1.45vw,2.65rem)] font-bold leading-[1.35] text-[#1C1B19] [text-wrap:balance]"
             >
               {ar
                 ? "محاسب، محلل مالي، وشريك في اتخاذ القرار"
                 : "Accountant, financial analyst, and a partner in your decisions"}
             </motion.h2>
             <motion.p
-              variants={fadeUp(m.reduce, 0.22, 14, 0.5)}
-              className="mt-5 max-w-xl text-[15px] leading-[1.95] text-[#5c564e] sm:text-[16px]"
+              variants={fadeUp(m.reduce, 0.15, 10, 0.45)}
+              className="mt-3 max-w-[44rem] text-[15px] leading-[1.85] text-[#5c564e] sm:text-[16px]"
             >
               {t.about.body[lang]}
             </motion.p>
             <motion.div
-              variants={fadeUp(m.reduce, 0.34, 8, 0.4)}
-              className="mt-6 flex items-center gap-2 text-[13px] text-[#5c564e]"
+              variants={fadeUp(m.reduce, 0.22, 8, 0.4)}
+              className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
-              <MapPin className="size-4 text-[#A88765]" />
-              {t.hero.location[lang]}
-            </motion.div>
-            <motion.div variants={fadeUp(m.reduce, 0.42, 10, 0.4)} className="mt-5">
-              <motion.span
-                className="inline-block"
-                whileHover={m.reduce ? undefined : { scale: 1.02 }}
-                whileTap={m.reduce ? undefined : { scale: 0.98 }}
-                transition={springSoft}
+              <div className="flex min-w-0 items-center gap-2 text-[13px] text-[#5c564e]">
+                <MapPin aria-hidden className="size-4 shrink-0 text-[#76543F]" />
+                {t.hero.location[lang]}
+              </div>
+              <RouterLink
+                to="/about"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#A88765]/50 bg-white px-5 py-2 text-[14px] font-semibold text-[#1C1B19] transition-colors hover:border-[#76543F] hover:bg-[#A88765]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76543F]"
               >
-                <RouterLink
-                  to="/about"
-                  onMouseEnter={playHover}
-                  onClick={playClick}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-[#A88765]/40 bg-white px-6 py-3 text-[14px] font-semibold text-[#1C1B19] transition-colors hover:border-[#A88765] hover:bg-[#A88765]/10"
-                >
-                  {ar ? "تعرّف عليّ أكثر" : "More about me"}
-                  <ArrowUpLeft
-                    aria-hidden
-                    className="size-4 text-[#76543F] transition-transform duration-300 group-hover:-translate-y-0.5 ltr:rotate-90"
-                  />
-                </RouterLink>
-              </motion.span>
+                {ar ? "تعرّف عليّ أكثر" : "More about me"}
+                <ArrowUpLeft
+                  aria-hidden
+                  className="size-4 shrink-0 text-[#76543F] ltr:rotate-90"
+                />
+              </RouterLink>
             </motion.div>
 
-            {/* Expertise grid + real experience stats — now nested inside the
-                content column so they stay to the right of the portrait
-                (in RTL) instead of spanning full width beneath it. */}
-            <motion.div
-              initial="hidden"
+            <motion.ul
+              data-about-layout="expertise"
+              initial={m.reduce ? false : "hidden"}
               whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-8"
+              viewport={{ once: true, amount: 0.15 }}
+              aria-label={ar ? "مجالات الخبرة" : "Areas of expertise"}
+              className="mt-5 grid list-none grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-6"
             >
               {EXPERTISE.map((e, i) => (
-                <motion.div
+                <motion.li
                   key={e.en}
                   custom={i}
                   variants={expertiseItemVariants(m.reduce)}
-                  className="rounded-2xl border border-[#E3DED7] bg-white px-3 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#A88765]/60 hover:shadow-[0_18px_40px_-24px_rgba(74,48,35,0.5)]"
+                  className="flex min-w-0 items-center gap-2 rounded-lg border border-[#E3DED7] bg-white/80 px-3 py-2.5"
                 >
-                  <span className="text-[13px] font-bold leading-snug text-[#1C1B19]">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#A88765]" />
+                  <span className="text-[13px] font-semibold leading-snug text-[#1C1B19]">
                     {ar ? e.ar : e.en}
                   </span>
-                </motion.div>
+                </motion.li>
               ))}
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.4 }}
-              className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E3DED7] pt-6 sm:mt-6 sm:gap-5 sm:pt-6"
-            >
-              {[dominant, ...supporting].map((s, i) => (
-                <motion.div key={s.en} variants={statVariants(m.reduce, i * 0.08)}>
-                  {/* `leading-none` sets the line box to exactly the font size,
-                      which shaves the digits' ink (measured ~1.17× the size on
-                      this face) — the same clipping already fixed on the About
-                      page's figures. */}
-                  <StatCounter
-                    value={s.v}
-                    reduce={m.reduce}
-                    className="font-display block text-[1.6rem] font-bold leading-[1.2] tabular-nums text-[#76543F] sm:text-[2rem] lg:text-[2.2rem]"
-                  />
-                  <span className="mt-1.5 block text-[11.5px] leading-snug text-[#5c564e] sm:mt-2 sm:text-[12.5px]">
-                    {s[lang]}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
+            </motion.ul>
           </motion.div>
-
-          {/* Portrait — second in the DOM, lands on the visual left; leads
-              on mobile (`order-1`) for immediate visual impact. The column
-              aligns to the bottom of the row (`lg:items-end` above) so the
-              framed card grounds against the same baseline as the text
-              column beside it. */}
-          <div className="order-1 flex justify-center lg:order-2 lg:col-span-5">
+          <div data-about-layout="portrait" className="flex min-w-0 justify-center lg:col-span-4">
             <PortraitTilt reduce={m.reduce} pointerCapable={pointerCapable} lang={lang} />
           </div>
         </div>
+
+        <motion.dl
+          data-about-layout="stats"
+          initial={m.reduce ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 border-t border-[#DCD5CC] pt-5 text-center sm:mt-8 sm:grid-cols-4 sm:gap-4"
+        >
+          {t.stats.map((s, i) => (
+            <motion.div key={s.en} variants={statVariants(m.reduce, i * 0.06)} className="min-w-0">
+              <dt className="text-[12px] leading-snug text-[#5c564e] sm:text-[13px]">{s[lang]}</dt>
+              <dd className="mt-1">
+                <StatCounter
+                  value={s.v}
+                  reduce={m.reduce}
+                  className="font-display block text-[1.6rem] font-bold leading-[1.3] tabular-nums text-[#76543F] sm:text-[2rem]"
+                />
+              </dd>
+            </motion.div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
@@ -287,8 +228,8 @@ function PortraitTilt({
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const tiltSpring = { stiffness: 120, damping: 16, mass: 0.6 };
-  const rotateY = useSpring(useTransform(rawX, [-1, 1], [-10, 10]), tiltSpring);
-  const rotateX = useSpring(useTransform(rawY, [-1, 1], [8, -8]), tiltSpring);
+  const rotateY = useSpring(useTransform(rawX, [-1, 1], [-5, 5]), tiltSpring);
+  const rotateX = useSpring(useTransform(rawY, [-1, 1], [4, -4]), tiltSpring);
   const glareX = useTransform(rawX, [-1, 1], [15, 85]);
   const glareY = useTransform(rawY, [-1, 1], [15, 85]);
   const glareBg = useTransform(
@@ -313,7 +254,7 @@ function PortraitTilt({
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: reduce ? 0.3 : 0.8, ease: EASE.emphasis, delay: 0.12 }}
-      className="relative w-full max-w-[14rem] sm:max-w-[17rem] lg:max-w-[21rem]"
+      className="relative w-full max-w-[10.5rem] sm:max-w-[13rem] lg:max-w-[15rem] xl:max-w-[16rem]"
       style={{ perspective: 1200 }}
     >
       {/* Ambient bronze glow behind the whole card */}
@@ -361,7 +302,7 @@ function PortraitTilt({
           alt={ar ? "أحمد المدني" : "Ahmed Elmadani"}
           width={608}
           height={1088}
-          loading="eager"
+          loading="lazy"
           decoding="async"
           className="absolute inset-0 z-10 h-full w-full object-contain drop-shadow-[0_26px_34px_rgba(28,27,25,0.25)]"
           style={{
@@ -418,7 +359,7 @@ function PortraitTilt({
           className="absolute inset-x-0 bottom-0 z-30 mx-auto flex w-fit items-center gap-2 rounded-full border border-[#E3DED7] bg-white/95 px-3.5 py-2 text-[12px] font-semibold text-[#1C1B19] shadow-[0_10px_30px_-12px_rgba(28,27,25,0.35)] backdrop-blur"
         >
           <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping motion-reduce:animate-none rounded-full bg-emerald-500/60" />
+            <span className="absolute inline-flex size-full rounded-full bg-emerald-500/60" />
             <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
           </span>
           {ar ? "متاح للعمل" : "Available for work"}
@@ -481,7 +422,7 @@ function StatCounter({
       {/* Isolate the figure as LTR so "5+" / "50+" / "100%" keep their sign on
           the correct side inside the RTL layout (otherwise it renders "+5"). */}
       <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
-        {target ? `${prefix}${n}${suffix}` : value}
+        {target && !reduce ? `${prefix}${n}${suffix}` : value}
       </span>
     </span>
   );
