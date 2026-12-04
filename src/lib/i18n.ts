@@ -331,7 +331,7 @@ export const t = {
       {
         logo: "lamara",
         date: { ar: "2023 — يونيو 2024", en: "2023 — June 2024" },
-        role: { ar: "محاسب أول", en: "Senior Accountant" },
+        role: { ar: "محاسب عام ورئيس حسابات", en: "General Accountant & Head of Accounts" },
         company: {
           ar: "مؤسسة لمارا لخدمات الضيافة والإعاشة — الرياض",
           en: "Lamara Hospitality & Catering Est. — Riyadh",
