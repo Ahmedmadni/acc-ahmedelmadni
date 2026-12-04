@@ -89,7 +89,7 @@ export const SOCIALS: ReadonlyArray<{
     value: "elmadnim@gmail.com",
   },
   {
-    href: "https://www.linkedin.com/in/احمد-المدنى-33022830b",
+    href: "https://www.linkedin.com/in/ahmed-elmadni85198/",
     Icon: Linkedin,
     color: "#0A66C2",
     label: "LinkedIn",
