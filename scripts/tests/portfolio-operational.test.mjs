@@ -35,7 +35,7 @@ test("PDF export and print failures provide visible localized messages", () => {
 });
 
 test("WhatsApp handoff never reports a request as sent before user presses Send", () => {
-  const form = source("src/routes/request-service.tsx");
+  const form = source("src/components/home/RequestService.tsx");
   assert.match(form, /setWhatsappUrl\(url\)/);
   assert.match(form, /setHandoffReady\(true\)/);
   assert.match(form, /href=\{whatsappUrl\}/);
@@ -131,4 +131,30 @@ test("Software showcase follows vertical document scroll, not a manual horizonta
   assert.match(software, /data-software-active-id=\{activeSoftware\.id\}/);
   assert.match(software, /data-software-static/);
   assert.doesNotMatch(software, /overflow-x-auto|scrollBy\(|snap-mandatory|software-track"/);
+});
+
+
+test("Request service route keeps metadata and search validation separate from the shared form", () => {
+  const critical = source("src/routes/request-service.tsx");
+  const lazy = source("src/routes/request-service.lazy.tsx");
+  assert.match(critical, /validateSearch:/);
+  assert.match(critical, /head:/);
+  assert.doesNotMatch(critical, /motion\/react|SERVICES_CATALOG|RequestService|SubPageShell/);
+  assert.ok(lazy.includes('createLazyFileRoute("/request-service")'));
+  assert.ok(lazy.includes("Route.useSearch()"));
+  for (const path of ["src/routes/contact.tsx", "src/routes/services.tsx", "src/routes/request-service.lazy.tsx"]) {
+    assert.ok(source(path).includes('from "@/components/home/RequestService"'));
+    assert.ok(!source(path).includes('from "@/routes/request-service"'));
+  }
+});
+
+
+test("VAT campaign links resolve the catalog ID and preserve the legacy alias", () => {
+  const catalog = source("src/lib/services-catalog.ts");
+  assert.match(catalog, /id: "vat-filing"/);
+  assert.match(source("src/lib/service-search.ts"), /value === "vat-declaration" \? "vat-filing" : value/);
+  for (const path of ["src/routes/request-service.tsx", "src/routes/services.tsx"]) {
+    assert.match(source(path), /service: normalizeServiceId\(search.service\)/);
+  }
+  assert.match(source("src/routes/index.lazy.tsx"), /request-service\?service=vat-filing/);
 });

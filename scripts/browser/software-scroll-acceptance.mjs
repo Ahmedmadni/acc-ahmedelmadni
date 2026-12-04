@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
 import { chromium } from "playwright";
 
 const base = new URL(process.env.CMA_SMOKE_URL ?? "http://127.0.0.1:4174");
@@ -22,16 +23,35 @@ try {
       assert.equal(await sticky.evaluate(el => getComputedStyle(el).position), "sticky");
       const active = track.locator("[data-software-active-id]");
       for (const [progress, expected] of [[0, "oracle"], [0.5, null], [1, "smacc"], [0, "oracle"]]) {
-        await page.evaluate(fraction => {
-          const track = document.querySelector("[data-software-scroll-track]").firstElementChild;
-          const y = track.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: y + fraction * (track.offsetHeight - innerHeight), behavior: "instant" });
-        }, progress);
-        await page.waitForFunction(({ expected, progress }) => {
-          const current = document.querySelector("[data-software-active-id]");
-          const index = Number(current?.dataset.softwareActive);
-          return expected ? current?.dataset.softwareActiveId === expected : index >= 5 && index <= 8;
-        }, { expected, progress }, { timeout: 15000 });
+        // SSR markup can precede hydration and late image layout shifts. Recalculate
+        // the real track geometry while polling, without relaxing card assertions.
+        try {
+          await page.waitForFunction(({ expected, progress }) => {
+            const track = document.querySelector("[data-software-scroll-track]")?.firstElementChild;
+            if (!track) return false;
+            const y = track.getBoundingClientRect().top + window.scrollY;
+            const target = y + progress * (track.offsetHeight - innerHeight);
+            if (Math.abs(window.scrollY - target) > 1) {
+              window.scrollTo({ top: target, behavior: "instant" });
+              return false;
+            }
+            const current = document.querySelector("[data-software-active-id]");
+            const index = Number(current?.dataset.softwareActive);
+            return expected ? current?.dataset.softwareActiveId === expected : index >= 5 && index <= 8;
+          }, { expected, progress }, { timeout: 30000, polling: 100 });
+        } catch (error) {
+          const details = await page.evaluate(() => {
+            const track = document.querySelector("[data-software-scroll-track]")?.firstElementChild;
+            const active = document.querySelector("[data-software-active-id]");
+            return { scrollY: window.scrollY, viewport: innerHeight, trackTop: track?.getBoundingClientRect().top, trackHeight: track?.offsetHeight, active: active?.dataset.softwareActiveId, index: active?.dataset.softwareActive };
+          });
+          const out = "artifacts/cma-production-transfer";
+          await fs.mkdir(out, { recursive: true });
+          await fs.writeFile(out + "/software-scroll-failure.json", JSON.stringify({ width, progress, expected, ...details }, null, 2));
+          await page.screenshot({ path: out + "/software-scroll-failure.png" }).catch(() => {});
+          console.error("SOFTWARE_SCROLL_FAILURE=" + JSON.stringify({ width, progress, expected, ...details }));
+          throw error;
+        }
         if (progress === 0.5) assert.ok(Math.abs(await sticky.evaluate(el => el.getBoundingClientRect().top)) < 5, "Showcase remains pinned during page scroll");
       }
     } else {

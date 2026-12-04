@@ -22,8 +22,12 @@ const homeChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(mo
   /src\/routes\/index\.lazy\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(homeChunks.length > 0, "Homepage component must remain in a separate production chunk");
 
+const serviceFormChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
+  /(?:^|\/)src\/components\/home\/RequestService\.tsx$/.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+if (profile) assert.ok(serviceFormChunks.length > 0, "Service form must remain in the production build");
+
 async function snapshot(page) {
-  return page.evaluate(({ifrsStudyChunks,supabaseChunks,homeChunks}) => {
+  return page.evaluate(({ifrsStudyChunks,supabaseChunks,homeChunks,serviceFormChunks}) => {
     const entries = performance.getEntriesByType("resource").filter(entry => {
       try { return new URL(entry.name).origin === location.origin; } catch { return false; }
     });
@@ -56,12 +60,13 @@ async function snapshot(page) {
       questionDataModules,
       sourceReviewModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => /cma-unit(?:1[4-9]|20)-source-review/.test(path)))].sort(),
       supabaseChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => supabaseChunks.includes(path)))].sort(),
+      serviceFormChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => serviceFormChunks.includes(path)))].sort(),
       homeComponentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => homeChunks.includes(path)))].sort(),
       ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
-  }, {ifrsStudyChunks,supabaseChunks,homeChunks});
+  }, {ifrsStudyChunks,supabaseChunks,homeChunks,serviceFormChunks});
 }
 
 try {
@@ -92,6 +97,7 @@ try {
       console.log("CMA_COLD_AUTH_ISOLATION="+JSON.stringify({width,resourceTransferBytes:cold.resourceTransferBytes,supabaseChunks:cold.supabaseChunks,topResources:cold.topResources}));
       assert.deepEqual(cold.supabaseChunks, [], "Cold CMA must not fetch the Supabase SDK");
       assert.deepEqual(cold.homeComponentChunks, [], "Cold CMA must not fetch the animated homepage component");
+      assert.deepEqual(cold.serviceFormChunks, [], "Cold CMA must not fetch the unrelated service form");
 
       await page.getByRole("button", { name: "Study Unit 1", exact: true }).click();
       await page.getByRole("button", { name: "Open guide and questions", exact: true }).first().click();
@@ -168,6 +174,13 @@ try {
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),homeChunks,{timeout:60000});
       const home=await snapshot(page);
       if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");
+      for (const path of ["/request-service?service=vat-filing", "/request-service?service=vat-declaration", "/services?service=vat-filing", "/services?service=vat-declaration", "/contact"]) {
+        await page.goto(new URL(path, base).href, {waitUntil:"domcontentloaded"});
+        const form = page.locator("form#service-form");
+        await form.waitFor({timeout:60000});
+        if (path.includes("?service=")) assert.equal(await form.locator("select").first().inputValue(), "vat-filing");
+        if (profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),serviceFormChunks,{timeout:60000});
+      }
       results.push({ width, cold, unit1, part2, part1, home, ifrs16Direct, ifrs16, auth,
         part1IncrementalTransferBytes: part1.resourceTransferBytes - part2.resourceTransferBytes });
       await context.close();
