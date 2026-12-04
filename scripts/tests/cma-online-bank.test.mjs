@@ -147,3 +147,21 @@ test("CMA topic index preserves source order and isolates topic lookups", async 
   assert.ok(source.includes("topicQuestionCounts[item.id] ?? 0"));
   assert.doesNotMatch(source, /CMA_LOCAL_QUESTIONS\.filter\(\(q\) => q\.topicId === item\.id\)/);
 });
+
+
+test("Curriculum differentiates total records from scoring-eligible questions", () => {
+  const metadata = JSON.parse(read("src/data/cma-curriculum-metadata.json"));
+  const total = metadata.summary.total;
+  const scorable = Object.values(metadata.scorableTopicCounts).reduce((sum, count) => sum + count, 0);
+  assert.ok(Number.isSafeInteger(scorable) && scorable >= 0 && scorable <= total);
+  for (const [topicId, count] of Object.entries(metadata.scorableTopicCounts)) {
+    assert.ok(Number.isSafeInteger(count) && count >= 0 && count <= metadata.topicCounts[topicId], topicId);
+  }
+  assert.deepEqual(Object.keys(metadata.scorableTopicCounts).sort(), Object.keys(metadata.topicCounts).sort());
+  const source = read("src/routes/library.cma.tsx");
+  assert.match(source, /Object\.values\(curriculumMetadata\.scorableTopicCounts\)\.reduce/);
+  assert.match(source, /provisionalQuestionCount = totalQuestionCount - scorableQuestionCount/);
+  assert.ok(source.includes("data-cma-scorable-count={scorableQuestionCount}"));
+  assert.ok(source.includes("data-cma-provisional-count={provisionalQuestionCount}"));
+  assert.ok(source.includes("CMA Part 1 Units 1–20 and Part 2 Units 1–15"));
+});

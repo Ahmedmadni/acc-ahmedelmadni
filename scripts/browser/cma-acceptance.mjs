@@ -1,6 +1,6 @@
 // Run against a local development server; never publish or modify real user data.
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const base = new URL(process.env.CMA_SMOKE_URL || "http://127.0.0.1:4173");
@@ -9,6 +9,29 @@ const output = "artifacts/cma-browser";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const evidence = [];
+const curriculum = JSON.parse(await readFile(new URL("../../src/data/cma-curriculum-metadata.json", import.meta.url), "utf8"));
+const scoringCount = Object.values(curriculum.scorableTopicCounts).reduce((sum, count) => sum + count, 0);
+const reviewCount = curriculum.summary.total - scoringCount;
+
+async function verifyCurriculumCounts(page, language) {
+  const details = page.locator("[data-cma-compact-header] details");
+  await details.waitFor({state:"visible"});
+  const wasOpen = await details.evaluate(el => el.open);
+  if (!wasOpen) await details.locator("summary").click();
+  try {
+    const eligible = details.locator("[data-cma-scorable-count]");
+    const provisional = details.locator("[data-cma-provisional-count]");
+    await eligible.waitFor({state:"visible"});
+    assert.equal(await eligible.getAttribute("data-cma-scorable-count"), String(scoringCount));
+    assert.equal(await provisional.getAttribute("data-cma-provisional-count"), String(reviewCount));
+    assert.ok((await eligible.innerText()).includes(scoringCount.toLocaleString("en-US")));
+    assert.ok((await provisional.innerText()).includes(reviewCount.toLocaleString("en-US")));
+    assert.ok((await eligible.innerText()).includes(language === "ar" ? "مؤهلًا لاحتساب الدرجات" : "questions eligible for scoring"));
+    assert.ok((await provisional.innerText()).includes(language === "ar" ? "لا يدخل في الدرجات" : "excluded from scoring"));
+  } finally {
+    if (!wasOpen && await details.evaluate(el => el.open)) await details.locator("summary").click();
+  }
+}
 
 // Vite development-server baseline, not a production bundle or network-speed benchmark.
 // Resource Timing records completed browser transfers, including module preloads.
@@ -74,6 +97,7 @@ try {
       assert.equal(await page.locator("[data-cma-central-progress],[data-cma-weekly-reports],[data-cma-progress-backup]").count(),0,"Unvisited tools must not mount");
       assert.equal(await page.locator("[data-cma-timed-mock],[data-cma-case-practice],[data-cma-comprehensive]").count(),0,"Fresh visits must not mount exam tools");
       assert.equal(await page.locator("[data-cma-practice-dashboard],[data-cma-mistake-review],[data-cma-review-dashboard]").count(),0,"Fresh visits must not mount study tools");
+      await verifyCurriculumCounts(page, "en");
       const initialToolNodes=await nav.locator("*").count();
       const initialTransfer = await transferSnapshot(page);
       assert.equal(initialTransfer.sourceUnits.length,0,"Initial curriculum visit must not fetch publisher unit JSON");
@@ -395,6 +419,7 @@ try {
       await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
       await page.getByRole("button", { name: "Switch to English", exact: true }).waitFor({ state: "visible" });
+      await verifyCurriculumCounts(page, "ar");
       await dashboard.getByText("متابعة تقدم مراجعة CMA", { exact: true }).waitFor({ state: "visible" });
       const arReview = page.getByText("مراجعة سريعة للمجال والأخطاء الشائعة", { exact: true });
       // The language switch can remount the lesson route and reset its selected topic.
