@@ -113,7 +113,7 @@ console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
 // Audit the effective scoring gate, not translation completeness or inferred correctness.
 // The inventory contains identifiers and recorded evidence only, never stems or keys.
 const reviewLedgers = new Map();
-for (const unit of [3,4,5,6,7,8,9,10,14,15,16,17,18,19,20]) {
+for (const unit of [1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,19,20]) {
   const ledger = load("lib/cma-unit"+unit+"-source-review.ts");
   reviewLedgers.set(unit, ledger["getCmaUnit"+unit+"SourceReview"]);
 }
@@ -138,7 +138,7 @@ assert.equal(heldInventory.length, summary.total - Object.values(scorableTopicCo
 const groupReview = (rows, key) => Object.fromEntries([...rows.reduce((counts,row)=>{
   const value=String(row[key]); counts.set(value,(counts.get(value)??0)+1); return counts;
 },new Map())].sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})));
-for (const reviewUnit of [3,4,5,6,7,8,9,10]) {
+for (const reviewUnit of [1,2,3,4,5,6,7,8,9,10]) {
   const ledger = load("lib/cma-unit"+reviewUnit+"-source-review.ts")["CMA_UNIT"+reviewUnit+"_REVIEW_HOLDS"];
   const held = heldInventory.filter(row=>row.unit===reviewUnit);
   assert.equal(held.length,ledger.length,"Ledger must match all effective holds in Unit "+reviewUnit);
