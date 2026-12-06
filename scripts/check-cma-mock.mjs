@@ -113,7 +113,7 @@ console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
 // Audit the effective scoring gate, not translation completeness or inferred correctness.
 // The inventory contains identifiers and recorded evidence only, never stems or keys.
 const reviewLedgers = new Map();
-for (const unit of [10,14,15,16,17,18,19,20]) {
+for (const unit of [4,6,10,14,15,16,17,18,19,20]) {
   const ledger = load("lib/cma-unit"+unit+"-source-review.ts");
   reviewLedgers.set(unit, ledger["getCmaUnit"+unit+"SourceReview"]);
 }
@@ -138,16 +138,19 @@ assert.equal(heldInventory.length, summary.total - Object.values(scorableTopicCo
 const groupReview = (rows, key) => Object.fromEntries([...rows.reduce((counts,row)=>{
   const value=String(row[key]); counts.set(value,(counts.get(value)??0)+1); return counts;
 },new Map())].sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})));
-const unit10Ledger = load("lib/cma-unit10-source-review.ts").CMA_UNIT10_REVIEW_HOLDS;
-const unit10Held = heldInventory.filter(row=>row.unit===10);
-assert.equal(unit10Held.length,unit10Ledger.length,"Unit 10 ledger must match all effective holds");
-for(const entry of unit10Ledger){
-  const [unit,section,number]=entry.id.split(".");
-  const id="cma-gleim-2025-vol1-su"+unit+"-s"+section+"-q"+number.padStart(3,"0");
-  const row=unit10Held.find(row=>row.id===id);
-  assert.ok(row,"Missing held Unit 10 record "+entry.id);
-  assert.equal(row.page,entry.page,"Unit 10 page mismatch "+entry.id);
-  assert.ok(row.reasons.includes("ledger:"+entry.kind));
+for (const reviewUnit of [4,6,10]) {
+  const ledger = load("lib/cma-unit"+reviewUnit+"-source-review.ts")["CMA_UNIT"+reviewUnit+"_REVIEW_HOLDS"];
+  const held = heldInventory.filter(row=>row.unit===reviewUnit);
+  assert.equal(held.length,ledger.length,"Ledger must match all effective holds in Unit "+reviewUnit);
+  assert.equal(new Set(ledger.map(entry=>entry.id)).size,ledger.length);
+  for(const entry of ledger){
+    const [unit,section,number]=entry.id.split(".");
+    const id="cma-gleim-2025-vol1-su"+unit+"-s"+section+"-q"+number.padStart(3,"0");
+    const row=held.find(row=>row.id===id);
+    assert.ok(row,"Missing held record "+entry.id);
+    assert.equal(row.page,entry.page,"Source page mismatch "+entry.id);
+    assert.ok(row.reasons.includes("ledger:"+entry.kind));
+  }
 }
 const heldByTopic=groupReview(heldInventory,"topicId");
 for(const [topicId,count] of Object.entries(topicCounts)) {
