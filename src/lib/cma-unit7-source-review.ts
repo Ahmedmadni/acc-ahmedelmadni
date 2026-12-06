@@ -1,4 +1,5 @@
 /** Review-only evidence from docs/CMA_UNIT7_ARABIC_WAVE* reports.
+ * Includes 7.2.20, flagged reconstructed in the imported record (not in wave reports).
  * Page references checked against imported records, not original page images.
  * No scoring release or answer correction is implied.
  */
@@ -83,6 +84,8 @@ export const CMA_UNIT7_REVIEW_HOLDS = [
     "page": 803,
     "kind": "truncated-table"
   }
+,
+  { "id": "7.2.20", "page": 721, "kind": "reconstructed-source" }
 ] as const;
 
 export function getCmaUnit7SourceReview(questionId: string) {
