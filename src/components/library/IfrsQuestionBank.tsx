@@ -116,8 +116,8 @@ export function IfrsQuestionBank({
   const [mode, setMode] = useState<QuizMode>("learn");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
   const [current, setCurrent] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [learnScore, setLearnScore] = useState({ correct: 0, total: 0 });
+  const [learningAnswers, setLearningAnswers] = useState<Record<string, number>>({});
+  const [sessionAttempts, setSessionAttempts] = useState<IfrsAttemptRecord[]>([]);
   const [examAnswers, setExamAnswers] = useState<Record<string, number>>({});
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [attempts, setAttempts] = useState<IfrsAttemptRecord[]>([]);
@@ -206,7 +206,8 @@ export function IfrsQuestionBank({
         .sort((a, b) => orderScore(a.id, sessionSeed) - orderScore(b.id, sessionSeed))
         .slice(0, EXAM_LIMIT);
     } else if (mode === "adaptive") {
-      const accuracy = new Map(weaknessStats.map((stat) => [stat.domain, stat.accuracy]));
+      // Freeze the weakness baseline at session start; feedback must not reorder the current question.
+      const accuracy = new Map(buildWeaknessStats(sessionAttempts, standardCode).map((stat) => [stat.domain, stat.accuracy]));
       selectedPool = [...filteredPool]
         .sort((a, b) => {
           const aAccuracy = accuracy.get(a.domain) ?? 55;
@@ -223,9 +224,13 @@ export function IfrsQuestionBank({
       selectedPool = filteredPool;
     }
     return selectedPool.map((question) => reorderIfrsChoices(question, sessionSeed));
-  }, [filteredPool, mode, sessionSeed, weaknessStats]);
+  }, [filteredPool, mode, sessionSeed, sessionAttempts, standardCode]);
 
   const currentQuestion = pool[current];
+  const learnScore = useMemo(() => pool.reduce((score, question) => {
+    const answer = learningAnswers[question.id];
+    return answer === undefined ? score : { total: score.total + 1, correct: score.correct + Number(answer === question.answerIndex) };
+  }, { correct: 0, total: 0 }), [pool, learningAnswers]);
   const selectedStandard = IFRS_STANDARDS.find((standard) => standard.code === standardCode);
   const currentWeaknesses = weaknessStats.slice(0, 4);
   const globalAccuracy = overallAccuracy(attempts);
@@ -250,8 +255,7 @@ export function IfrsQuestionBank({
     setStandardCode(initialStandardCode);
     setDifficulty("all");
     setCurrent(0);
-    setSelected(null);
-    setLearnScore({ correct: 0, total: 0 });
+    setLearningAnswers({});
     setExamAnswers({});
     setExamSubmitted(false);
   }, [initialStandardCode]);
@@ -267,9 +271,9 @@ export function IfrsQuestionBank({
   }, [current, pool.length]);
 
   function resetSession() {
+    setSessionAttempts(attempts);
     setCurrent(0);
-    setSelected(null);
-    setLearnScore({ correct: 0, total: 0 });
+    setLearningAnswers({});
     setExamAnswers({});
     setExamSubmitted(false);
     setSessionSeed((value) => value + 1);
@@ -320,14 +324,9 @@ export function IfrsQuestionBank({
       return;
     }
 
-    if (selected !== null) return;
-    setSelected(index);
-    const correct = index === currentQuestion.answerIndex;
-    setLearnScore((previous) => ({
-      correct: previous.correct + (correct ? 1 : 0),
-      total: previous.total + 1,
-    }));
-    persistAttempt(currentQuestion, correct);
+    if (Object.hasOwn(learningAnswers, currentQuestion.id)) return;
+    setLearningAnswers(previous => ({ ...previous, [currentQuestion.id]: index }));
+    persistAttempt(currentQuestion, index === currentQuestion.answerIndex);
   }
 
   function submitExam() {
@@ -343,13 +342,11 @@ export function IfrsQuestionBank({
   function next() {
     if (pool.length === 0) return;
     setCurrent((value) => (value + 1) % pool.length);
-    setSelected(null);
   }
 
   function previous() {
     if (pool.length === 0) return;
     setCurrent((value) => (value - 1 + pool.length) % pool.length);
-    setSelected(null);
   }
 
   function resetAnalytics() {
@@ -365,8 +362,8 @@ export function IfrsQuestionBank({
       ? currentQuestion
         ? (examAnswers[currentQuestion.id] ?? null)
         : null
-      : selected;
-  const revealAnswer = mode === "exam" ? examSubmitted : selected !== null;
+      : currentQuestion ? (learningAnswers[currentQuestion.id] ?? null) : null;
+  const revealAnswer = mode === "exam" ? examSubmitted : activeAnswer !== null;
   const isCorrect =
     currentQuestion && activeAnswer !== null ? activeAnswer === currentQuestion.answerIndex : null;
   const answeredExamCount = Object.keys(examAnswers).filter((id) =>
@@ -374,8 +371,8 @@ export function IfrsQuestionBank({
   ).length;
 
   return (
-    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} className="mx-auto max-w-6xl">
-      <div className="mb-5 grid gap-3 md:grid-cols-3">
+    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} data-session-answered={mode === "exam" ? answeredExamCount : learnScore.total} className="mx-auto w-full min-w-0 max-w-6xl">
+      <div className="mb-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3">
         <button
           type="button"
           onClick={() => changeMode("learn")}
@@ -449,8 +446,8 @@ export function IfrsQuestionBank({
         </button>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
-        <aside className="rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-4 sm:p-5">
+      <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
+        <aside className="min-w-0 rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-4 sm:p-5">
           <div className="flex items-center gap-2">
             <CircleHelp className="size-5 text-[#c9a986]" />
             <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
@@ -462,7 +459,7 @@ export function IfrsQuestionBank({
             <select
               value={standardCode}
               onChange={(event) => changeStandard(event.target.value)}
-              className="w-full appearance-none rounded-2xl border border-[#A88765]/25 bg-[#151412] px-4 py-3 text-sm font-bold text-[#D8D1C8] outline-none focus:border-[#A88765]/65"
+              className="w-full min-w-0 max-w-full appearance-none rounded-2xl border border-[#A88765]/25 bg-[#151412] px-4 py-3 text-sm font-bold text-[#D8D1C8] outline-none focus:border-[#A88765]/65"
               aria-label={lang === "ar" ? "اختيار المعيار" : "Choose standard"}
             >
               {standardsWithQuestions.map((standard) => (
@@ -654,7 +651,7 @@ export function IfrsQuestionBank({
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {selectedStandard?.articleHref && (
                   <a
                     href={selectedStandard.articleHref}
@@ -697,7 +694,7 @@ export function IfrsQuestionBank({
                       {lang === "ar" ? "السؤال" : "Question"} {current + 1} / {pool.length}
                     </span>
                     <span>
-                      {mode === "learn"
+                      {mode !== "exam"
                         ? `${lang === "ar" ? "النتيجة" : "Score"}: ${learnScore.correct}/${learnScore.total}`
                         : `${lang === "ar" ? "تمت الإجابة" : "Answered"}: ${answeredExamCount}/${pool.length}`}
                     </span>
@@ -719,7 +716,7 @@ export function IfrsQuestionBank({
                   </span>
                 </div>
 
-                <div data-ifrs-practice-question={currentQuestion.id} data-question-standard={currentQuestion.standardCode} className="mt-4 rounded-3xl border border-[#A88765]/20 bg-white p-5 sm:p-6">
+                <div data-ifrs-practice-question={currentQuestion.id} data-question-standard={currentQuestion.standardCode} className="mt-4 min-w-0 rounded-3xl border border-[#A88765]/20 bg-white p-4 [overflow-wrap:anywhere] sm:p-6">
                   <p className="text-xs font-bold text-[#8A8078]">{currentQuestion.topic}</p>
                   <h4 className="mt-3 text-lg font-black leading-8 sm:text-xl">
                     {currentQuestion.question[lang]}
@@ -743,13 +740,14 @@ export function IfrsQuestionBank({
                           key={`${currentQuestion.id}-${index}`}
                           type="button"
                           onClick={() => chooseAnswer(index)}
-                          disabled={(mode === "learn" && selected !== null) || examSubmitted}
+                          data-ifrs-choice={index}
+                          disabled={(mode !== "exam" && activeAnswer !== null) || examSubmitted}
                           className={`flex items-start gap-3 rounded-2xl border p-4 text-start text-sm font-bold leading-6 transition ${classes}`}
                         >
                           <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-current/20 text-[10px] font-black">
                             {String.fromCharCode(65 + index)}
                           </span>
-                          <span className="flex-1">{choice}</span>
+                          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{choice}</span>
                           {revealAnswer && correct && (
                             <CheckCircle2 className="mt-0.5 size-5 shrink-0" />
                           )}
@@ -760,6 +758,41 @@ export function IfrsQuestionBank({
                       );
                     })}
                   </div>
+                </div>
+
+                <div data-ifrs-question-navigation className="mt-4 flex min-w-0 flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={previous}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#A88765]/35 px-4 py-2 text-xs font-extrabold text-[#7C6045] transition hover:bg-[#A88765]/10"
+                  >
+                    {lang === "ar" ? (
+                      <ArrowRight className="size-4" />
+                    ) : (
+                      <ArrowLeft className="size-4" />
+                    )}
+                    {lang === "ar" ? "السابق" : "Previous"}
+                  </button>
+
+                  {mode !== "exam" && learnScore.total > 0 && (
+                    <div className="hidden items-center gap-2 text-xs font-black text-[#7C6045] sm:flex">
+                      <Target className="size-4" />
+                      {Math.round((learnScore.correct / learnScore.total) * 100)}%
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={next}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1C1B19] px-4 py-2 text-xs font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
+                  >
+                    {lang === "ar" ? "التالي" : "Next"}
+                    {lang === "ar" ? (
+                      <ArrowLeft className="size-4" />
+                    ) : (
+                      <ArrowRight className="size-4" />
+                    )}
+                  </button>
                 </div>
 
                 {revealAnswer && activeAnswer !== null && (
@@ -868,40 +901,7 @@ export function IfrsQuestionBank({
                   </div>
                 )}
 
-                <div className="mt-5 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={previous}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/35 px-4 py-2 text-xs font-extrabold text-[#7C6045] transition hover:bg-[#A88765]/10"
-                  >
-                    {lang === "ar" ? (
-                      <ArrowRight className="size-4" />
-                    ) : (
-                      <ArrowLeft className="size-4" />
-                    )}
-                    {lang === "ar" ? "السابق" : "Previous"}
-                  </button>
 
-                  {mode !== "exam" && learnScore.total > 0 && (
-                    <div className="hidden items-center gap-2 text-xs font-black text-[#7C6045] sm:flex">
-                      <Target className="size-4" />
-                      {Math.round((learnScore.correct / learnScore.total) * 100)}%
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={next}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1C1B19] px-4 py-2 text-xs font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
-                  >
-                    {lang === "ar" ? "التالي" : "Next"}
-                    {lang === "ar" ? (
-                      <ArrowLeft className="size-4" />
-                    ) : (
-                      <ArrowRight className="size-4" />
-                    )}
-                  </button>
-                </div>
               </>
             )}
           </div>
