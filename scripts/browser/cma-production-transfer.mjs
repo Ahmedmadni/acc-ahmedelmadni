@@ -144,6 +144,8 @@ try {
       await page.getByRole("heading", {name:"Leases",exact:true,level:1}).waitFor({timeout:60000});
       await page.locator("#questions").waitFor({timeout:60000});
       assert.match(await page.title(), /IFRS 16.*Leases/);
+      assert.equal(await page.locator("[data-ifrs-practice-mounted]").count(),0,"Reading IFRS must not mount the quiz");
+      await page.locator("[data-ifrs-practice-idle]").waitFor();
       const ifrs16Direct=await snapshot(page);
 
       // A fresh CMA document followed by real client-side navigation must execute
@@ -184,6 +186,16 @@ try {
       assert.match(await page.title(), /IFRS 16.*Leases/);
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),ifrsStudyChunks,{timeout:60000});
       const ifrs16=await snapshot(page);
+      const lessonNav = page.locator("[data-study-navigation]");
+      assert.equal(await lessonNav.count(),1,"Use a single lesson map");
+      const sections=await lessonNav.locator("select option").evaluateAll(options=>options.map(o=>o.value).filter(Boolean));
+      for(const id of sections) assert.equal(await page.locator('[id="'+id+'"]').count(),1,"Every navigation destination must exist: "+id);
+      await lessonNav.locator("select").selectOption("scope");
+      await page.waitForFunction(()=>document.activeElement?.id==="scope");
+      await lessonNav.locator('[data-study-jump="questions"]').click();
+      await page.locator('[data-ifrs-practice-mounted="IFRS 16"]').waitFor({timeout:60000});
+      await page.getByRole("combobox",{name:"Choose standard"}).waitFor({timeout:60000});
+      assert.equal(await page.getByRole("combobox",{name:"Choose standard"}).inputValue(),"IFRS 16");
       if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
       // Anonymous visitors must still be redirected out of protected CRM.
       await page.goto(new URL("/crm", base).href, {waitUntil:"domcontentloaded"});

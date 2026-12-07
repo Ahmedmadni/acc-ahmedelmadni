@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { lazy, useEffect, useState } from "react";
 import {
   ArrowUpLeft,
   BookOpenText,
@@ -19,7 +19,9 @@ import {
   TriangleAlert,
   Wrench,
 } from "lucide-react";
-import { IfrsQuestionBank } from "@/components/library/IfrsQuestionBank";
+import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
+import { StudyLessonNavigation } from "@/components/library/StudyLessonNavigation";
+const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBank").then(m => ({ default: m.IfrsQuestionBank })));
 import { IfrsOpenPracticeCases } from "@/components/library/IfrsOpenPracticeCases";
 import { IfrsExternalStudySources } from "@/components/library/IfrsExternalStudySources";
 import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
@@ -132,6 +134,7 @@ const SECTION_LINKS = [
   { id: "accounting", ar: "الاعتراف والقياس", en: "Recognition" },
   { id: "presentation", ar: "العرض والإفصاح", en: "Presentation" },
   { id: "workflow", ar: "خطوات التطبيق", en: "Workflow" },
+  { id: "pitfalls", ar: "الأخطاء الشائعة", en: "Common pitfalls" },
   { id: "expanded-study", ar: "شرح تفصيلي", en: "Detailed study" },
   { id: "techniques", ar: "الفنيات", en: "Techniques" },
   { id: "data", ar: "البيانات والعلاقات", en: "Data & relations" },
@@ -188,17 +191,20 @@ function StandardLearningPage() {
   const lang = useLibLang();
   const { standard, guide, deepDive, referenceNotes } = page;
   const practiceCases = getIfrsPracticeCases(standard.code);
-  const sectionLinks = practiceCases.length
-    ? [
-        ...SECTION_LINKS.slice(0, -1),
-        { id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" },
-        SECTION_LINKS[SECTION_LINKS.length - 1],
-      ]
-    : SECTION_LINKS;
+  const sectionLinks = SECTION_LINKS.filter(item => item.id !== "expanded-study" || page.studyExpansion).flatMap(item =>
+    item.id === "example" && practiceCases.length
+      ? [item, { id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }]
+      : [item],
+  );
+  const [practiceCode, setPracticeCode] = useState<string | null>(null);
+  const practiceOpen = practiceCode === standard.code;
   const isArabic = lang === "ar";
   // Let the router finish its navigation/restoration before positioning the guide.
   // Use the document viewport rather than scrolling an overflow-hidden ancestor.
   const guideHash = useLocation({ select: location => location.hash });
+  useEffect(() => {
+    if (guideHash.replace(/^#/, "") === "questions") setPracticeCode(standard.code);
+  }, [guideHash, standard.code]);
   useEffect(() => {
     if (guideHash.replace(/^#/, "") !== "standard-guide") return;
     let secondFrame = 0;
@@ -261,6 +267,7 @@ function StandardLearningPage() {
             <a href="#summary" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" />{isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide"}</a>
             <a
               href="#questions"
+              onClick={() => setPracticeCode(standard.code)}
               className="inline-flex items-center gap-2 rounded-full bg-[#c9a986] px-5 py-3 text-sm font-black text-[#1C1B19] transition hover:bg-[#E1C5A2]"
             >
               <CircleHelp className="size-4" />
@@ -295,24 +302,9 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <nav
-          aria-label={isArabic ? "أقسام الصفحة" : "Page sections"}
-          className="sticky top-2 z-20 mt-5 overflow-x-auto rounded-2xl border border-[#A88765]/20 bg-[#F7F3ED]/95 p-2 shadow-lg shadow-black/5 backdrop-blur"
-        >
-          <div className="flex min-w-max gap-1">
-            {sectionLinks.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="rounded-xl px-3 py-2 text-xs font-extrabold text-[#6B6259] transition hover:bg-white hover:text-[#7c6045]"
-              >
-                {item[lang]}
-              </a>
-            ))}
-          </div>
-        </nav>
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
-        <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <div className="mt-5">
           <div className="space-y-5">
             <ContentSection
               id="summary"
@@ -550,33 +542,11 @@ function StandardLearningPage() {
             </section>
           </div>
 
-          <aside className="rounded-3xl border border-[#A88765]/20 bg-[#FCFBF9] p-5 lg:sticky lg:top-24">
-            <h2 className="text-sm font-black text-[#1C1B19]">
-              {isArabic ? "خريطة الدرس" : "Lesson map"}
-            </h2>
-            <ol className="mt-4 space-y-2">
-              {sectionLinks.map((item, index) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="flex items-center gap-3 rounded-xl px-2 py-2 text-xs font-bold text-[#6B6259] transition hover:bg-[#F3ECE3] hover:text-[#7c6045]"
-                  >
-                    <span className="grid size-6 place-items-center rounded-full bg-[#A88765]/12 text-[10px] font-black text-[#7c6045]">
-                      {index + 1}
-                    </span>
-                    {item[lang]}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <Link
-              to="/library/standards"
-              className="mt-5 inline-flex items-center gap-2 border-t border-[#A88765]/15 pt-5 text-xs font-black text-[#7c6045]"
-            >
-              <ArrowUpLeft className="size-4" />
-              {isArabic ? "العودة إلى كل المعايير" : "Back to all standards"}
-            </Link>
-          </aside>
+          <Link to="/library/standards" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#A88765]/30 bg-[#F5F1EB] px-4 text-xs font-black text-[#7c6045]">
+            <ArrowUpLeft className="size-4" aria-hidden="true"/>
+            {isArabic ? "العودة إلى كل المعايير" : "Back to all standards"}
+          </Link>
+
         </div>
 
         <section id="questions" className="mt-10 scroll-mt-24">
@@ -595,7 +565,16 @@ function StandardLearningPage() {
                 : "Questions are tied directly to this Standard and cover understanding, application and common pitfalls."}
             </p>
           </div>
-          <IfrsQuestionBank lang={lang} initialStandardCode={standard.code} />
+          {practiceOpen ? (
+            <div data-ifrs-practice-mounted={standard.code}>
+              <CmaDeferredTool lang={lang}><IfrsQuestionBank key={standard.code} lang={lang} initialStandardCode={standard.code} /></CmaDeferredTool>
+            </div>
+          ) : (
+            <div data-ifrs-practice-idle className="rounded-2xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#40382F]">
+              <p className="text-sm leading-7">{isArabic ? "افتح التدريب عند الاستعداد. لن يبدأ تحميل أداة الأسئلة أو مزامنة التقدم لمجرد قراءة الشرح." : "Open practice when ready. Reading the lesson does not start the quiz tool or progress synchronisation."}</p>
+              <button type="button" onClick={()=>setPracticeCode(standard.code)} className="mt-3 min-h-11 rounded-xl bg-[#7c6045] px-5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]">{isArabic ? "افتح تدريب المعيار" : "Open standard practice"}</button>
+            </div>
+          )}
         </section>
       </div>
     </main>

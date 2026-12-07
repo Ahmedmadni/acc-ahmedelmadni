@@ -137,6 +137,11 @@ try {
       assert.equal(await restoredTopic.evaluate(el=>document.activeElement===el),true,"Closing the lesson must restore focus to its topic");
       await restoredTopic.click();
       await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
+      const lessonNav = page.locator("[data-study-navigation]");
+      await lessonNav.locator('[data-study-jump="cma-topic-questions"]').click();
+      await page.waitForFunction(()=>document.activeElement?.id==="cma-topic-questions");
+      await page.getByRole("button",{name:"Back to lesson start",exact:true}).click();
+      await page.waitForFunction(()=>document.activeElement?.id==="cma-study-guide");
       const lessonTransfer=await transferSnapshot(page);
       assert.ok(lessonTransfer.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");

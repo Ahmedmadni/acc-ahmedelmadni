@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   BookOpenText,
@@ -19,7 +19,8 @@ import {
   type StandardFamily,
   type StandardTopic,
 } from "@/data/ifrs-standards";
-import { IfrsQuestionBank } from "@/components/library/IfrsQuestionBank";
+import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
+const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBank").then(m => ({ default: m.IfrsQuestionBank })));
 import { IFRS_LOCAL_QUESTION_COUNTS, IFRS_LOCAL_QUESTION_TOTAL } from "@/data/ifrs-question-bank";
 import { IFRSQUIZ_EXTERNAL_TOTAL, IFRSQUIZ_EXTERNAL_STANDARDS } from "@/data/ifrsquiz-public-catalogue";
 import { IFRS_COMPANION_MODULES } from "@/data/ifrs-companion-foundations";
@@ -563,7 +564,7 @@ function StandardsPage() {
           </>
         ) : (
           <div id="ifrs-question-bank" tabIndex={-1} className="mt-8 scroll-mt-20 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765]">
-            <IfrsQuestionBank lang={lang} initialStandardCode={questionStandardCode} />
+            <CmaDeferredTool lang={lang}><IfrsQuestionBank lang={lang} initialStandardCode={questionStandardCode} /></CmaDeferredTool>
           </div>
         )}
 

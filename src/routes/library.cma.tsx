@@ -40,6 +40,7 @@ import {
 import { useLibLang } from "@/lib/library-language-context";
 
 import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
+import { StudyLessonNavigation, jumpToStudySection } from "@/components/library/StudyLessonNavigation";
 
 const CmaAnswerSupport = lazy(()=>import("@/components/library/CmaAnswerSupport").then(module=>({default:module.CmaAnswerSupport})));
 const CmaDomainFlashcards = lazy(()=>import("@/components/library/CmaDomainFlashcards").then(module=>({default:module.CmaDomainFlashcards})));
@@ -689,6 +690,7 @@ function CmaPage() {
                   ? `جليم، الجزء الأول، الوحدة ${selected.studyUnit}، القسم ${selected.section}${guideTopicIds.has(selected.id) ? `، شرح 2024${selected.guidePages ? ` ص ${selected.guidePages}` : ""}` : ""}، بنك الأسئلة 2025 ص ${selected.sourcePages} · ${selected.losRef}`
                   : `Gleim Part 1, Study Unit ${selected.studyUnit}, §${selected.section}${guideTopicIds.has(selected.id) ? `, 2024 outline${selected.guidePages ? ` pp. ${selected.guidePages}` : ""}` : ""}, 2025 MCQ bank pp. ${selected.sourcePages} · ${selected.losRef}`}
             </p>
+            <StudyLessonNavigation lang={lang} sections={guide ? [{id:"cma-lesson-explanation",ar:"الشرح",en:"Explanation"},{id:"cma-worked-example",ar:"المثال التطبيقي",en:"Worked example"},{id:"cma-topic-questions",ar:"الأسئلة",en:"Topic questions"}] : [{id:"cma-topic-questions",ar:"الأسئلة",en:"Topic questions"}]} />
             {!lesson ? (
               lessonContent.isError ? (
                 <div role="alert" className="mt-6 rounded-2xl border border-[#A88765]/30 bg-white p-4 text-sm">
@@ -818,6 +820,7 @@ function CmaPage() {
                     {lang === "ar" ? "ملخص تعليمي للمجال وليس بديلًا عن دراسة الموضوع كاملًا." : "A domain-level study aid, not a substitute for the full lesson."}
                   </p>
                 </details>
+                <div id="cma-lesson-explanation" className="scroll-mt-24" />
                 {beginnerNote && (
                   <h4 className="mt-8 font-display text-lg font-black text-[#76543F]">
                     {lang === "ar" ? "المرحلة 2 · الشرح المتعمق والتطبيقات" : "Step 2 · Detailed explanation and applications"}
@@ -882,7 +885,7 @@ function CmaPage() {
                     </code>
                   </div>
                 ))}
-                <div className="mt-7 rounded-2xl bg-[#1C1B19] p-5 text-[#FCFBF9]">
+                <div id="cma-worked-example" className="mt-7 scroll-mt-24 rounded-2xl bg-[#1C1B19] p-5 text-[#FCFBF9]">
                   <h4 className="font-display text-lg font-black text-[#d2b390]">
                     {lang === "ar" ? guide.practicalCase.titleAr : guide.practicalCase.titleEn}
                   </h4>
@@ -942,10 +945,13 @@ function CmaPage() {
                   : "Unit practice is available now. The study guide and worked case will follow with the unit textbook."}
               </p>
             )}
-            <h4 className="mt-8 flex items-center gap-2 font-display text-lg font-black">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+            <h4 id="cma-topic-questions" className="scroll-mt-24 flex items-center gap-2 font-display text-lg font-black">
               <CircleHelp className="size-5 text-[#76543F]" />
               {lang === "ar" ? "المرحلة 3 · تدرب على أسئلة هذا الموضوع" : "Step 3 · Practice this topic"}
             </h4>
+            <button type="button" onClick={()=>jumpToStudySection("cma-study-guide")} className="min-h-10 rounded-xl border border-[#A88765]/35 px-3 text-xs font-bold text-[#76543F]">{lang === "ar" ? "بداية الدرس" : "Back to lesson start"}</button>
+            </div>
             <div className="mt-4 space-y-4" data-cma-unit-bank={String(selectedUnit)} data-bank-status={unitReady ? "ready" : unitBank.isError ? "error" : "loading"} aria-busy={!unitReady && !unitBank.isError}>
               {!unitReady && (unitBank.isError ? (
                 <div role="alert" className="rounded-2xl border border-[#A88765]/30 bg-white p-4 text-sm">
