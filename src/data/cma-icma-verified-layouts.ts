@@ -314,5 +314,35 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Manufacturing cost rows, avoidable overhead and alternative use contribution; options and source key",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-057",
+    "pdfPage": 293,
+    "printedPage": 292,
+    "answerPdfPage": 319,
+    "answerIndex": 1,
+    "scope": "Two alternatives, trade-in allowance and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-058",
+    "pdfPage": 294,
+    "printedPage": 293,
+    "answerPdfPage": 319,
+    "answerIndex": 0,
+    "scope": "Avoidable cost table, 70 percent fixed-cost reduction, alternative use and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-059",
+    "pdfPage": 294,
+    "printedPage": 293,
+    "answerPdfPage": 319,
+    "answerIndex": 3,
+    "scope": "Incremental machinery and warehouse rentals, manufacturing cost rows and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

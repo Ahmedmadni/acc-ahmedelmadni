@@ -1030,7 +1030,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "The $50,000 trade-in allowance is relevant to Verla’s decision as it decreases the cash\n     outflow at time zero when the machine is purchased.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-058",
@@ -1048,7 +1048,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Solution: For the fixed costs, the 30% that remains is not relevant to the decision. Only the 70% that\n       is avoidable is relevant to the decision.\n     Relevant cost to make 17 + 16 + 4.50 = 37.50 plus the fixed portion that is relevant (6 x 70%) 4.20 =\n     41.70 x 100,000 units = 4,170,000\n     Cost to buy 45 x 100,000 = 4,500,000\n     Less opportunity cost of profit from alternative use (300,000)\n    =Net cost to buy 4,200,000\n    Compare make 4,170,000 to buy 4,200,000. If the company buys from outside supplier, the net\n     income will decrease 30,000",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-059",
@@ -1066,7 +1066,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 3,
     "explanation": "The relevant costs of making the motors are direct materials, direct labor, variable\n     manufacturing overhead, rentals costs of the special machinery and the rental costs of the new\n     warehouse. The fixed manufacturing overhead and the costs of the current warehouse space are not\n      relevant because they will be incurred regardless of whether the motor is made or bought. Buying\n      the motor will cost $630,000 ($21 x 30,000). Making the motor will cost $549,000 {[($8 DM + $4\n   DL + $3 VOH) x 30,000] + $54,000 + $45,000}. Hence, making the motor saves $81,000 ($630,000\n       - $549,000).",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-060",
