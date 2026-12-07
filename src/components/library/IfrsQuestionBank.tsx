@@ -116,8 +116,8 @@ export function IfrsQuestionBank({
   const [mode, setMode] = useState<QuizMode>("learn");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
   const [current, setCurrent] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [learnScore, setLearnScore] = useState({ correct: 0, total: 0 });
+  const [learningAnswers, setLearningAnswers] = useState<Record<string, number>>({});
+  const [sessionAttempts, setSessionAttempts] = useState<IfrsAttemptRecord[]>([]);
   const [examAnswers, setExamAnswers] = useState<Record<string, number>>({});
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [attempts, setAttempts] = useState<IfrsAttemptRecord[]>([]);
@@ -206,7 +206,8 @@ export function IfrsQuestionBank({
         .sort((a, b) => orderScore(a.id, sessionSeed) - orderScore(b.id, sessionSeed))
         .slice(0, EXAM_LIMIT);
     } else if (mode === "adaptive") {
-      const accuracy = new Map(weaknessStats.map((stat) => [stat.domain, stat.accuracy]));
+      // Freeze the weakness baseline at session start; feedback must not reorder the current question.
+      const accuracy = new Map(buildWeaknessStats(sessionAttempts, standardCode).map((stat) => [stat.domain, stat.accuracy]));
       selectedPool = [...filteredPool]
         .sort((a, b) => {
           const aAccuracy = accuracy.get(a.domain) ?? 55;
@@ -223,9 +224,13 @@ export function IfrsQuestionBank({
       selectedPool = filteredPool;
     }
     return selectedPool.map((question) => reorderIfrsChoices(question, sessionSeed));
-  }, [filteredPool, mode, sessionSeed, weaknessStats]);
+  }, [filteredPool, mode, sessionSeed, sessionAttempts, standardCode]);
 
   const currentQuestion = pool[current];
+  const learnScore = useMemo(() => pool.reduce((score, question) => {
+    const answer = learningAnswers[question.id];
+    return answer === undefined ? score : { total: score.total + 1, correct: score.correct + Number(answer === question.answerIndex) };
+  }, { correct: 0, total: 0 }), [pool, learningAnswers]);
   const selectedStandard = IFRS_STANDARDS.find((standard) => standard.code === standardCode);
   const currentWeaknesses = weaknessStats.slice(0, 4);
   const globalAccuracy = overallAccuracy(attempts);
@@ -250,8 +255,7 @@ export function IfrsQuestionBank({
     setStandardCode(initialStandardCode);
     setDifficulty("all");
     setCurrent(0);
-    setSelected(null);
-    setLearnScore({ correct: 0, total: 0 });
+    setLearningAnswers({});
     setExamAnswers({});
     setExamSubmitted(false);
   }, [initialStandardCode]);
@@ -267,9 +271,9 @@ export function IfrsQuestionBank({
   }, [current, pool.length]);
 
   function resetSession() {
+    setSessionAttempts(attempts);
     setCurrent(0);
-    setSelected(null);
-    setLearnScore({ correct: 0, total: 0 });
+    setLearningAnswers({});
     setExamAnswers({});
     setExamSubmitted(false);
     setSessionSeed((value) => value + 1);
@@ -320,14 +324,9 @@ export function IfrsQuestionBank({
       return;
     }
 
-    if (selected !== null) return;
-    setSelected(index);
-    const correct = index === currentQuestion.answerIndex;
-    setLearnScore((previous) => ({
-      correct: previous.correct + (correct ? 1 : 0),
-      total: previous.total + 1,
-    }));
-    persistAttempt(currentQuestion, correct);
+    if (Object.hasOwn(learningAnswers, currentQuestion.id)) return;
+    setLearningAnswers(previous => ({ ...previous, [currentQuestion.id]: index }));
+    persistAttempt(currentQuestion, index === currentQuestion.answerIndex);
   }
 
   function submitExam() {
@@ -343,13 +342,11 @@ export function IfrsQuestionBank({
   function next() {
     if (pool.length === 0) return;
     setCurrent((value) => (value + 1) % pool.length);
-    setSelected(null);
   }
 
   function previous() {
     if (pool.length === 0) return;
     setCurrent((value) => (value - 1 + pool.length) % pool.length);
-    setSelected(null);
   }
 
   function resetAnalytics() {
@@ -365,8 +362,8 @@ export function IfrsQuestionBank({
       ? currentQuestion
         ? (examAnswers[currentQuestion.id] ?? null)
         : null
-      : selected;
-  const revealAnswer = mode === "exam" ? examSubmitted : selected !== null;
+      : currentQuestion ? (learningAnswers[currentQuestion.id] ?? null) : null;
+  const revealAnswer = mode === "exam" ? examSubmitted : activeAnswer !== null;
   const isCorrect =
     currentQuestion && activeAnswer !== null ? activeAnswer === currentQuestion.answerIndex : null;
   const answeredExamCount = Object.keys(examAnswers).filter((id) =>
@@ -374,7 +371,7 @@ export function IfrsQuestionBank({
   ).length;
 
   return (
-    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} className="mx-auto max-w-6xl">
+    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} data-session-answered={mode === "exam" ? answeredExamCount : learnScore.total} className="mx-auto max-w-6xl">
       <div className="mb-5 grid gap-3 md:grid-cols-3">
         <button
           type="button"
@@ -697,7 +694,7 @@ export function IfrsQuestionBank({
                       {lang === "ar" ? "السؤال" : "Question"} {current + 1} / {pool.length}
                     </span>
                     <span>
-                      {mode === "learn"
+                      {mode !== "exam"
                         ? `${lang === "ar" ? "النتيجة" : "Score"}: ${learnScore.correct}/${learnScore.total}`
                         : `${lang === "ar" ? "تمت الإجابة" : "Answered"}: ${answeredExamCount}/${pool.length}`}
                     </span>
@@ -743,7 +740,8 @@ export function IfrsQuestionBank({
                           key={`${currentQuestion.id}-${index}`}
                           type="button"
                           onClick={() => chooseAnswer(index)}
-                          disabled={(mode === "learn" && selected !== null) || examSubmitted}
+                          data-ifrs-choice={index}
+                          disabled={(mode !== "exam" && activeAnswer !== null) || examSubmitted}
                           className={`flex items-start gap-3 rounded-2xl border p-4 text-start text-sm font-bold leading-6 transition ${classes}`}
                         >
                           <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-current/20 text-[10px] font-black">

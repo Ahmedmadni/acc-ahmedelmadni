@@ -94,6 +94,7 @@ try {
       const cold = await snapshot(page);
       assert.ok(cold.documentTransferBytes > 0, "Production document transfer must be measurable");
       assert.ok(cold.resourceTransferBytes > 0, "Production resource transfer must be measurable");
+      assert.ok(cold.resourceTransferBytes < 300000, `Cold CMA exceeds the 300 KB resource budget: ${cold.resourceTransferBytes} bytes`);
       assert.ok(cold.topResources.length > 0, "Top resource breakdown must be available");
       assert.ok(cold.topResources.every((resource,index,all)=>index===0||all[index-1].transferBytes>=resource.transferBytes),"Top resources must be sorted by transfer size");
       assert.equal(cold.sourceUnits.length, 0, "Cold production route must not fetch publisher units");
@@ -239,6 +240,25 @@ try {
       await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IFRS 16");
       await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor();
       assert.deepEqual((await snapshot(page)).ifrsQuestionDataChunks, [], "Switching standards must not fetch the full bank");
+      // Adaptive answers update analytics, not the current session ordering.
+      await page.getByRole("button",{name:/Adaptive Practice/}).click();
+      const quiz = page.locator('[data-ifrs-standard-bank="IFRS 16"]');
+      const q = quiz.locator("[data-ifrs-practice-question]");
+      const firstId = await q.getAttribute("data-ifrs-practice-question");
+      await q.locator('[data-ifrs-choice="0"]').click();
+      assert.equal(await q.getAttribute("data-ifrs-practice-question"),firstId,"Answering must not reorder the adaptive session");
+      assert.equal(await quiz.getAttribute("data-session-answered"),"1");
+      assert.equal(await q.locator("[data-ifrs-choice]:disabled").count(),4,"Adaptive feedback locks the answered question");
+      await quiz.getByRole("button",{name:"Next",exact:true}).click();
+      const secondId = await q.getAttribute("data-ifrs-practice-question");
+      assert.notEqual(secondId,firstId);
+      await quiz.getByRole("button",{name:"Previous",exact:true}).click();
+      assert.equal(await q.getAttribute("data-ifrs-practice-question"),firstId);
+      assert.equal(await q.locator("[data-ifrs-choice]:disabled").count(),4,"Revisiting a question retains its answer");
+      assert.equal(await quiz.getAttribute("data-session-answered"),"1","Revisiting must not add an attempt");
+      await quiz.getByRole("button",{name:"Reset",exact:true}).click();
+      assert.equal(await quiz.getAttribute("data-session-answered"),"0","Explicit reset begins a new session");
+      assert.equal(await q.locator("[data-ifrs-choice]:enabled").count(),4);
       console.log("IFRS_DEFERRED_TRANSFER="+JSON.stringify({width,catalogBytes:ifrsCatalog.resourceTransferBytes,lessonBytes:ifrs16.resourceTransferBytes,practiceBytes:ifrsPractice.resourceTransferBytes,questionChunks:ifrsPractice.ifrsQuestionDataChunks}));
       if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
       // Anonymous visitors must still be redirected out of protected CRM.
