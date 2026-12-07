@@ -210,6 +210,41 @@ try {
       }
       assert.equal(await solutions.evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,"No horizontal overflow in digital services");
       await solutions.scrollIntoViewIfNeeded();
+      const preview = solutions.locator('[data-service-preview]').first();
+      await preview.scrollIntoViewIfNeeded();
+      const previewBox = await preview.boundingBox();
+      assert.ok(previewBox, "Preview must be rendered");
+      const moveWithinPreview = async () => {
+        const box = await preview.boundingBox();
+        assert.ok(box);
+        await page.mouse.move(box.x+box.width*.78,box.y+box.height*.25);
+      };
+      if (width >= 768) {
+        await moveWithinPreview();
+        await page.waitForFunction(()=>document.querySelector("[data-service-preview]")?.dataset.previewActive==="true");
+        assert.notEqual(await preview.evaluate(el=>el.style.getPropertyValue("--preview-ry")),"0deg");
+        await page.mouse.move(1,1);
+        await page.waitForFunction(()=>!document.querySelector("[data-service-preview]")?.dataset.previewActive);
+        await page.emulateMedia({reducedMotion:"reduce"});
+        await moveWithinPreview();
+        assert.equal(await preview.evaluate(el=>getComputedStyle(el.querySelector(".digital-service-device")).transform),"none");
+        assert.equal(await preview.evaluate(el=>el.dataset.previewActive),undefined,"Reduced motion must disable pointer tilt");
+        await page.mouse.move(1,1);
+        await page.emulateMedia({reducedMotion:"no-preference"});
+      } else {
+        await moveWithinPreview();
+        assert.equal(await preview.evaluate(el=>el.dataset.previewActive),undefined,"Mobile width must not activate pointer tilt");
+      }
+      // Check financial service remains functional and focus returns after Escape.
+      const financial = page.locator('[data-financial-service="financial-reports"]');
+      await financial.click();
+      const serviceDialog = page.getByRole("dialog").filter({has:page.locator("#service-modal-title")});
+      await serviceDialog.waitFor({state:"visible"});
+      assert.equal(new URL(await serviceDialog.locator('a[href*="request-service"]').getAttribute("href"),base).searchParams.get("service"),"financial-reports");
+      await page.keyboard.press("Escape");
+      await serviceDialog.waitFor({state:"detached"});
+      assert.equal(await financial.evaluate(el=>document.activeElement===el),true,"Closing financial details restores focus");
+      await solutions.scrollIntoViewIfNeeded();
       await solutions.screenshot({path:`${outDir}/digital-services-${width}.png`});
       const home=await snapshot(page);
       if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");

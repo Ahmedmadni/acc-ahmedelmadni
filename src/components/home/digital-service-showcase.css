@@ -1,0 +1,42 @@
+/* Presentation only: all service text and CTAs remain in the normal document flow. */
+.digital-service-handoff > span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #a88765, transparent);
+}
+.digital-service-preview {
+  --preview-x: 50%;
+  --preview-y: 50%;
+  --preview-rx: 0deg;
+  --preview-ry: 0deg;
+}
+.digital-service-spotlight {
+  background: radial-gradient(ellipse at var(--preview-x) var(--preview-y), rgba(216,189,156,.27), transparent 58%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.digital-service-device {
+  transform: perspective(600px) rotateX(0deg) rotateY(0deg);
+  transform-origin: center center;
+  transition: transform 350ms cubic-bezier(.22,1,.36,1);
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .digital-service-preview[data-preview-active="true"] .digital-service-spotlight { opacity: 1; }
+  .digital-service-preview[data-preview-active="true"] .digital-service-device {
+    transform: perspective(600px) rotateX(var(--preview-rx)) rotateY(var(--preview-ry)) translateY(-2px) scale(1.045);
+    transition-duration: 100ms;
+  }
+  [data-digital-service]:focus-within .digital-service-spotlight { opacity: .65; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .digital-service-cta svg { transition: transform 250ms ease; }
+  .digital-service-cta:hover svg, .digital-service-cta:focus-visible svg { transform: translateX(3px); }
+  [dir="rtl"] .digital-service-cta:hover svg, [dir="rtl"] .digital-service-cta:focus-visible svg { transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .digital-service-device, .digital-service-spotlight, .digital-service-cta svg {
+    transition: none !important;
+    transform: none !important;
+  }
+  .digital-service-spotlight { opacity: 0 !important; }
+}
