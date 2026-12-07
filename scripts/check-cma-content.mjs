@@ -729,8 +729,8 @@ for (const [section, count] of Object.entries(officialSectionCounts)) {
 }
 // Each clearance requires a visually inspected source PDF page, its printed
 // question/choice table and the official answer key. A mere text match is insufficient.
-check(CMA_VERIFIED_ICMA_LAYOUTS.length === 20,
-  "Expected 20 visually reviewed, source-key-verified retired questions");
+check(CMA_VERIFIED_ICMA_LAYOUTS.length === 22,
+  "Expected 22 visually reviewed, source-key-verified retired questions");
 const auditedIds = new Set();
 for (const audit of CMA_VERIFIED_ICMA_LAYOUTS) {
   check(!auditedIds.has(audit.id), `Duplicate source review: ${audit.id}`);
@@ -755,8 +755,8 @@ check(secondAudit.length === 12, "Expected exactly 12 second-batch visual review
 check(new Set(secondAudit.map((a) => a.id)).size === 12, "Duplicate new visual reviews");
 check(secondAudit.every((a) => a.pdfPage >= 185 && a.answerPdfPage >= 219),
   "PDF source and answer page provenance missing");
-check(officialLayoutReviewCount === 51, "Expected 51 outstanding table/layout reviews after 20 verified clearances");
-console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 20 visually verified complex cases, 51 still flagged");
+check(officialLayoutReviewCount === 49, "Expected 49 outstanding table/layout reviews after 22 verified clearances");
+console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 22 visually verified complex cases, 49 still flagged");
 
 // The independently authored walkthroughs are supplements; original source keys
 // and source explanations are verified unchanged above and must stay preserved.
@@ -778,9 +778,14 @@ check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-034")?.explanation.in
   CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-034"].steps.en.join(" ").includes("3 instead of 30") &&
   CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-034"].steps.ar.join(" ").includes("3 بدلًا من 30"),
   "Plan X source typo must remain visible with bilingual clarification");
-for (const id of ["IMA2024-P2-C-033","IMA2024-P2-C-034"]) {
-  check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id)?.layoutCheckRecommended===true,
-    "Newly documented question remains held until controlled clearance: "+id);
+for (const [id, answerPage, topicId] of [["IMA2024-P2-C-033",315,"p2-su10-relevant-costs"],["IMA2024-P2-C-034",316,"p2-su11-pricing"]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId===topicId && raw?.answerIndex===2 && site?.answerIndex===2 &&
+    audit?.pdfPage===281 && audit?.answerPdfPage===answerPage && audit?.auditedDate==="2026-12-07",
+    "Controlled scoring clearance must retain verified provenance and key: "+id);
 }
 for (const [id, note] of reviewedWalkthroughs) {
   check(officialQuestionIds.has(id), `Answer walkthrough must link to an existing ICMA question: ${id}`);

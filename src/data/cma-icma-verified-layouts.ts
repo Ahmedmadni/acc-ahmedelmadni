@@ -214,5 +214,25 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Two-project NPV profiles and linearly interpolated internal rates",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-11-15"
+  },
+  {
+    "id": "IMA2024-P2-C-033",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "answerPdfPage": 315,
+    "answerIndex": 2,
+    "scope": "Manufacturing cost rows, avoidable overhead, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-034",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "answerPdfPage": 316,
+    "answerIndex": 2,
+    "scope": "Three marketing alternatives and source key; publisher Plan X formula typo preserved and separately disclosed in bilingual teaching note",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

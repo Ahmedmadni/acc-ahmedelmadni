@@ -598,7 +598,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The relevant unit cost to manufacture the ice-makers is $30 each for a total relevant cost\n     of $600,000. Under either alternative, there would be $4 per unit of fixed cost remaining, therefore, this $4\n    becomes irrelevant to the decision and can be deducted from the total unit cost of $34 leaving $30 of\n      relevant cost.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-034",
@@ -616,7 +616,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Plan Z is the most profitable ($28,000), Plan X is next ($24,000) with Plan Y the least\n      profitable ($20,400).\n\n                           Plan Z: ($32 - $30) x 14,000   =  $28,000\n                Plan X: [$36 - $3 – ($36 x .1)] x 10,000   =  $24,000\n               Plan Y: [$38 - $30 – ($38 x .1)] x 12,000   = A + $30,000\n                                           $50,400   = A + $30,000\n                               A   =  $20,400",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-035",

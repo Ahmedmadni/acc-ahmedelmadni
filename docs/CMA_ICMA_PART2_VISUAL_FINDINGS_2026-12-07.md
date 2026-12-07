@@ -16,3 +16,8 @@ No question flags, publisher keys, scoring metadata or original source explanati
 ## Bilingual teaching follow-up
 
 Added independent three-step Arabic/English walkthroughs for both items, a separate post-answer source-precision warning for C-034, and four numerical fixtures. Both items remain held pending the controlled clearance and regeneration of scoring metadata. The original English source explanation and answer key are untouched.
+
+
+## Controlled clearance (subsequent change)
+
+Both records now have source-PDF visual clearance entries. Their review flags were removed, their existing topic scoring counts were incremented by one each, and regression tests verify page, topic, key and review state. No source question, choices, answer key or explanation were altered. Publication awaits CI and merge.
