@@ -9,6 +9,14 @@ type Language = "ar" | "en";
 
 /** Source-publication quirks are disclosed separately from ICMA's own explanation. */
 const SOURCE_PRECISION_NOTES: Record<string, { ar: string; en: string }> = {
+  "IMA2024-P2-C-051": {
+    ar: "تنبيه: المقام المطبوع 1m000 في حل المصدر يعني 1,000؛ الناتج ومفتاح الإجابة صحيحان.",
+    en: "Source note: the printed denominator 1m000 means 1,000; the published result and key are correct.",
+  },
+  "IMA2024-P2-C-052": {
+    ar: "تنبيه: الحل المنشور أغفل عمولة البيع البالغة 28,000. الربح الإضافي 6,000 إذا كانت التكاليف الإدارية إضافية. يبقى السؤال معلقًا للمراجعة.",
+    en: "Source note: the published solution omits the 28,000 sales commission. Incremental profit is 6,000 assuming incremental administration. This item remains held.",
+  },
   "IMA2024-P2-C-034": {
     ar: "تنبيه توثيقي: معادلة الخطة X في المصدر تطبع 3 بدلًا من 30 لتكلفة التصنيع. الناتج المنشور 24,000 صحيح عند استخدام 30؛ مفتاح الإجابة محفوظ.",
     en: "Source correction note: Plan X prints 3 instead of 30 for manufacturing cost. The published 24,000 result is correct when 30 is used; the original key is preserved.",

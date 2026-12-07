@@ -31,3 +31,8 @@ Visually inspected physical pages 282 and 283 (printed 281 and 282), respectivel
 ## Third controlled batch — special orders C-044, C-047, C-049
 
 Visually inspected physical pages 286–288 and answer page 317 (printed pages 285–287 and 316) of the same 669-page PDF. The imported stems, cost rows, choices and official keys A/B/A match the source. Independent floors are 120, 772 and 10 dollars, respectively. Added Arabic/English teaching commentary clarifying alternative capacity, incremental costs and assumptions, three numerical fixtures, provenance entries, scoring metadata and practice validation index updates. No publisher text or key changed. Publication remains conditional on CI and merge.
+
+
+## Fourth batch — C-051 through C-054
+
+Visually inspected physical pages 289–292 and answer page 318 (printed pages 288–291 and 317). Cleared C-051 (published B, 96.50; printed denominator 1m000 is a typo), C-053 (C, 66,000 vs 60,000 savings under unavoidable fixed-cost assumption), and C-054 (C, 600,000 vs 528,000). C-052 remains held: the published explanation omits 10% sales commission of 28,000, so under incremental administration the profit is 6,000 rather than 34,000; key A is still consistent. Added four bilingual walkthroughs, six fixtures and two precision notes. All publisher explanations and keys preserved. Scoring and practice indexes updated only for the three clearances.

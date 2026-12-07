@@ -284,5 +284,35 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Special order and income-statement cost rows, available capacity, options and source key",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-051",
+    "pdfPage": 289,
+    "printedPage": 288,
+    "answerPdfPage": 318,
+    "answerIndex": 1,
+    "scope": "Two-product cost table and constrained hours; printed 1m000 denominator typo preserved, explained independently",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-053",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "answerPdfPage": 318,
+    "answerIndex": 2,
+    "scope": "Three-model cost rows, bottleneck capacity and source key; independently checked savings per machine hour",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-054",
+    "pdfPage": 292,
+    "printedPage": 291,
+    "answerPdfPage": 318,
+    "answerIndex": 2,
+    "scope": "Manufacturing cost rows, avoidable overhead and alternative use contribution; options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

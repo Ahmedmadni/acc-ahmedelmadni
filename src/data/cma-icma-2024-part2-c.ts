@@ -922,7 +922,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "The minimum price that Gardner should charge for the special order is $96.50 per unit.\n     This price covers the variable cost of KT-6500 plus the forgone contribution from Product XR-2000 as\n    shown below.\n\n           Hours required for 1,000 units of KT-6500            3,000 hours\n            Units of XR-2000 not produced: 3,000 hours ÷ 4     750 units\n          XR-2000 contribution: $105 - $24 - $10 - $5 - $4      $62 per unit\n          KT-6500 bid price:          =  [(750 x $62) ÷ 1m000] + $27 +12 +$6 + $5\n                                 =  $46.50 + $27 + $12 + $6 + $5\n                                 =  $96.50",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-052",
@@ -958,7 +958,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The option (a) of purchasing externally is more costly the manufacturing internally,\n     because Fixed OH costs are not avoidable. The option (b) is not possible due to the capacity restrictions.\n     This leaves options (c) and (d), with option (d) being more costly than (c).",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-054",
@@ -976,7 +976,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The relevant cost to make the ice-makers is $600,000; to buy the units, the relevant cost\n       is $528,000 as shown below.\n\n               Make:    20,000 x ($34 - $4*)           =   $600,000\n               Buy:      ($28 x 20,000) – ($80,000 x .4)   =   $528,000\n     *The $4 of remaining fixed overhead applies to both alternatives and there irrelevant to the decision.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-055",
