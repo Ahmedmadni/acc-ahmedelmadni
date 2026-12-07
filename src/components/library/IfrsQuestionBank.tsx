@@ -760,6 +760,41 @@ export function IfrsQuestionBank({
                   </div>
                 </div>
 
+                <div data-ifrs-question-navigation className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={previous}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#A88765]/35 px-4 py-2 text-xs font-extrabold text-[#7C6045] transition hover:bg-[#A88765]/10"
+                  >
+                    {lang === "ar" ? (
+                      <ArrowRight className="size-4" />
+                    ) : (
+                      <ArrowLeft className="size-4" />
+                    )}
+                    {lang === "ar" ? "السابق" : "Previous"}
+                  </button>
+
+                  {mode !== "exam" && learnScore.total > 0 && (
+                    <div className="hidden items-center gap-2 text-xs font-black text-[#7C6045] sm:flex">
+                      <Target className="size-4" />
+                      {Math.round((learnScore.correct / learnScore.total) * 100)}%
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={next}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1C1B19] px-4 py-2 text-xs font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
+                  >
+                    {lang === "ar" ? "التالي" : "Next"}
+                    {lang === "ar" ? (
+                      <ArrowLeft className="size-4" />
+                    ) : (
+                      <ArrowRight className="size-4" />
+                    )}
+                  </button>
+                </div>
+
                 {revealAnswer && activeAnswer !== null && (
                   <div
                     className={`mt-5 rounded-3xl border p-5 sm:p-6 ${
@@ -866,40 +901,7 @@ export function IfrsQuestionBank({
                   </div>
                 )}
 
-                <div className="mt-5 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={previous}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/35 px-4 py-2 text-xs font-extrabold text-[#7C6045] transition hover:bg-[#A88765]/10"
-                  >
-                    {lang === "ar" ? (
-                      <ArrowRight className="size-4" />
-                    ) : (
-                      <ArrowLeft className="size-4" />
-                    )}
-                    {lang === "ar" ? "السابق" : "Previous"}
-                  </button>
 
-                  {mode !== "exam" && learnScore.total > 0 && (
-                    <div className="hidden items-center gap-2 text-xs font-black text-[#7C6045] sm:flex">
-                      <Target className="size-4" />
-                      {Math.round((learnScore.correct / learnScore.total) * 100)}%
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={next}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1C1B19] px-4 py-2 text-xs font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
-                  >
-                    {lang === "ar" ? "التالي" : "Next"}
-                    {lang === "ar" ? (
-                      <ArrowLeft className="size-4" />
-                    ) : (
-                      <ArrowRight className="size-4" />
-                    )}
-                  </button>
-                </div>
               </>
             )}
           </div>

@@ -249,10 +249,23 @@ try {
       assert.equal(await q.getAttribute("data-ifrs-practice-question"),firstId,"Answering must not reorder the adaptive session");
       assert.equal(await quiz.getAttribute("data-session-answered"),"1");
       assert.equal(await q.locator("[data-ifrs-choice]:disabled").count(),4,"Adaptive feedback locks the answered question");
-      await quiz.getByRole("button",{name:"Next",exact:true}).click();
+      // The navigation sits directly after the choices, before potentially long explanations.
+      const navigation = quiz.locator("[data-ifrs-question-navigation]");
+      assert.equal(await navigation.evaluate(el => Boolean(el.previousElementSibling?.hasAttribute("data-ifrs-practice-question"))), true);
+      const clickNavigation = async (name) => {
+        const button = navigation.getByRole("button", { name, exact: true });
+        await button.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          const header = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
+          window.scrollBy({top:rect.top - (Math.max(0,header)+window.innerHeight-rect.height)/2,behavior:"instant"});
+        });
+        // Real pointer interaction, no force or synthetic DOM click.
+        await button.click();
+      };
+      await clickNavigation("Next");
       const secondId = await q.getAttribute("data-ifrs-practice-question");
       assert.notEqual(secondId,firstId);
-      await quiz.getByRole("button",{name:"Previous",exact:true}).click();
+      await clickNavigation("Previous");
       assert.equal(await q.getAttribute("data-ifrs-practice-question"),firstId);
       assert.equal(await q.locator("[data-ifrs-choice]:disabled").count(),4,"Revisiting a question retains its answer");
       assert.equal(await quiz.getAttribute("data-session-answered"),"1","Revisiting must not add an attempt");
