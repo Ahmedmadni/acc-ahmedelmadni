@@ -598,7 +598,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The relevant unit cost to manufacture the ice-makers is $30 each for a total relevant cost\n     of $600,000. Under either alternative, there would be $4 per unit of fixed cost remaining, therefore, this $4\n    becomes irrelevant to the decision and can be deducted from the total unit cost of $34 leaving $30 of\n      relevant cost.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-034",
@@ -616,7 +616,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Plan Z is the most profitable ($28,000), Plan X is next ($24,000) with Plan Y the least\n      profitable ($20,400).\n\n                           Plan Z: ($32 - $30) x 14,000   =  $28,000\n                Plan X: [$36 - $3 – ($36 x .1)] x 10,000   =  $24,000\n               Plan Y: [$38 - $30 – ($38 x .1)] x 12,000   = A + $30,000\n                                           $50,400   = A + $30,000\n                               A   =  $20,400",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-035",
@@ -634,7 +634,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s average total cost at an output level of three units is $850 as shown below.\n\n                     Average total cost   =  ($2,000 ÷ 3) + ($550 ÷ 3)\n                                 =  $850",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-036",
@@ -670,7 +670,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s marginal cost for the 7th unit is $210 as shown below.\n\n     Marginal cost        =   $1,250 - $1,040\n                      =   $210",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-038",
@@ -796,7 +796,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Incremental or relevant costs include the variable costs of $100 ($40 direct materials + $30 direct\n     labor + $24 variable overhead + $6 variable selling costs). Furthermore, if the company does not\n     have idle capacity, the unit price must cover the opportunity costs as well as the variable costs.\n     Given that the alternative use will generate a $20,000 contribution, the 1,000 special order units will\n     have to generate at least $20 per unit ($20,000/1,000 units) above their variable costs, a total of $120\n     per unit.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-045",
@@ -850,7 +850,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "BCC should submit a bid of $772 per unit as this price covers all incremental costs.\n\n                           Material                $500\n                           Direct labor              240       ($20 x 12)\n                          Variable overhead          24       ($2 x 12)\n                          Administrative costs         8\n                          Bid price             $772",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-048",
@@ -886,7 +886,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Since Raymund has idle capacity, the company needs to cover only the incremental\n      variable costs of $10 ($50,000 ÷ 5,000) per unit so this should be the bid price to gain a new customer.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-050",

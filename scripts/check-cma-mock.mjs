@@ -113,7 +113,7 @@ console.log("CMA_SCORABLE_TOPIC_COUNTS="+JSON.stringify(scorableTopicCounts));
 // Audit the effective scoring gate, not translation completeness or inferred correctness.
 // The inventory contains identifiers and recorded evidence only, never stems or keys.
 const reviewLedgers = new Map();
-for (const unit of [1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,19,20]) {
+for (const unit of Array.from({length:20},(_,index)=>index+1)) {
   const ledger = load("lib/cma-unit"+unit+"-source-review.ts");
   reviewLedgers.set(unit, ledger["getCmaUnit"+unit+"SourceReview"]);
 }
@@ -138,20 +138,50 @@ assert.equal(heldInventory.length, summary.total - Object.values(scorableTopicCo
 const groupReview = (rows, key) => Object.fromEntries([...rows.reduce((counts,row)=>{
   const value=String(row[key]); counts.set(value,(counts.get(value)??0)+1); return counts;
 },new Map())].sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})));
-for (const reviewUnit of [1,2,3,4,5,6,7,8,9,10]) {
+for (const reviewUnit of Array.from({length:13},(_,index)=>index+1)) {
   const ledger = load("lib/cma-unit"+reviewUnit+"-source-review.ts")["CMA_UNIT"+reviewUnit+"_REVIEW_HOLDS"];
   const held = heldInventory.filter(row=>row.unit===reviewUnit);
   assert.equal(held.length,ledger.length,"Ledger must match all effective holds in Unit "+reviewUnit);
   assert.equal(new Set(ledger.map(entry=>entry.id)).size,ledger.length);
   for(const entry of ledger){
     const [unit,section,number]=entry.id.split(".");
-    const id="cma-gleim-2025-vol1-su"+unit+"-s"+section+"-q"+number.padStart(3,"0");
+    const id="cma-gleim-2025-vol"+(reviewUnit<=10?1:2)+"-su"+unit+"-s"+section+"-q"+number.padStart(3,"0");
     const row=held.find(row=>row.id===id);
     assert.ok(row,"Missing held record "+entry.id);
     assert.equal(row.page,entry.page,"Source page mismatch "+entry.id);
     assert.ok(row.reasons.includes("ledger:"+entry.kind));
   }
 }
+// Reconcile the ICMA review queue with canonical raw flags and prior visual
+// clearances; an imported page reference is not new visual verification.
+const {CMA_ICMA_2024_PART2_RAW}=load("data/cma-icma-2024-part2.ts");
+const {CMA_VERIFIED_ICMA_LAYOUTS}=load("data/cma-icma-verified-layouts.ts");
+const icmaHeld=heldInventory.filter(row=>row.source==="icma-2024-part2");
+const icmaRawHeld=CMA_ICMA_2024_PART2_RAW.filter(row=>row.layoutCheckRecommended);
+// Normalize both VM-loaded arrays into the host realm before strict comparison.
+assert.deepEqual(Array.from(icmaHeld,row=>row.id).sort(),Array.from(icmaRawHeld,row=>row.id).sort(),
+  "ICMA scoring holds must match raw layout flags");
+const icmaRawIndex=new Map(CMA_ICMA_2024_PART2_RAW.map(row=>[row.id,row]));
+const icmaClearedIds=new Set(CMA_VERIFIED_ICMA_LAYOUTS.map(row=>row.id));
+assert.equal(icmaClearedIds.size,CMA_VERIFIED_ICMA_LAYOUTS.length,"Unique ICMA visual clearances");
+for(const id of icmaClearedIds){
+  assert.ok(icmaRawIndex.has(id),"Unknown ICMA visual clearance "+id);
+  assert.equal(icmaRawIndex.get(id).layoutCheckRecommended,false,"Cleared ICMA item still flagged "+id);
+}
+const icmaReviewQueue=icmaHeld.map(row=>{
+  const raw=icmaRawIndex.get(row.id);
+  assert.equal(row.page,raw.pdfPage,"ICMA imported page mismatch "+row.id);
+  assert.ok(Number.isSafeInteger(raw.pdfPage)&&raw.pdfPage>0);
+  assert.ok(!icmaClearedIds.has(row.id),"Pending item already visually cleared "+row.id);
+  return {id:row.id,unit:row.unit,topicId:row.topicId,domain:raw.section,
+    importedPdfPage:raw.pdfPage,cso:raw.cso,los:raw.los,
+    duplicateOptions:row.reasons.includes("duplicate-options"),
+    reviewStatus:"visual-source-check-pending"};
+}).sort((a,b)=>a.domain.localeCompare(b.domain)||a.importedPdfPage-b.importedPdfPage||a.id.localeCompare(b.id));
+const icmaQueueSummary={total:icmaReviewQueue.length,byDomain:groupReview(icmaReviewQueue,"domain"),
+  byUnit:groupReview(icmaReviewQueue,"unit"),priorVisualClearances:icmaClearedIds.size,
+  duplicateOptions:icmaReviewQueue.filter(row=>row.duplicateOptions).length};
+console.log("CMA_ICMA_REVIEW_QUEUE="+JSON.stringify(icmaQueueSummary));
 const heldByTopic=groupReview(heldInventory,"topicId");
 for(const [topicId,count] of Object.entries(topicCounts)) {
   assert.equal(heldByTopic[topicId]??0,count-scorableTopicCounts[topicId], "Held inventory topic parity: "+topicId);
@@ -165,6 +195,7 @@ if(process.argv.includes("--write-source-review-inventory")) {
   const output=path.resolve(root,"artifacts/cma-source-review");
   fs.mkdirSync(output,{recursive:true});
   fs.writeFileSync(path.join(output,"inventory.json"),JSON.stringify(reviewInventory,null,2)+"\n");
+  fs.writeFileSync(path.join(output,"icma-review-queue.json"),JSON.stringify({ ...icmaQueueSummary, rows:icmaReviewQueue },null,2)+"\n");
 }
 
 const {CMA_TOPIC_GUIDES,CMA_STUDY_UNIT_CASES}=load("data/cma-guides.ts");

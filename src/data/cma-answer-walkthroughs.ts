@@ -413,5 +413,110 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
       ]
     }
   },
+  "IMA2024-P2-C-033": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "التكاليف المتغيرة ذات الصلة للوحدة = 7 مواد مباشرة + 12 أجور مباشرة + 5 تكاليف صناعية متغيرة = 24 دولارًا.",
+      "من التكاليف الثابتة البالغة 10 دولارات يمكن تجنب 6 دولارات فقط؛ أما 4 دولارات فتستمر في الحالتين، ولذلك تُستبعد من المقارنة.",
+      "التكلفة ذات الصلة للتصنيع = (24 + 6) × 20,000 = 600,000 دولار، وهو الاختيار ج. المطلوب تكلفة التصنيع ذات الصلة لا صافي الفرق عن الشراء."
+    ],
+    "en": [
+      "Relevant variable manufacturing costs per unit are 7 materials + 12 labor + 5 variable overhead = 24 dollars.",
+      "Only 6 of the 10 dollars of fixed overhead can be avoided. The remaining 4 dollars per unit are common to both alternatives and irrelevant.",
+      "Relevant manufacturing cost = (24 + 6) × 20,000 = 600,000 dollars, choice C. The question asks for relevant manufacturing cost, not the net difference versus purchase."
+    ]
+  }
+},
+  "IMA2024-P2-C-034": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "ربح X = (36 − 30 − 3.6) × 10,000 = 24,000 دولار. المصدر يطبع 3 بدلًا من 30 في معادلة X، لكن نتيجته تعتمد على تكلفة التصنيع الصحيحة 30.",
+      "ربح Y = (38 − 30 − 3.8) × 12,000 − 30,000 إعلان = 20,400 دولار بعد عمولة المبيعات.",
+      "ربح Z = (32 − 30) × 14,000 = 28,000 دولار؛ الترتيب من الأعلى إلى الأدنى Z ثم X ثم Y، وهو الاختيار ج كما في المصدر."
+    ],
+    "en": [
+      "Profit X = (36 − 30 − 3.6) × 10,000 = 24,000 dollars. The published X expression prints 3 instead of 30, but its result uses the correct manufacturing cost of 30.",
+      "Profit Y = (38 − 30 − 3.8) × 12,000 − 30,000 advertising = 20,400 dollars after sales commission.",
+      "Profit Z = (32 − 30) × 14,000 = 28,000 dollars. The descending profit ranking is Z, X, Y, matching published choice C."
+    ]
+  }
+},
+  "IMA2024-P2-C-035": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "عند إنتاج 3 وحدات، تبلغ التكلفة الثابتة الإجمالية 2,000 دولار والمتغيرة الإجمالية 550 دولارًا وفق الجدول.",
+      "إجمالي التكلفة عند هذا المستوى = 2,000 + 550 = 2,550 دولارًا لجميع الوحدات الثلاث.",
+      "متوسط التكلفة الكلية = 2,550 ÷ 3 = 850 دولارًا للوحدة، وهو الاختيار ب. لا تخلط المتوسط بإجمالي التكلفة."
+    ],
+    "en": [
+      "At an output of three units, the table gives total fixed cost of 2,000 dollars and total variable cost of 550 dollars.",
+      "Total cost at that production level = 2,000 + 550 = 2,550 dollars for all three units.",
+      "Average total cost = 2,550 / 3 = 850 dollars per unit, choice B. Do not confuse average cost with total cost."
+    ]
+  }
+},
+  "IMA2024-P2-C-037": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "التكلفة الحدية للوحدة السابعة هي الزيادة في إجمالي التكلفة عند الانتقال من إنتاج 6 وحدات إلى 7 وحدات.",
+      "تبقى التكلفة الثابتة عند 2,000 دولار في المستويين، وترتفع التكلفة المتغيرة من 1,040 إلى 1,250 دولارًا.",
+      "التكلفة الحدية = (2,000 + 1,250) − (2,000 + 1,040) = 210 دولارات، وهو الاختيار ب. لا تقسم التكلفة على إجمالي الوحدات."
+    ],
+    "en": [
+      "The marginal cost of the seventh unit is the additional total cost of moving from six to seven units of output.",
+      "Fixed cost remains 2,000 dollars at both levels, while variable cost increases from 1,040 to 1,250 dollars.",
+      "Marginal cost = (2,000 + 1,250) − (2,000 + 1,040) = 210 dollars, choice B. Do not divide total cost by total output."
+    ]
+  }
+},
+  "IMA2024-P2-C-044": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "التكاليف المتغيرة ذات الصلة للوحدة = 40 مواد + 30 أجور + 24 تكاليف صناعية متغيرة + 6 بيع متغير = 100 دولار.",
+      "رغم وجود طاقة فائضة، لها استخدام بديل يولد هامش مساهمة 20,000 دولار؛ تكلفة الفرصة البديلة للوحدة = 20,000 ÷ 1,000 = 20 دولارًا.",
+      "الحد الأدنى للسعر = 100 + 20 = 120 دولارًا، الاختيار أ، بافتراض تحمل تكاليف البيع المتغيرة وعدم زيادة التكاليف الثابتة. التعادل هنا مقارنة بالاستخدام البديل."
+    ],
+    "en": [
+      "Relevant variable cost per unit = 40 materials + 30 labor + 24 variable manufacturing overhead + 6 variable selling = 100 dollars.",
+      "Although capacity is available, it has an alternative use yielding 20,000 dollars of contribution. Opportunity cost per unit = 20,000 / 1,000 = 20 dollars.",
+      "Minimum price = 100 + 20 = 120 dollars, choice A, assuming variable selling costs apply and fixed costs do not rise. Break-even is relative to the alternative use."
+    ]
+  }
+},
+  "IMA2024-P2-C-047": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "تكلفة المواد لكل حاسوب 500 دولار، والأجور = 20 × 12 = 240 دولارًا، والتكاليف الصناعية المتغيرة = 2 × 12 = 24 دولارًا.",
+      "أضف التكاليف الإدارية الإضافية 8 دولارات. استبعد التكاليف الثابتة المحملة 3 × 12 إذا لم تتغير فعليًا بسبب الطلب.",
+      "الحد الأدنى وفق هدف عدم انخفاض الربح = 500 + 240 + 24 + 8 = 772 دولارًا، الاختيار ب. يفترض عدم إزاحة مبيعات أخرى ولا يضمن ربحًا إضافيًا أو الفوز بالعطاء."
+    ],
+    "en": [
+      "Materials cost 500 dollars per computer, direct labor = 20 × 12 = 240 dollars, and variable manufacturing overhead = 2 × 12 = 24 dollars.",
+      "Add 8 dollars of incremental administration. Exclude allocated fixed overhead of 3 × 12 if it does not actually change because of the order.",
+      "The floor for avoiding a decline in income is 500 + 240 + 24 + 8 = 772 dollars, choice B, assuming no displaced sales. It guarantees neither incremental profit nor winning the bid."
+    ]
+  }
+},
+  "IMA2024-P2-C-049": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "الطاقة المتاحة = 7,000 − 5,000 = 2,000 وحدة، وهي تكفي الطلب الخاص دون إزاحة المبيعات الحالية.",
+      "التكلفة الصناعية المتغيرة للوحدة = 50,000 ÷ 5,000 = 10 دولارات. لا يتطلب الطلب جهد بيع إضافيًا، ولا تُحمّل عليه التكاليف الثابتة غير المتغيرة.",
+      "الحد الأدنى = 10 دولارات للوحدة، الاختيار أ، بافتراض عدم وجود تكاليف إضافية أخرى. عند هذا السعر يكون الربح الإضافي قبل وبعد الضريبة صفرًا."
+    ],
+    "en": [
+      "Unused capacity = 7,000 − 5,000 = 2,000 units, enough for the special order without displacing existing sales.",
+      "Variable manufacturing cost per unit = 50,000 / 5,000 = 10 dollars. No additional selling effort is needed and unchanged fixed costs are irrelevant.",
+      "The minimum price is 10 dollars per unit, choice A, assuming no other incremental costs. At this price incremental income is zero both before and after tax."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
