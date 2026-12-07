@@ -729,8 +729,8 @@ for (const [section, count] of Object.entries(officialSectionCounts)) {
 }
 // Each clearance requires a visually inspected source PDF page, its printed
 // question/choice table and the official answer key. A mere text match is insufficient.
-check(CMA_VERIFIED_ICMA_LAYOUTS.length === 30,
-  "Expected 30 visually reviewed, source-key-verified retired questions");
+check(CMA_VERIFIED_ICMA_LAYOUTS.length === 33,
+  "Expected 33 visually reviewed, source-key-verified retired questions");
 const auditedIds = new Set();
 for (const audit of CMA_VERIFIED_ICMA_LAYOUTS) {
   check(!auditedIds.has(audit.id), `Duplicate source review: ${audit.id}`);
@@ -755,13 +755,13 @@ check(secondAudit.length === 12, "Expected exactly 12 second-batch visual review
 check(new Set(secondAudit.map((a) => a.id)).size === 12, "Duplicate new visual reviews");
 check(secondAudit.every((a) => a.pdfPage >= 185 && a.answerPdfPage >= 219),
   "PDF source and answer page provenance missing");
-check(officialLayoutReviewCount === 41, "Expected 41 outstanding table/layout reviews after 30 verified clearances");
-console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 30 visually verified complex cases, 41 still flagged");
+check(officialLayoutReviewCount === 38, "Expected 38 outstanding table/layout reviews after 33 verified clearances");
+console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 33 visually verified complex cases, 38 still flagged");
 
 // The independently authored walkthroughs are supplements; original source keys
 // and source explanations are verified unchanged above and must stay preserved.
 const reviewedWalkthroughs = Object.entries(CMA_ANSWER_WALKTHROUGHS);
-check(reviewedWalkthroughs.length === 50, "Expected 50 question-specific teaching walkthroughs");
+check(reviewedWalkthroughs.length === 53, "Expected 53 question-specific teaching walkthroughs");
 check(Object.keys(CMA_PDF_AUDIT_WALKTHROUGHS).length === 12, "Expected 12 PDF-audited walkthroughs");
 for (const [id, steps] of Object.entries(CMA_PDF_AUDIT_WALKTHROUGHS)) {
   check(CMA_VERIFIED_ICMA_LAYOUTS.some((q) => q.id === id && q.auditedDate === "2026-11-15"),
@@ -821,6 +821,15 @@ check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-052")?.layoutCheckRec
 check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-051")?.explanation.includes("1m000") &&
   CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-051"].steps.en.join(" ").includes("1,000"),
   "Preserve and disclose the source denominator typo");
+for (const [id, pdfPage, key] of [["IMA2024-P2-C-057",293,1],["IMA2024-P2-C-058",294,0],["IMA2024-P2-C-059",294,3]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId==="p2-su10-make-buy" && raw?.answerIndex===key && site?.answerIndex===key &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===319,
+    "Controlled make-buy clearance must retain provenance and key: "+id);
+}
 for (const [id, note] of reviewedWalkthroughs) {
   check(officialQuestionIds.has(id), `Answer walkthrough must link to an existing ICMA question: ${id}`);
   const original = CMA_ICMA_2024_PART2_RAW.find((item) => item.id === id);
@@ -835,6 +844,9 @@ for (const [id, note] of reviewedWalkthroughs) {
 }
 // Independently recalculated fixtures for the reviewed numeric answers.
 const answerFixtures = [
+  ["IMA2024-P2-C-057", 1000000-50000, 950000],
+  ["IMA2024-P2-C-058", 4500000-300000-(17+16+4.5+6*.7)*100000, 30000],
+  ["IMA2024-P2-C-059", 21*30000-((8+4+3)*30000+45000+54000), 81000],
   ["IMA2024-P2-C-051", 750*62/1000+27+12+6+5, 96.5],
   ["IMA2024-P2-C-052", 280000-66000-120000-48000-12000-28000, 6000],
   ["IMA2024-P2-C-053", 5000*6+4500*8, 66000],
@@ -890,7 +902,7 @@ for (const [id, actual, expected] of answerFixtures) {
   check(CMA_ANSWER_WALKTHROUGHS[id],
     `Numeric audit fixture without an explanatory walkthrough: ${id}`);
 }
-console.log("Validated 50 independent bilingual answer walkthroughs and 48 numerical fixtures");
+console.log("Validated 53 independent bilingual answer walkthroughs and 51 numerical fixtures");
 
 
 check(CMA_PART2_2019_OUTLINE_ORIGINAL_QUESTIONS.length === 44, "Expected 44 original questions from the 11 study-unit concepts");

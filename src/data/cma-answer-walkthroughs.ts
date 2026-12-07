@@ -578,5 +578,50 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
     ]
   }
 },
+  "IMA2024-P2-C-057": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "قارن التدفقات النقدية المستقبلية التي تختلف بين شراء المعدة والاستعانة بمورد خارجي.",
+      "بدل الاستبدال 50,000 دولار يخص خيار شراء المعدة ويخفض المبلغ النقدي الإجمالي المدفوع من مليون إلى 950,000 قبل أي أثر ضريبي.",
+      "إذن البدل ذو صلة لأنه يقلل التدفق الخارج عند البداية، الاختيار ب. لا يلزم احتساب صافي القيمة الحالية للإجابة عن تصنيف البدل."
+    ],
+    "en": [
+      "Compare future cash flows that differ between acquiring the machine and outsourcing the work.",
+      "The 50,000 trade-in allowance applies to acquisition and reduces the gross initial cash payment from 1,000,000 to 950,000 before any tax effects.",
+      "The allowance is relevant because it decreases the initial cash outflow, choice B. A full net present value analysis is not needed to classify the allowance."
+    ]
+  }
+},
+  "IMA2024-P2-C-058": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "التكلفة المتغيرة للوحدة = 17 + 16 + 4.50 = 37.50؛ والثابت القابل للتجنب = 6 × 70% = 4.20 دولار.",
+      "تكلفة التصنيع ذات الصلة = 41.70 × 100,000 = 4,170,000 دولار، أما الثابت المستمر فلا يؤثر في القرار.",
+      "صافي تكلفة الشراء = 45 × 100,000 − 300,000 = 4,200,000؛ لذا ينخفض الربح بمقدار 30,000 دولار عند الشراء، الاختيار أ."
+    ],
+    "en": [
+      "Variable cost per unit = 17 + 16 + 4.50 = 37.50; avoidable fixed cost is 6 × 70% = 4.20 dollars.",
+      "Relevant cost to make = 41.70 × 100,000 = 4,170,000 dollars. Unavoidable fixed cost is common to both alternatives.",
+      "Net relevant purchase cost = 45 × 100,000 − 300,000 = 4,200,000. Buying therefore reduces operating income by 30,000 dollars, choice A."
+    ]
+  }
+},
+  "IMA2024-P2-C-059": {
+  "expectedAnswerIndex": 3,
+  "steps": {
+    "ar": [
+      "التكلفة الصناعية المتغيرة = (8 + 4 + 3) × 30,000 = 450,000 دولار. الثابت المحمل غير إضافي وفق افتراض الحل.",
+      "أضف إيجار الآلة 45,000 والمستودع البديل 54,000؛ يستمر إيجار المستودع الحالي 39,000 في الحالتين. إجمالي التصنيع 549,000 دولار.",
+      "الشراء يكلف 21 × 30,000 = 630,000؛ التصنيع يوفر 81,000 دولار، الاختيار د، بشرط عدم تغير التكاليف الثابتة الأخرى."
+    ],
+    "en": [
+      "Variable manufacturing cost = (8 + 4 + 3) × 30,000 = 450,000 dollars. Allocated fixed overhead is not incremental under the source assumption.",
+      "Add machinery rent of 45,000 and replacement warehouse rent of 54,000. Existing warehouse rent of 39,000 continues either way. Making costs 549,000.",
+      "Buying costs 21 × 30,000 = 630,000 dollars. Making saves 81,000, choice D, assuming other fixed costs do not change."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
