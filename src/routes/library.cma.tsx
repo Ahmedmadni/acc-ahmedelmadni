@@ -118,7 +118,6 @@ function CmaPage() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const practiceProgress = useCmaPracticeProgress();
   const [revealedTasks, setRevealedTasks] = useState<Record<string, boolean>>({});
   const [visibleQuestions, setVisibleQuestions] = useState(12);
   const [reviewTarget, setReviewTarget] = useState<{ id: string; topicId: string } | null>(null);
@@ -136,6 +135,7 @@ function CmaPage() {
     }
   }, []);
   const [dataVisited,setDataVisited]=useState(false);
+  const practiceProgress = useCmaPracticeProgress(selectedId !== null || studyVisited || progressVisited);
 
   const domains = CMA_DOMAINS.filter((item) => item.part === part);
   const filtered = useMemo(() => {
@@ -345,6 +345,12 @@ function CmaPage() {
           </details>
         </header>
 
+        {practiceProgress.indexError && (
+          <div role="alert" className="mt-3 rounded-xl border border-amber-500/35 bg-[#FCFBF9] p-3 text-sm text-[#40382F]">
+            <p>{lang === "ar" ? "تعذر تحميل فهرس التحقق من التقدم. لم تُحذف إجاباتك المحفوظة." : "Unable to load the progress validation index. Your saved answers have not been deleted."}</p>
+            <button type="button" onClick={practiceProgress.retryIndex} className="mt-2 min-h-11 rounded-lg border border-[#A88765]/40 px-3 font-bold">{lang === "ar" ? "إعادة المحاولة" : "Retry progress loading"}</button>
+          </div>
+        )}
         <nav data-cma-tool-nav aria-label={lang === "ar" ? "أدوات الدراسة" : "Study tools"} className="mt-3 grid grid-cols-2 items-start gap-2 sm:mt-4 lg:grid-cols-4" dir={lang === "ar" ? "rtl" : "ltr"}>
           <details data-cma-tool-group="exams" data-tool-loaded={examsVisited} onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setExamsVisited(true);}} className="group min-w-0 rounded-xl border border-[#A88765]/25 bg-[#FCFBF9] text-[#40382F] open:col-span-full">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 rounded-xl p-2.5 focus-visible:outline-2 focus-visible:outline-[#76543F] [&::-webkit-details-marker]:hidden sm:p-3">
@@ -952,7 +958,7 @@ function CmaPage() {
             </h4>
             <button type="button" onClick={()=>jumpToStudySection("cma-study-guide")} className="min-h-10 rounded-xl border border-[#A88765]/35 px-3 text-xs font-bold text-[#76543F]">{lang === "ar" ? "بداية الدرس" : "Back to lesson start"}</button>
             </div>
-            <div className="mt-4 space-y-4" data-cma-unit-bank={String(selectedUnit)} data-bank-status={unitReady ? "ready" : unitBank.isError ? "error" : "loading"} aria-busy={!unitReady && !unitBank.isError}>
+            <div className="mt-4 space-y-4" data-cma-practice-progress-ready={practiceProgress.ready ? "true" : "false"} data-cma-unit-bank={String(selectedUnit)} data-bank-status={unitReady ? "ready" : unitBank.isError ? "error" : "loading"} aria-busy={!unitReady && !unitBank.isError}>
               {!unitReady && (unitBank.isError ? (
                 <div role="alert" className="rounded-2xl border border-[#A88765]/30 bg-white p-4 text-sm">
                   <p>{lang === "ar" ? "تعذر تحميل أسئلة الوحدة. لم تتغير إجاباتك." : "Unable to load this unit's questions. Your answers have not changed."}</p>

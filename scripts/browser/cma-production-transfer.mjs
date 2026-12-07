@@ -69,6 +69,7 @@ async function snapshot(page) {
       homeComponentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => homeChunks.includes(path)))].sort(),
       ifrsQuestionDataChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsQuestionChunks.includes(path)))].sort(),
       ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
+      practiceIndexModules: [...new Set(entries.map(entry=>new URL(entry.name).pathname).filter(path=>/cma-practice-validation-index(?:[.-]|$)/.test(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
@@ -99,6 +100,7 @@ try {
       assert.equal(cold.questionDataModules.length, 0, "Cold production route must not fetch question groups");
       assert.deepEqual(cold.sourceReviewModules, [], "Cold curriculum must not fetch unit review ledgers");
       assert.equal(cold.lessonContentModules.length,0,"Cold curriculum must not fetch the lesson content entry");
+      assert.deepEqual(cold.practiceIndexModules, [], "Cold curriculum must not fetch the practice validation index");
       assert.deepEqual(cold.ifrsStudyContentChunks, [], "Cold CMA must not fetch unrelated IFRS study content");
       console.log("CMA_COLD_AUTH_ISOLATION="+JSON.stringify({width,resourceTransferBytes:cold.resourceTransferBytes,supabaseChunks:cold.supabaseChunks,topResources:cold.topResources}));
       assert.deepEqual(cold.supabaseChunks, [], "Cold CMA must not fetch the Supabase SDK");
@@ -110,7 +112,9 @@ try {
       await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor({ timeout: 60000 });
       await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
       await page.getByRole("heading",{name:"Core concepts",exact:true}).waitFor();
+      await page.locator('[data-cma-practice-progress-ready="true"]').waitFor({timeout:60000});
       const unit1 = await snapshot(page);
+      assert.ok(unit1.practiceIndexModules.length>0,"Opening a lesson must load and validate the progress index");
       assert.ok(unit1.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.deepEqual(unit1.sourceUnits, [1], "Opening Unit 1 must fetch only publisher Unit 1");
       assert.ok(unit1.questionDataModules.some(path => path.includes("cma-questions-units-1-2")));
