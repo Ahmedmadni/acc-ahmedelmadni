@@ -371,8 +371,8 @@ export function IfrsQuestionBank({
   ).length;
 
   return (
-    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} data-session-answered={mode === "exam" ? answeredExamCount : learnScore.total} className="mx-auto max-w-6xl">
-      <div className="mb-5 grid gap-3 md:grid-cols-3">
+    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} data-session-answered={mode === "exam" ? answeredExamCount : learnScore.total} className="mx-auto w-full min-w-0 max-w-6xl">
+      <div className="mb-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3">
         <button
           type="button"
           onClick={() => changeMode("learn")}
@@ -446,8 +446,8 @@ export function IfrsQuestionBank({
         </button>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
-        <aside className="rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-4 sm:p-5">
+      <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
+        <aside className="min-w-0 rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-4 sm:p-5">
           <div className="flex items-center gap-2">
             <CircleHelp className="size-5 text-[#c9a986]" />
             <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
@@ -459,7 +459,7 @@ export function IfrsQuestionBank({
             <select
               value={standardCode}
               onChange={(event) => changeStandard(event.target.value)}
-              className="w-full appearance-none rounded-2xl border border-[#A88765]/25 bg-[#151412] px-4 py-3 text-sm font-bold text-[#D8D1C8] outline-none focus:border-[#A88765]/65"
+              className="w-full min-w-0 max-w-full appearance-none rounded-2xl border border-[#A88765]/25 bg-[#151412] px-4 py-3 text-sm font-bold text-[#D8D1C8] outline-none focus:border-[#A88765]/65"
               aria-label={lang === "ar" ? "اختيار المعيار" : "Choose standard"}
             >
               {standardsWithQuestions.map((standard) => (
@@ -651,7 +651,7 @@ export function IfrsQuestionBank({
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {selectedStandard?.articleHref && (
                   <a
                     href={selectedStandard.articleHref}
@@ -716,7 +716,7 @@ export function IfrsQuestionBank({
                   </span>
                 </div>
 
-                <div data-ifrs-practice-question={currentQuestion.id} data-question-standard={currentQuestion.standardCode} className="mt-4 rounded-3xl border border-[#A88765]/20 bg-white p-5 sm:p-6">
+                <div data-ifrs-practice-question={currentQuestion.id} data-question-standard={currentQuestion.standardCode} className="mt-4 min-w-0 rounded-3xl border border-[#A88765]/20 bg-white p-4 [overflow-wrap:anywhere] sm:p-6">
                   <p className="text-xs font-bold text-[#8A8078]">{currentQuestion.topic}</p>
                   <h4 className="mt-3 text-lg font-black leading-8 sm:text-xl">
                     {currentQuestion.question[lang]}
@@ -747,7 +747,7 @@ export function IfrsQuestionBank({
                           <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-current/20 text-[10px] font-black">
                             {String.fromCharCode(65 + index)}
                           </span>
-                          <span className="flex-1">{choice}</span>
+                          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{choice}</span>
                           {revealAnswer && correct && (
                             <CheckCircle2 className="mt-0.5 size-5 shrink-0" />
                           )}
@@ -760,7 +760,7 @@ export function IfrsQuestionBank({
                   </div>
                 </div>
 
-                <div data-ifrs-question-navigation className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div data-ifrs-question-navigation className="mt-4 flex min-w-0 flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={previous}
