@@ -1,0 +1,14 @@
+# ICMA Part 2 — visual review findings, 7 December 2026
+
+Source: the owner's Library copy, CMA Exam Support Package 2024.pdf, 669 physical pages. Visually inspected physical page 281 (printed 280), and answer pages 315–316 (printed 314–315). Compared the imported English stems, option order, table rows and answer letters. The source flags are intentionally unchanged in this change; these findings are candidates for the next controlled scoring-release batch, not entries in the existing clearance registry.
+
+| Record | Question PDF page | Answer PDF page | Finding | Editorial disposition |
+| --- | ---: | ---: | --- | --- |
+| IMA2024-P2-C-033 | 281 | 315 | Stem, cost rows, choices and published key C match the visible source. | Candidate for release after regression tests and metadata regeneration. |
+| IMA2024-P2-C-034 | 281 | 316 | Stem, three approaches, options and key C match. The original answer page itself prints $3 rather than $30 in the Plan X expression; the stated result $24,000 uses $30. Imported explanation preserves that typo. | Keep held until a separate bilingual editorial note is added and validated. Do not silently edit the publisher explanation. |
+
+Independent checks:
+- C-033: (7 + 12 + 5 + 6) × 20,000 = 600,000. Unavoidable overhead of 4 per unit is excluded.
+- C-034: X = (36 - 30 - 3.6) × 10,000 = 24,000; Y = (38 - 30 - 3.8) × 12,000 - 30,000 = 20,400; Z = (32 - 30) × 14,000 = 28,000. Ranking Z > X > Y agrees with key C. The $3 printed in the X expression is inconsistent with both the stem and published result.
+
+No question flags, publisher keys, scoring metadata or original source explanations were changed. Prior visual clearances remain unchanged.
