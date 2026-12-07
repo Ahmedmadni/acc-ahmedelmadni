@@ -53,7 +53,7 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -92,7 +92,9 @@ const RequestServiceRoute = RequestServiceRouteImport.update({
   id: '/request-service',
   path: '/request-service',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() =>
+  import('./routes/request-service.lazy').then((d) => d.Route),
+)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
