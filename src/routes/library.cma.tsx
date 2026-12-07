@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   BookOpenText,
@@ -159,6 +159,29 @@ function CmaPage() {
     );
   }, [part, studyUnit, domain, query]);
   const selected = filtered.find((item) => item.id === selectedId) ?? null;
+  const previousLessonId = useRef<string | null>(null);
+  const returnTopicId = useRef<string | null>(null);
+  // Move once per lesson transition, not on asynchronous content updates or answers.
+  // Mistake review owns its own exact-question focus/scroll destination.
+  useEffect(() => {
+    const id = selected?.id ?? null;
+    if (previousLessonId.current === id) return;
+    previousLessonId.current = id;
+    if (id && reviewTarget) return;
+    const targetId = id ? "cma-study-guide" : returnTopicId.current ? "cma-topic-" + returnTopicId.current : null;
+    returnTopicId.current = null;
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [selected?.id, reviewTarget]);
+
+  const closeLesson = () => {
+    returnTopicId.current = selected?.id ?? null;
+    setSelectedId(null);
+    setReviewTarget(null);
+    setShowUnitReview(false);
+  };
   const lessonContent = useQuery({
     queryKey: ["cma-lesson-content-v1"],
     queryFn: () => import("@/data/cma-lesson-content"),
@@ -272,7 +295,7 @@ function CmaPage() {
           setRevealedTasks({});
           setVisibleQuestions(12);
           setShowUnitReview(false);
-          window.requestAnimationFrame(() => document.getElementById("cma-study-guide")?.scrollIntoView({ block: "start" }));
+          if (topic?.id === selected?.id) document.getElementById("cma-study-guide")?.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
   return (
@@ -490,7 +513,7 @@ function CmaPage() {
             </span>
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => { setQuery(event.target.value); setSelectedId(null); setShowUnitReview(false); }}
               placeholder={
                 lang === "ar" ? "ابحث عن موضوع أو رمز أو مصطلح…" : "Search topic, code or term…"
               }
@@ -537,7 +560,12 @@ function CmaPage() {
               ? `${filtered.length} موضوع مطابق`
               : `${filtered.length} matching topics`}
           </p>
-          {filtered.length === 0 ? (
+          {selected ? (
+            <div data-cma-active-topic={selected.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#A88765]/25 bg-[#1C1B19] p-3 text-xs font-bold text-[#d8c9b8]">
+              <span dir="ltr">{selected.code}</span>
+              <button type="button" onClick={closeLesson} aria-controls="cma-study-guide" className="min-h-11 rounded-full border border-[#A88765]/45 px-4 text-[#F5F1EB] focus-visible:outline-2 focus-visible:outline-[#c9a986]">{lang === "ar" ? "العودة إلى الموضوعات" : "Back to topics"}</button>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-3xl border border-[#A88765]/20 bg-[#F5F1EB] p-8 text-center text-sm leading-7 text-[#6B6259]">
               {lang === "ar"
                 ? "لا توجد موضوعات مطابقة؛ جرّب بحثًا أو مجالًا آخر."
@@ -598,22 +626,22 @@ function CmaPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedId(selectedId === item.id ? null : item.id);
+                        setSelectedId(item.id);
+                        setReviewTarget(null);
+                        setRevealedTasks({});
                         setAnswers({});
                         setVisibleQuestions(12);
                         setShowUnitReview(false);
                       }}
-                      aria-expanded={selectedId === item.id}
-                      className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1C1B19] px-5 py-2 text-xs font-bold text-[#F5F1EB] hover:bg-[#3A332D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]"
+                      id={"cma-topic-" + item.id}
+                      aria-expanded={false}
+                      aria-controls="cma-study-guide"
+                      className="mt-5 inline-flex min-h-11 scroll-mt-24 items-center justify-center gap-2 rounded-full bg-[#1C1B19] px-5 py-2 text-xs font-bold text-[#F5F1EB] hover:bg-[#3A332D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88765]"
                     >
                       <BookOpenText className="size-4" />
                       {lang === "ar"
-                        ? selectedId === item.id
-                          ? "إغلاق التدريب"
-                          : "افتح الدليل والأسئلة"
-                        : selectedId === item.id
-                          ? "Close practice"
-                          : "Open guide and questions"}
+                        ? "افتح الدليل والأسئلة"
+                        : "Open guide and questions"}
                     </button>
                   </article>
                 );
@@ -633,15 +661,17 @@ function CmaPage() {
         {selected && (
           <section
             id="cma-study-guide"
+            tabIndex={-1}
             data-cma-lesson-status={lesson ? "ready" : lessonContent.isError ? "error" : "loading"}
-            className="mt-7 rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-6 text-[#1C1B19] sm:p-9"
+            className="mt-4 scroll-mt-20 rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#1C1B19] outline-none focus-visible:ring-2 focus-visible:ring-[#A88765] sm:p-7"
             aria-label={
               lang === "ar" ? `تدريب ${selected.titleAr}` : `${selected.titleEn} practice`
             }
           >
-            <p className="text-xs font-black text-[#76543F]" dir="ltr">
-              {selected.code}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-black text-[#76543F]" dir="ltr">{selected.code}</p>
+              <button type="button" onClick={closeLesson} className="min-h-11 rounded-full border border-[#A88765]/45 px-4 text-xs font-bold text-[#76543F] focus-visible:outline-2 focus-visible:outline-[#A88765]">{lang === "ar" ? "إغلاق التدريب" : "Close practice"}</button>
+            </div>
             <h3 className="mt-2 font-display text-2xl font-black">
               {lang === "ar" ? selected.titleAr : selected.titleEn}
             </h3>
@@ -1177,6 +1207,8 @@ function CmaPage() {
           />
           </CmaDeferredTool>
         )}
+
+        {selected && <button type="button" onClick={closeLesson} className="mt-5 min-h-11 rounded-full border border-[#A88765]/50 px-5 text-sm font-bold text-[#F5F1EB] focus-visible:outline-2 focus-visible:outline-[#c9a986]">{lang === "ar" ? "العودة إلى قائمة الموضوعات" : "Return to topic list"}</button>}
 
         {part === "part-2" && (
           <section

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect } from "react";
 import {
   ArrowUpLeft,
   BookOpenText,
@@ -195,6 +196,13 @@ function StandardLearningPage() {
       ]
     : SECTION_LINKS;
   const isArabic = lang === "ar";
+  // Explicit guide navigation must land at its heading, even when the catalog was scrolled far down.
+  useEffect(() => {
+    if (window.location.hash !== "#standard-guide") return;
+    const target = document.getElementById("standard-guide");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [standard.code]);
 
   return (
     <main className="relative overflow-hidden py-8 sm:py-12">
@@ -211,7 +219,7 @@ function StandardLearningPage() {
           <span className="text-[#1C1B19]">{standard.code}</span>
         </nav>
 
-        <header className="rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-6 text-[#FCFBF9] shadow-2xl shadow-black/15 sm:p-9 lg:p-11">
+        <header id="standard-guide" tabIndex={-1} className="scroll-mt-20 rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-5 text-[#FCFBF9] shadow-2xl shadow-black/15 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765] sm:p-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[#c9a986] px-3 py-1.5 text-xs font-black text-[#1C1B19]">
               {standard.code}
@@ -236,7 +244,8 @@ function StandardLearningPage() {
             </p>
           )}
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href="#summary" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" />{isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide"}</a>
             <a
               href="#questions"
               className="inline-flex items-center gap-2 rounded-full bg-[#c9a986] px-5 py-3 text-sm font-black text-[#1C1B19] transition hover:bg-[#E1C5A2]"
@@ -422,6 +431,7 @@ function StandardLearningPage() {
                       key={related}
                       to="/library/standards/$standardSlug"
                       params={{ standardSlug: related.toLowerCase().replace(/\s+/g, "-") }}
+                      hash="standard-guide"
                       className="rounded-2xl border border-[#A88765]/15 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#A88765]/40"
                     >
                       <strong className="text-sm text-[#7c6045]">{related}</strong>

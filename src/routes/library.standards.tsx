@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   BookOpenText,
@@ -177,13 +177,14 @@ function StandardsPage() {
   function openQuestions(code: string) {
     setQuestionStandardCode(code);
     setSection("questions");
-    window.setTimeout(() => {
-      document.getElementById("ifrs-question-bank")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 50);
   }
+
+  useEffect(() => {
+    if (section !== "questions") return;
+    const target = document.getElementById("ifrs-question-bank");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [section, questionStandardCode]);
 
   return (
     <main className="relative overflow-hidden py-10 sm:py-14">
@@ -290,6 +291,7 @@ function StandardsPage() {
                     key={standard.code}
                     to="/library/standards/$standardSlug"
                     params={{ standardSlug: standardSlug(standard.code) }}
+                            hash="standard-guide"
                     className="rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#1C1B19]"
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -463,6 +465,7 @@ function StandardsPage() {
                         <Link
                           to="/library/standards/$standardSlug"
                           params={{ standardSlug: standardSlug(standard.code) }}
+                            hash="standard-guide"
                           aria-label={
                             lang === "ar"
                               ? `فتح شرح ${standard.code}: ${standard.titleAr}`
@@ -508,6 +511,7 @@ function StandardsPage() {
                           <Link
                             to="/library/standards/$standardSlug"
                             params={{ standardSlug: standardSlug(standard.code) }}
+                            hash="standard-guide"
                             className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[#1C1B19] px-3 py-2 text-[11px] font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
                           >
                             <BookOpenText className="size-3.5" />
@@ -555,7 +559,7 @@ function StandardsPage() {
             </section>
           </>
         ) : (
-          <div id="ifrs-question-bank" className="mt-8 scroll-mt-24">
+          <div id="ifrs-question-bank" tabIndex={-1} className="mt-8 scroll-mt-20 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765]">
             <IfrsQuestionBank lang={lang} initialStandardCode={questionStandardCode} />
           </div>
         )}
