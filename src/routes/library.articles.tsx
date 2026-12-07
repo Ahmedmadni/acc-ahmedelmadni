@@ -47,6 +47,10 @@ export const Route = createFileRoute("/library/articles")({
     meta: [
       { title: "مقالات محاسبية | Accounting Articles — Ahmed Elmadani" },
       { name: "description", content: "مقالات محاسبية ومالية محدثة من المكتبة المعرفية." },
+      { property: "og:title", content: "مقالات محاسبية ومالية — أحمد المدني" },
+      { property: "og:description", content: "مقالات أحمد المدني عن المحاسبة والزكاة والضرائب ومعايير IFRS، بالعربية والإنجليزية." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://ahmedelmadni.com/library/articles" },
     ],
     links: [{ rel: "canonical", href: "https://ahmedelmadni.com/library/articles" }],
