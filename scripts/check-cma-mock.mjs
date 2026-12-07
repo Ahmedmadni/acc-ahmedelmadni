@@ -158,7 +158,8 @@ const {CMA_ICMA_2024_PART2_RAW}=load("data/cma-icma-2024-part2.ts");
 const {CMA_VERIFIED_ICMA_LAYOUTS}=load("data/cma-icma-verified-layouts.ts");
 const icmaHeld=heldInventory.filter(row=>row.source==="icma-2024-part2");
 const icmaRawHeld=CMA_ICMA_2024_PART2_RAW.filter(row=>row.layoutCheckRecommended);
-assert.deepEqual(icmaHeld.map(row=>row.id).sort(),Array.from(icmaRawHeld,row=>row.id).sort(),
+// Normalize both VM-loaded arrays into the host realm before strict comparison.
+assert.deepEqual(Array.from(icmaHeld,row=>row.id).sort(),Array.from(icmaRawHeld,row=>row.id).sort(),
   "ICMA scoring holds must match raw layout flags");
 const icmaRawIndex=new Map(CMA_ICMA_2024_PART2_RAW.map(row=>[row.id,row]));
 const icmaClearedIds=new Set(CMA_VERIFIED_ICMA_LAYOUTS.map(row=>row.id));
