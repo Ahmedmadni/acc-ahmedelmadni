@@ -26,3 +26,8 @@ Both records now have source-PDF visual clearance entries. Their review flags we
 ## Second controlled batch — C-035 and C-037
 
 Visually inspected physical pages 282 and 283 (printed 281 and 282), respectively, and answer page 316 (printed 315) of the same 669-page ICMA PDF. All nine rows (output 0–8; fixed cost 2,000; variable costs 0, 200, 380, 550, 700, 860, 1,040, 1,250, 1,500), question wording, four choices and answer B match both imported records. C-035 average total cost = (2,000 + 550)/3 = 850; C-037 marginal cost = 1,250 − 1,040 = 210. Added independent bilingual walkthroughs, numeric fixtures, provenance entries and scoring-count updates. No publisher stem, choices, explanation or key changed. Publication remains subject to CI.
+
+
+## Third controlled batch — special orders C-044, C-047, C-049
+
+Visually inspected physical pages 286–288 and answer page 317 (printed pages 285–287 and 316) of the same 669-page PDF. The imported stems, cost rows, choices and official keys A/B/A match the source. Independent floors are 120, 772 and 10 dollars, respectively. Added Arabic/English teaching commentary clarifying alternative capacity, incremental costs and assumptions, three numerical fixtures, provenance entries, scoring metadata and practice validation index updates. No publisher text or key changed. Publication remains conditional on CI and merge.

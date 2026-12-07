@@ -254,5 +254,35 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Nine output levels, fixed and variable costs, marginal cost of seventh unit, four options and source key",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-044",
+    "pdfPage": 286,
+    "printedPage": 285,
+    "answerPdfPage": 317,
+    "answerIndex": 0,
+    "scope": "Special-order cost table and alternative contribution; four choices and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-047",
+    "pdfPage": 287,
+    "printedPage": 286,
+    "answerPdfPage": 317,
+    "answerIndex": 1,
+    "scope": "Bid pricing, twelve labor hours, incremental overhead and administrative costs; options and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-049",
+    "pdfPage": 288,
+    "printedPage": 287,
+    "answerPdfPage": 317,
+    "answerIndex": 0,
+    "scope": "Special order and income-statement cost rows, available capacity, options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

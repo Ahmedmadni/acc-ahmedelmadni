@@ -796,7 +796,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Incremental or relevant costs include the variable costs of $100 ($40 direct materials + $30 direct\n     labor + $24 variable overhead + $6 variable selling costs). Furthermore, if the company does not\n     have idle capacity, the unit price must cover the opportunity costs as well as the variable costs.\n     Given that the alternative use will generate a $20,000 contribution, the 1,000 special order units will\n     have to generate at least $20 per unit ($20,000/1,000 units) above their variable costs, a total of $120\n     per unit.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-045",
@@ -850,7 +850,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "BCC should submit a bid of $772 per unit as this price covers all incremental costs.\n\n                           Material                $500\n                           Direct labor              240       ($20 x 12)\n                          Variable overhead          24       ($2 x 12)\n                          Administrative costs         8\n                          Bid price             $772",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-048",
@@ -886,7 +886,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Since Raymund has idle capacity, the company needs to cover only the incremental\n      variable costs of $10 ($50,000 ÷ 5,000) per unit so this should be the bid price to gain a new customer.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-050",
