@@ -1084,7 +1084,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Option C is correct. Processing the product up to Shaping stage will yield a marginal income of\n      $4/unit. This is computed as $18.00 (selling price after Shaping) minus the costs up to Shaping\n     ($8.00 + $1.00 + $5.00). Alternatively, Shaping is the last stage where the marginal revenue is\n     higher than the marginal cost. After the painting stage, the incremental revenue is just $2.00, but the\n     incremental cost of painting is $3.00.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-061",
@@ -1120,7 +1120,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Jones should process Product C further because the incremental revenue exceeds the\n     incremental cost. Product B should be sold at split-off as the incremental revenue is less than the\n     incremental cost.\n\n                 Product C: [70,000 x ($12.50 - $10.25)] - $140,000   =  $17,500\n                 Product B: [20,000 x ($8.00 - $5.50)] - $60,000      =  ($10,000)",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-063",
@@ -1138,7 +1138,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Oakes should continue to process Beracyl as the incremental revenue exceeds the\n     incremental cost of processing; Mononate should be sold at split-off as the incremental revenue is less\n     than the incremental cost of further processing.\n\n     Beracyl: [60,000 x ($18 - $15)] - $115,000                  =  $65,000\n     Mononate: [40,000 x ($10 - $7)] - $125,000                  =  ($5,000)",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-064",

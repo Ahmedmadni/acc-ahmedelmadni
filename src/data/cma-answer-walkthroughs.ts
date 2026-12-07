@@ -623,5 +623,50 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
     ]
   }
 },
+  "IMA2024-P2-C-060": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "هامش المساهمة بعد المرحلة الأولى = 10 − 8 = 2 دولار، وبعد التنعيم = 12 − (8 + 1) = 3 دولارات.",
+      "بعد التشكيل يصبح هامش المساهمة = 18 − (8 + 1 + 5) = 4 دولارات، وبعد الطلاء = 20 − (8 + 1 + 5 + 3) = 3 دولارات.",
+      "أعلى هامش يتحقق بعد التشكيل، الاختيار ج. زيادة إيراد الطلاء دولاران فقط مقابل تكلفة إضافية 3 دولارات."
+    ],
+    "en": [
+      "Contribution after processing is 10 − 8 = 2 dollars; after smoothing it is 12 − (8 + 1) = 3 dollars.",
+      "After shaping, contribution is 18 − (8 + 1 + 5) = 4 dollars; after painting it is 20 − (8 + 1 + 5 + 3) = 3 dollars.",
+      "Shaping gives the highest contribution, choice C. Painting adds only 2 dollars of revenue against 3 dollars of incremental cost."
+    ]
+  }
+},
+  "IMA2024-P2-C-062": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "تكاليف الإنتاج المشتركة البالغة 480,000 دولار لا تتغير بقرار المعالجة الإضافية بعد نقطة الانفصال.",
+      "المنتج B: الإيراد الإضافي 20,000 × (8 − 5.50) = 50,000 مقابل تكلفة 60,000؛ الأثر سالب 10,000.",
+      "المنتج C: الإيراد الإضافي 70,000 × (12.50 − 10.25) = 157,500 مقابل 140,000؛ الربح الإضافي 17,500. عالج C فقط، الاختيار ج."
+    ],
+    "en": [
+      "The 480,000 joint production cost is unaffected by the decision to process further after split-off.",
+      "Product B: incremental revenue 20,000 × (8 − 5.50) = 50,000 versus cost of 60,000, a loss of 10,000.",
+      "Product C: incremental revenue 70,000 × (12.50 − 10.25) = 157,500 versus 140,000, a gain of 17,500. Process only C, choice C."
+    ]
+  }
+},
+  "IMA2024-P2-C-063": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "لا تدخل التكاليف المشتركة البالغة 250,000 دولار في المقارنة لأنها لا تتغير بعد نقطة الانفصال.",
+      "المنتج الأول: 40,000 × (10 − 7) − 125,000 = خسارة إضافية 5,000 دولار؛ يباع عند الانفصال.",
+      "المنتج الثاني: 60,000 × (18 − 15) − 115,000 = ربح إضافي 65,000 دولار؛ يعالج إضافيًا. الاختيار ب."
+    ],
+    "en": [
+      "Exclude the 250,000 joint cost from the comparison because it is unchanged by the decision after split-off.",
+      "First product: 40,000 × (10 − 7) − 125,000 = incremental loss of 5,000 dollars; sell at split-off.",
+      "Second product: 60,000 × (18 − 15) − 115,000 = incremental gain of 65,000 dollars; process further. Choice B."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
