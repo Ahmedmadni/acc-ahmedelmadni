@@ -152,6 +152,23 @@ try {
       assert.match(await page.title(), /IFRS 16.*Leases/);
       assert.equal(await page.locator("[data-ifrs-practice-mounted]").count(),0,"Reading IFRS must not mount the quiz");
       await page.locator("[data-ifrs-practice-idle]").waitFor();
+      const practiceHeading = page.locator("[data-ifrs-practice-heading]");
+      await practiceHeading.waitFor();
+      const headingContrast = await practiceHeading.evaluate(el => {
+        const luminance = color => {
+          const rgb = color.match(/\d+(?:\.\d+)?/g).slice(0,3).map(value => {
+            const s = Number(value)/255;
+            return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
+          });
+          return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+        };
+        const style = getComputedStyle(el);
+        const a = luminance(style.color), b = luminance(style.backgroundColor);
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      });
+      assert.ok(headingContrast >= 4.5, "IFRS practice heading must have at least 4.5:1 text contrast");
+      assert.match(await practiceHeading.innerText(), /32 questions/);
+      assert.equal(await practiceHeading.evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,"Practice heading must fit the viewport");
       const ifrs16Direct=await snapshot(page);
       assert.deepEqual(ifrs16Direct.ifrsQuestionDataChunks, [], "Direct IFRS lesson must not fetch the question data");
 
@@ -207,8 +224,17 @@ try {
       await page.locator('[data-ifrs-practice-mounted="IFRS 16"]').waitFor({timeout:60000});
       await page.getByRole("combobox",{name:"Choose standard"}).waitFor({timeout:60000});
       assert.equal(await page.getByRole("combobox",{name:"Choose standard"}).inputValue(),"IFRS 16");
+      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor({timeout:60000});
+      await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').waitFor();
       const ifrsPractice=await snapshot(page);
-      if(profile) assert.ok(ifrsPractice.ifrsQuestionDataChunks.length>0,"Opening practice must fetch the deferred IFRS bank");
+      assert.deepEqual(ifrsPractice.ifrsQuestionDataChunks, [], "Standard practice must not fetch the full IFRS bank");
+      await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IAS 2");
+      await page.locator('[data-ifrs-standard-bank="IAS 2"][data-bank-status="ready"][data-loaded-count="31"]').waitFor({timeout:60000});
+      await page.locator('[data-ifrs-practice-question][data-question-standard="IAS 2"]').waitFor();
+      assert.equal(await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').count(),0,"Old questions must not survive a standard change");
+      await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IFRS 16");
+      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor();
+      assert.deepEqual((await snapshot(page)).ifrsQuestionDataChunks, [], "Switching standards must not fetch the full bank");
       console.log("IFRS_DEFERRED_TRANSFER="+JSON.stringify({width,catalogBytes:ifrsCatalog.resourceTransferBytes,lessonBytes:ifrs16.resourceTransferBytes,practiceBytes:ifrsPractice.resourceTransferBytes,questionChunks:ifrsPractice.ifrsQuestionDataChunks}));
       if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
       // Anonymous visitors must still be redirected out of protected CRM.

@@ -18,11 +18,8 @@ import { IFRS_REVIEWED_EXTENSION_QUESTIONS } from "@/data/ifrs-quiz-reviewed-ext
 import { IFRSQUIZ_IMPORTED_QUESTIONS } from "@/data/ifrsquiz-imported-questions";
 import { IFRS_ORIGINAL_ADDITIONAL_QUESTIONS } from "@/data/ifrs-original-practice-20261115";
 
-export function detectIfrsStandardCode(question: ExamQuestion): string | null {
-  const haystack = `${question.topic} ${question.reference}`;
-  const match = haystack.match(/\b(IFRS|IAS)\s*([0-9]{1,2})\b/i);
-  return match ? `${match[1].toUpperCase()} ${match[2]}` : null;
-}
+import { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
+export { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
 
 const layers: ExamQuestion[][] = [
   SEED_QUESTIONS.filter((question) => question.track === "IFRS"),
@@ -64,3 +61,16 @@ export const IFRS_LOCAL_QUESTION_COUNTS = IFRS_LOCAL_QUESTIONS.reduce<Record<str
 );
 
 export const IFRS_LOCAL_QUESTION_TOTAL = IFRS_LOCAL_QUESTIONS.length;
+
+/** Standard buckets preserve source order and never mutate question records. */
+const byStandard = new Map<string, ExamQuestion[]>();
+for (const question of IFRS_LOCAL_QUESTIONS) {
+  const code = detectIfrsStandardCode(question);
+  if (!code) continue;
+  const bucket = byStandard.get(code) ?? [];
+  bucket.push(question);
+  byStandard.set(code, bucket);
+}
+export function getIfrsStandardQuestions(code: string): readonly ExamQuestion[] {
+  return byStandard.get(code) ?? [];
+}

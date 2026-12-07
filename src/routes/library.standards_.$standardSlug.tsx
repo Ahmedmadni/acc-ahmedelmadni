@@ -552,14 +552,14 @@ function StandardLearningPage() {
         <section id="questions" className="mt-10 scroll-mt-24">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-black text-[#7c6045]">{standard.code}</p>
-              <h2 className="mt-1 font-display text-2xl font-black text-[#1C1B19] sm:text-3xl">
+              <p className="text-xs font-black text-[#d8bd9c]">{standard.code}</p>
+              <h2 data-ifrs-practice-heading className="mt-2 w-fit max-w-full rounded-md bg-[#806246] px-3 py-2 font-display text-2xl font-black leading-[1.45] text-white sm:text-3xl">
                 {isArabic
                   ? `اختبر فهمك — ${page.questionCount} سؤالًا`
                   : `Test your understanding — ${page.questionCount} questions`}
               </h2>
             </div>
-            <p className="max-w-xl text-xs leading-6 text-[#6B6259]">
+            <p className="max-w-xl text-sm leading-7 text-[#d8c9b8]">
               {isArabic
                 ? "الأسئلة مرتبطة مباشرة بالمعيار نفسه وتشمل الفهم والتطبيق والأخطاء الشائعة."
                 : "Questions are tied directly to this Standard and cover understanding, application and common pitfalls."}
