@@ -21,3 +21,8 @@ Added independent three-step Arabic/English walkthroughs for both items, a separ
 ## Controlled clearance (subsequent change)
 
 Both records now have source-PDF visual clearance entries. Their review flags were removed, their existing topic scoring counts were incremented by one each, and regression tests verify page, topic, key and review state. No source question, choices, answer key or explanation were altered. Publication awaits CI and merge.
+
+
+## Second controlled batch — C-035 and C-037
+
+Visually inspected physical pages 282 and 283 (printed 281 and 282), respectively, and answer page 316 (printed 315) of the same 669-page ICMA PDF. All nine rows (output 0–8; fixed cost 2,000; variable costs 0, 200, 380, 550, 700, 860, 1,040, 1,250, 1,500), question wording, four choices and answer B match both imported records. C-035 average total cost = (2,000 + 550)/3 = 850; C-037 marginal cost = 1,250 − 1,040 = 210. Added independent bilingual walkthroughs, numeric fixtures, provenance entries and scoring-count updates. No publisher stem, choices, explanation or key changed. Publication remains subject to CI.

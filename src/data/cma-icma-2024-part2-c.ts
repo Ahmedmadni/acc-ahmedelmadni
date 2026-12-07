@@ -634,7 +634,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s average total cost at an output level of three units is $850 as shown below.\n\n                     Average total cost   =  ($2,000 ÷ 3) + ($550 ÷ 3)\n                                 =  $850",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-036",
@@ -670,7 +670,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s marginal cost for the 7th unit is $210 as shown below.\n\n     Marginal cost        =   $1,250 - $1,040\n                      =   $210",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-038",

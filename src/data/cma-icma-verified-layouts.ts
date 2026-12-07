@@ -234,5 +234,25 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Three marketing alternatives and source key; publisher Plan X formula typo preserved and separately disclosed in bilingual teaching note",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-035",
+    "pdfPage": 282,
+    "printedPage": 281,
+    "answerPdfPage": 316,
+    "answerIndex": 1,
+    "scope": "Nine output levels, fixed and variable costs, average total cost, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-037",
+    "pdfPage": 283,
+    "printedPage": 282,
+    "answerPdfPage": 316,
+    "answerIndex": 1,
+    "scope": "Nine output levels, fixed and variable costs, marginal cost of seventh unit, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

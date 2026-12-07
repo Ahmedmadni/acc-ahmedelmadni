@@ -443,5 +443,35 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
     ]
   }
 },
+  "IMA2024-P2-C-035": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "عند إنتاج 3 وحدات، تبلغ التكلفة الثابتة الإجمالية 2,000 دولار والمتغيرة الإجمالية 550 دولارًا وفق الجدول.",
+      "إجمالي التكلفة عند هذا المستوى = 2,000 + 550 = 2,550 دولارًا لجميع الوحدات الثلاث.",
+      "متوسط التكلفة الكلية = 2,550 ÷ 3 = 850 دولارًا للوحدة، وهو الاختيار ب. لا تخلط المتوسط بإجمالي التكلفة."
+    ],
+    "en": [
+      "At an output of three units, the table gives total fixed cost of 2,000 dollars and total variable cost of 550 dollars.",
+      "Total cost at that production level = 2,000 + 550 = 2,550 dollars for all three units.",
+      "Average total cost = 2,550 / 3 = 850 dollars per unit, choice B. Do not confuse average cost with total cost."
+    ]
+  }
+},
+  "IMA2024-P2-C-037": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "التكلفة الحدية للوحدة السابعة هي الزيادة في إجمالي التكلفة عند الانتقال من إنتاج 6 وحدات إلى 7 وحدات.",
+      "تبقى التكلفة الثابتة عند 2,000 دولار في المستويين، وترتفع التكلفة المتغيرة من 1,040 إلى 1,250 دولارًا.",
+      "التكلفة الحدية = (2,000 + 1,250) − (2,000 + 1,040) = 210 دولارات، وهو الاختيار ب. لا تقسم التكلفة على إجمالي الوحدات."
+    ],
+    "en": [
+      "The marginal cost of the seventh unit is the additional total cost of moving from six to seven units of output.",
+      "Fixed cost remains 2,000 dollars at both levels, while variable cost increases from 1,040 to 1,250 dollars.",
+      "Marginal cost = (2,000 + 1,250) − (2,000 + 1,040) = 210 dollars, choice B. Do not divide total cost by total output."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
