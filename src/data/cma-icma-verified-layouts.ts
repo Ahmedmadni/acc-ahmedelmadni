@@ -344,5 +344,35 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Incremental machinery and warehouse rentals, manufacturing cost rows and key",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-060",
+    "pdfPage": 295,
+    "printedPage": 294,
+    "answerPdfPage": 319,
+    "answerIndex": 2,
+    "scope": "Four-stage selling prices and incremental variable costs; cumulative contribution comparison",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-062",
+    "pdfPage": 296,
+    "printedPage": 295,
+    "answerPdfPage": 320,
+    "answerIndex": 2,
+    "scope": "Joint production table, incremental revenue and separable costs for B and C",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-063",
+    "pdfPage": 296,
+    "printedPage": 295,
+    "answerPdfPage": 320,
+    "answerIndex": 1,
+    "scope": "Joint-product price and separable-cost table, paired options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

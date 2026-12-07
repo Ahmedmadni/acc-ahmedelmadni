@@ -41,3 +41,8 @@ Visually inspected physical pages 289–292 and answer page 318 (printed pages 2
 ## Fifth batch — C-057, C-058, C-059
 
 Visually inspected physical pages 293–294 and answer page 319 (printed 292–293 and 318). All options, table values and keys B/A/D match. Independent results: C-057 gross initial outflow 950,000 before tax effects; C-058 buying reduces operating income by 30,000; C-059 making saves 81,000. Added three bilingual walkthroughs, three numeric fixtures, provenance records and synchronized scoring and practice indexes. All source wording and keys preserved. C-052 remains held.
+
+
+## Sixth batch — C-060, C-062, C-063
+
+Visually inspected physical pages 295–296 and answer pages 319–320 (printed 294–295 and 318–319). All table values, options and keys C/C/B match. Independent computations: C-060 cumulative contributions 2/3/4/3; C-062 B −10,000 and C +17,500; C-063 first product −5,000 and second +65,000. Added three bilingual walkthroughs, five arithmetic fixtures, provenance records, and synchronized scoring and practice indexes. No source text or keys changed. C-052 remains held.
