@@ -9,6 +9,10 @@ type Language = "ar" | "en";
 
 /** Source-publication quirks are disclosed separately from ICMA's own explanation. */
 const SOURCE_PRECISION_NOTES: Record<string, { ar: string; en: string }> = {
+  "IMA2024-P2-C-034": {
+    ar: "تنبيه توثيقي: معادلة الخطة X في المصدر تطبع 3 بدلًا من 30 لتكلفة التصنيع. الناتج المنشور 24,000 صحيح عند استخدام 30؛ مفتاح الإجابة محفوظ.",
+    en: "Source correction note: Plan X prints 3 instead of 30 for manufacturing cost. The published 24,000 result is correct when 30 is used; the original key is preserved.",
+  },
   "IMA2024-P2-B-076": {
     ar: "تنبيه توثيقي: في حل المصدر رقم فائدة سبتمبر مطبوع خطأ (78,833 بدل 70,833). إجمالي المقارنة المنشور يعتمد على الحساب الصحيح؛ راجع الشرح الإضافي أدناه.",
     en: "Source correction note: September interest is printed as 78,833 instead of 70,833. The published comparison total uses the correct calculation; see the independent walkthrough.",

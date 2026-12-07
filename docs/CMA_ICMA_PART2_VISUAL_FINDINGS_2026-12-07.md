@@ -12,3 +12,7 @@ Independent checks:
 - C-034: X = (36 - 30 - 3.6) × 10,000 = 24,000; Y = (38 - 30 - 3.8) × 12,000 - 30,000 = 20,400; Z = (32 - 30) × 14,000 = 28,000. Ranking Z > X > Y agrees with key C. The $3 printed in the X expression is inconsistent with both the stem and published result.
 
 No question flags, publisher keys, scoring metadata or original source explanations were changed. Prior visual clearances remain unchanged.
+
+## Bilingual teaching follow-up
+
+Added independent three-step Arabic/English walkthroughs for both items, a separate post-answer source-precision warning for C-034, and four numerical fixtures. Both items remain held pending the controlled clearance and regeneration of scoring metadata. The original English source explanation and answer key are untouched.

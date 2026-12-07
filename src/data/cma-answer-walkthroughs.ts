@@ -413,5 +413,35 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
       ]
     }
   },
+  "IMA2024-P2-C-033": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "التكاليف المتغيرة ذات الصلة للوحدة = 7 مواد مباشرة + 12 أجور مباشرة + 5 تكاليف صناعية متغيرة = 24 دولارًا.",
+      "من التكاليف الثابتة البالغة 10 دولارات يمكن تجنب 6 دولارات فقط؛ أما 4 دولارات فتستمر في الحالتين، ولذلك تُستبعد من المقارنة.",
+      "التكلفة ذات الصلة للتصنيع = (24 + 6) × 20,000 = 600,000 دولار، وهو الاختيار ج. المطلوب تكلفة التصنيع ذات الصلة لا صافي الفرق عن الشراء."
+    ],
+    "en": [
+      "Relevant variable manufacturing costs per unit are 7 materials + 12 labor + 5 variable overhead = 24 dollars.",
+      "Only 6 of the 10 dollars of fixed overhead can be avoided. The remaining 4 dollars per unit are common to both alternatives and irrelevant.",
+      "Relevant manufacturing cost = (24 + 6) × 20,000 = 600,000 dollars, choice C. The question asks for relevant manufacturing cost, not the net difference versus purchase."
+    ]
+  }
+},
+  "IMA2024-P2-C-034": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "ربح X = (36 − 30 − 3.6) × 10,000 = 24,000 دولار. المصدر يطبع 3 بدلًا من 30 في معادلة X، لكن نتيجته تعتمد على تكلفة التصنيع الصحيحة 30.",
+      "ربح Y = (38 − 30 − 3.8) × 12,000 − 30,000 إعلان = 20,400 دولار بعد عمولة المبيعات.",
+      "ربح Z = (32 − 30) × 14,000 = 28,000 دولار؛ الترتيب من الأعلى إلى الأدنى Z ثم X ثم Y، وهو الاختيار ج كما في المصدر."
+    ],
+    "en": [
+      "Profit X = (36 − 30 − 3.6) × 10,000 = 24,000 dollars. The published X expression prints 3 instead of 30, but its result uses the correct manufacturing cost of 30.",
+      "Profit Y = (38 − 30 − 3.8) × 12,000 − 30,000 advertising = 20,400 dollars after sales commission.",
+      "Profit Z = (32 − 30) × 14,000 = 28,000 dollars. The descending profit ranking is Z, X, Y, matching published choice C."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
