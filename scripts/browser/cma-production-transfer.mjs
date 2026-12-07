@@ -15,6 +15,11 @@ const ifrsStudyChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.so
   && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(ifrsStudyChunks.length > 0, "The IFRS study content must remain in the production build");
 
+const ifrsQuestionChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
+  /src\/data\/ifrs-(?:quiz-(?:seed|phase\d+[^/]*|coverage|depth-[abc]|baseline-extra|reviewed-[^/]+)|original-practice-[^/]+|question-bank)\.ts$/.test(module.id)
+  && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
+if (profile) assert.ok(ifrsQuestionChunks.length > 0, "IFRS question data must remain in the production build");
+
 const supabaseChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.some(module =>
   /node_modules\/@supabase\//.test(module.id) && module.renderedBytes > 0)).map(chunk => "/" + chunk.fileName);
 if (profile) assert.ok(supabaseChunks.length > 0, "Supabase must remain available in the production build");
@@ -27,7 +32,7 @@ const serviceFormChunks = (profile?.chunks ?? []).filter(chunk => chunk.modules.
 if (profile) assert.ok(serviceFormChunks.length > 0, "Service form must remain in the production build");
 
 async function snapshot(page) {
-  return page.evaluate(({ifrsStudyChunks,supabaseChunks,homeChunks,serviceFormChunks}) => {
+  return page.evaluate(({ifrsStudyChunks,ifrsQuestionChunks,supabaseChunks,homeChunks,serviceFormChunks}) => {
     const entries = performance.getEntriesByType("resource").filter(entry => {
       try { return new URL(entry.name).origin === location.origin; } catch { return false; }
     });
@@ -62,11 +67,12 @@ async function snapshot(page) {
       supabaseChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => supabaseChunks.includes(path)))].sort(),
       serviceFormChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => serviceFormChunks.includes(path)))].sort(),
       homeComponentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => homeChunks.includes(path)))].sort(),
+      ifrsQuestionDataChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsQuestionChunks.includes(path)))].sort(),
       ifrsStudyContentChunks: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path => ifrsStudyChunks.includes(path)))].sort(),
       lessonContentModules: [...new Set(entries.map(entry => new URL(entry.name).pathname).filter(path =>
         /\/cma-lesson-content(?:[.-]|$)/.test(path)))].sort(),
     };
-  }, {ifrsStudyChunks,supabaseChunks,homeChunks,serviceFormChunks});
+  }, {ifrsStudyChunks,ifrsQuestionChunks,supabaseChunks,homeChunks,serviceFormChunks});
 }
 
 try {
@@ -147,6 +153,7 @@ try {
       assert.equal(await page.locator("[data-ifrs-practice-mounted]").count(),0,"Reading IFRS must not mount the quiz");
       await page.locator("[data-ifrs-practice-idle]").waitFor();
       const ifrs16Direct=await snapshot(page);
+      assert.deepEqual(ifrs16Direct.ifrsQuestionDataChunks, [], "Direct IFRS lesson must not fetch the question data");
 
       // A fresh CMA document followed by real client-side navigation must execute
       // the asynchronous loader and request the IFRS module in the browser.
@@ -155,6 +162,9 @@ try {
       await page.evaluate(()=>{window.__ifrsNavigationProbe = true;});
       await page.locator('a[href="/library/standards"]').first().click();
       await page.waitForURL("**/library/standards");
+      await page.getByRole("heading",{name:"Leases",exact:true}).waitFor({timeout:60000});
+      const ifrsCatalog=await snapshot(page);
+      assert.deepEqual(ifrsCatalog.ifrsQuestionDataChunks, [], "IFRS catalog must not fetch the question data");
       const leaseCard = page.locator("article").filter({has: page.getByRole("heading",{name:"Leases",exact:true})});
       await leaseCard.getByRole("link",{name:"Read the learning guide",exact:true}).click();
       await page.waitForURL("**/library/standards/ifrs-16#standard-guide");
@@ -186,6 +196,7 @@ try {
       assert.match(await page.title(), /IFRS 16.*Leases/);
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),ifrsStudyChunks,{timeout:60000});
       const ifrs16=await snapshot(page);
+      assert.deepEqual(ifrs16.ifrsQuestionDataChunks, [], "Client-side IFRS lesson must not fetch the question data before practice");
       const lessonNav = page.locator("[data-study-navigation]");
       assert.equal(await lessonNav.count(),1,"Use a single lesson map");
       const sections=await lessonNav.locator("select option").evaluateAll(options=>options.map(o=>o.value).filter(Boolean));
@@ -196,6 +207,9 @@ try {
       await page.locator('[data-ifrs-practice-mounted="IFRS 16"]').waitFor({timeout:60000});
       await page.getByRole("combobox",{name:"Choose standard"}).waitFor({timeout:60000});
       assert.equal(await page.getByRole("combobox",{name:"Choose standard"}).inputValue(),"IFRS 16");
+      const ifrsPractice=await snapshot(page);
+      if(profile) assert.ok(ifrsPractice.ifrsQuestionDataChunks.length>0,"Opening practice must fetch the deferred IFRS bank");
+      console.log("IFRS_DEFERRED_TRANSFER="+JSON.stringify({width,catalogBytes:ifrsCatalog.resourceTransferBytes,lessonBytes:ifrs16.resourceTransferBytes,practiceBytes:ifrsPractice.resourceTransferBytes,questionChunks:ifrsPractice.ifrsQuestionDataChunks}));
       if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
       // Anonymous visitors must still be redirected out of protected CRM.
       await page.goto(new URL("/crm", base).href, {waitUntil:"domcontentloaded"});
@@ -267,7 +281,7 @@ try {
         if (path.includes("?service=")) assert.equal(await form.locator("select").first().inputValue(), "vat-filing");
         if (profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),serviceFormChunks,{timeout:60000});
       }
-      results.push({ width, cold, unit1, part2, part1, home, ifrs16Direct, ifrs16, auth,
+      results.push({ width, cold, unit1, part2, part1, home, ifrsCatalog, ifrs16Direct, ifrs16, ifrsPractice, auth,
         part1IncrementalTransferBytes: part1.resourceTransferBytes - part2.resourceTransferBytes });
       await context.close();
     } catch (error) {
