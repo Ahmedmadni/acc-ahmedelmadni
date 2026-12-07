@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
   ArrowUpLeft,
@@ -196,16 +196,29 @@ function StandardLearningPage() {
       ]
     : SECTION_LINKS;
   const isArabic = lang === "ar";
-  // Explicit guide navigation must land at its heading, even when the catalog was scrolled far down.
+  // Let the router finish its navigation/restoration before positioning the guide.
+  // Use the document viewport rather than scrolling an overflow-hidden ancestor.
+  const guideHash = useLocation({ select: location => location.hash });
   useEffect(() => {
-    if (window.location.hash !== "#standard-guide") return;
-    const target = document.getElementById("standard-guide");
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [standard.code]);
+    if (guideHash.replace(/^#/, "") !== "standard-guide") return;
+    let secondFrame = 0;
+    const frame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        const target = document.getElementById("standard-guide");
+        if (!target) return;
+        const headerBottom = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
+        target.focus({ preventScroll: true });
+        window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - Math.max(0, headerBottom) - 12), behavior: "instant" });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [standard.code, guideHash]);
 
   return (
-    <main className="relative overflow-hidden py-8 sm:py-12">
+    <main className="relative overflow-clip py-8 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.17),transparent_64%)]" />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
         <nav
@@ -432,6 +445,7 @@ function StandardLearningPage() {
                       to="/library/standards/$standardSlug"
                       params={{ standardSlug: related.toLowerCase().replace(/\s+/g, "-") }}
                       hash="standard-guide"
+                      hashScrollIntoView={false}
                       className="rounded-2xl border border-[#A88765]/15 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#A88765]/40"
                     >
                       <strong className="text-sm text-[#7c6045]">{related}</strong>

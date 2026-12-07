@@ -158,13 +158,28 @@ try {
       await page.waitForURL("**/library/standards/ifrs-16#standard-guide");
       await page.getByRole("heading",{name:"Leases",exact:true,level:1}).waitFor({timeout:60000});
       await page.locator("#questions").waitFor({timeout:60000});
-      await page.waitForFunction(()=>{
-        const guide = document.getElementById("standard-guide");
-        if (!guide) return false;
-        const top = guide.getBoundingClientRect().top;
-        const headerBottom = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
-        return top >= headerBottom-2 && top < window.innerHeight/2;
-      },undefined,{timeout:15000});
+      // Do not scroll the target from the test: verify navigation itself positions it.
+      try {
+        await page.waitForFunction(()=>{
+          const guide = document.getElementById("standard-guide");
+          if (!guide) return false;
+          const top = guide.getBoundingClientRect().top;
+          const headerBottom = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
+          return top >= headerBottom-2 && top < window.innerHeight/2;
+        },undefined,{timeout:15000});
+      } catch (error) {
+        const position = await page.evaluate(() => ({
+          hash: location.hash, scrollY: window.scrollY, viewport: window.innerHeight,
+          guideTop: document.getElementById("standard-guide")?.getBoundingClientRect().top,
+          headingTop: document.querySelector("#standard-guide h1")?.getBoundingClientRect().top,
+          headerBottom: document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom,
+          activeElement: document.activeElement?.id,
+          mainScrollTop: document.querySelector("main")?.scrollTop,
+        }));
+        console.error("IFRS_GUIDE_POSITION="+JSON.stringify(position));
+        throw error;
+      }
+      assert.equal(await page.locator("#standard-guide").evaluate(el => document.activeElement === el), true, "Guide navigation must focus the reading header");
       assert.equal(await page.evaluate(()=>window.__ifrsNavigationProbe),true,"Navigation must stay within the hydrated client");
       assert.match(await page.title(), /IFRS 16.*Leases/);
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),ifrsStudyChunks,{timeout:60000});

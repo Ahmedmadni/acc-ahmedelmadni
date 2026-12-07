@@ -292,6 +292,7 @@ function StandardsPage() {
                     to="/library/standards/$standardSlug"
                     params={{ standardSlug: standardSlug(standard.code) }}
                             hash="standard-guide"
+                            hashScrollIntoView={false}
                     className="rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#1C1B19]"
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -466,6 +467,7 @@ function StandardsPage() {
                           to="/library/standards/$standardSlug"
                           params={{ standardSlug: standardSlug(standard.code) }}
                             hash="standard-guide"
+                            hashScrollIntoView={false}
                           aria-label={
                             lang === "ar"
                               ? `فتح شرح ${standard.code}: ${standard.titleAr}`
@@ -512,6 +514,7 @@ function StandardsPage() {
                             to="/library/standards/$standardSlug"
                             params={{ standardSlug: standardSlug(standard.code) }}
                             hash="standard-guide"
+                            hashScrollIntoView={false}
                             className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[#1C1B19] px-3 py-2 text-[11px] font-extrabold text-[#F5F1EB] transition hover:bg-[#3A332D]"
                           >
                             <BookOpenText className="size-3.5" />
