@@ -518,5 +518,65 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
     ]
   }
 },
+  "IMA2024-P2-C-051": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "الطلب الخاص يحتاج 3,000 ساعة، مما يزيح 750 وحدة من المنتج الحالي عند أربع ساعات للوحدة.",
+      "هامش مساهمة الوحدة المزاحة = 105 − 24 − 10 − 5 − 4 = 62 دولارًا؛ تكلفة الفرصة البديلة لكل وحدة من الطلب = 750 × 62 ÷ 1,000 = 46.50.",
+      "التكلفة المتغيرة للوحدة الجديدة = 27 + 12 + 6 + 5 = 50؛ السعر الأدنى 96.50 دولارًا، الاختيار ب. المقام المطبوع 1m000 خطأ مطبعي والمقصود 1,000."
+    ],
+    "en": [
+      "The order uses 3,000 machine hours, displacing 750 units of current output at four hours per unit.",
+      "Lost contribution per displaced unit = 105 − 24 − 10 − 5 − 4 = 62 dollars; opportunity cost per special-order unit = 750 × 62 / 1,000 = 46.50.",
+      "Incremental variable cost = 27 + 12 + 6 + 5 = 50; minimum price is 96.50 dollars, choice B. The printed denominator 1m000 is a typo for 1,000."
+    ]
+  }
+},
+  "IMA2024-P2-C-052": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "ينص السؤال على عمولة 10% على جميع المبيعات؛ عمولة العرض المقابل = 280,000 × 10% = 28,000 دولار.",
+      "بافتراض أن التكاليف الإدارية تتغير مع الطلب، فإن التكاليف الإضافية الأخرى = 66,000 + 120,000 + 48,000 + 12,000 = 246,000 دولار.",
+      "الزيادة في الربح التشغيلي = 280,000 − 246,000 − 28,000 = 6,000، لا 34,000 كما ورد في الحل المنشور. يبقى الاختيار أ صحيحًا وفق هذه الافتراضات، والسؤال معلق للمراجعة."
+    ],
+    "en": [
+      "The stem states a 10% commission on all sales; the commission on the counteroffer is 280,000 × 10% = 28,000 dollars.",
+      "Assuming administrative cost changes with the order, other incremental costs total 66,000 + 120,000 + 48,000 + 12,000 = 246,000 dollars.",
+      "Incremental operating income = 280,000 − 246,000 − 28,000 = 6,000, not the published 34,000. Choice A still holds under these assumptions; the item remains under review."
+    ]
+  }
+},
+  "IMA2024-P2-C-053": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "وفر التصنيع بدل الشراء للوحدة A = 21 − (10 + 5) = 6 دولارات، وللوحدة B = 42 − (24 + 10) = 8 دولارات، بافتراض عدم إمكان تجنب الثابت.",
+      "زمن A = 5 ÷ 2.50 = ساعتان، وزمن B = 10 ÷ 2.50 = أربع ساعات؛ الوفر لكل ساعة 3 دولارات لـ A مقابل دولارين لـ B.",
+      "أنتج 5,000 من A أولًا، ثم 4,500 من B بالـ18,000 ساعة المتبقية. وفر الاختيار ج = 66,000 دولار مقابل 60,000 للاختيار د."
+    ],
+    "en": [
+      "Savings from making rather than buying are 21 − (10 + 5) = 6 dollars for A and 42 − (24 + 10) = 8 dollars for B, assuming fixed costs are unavoidable.",
+      "Machine time is 5 / 2.50 = two hours for A and 10 / 2.50 = four hours for B. Savings per constrained hour are 3 dollars for A versus 2 for B.",
+      "Make 5,000 A first, then 4,500 B with the remaining 18,000 hours. Choice C saves 66,000 dollars versus 60,000 for choice D."
+    ]
+  }
+},
+  "IMA2024-P2-C-054": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "تكلفة التصنيع ذات الصلة = (7 + 12 + 5 + 6) × 20,000 = 600,000 دولار؛ يستمر 4 دولارات من الثابت في الحالتين.",
+      "تكلفة الشراء = 28 × 20,000 = 560,000، ويولد الاستخدام البديل هامش مساهمة 80,000 × (1 − 60%) = 32,000.",
+      "صافي تكلفة الشراء ذات الصلة = 528,000 مقابل 600,000 للتصنيع، الاختيار ج، وبالتالي يوفر الشراء 72,000 دولارًا وفق المعطيات."
+    ],
+    "en": [
+      "Relevant manufacturing cost = (7 + 12 + 5 + 6) × 20,000 = 600,000 dollars; four dollars of fixed overhead persist under either alternative.",
+      "Purchase cost = 28 × 20,000 = 560,000, and the alternative facility use generates contribution of 80,000 × (1 − 60%) = 32,000.",
+      "Net relevant purchase cost is 528,000 versus 600,000 for making, choice C. Buying therefore saves 72,000 dollars under the stated assumptions."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };
