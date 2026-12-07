@@ -85,7 +85,7 @@ async function readPublishedQuestions(track?: ExamTrack) {
 /** Public read — uses publishable key + RLS public/anon policy. */
 export const listExamQuestions = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ track: TrackEnum.optional() }).parse(d ?? {}))
-  .handler(async ({ data }) => ({ questions: await readPublishedQuestions(data.track) }));
+  .handler(async ({ data }) => ({ questions: await readPublishedQuestions(data.track as ExamTrack | undefined) }));
 
 /** Online standard-scoped practice. Full source bank stays server-side for this route. */
 export const listIfrsStandardQuestions = createServerFn({ method: "GET" })
