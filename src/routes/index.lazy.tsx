@@ -88,6 +88,9 @@ const SiteSearch = lazy(() => import("@/components/home/SiteSearch"));
 const SoftwareEcosystem = lazy(() =>
   import("@/components/home/SoftwareEcosystem").then((m) => ({ default: m.SoftwareEcosystem })),
 );
+const DigitalServiceDetails = lazy(() =>
+  import("@/components/home/DigitalServiceDetails").then((m) => ({ default: m.DigitalServiceDetails })),
+);
 const ServicesEditorial = lazy(() =>
   import("@/components/home/ServicesEditorial").then((m) => ({ default: m.ServicesEditorial })),
 );
@@ -380,6 +383,9 @@ function Index() {
         </Suspense>
         <Suspense fallback={null}>
           <FeaturedProjects lang={lang} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <DigitalServiceDetails lang={lang} />
         </Suspense>
         <Suspense fallback={null}>
           <ServicesEditorial lang={lang} onOpen={setServiceModal} />

@@ -195,6 +195,22 @@ try {
       await page.goto(new URL("/", base).href, {waitUntil:"domcontentloaded"});
       await page.locator("main.homepage-layout").waitFor({timeout:60000});
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),homeChunks,{timeout:60000});
+      const solutions=page.locator("#digital-services");
+      await solutions.waitFor({state:"visible",timeout:60000});
+      await page.locator("#services").waitFor({state:"visible",timeout:60000});
+      assert.equal(await solutions.locator("[data-digital-service]").count(),3);
+      assert.equal(await page.locator("#services [data-financial-service]").count(),6);
+      assert.equal(await page.locator("#services [data-digital-service]").count(),0,"Digital services must be independent of financial services");
+      assert.equal(await page.locator("#featured-projects").evaluate(el=>el.nextElementSibling?.id),"digital-services","Digital services must follow projects directly");
+      for (const id of ["website-design","mobile-app-design","ecommerce-design"]) {
+        const card=solutions.locator('[data-digital-service="'+id+'"]');
+        assert.equal(await card.locator("li").count(),6);
+        const href=await card.locator("a").getAttribute("href");
+        assert.equal(new URL(href,base).searchParams.get("service"),id);
+      }
+      assert.equal(await solutions.evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,"No horizontal overflow in digital services");
+      await solutions.scrollIntoViewIfNeeded();
+      await solutions.screenshot({path:`${outDir}/digital-services-${width}.png`});
       const home=await snapshot(page);
       if(profile) assert.ok(home.homeComponentChunks.length>0,"Opening the homepage must load its lazy component chunk");
       for (const path of ["/request-service?service=vat-filing", "/request-service?service=vat-declaration", "/services?service=vat-filing", "/services?service=vat-declaration", "/contact"]) {
