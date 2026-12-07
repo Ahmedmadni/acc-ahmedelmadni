@@ -21,7 +21,7 @@ import {
 } from "@/data/ifrs-standards";
 import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
 const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBank").then(m => ({ default: m.IfrsQuestionBank })));
-import { IFRS_LOCAL_QUESTION_COUNTS, IFRS_LOCAL_QUESTION_TOTAL } from "@/data/ifrs-question-bank";
+import { IFRS_LOCAL_QUESTION_COUNTS, IFRS_LOCAL_QUESTION_TOTAL } from "@/data/ifrs-question-metadata";
 import { IFRSQUIZ_EXTERNAL_TOTAL, IFRSQUIZ_EXTERNAL_STANDARDS } from "@/data/ifrsquiz-public-catalogue";
 import { IFRS_COMPANION_MODULES } from "@/data/ifrs-companion-foundations";
 import { useLibLang } from "@/routes/library";

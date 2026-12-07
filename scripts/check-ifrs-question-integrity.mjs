@@ -5,6 +5,7 @@
  * check, not a substitute for expert accounting review.
  */
 import { createServer } from "vite";
+import { readFile, writeFile } from "node:fs/promises";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 const server = await createServer({
@@ -34,6 +35,25 @@ try {
 }
 
 const failures = [];
+// Regenerate only when explicitly requested; CI verifies the published metadata
+// against the actual evaluated bank (not the source-file regex approximation).
+const actualCounts = {};
+for (const question of questions) {
+  const code = detectStandard(question);
+  if (code) actualCounts[code] = (actualCounts[code] ?? 0) + 1;
+}
+const metadataPath = new URL("../src/data/ifrs-question-metadata.json", import.meta.url);
+const expectedMetadata = {
+  total: questions.length,
+  counts: Object.fromEntries(Object.entries(actualCounts).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))),
+};
+if (process.argv.includes("--write-metadata")) {
+  await writeFile(metadataPath, JSON.stringify(expectedMetadata, null, 2) + "\n", "utf8");
+}
+const publishedMetadata = JSON.parse(await readFile(metadataPath, "utf8"));
+if (publishedMetadata.total !== expectedMetadata.total) failures.push("IFRS question metadata total is stale");
+if (JSON.stringify(publishedMetadata.counts) !== JSON.stringify(expectedMetadata.counts)) failures.push("IFRS per-standard metadata is stale; run node scripts/check-ifrs-question-integrity.mjs --write-metadata");
+
 const seenIds = new Set();
 const seenPrompts = new Map();
 const answerPositions = [0, 0, 0, 0];
