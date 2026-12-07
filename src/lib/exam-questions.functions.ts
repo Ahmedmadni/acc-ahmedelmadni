@@ -4,6 +4,8 @@ import { getServerAnonClient } from "@/integrations/supabase/client.server-anon"
 import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 import { TRACKS, type ExamQuestion, type ExamTrack } from "@/lib/exam-bank";
 import { hasValidExamChoices, uniqueExamBatch } from "@/features/exams/batchIntegrity";
+import { IFRS_LOCAL_QUESTION_COUNTS } from "@/data/ifrs-question-metadata";
+import { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
 
 const TrackEnum = z.enum(TRACKS as [string, ...string[]]);
 
@@ -64,27 +66,46 @@ function rowToExamQuestion(r: Row): ExamQuestion {
   };
 }
 
+/** Keep the existing approved-public source and access policy. */
+async function readPublishedQuestions(track?: ExamTrack) {
+  const supabase = getServerAnonClient();
+  let q = supabase
+    .from("exam_questions")
+    .select("id,track,topic,question_ar,question_en,choices_ar,choices_en,answer_index,question_type,difficulty,exam_domain,explanation_ar,explanation_en,reference,is_public,created_by")
+    .eq("is_public", true)
+    .eq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(2000);
+  if (track) q = q.eq("track", track);
+  const { data: rows, error } = await q;
+  if (error) throw new Error(error.message);
+  return (rows ?? []).map(r => rowToExamQuestion(r as Row));
+}
+
 /** Public read — uses publishable key + RLS public/anon policy. */
 export const listExamQuestions = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ track: TrackEnum.optional() }).parse(d ?? {}))
+  .handler(async ({ data }) => ({ questions: await readPublishedQuestions(data.track) }));
+
+/** Online standard-scoped practice. Full source bank stays server-side for this route. */
+export const listIfrsStandardQuestions = createServerFn({ method: "GET" })
+  .inputValidator((d: unknown) => z.object({
+    standardCode: z.string().refine(code => Object.prototype.hasOwnProperty.call(IFRS_LOCAL_QUESTION_COUNTS, code), "Unknown IFRS standard"),
+  }).parse(d))
   .handler(async ({ data }) => {
-    const supabase = getServerAnonClient();
-
-    let q = supabase
-      .from("exam_questions")
-      .select(
-        "id,track,topic,question_ar,question_en,choices_ar,choices_en,answer_index,question_type,difficulty,exam_domain,explanation_ar,explanation_en,reference,is_public,created_by",
-      )
-      .eq("is_public", true)
-      .eq("status", "approved")
-      .order("created_at", { ascending: false })
-      .limit(2000);
-
-    if (data.track) q = q.eq("track", data.track as ExamTrack);
-
-    const { data: rows, error } = await q;
-    if (error) throw new Error(error.message);
-    return { questions: (rows ?? []).map((r) => rowToExamQuestion(r as Row)) };
+    const { getIfrsStandardQuestions } = await import("@/data/ifrs-question-bank");
+    const code = data.standardCode;
+    const byId = new Map(getIfrsStandardQuestions(code).map(question => [question.id, question]));
+    let remoteAvailable = true;
+    try {
+      for (const question of await readPublishedQuestions("IFRS")) {
+        if (detectIfrsStandardCode(question) === code && question.track === "IFRS") byId.set(question.id, question);
+      }
+    } catch {
+      // The built-in audited source remains available without the optional public DB.
+      remoteAvailable = false;
+    }
+    return { standardCode: code, questions: [...byId.values()], remoteAvailable };
   });
 
 /** Admin: list all questions for review and maintenance. */

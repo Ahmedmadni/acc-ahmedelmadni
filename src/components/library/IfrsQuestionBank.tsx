@@ -18,10 +18,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { IFRS_STANDARDS } from "@/data/ifrs-standards";
-import { detectIfrsStandardCode, IFRS_LOCAL_QUESTIONS } from "@/data/ifrs-question-bank";
+import { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
+import { IFRS_LOCAL_QUESTION_COUNTS } from "@/data/ifrs-question-metadata";
 import type { ExamQuestion } from "@/lib/exam-bank";
 import { reorderIfrsChoices } from "@/lib/ifrs-question-choice-order";
-import { listExamQuestions } from "@/lib/exam-questions.functions";
+import { listIfrsStandardQuestions } from "@/lib/exam-questions.functions";
 import {
   buildWeaknessStats,
   clearIfrsAttempts,
@@ -110,7 +111,7 @@ export function IfrsQuestionBank({
   lang: Lang;
   initialStandardCode?: string;
 }) {
-  const listQuestions = useServerFn(listExamQuestions);
+  const listQuestions = useServerFn(listIfrsStandardQuestions);
   const [standardCode, setStandardCode] = useState(initialStandardCode ?? "IAS 2");
   const [mode, setMode] = useState<QuizMode>("learn");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
@@ -125,9 +126,12 @@ export function IfrsQuestionBank({
   const [sessionSeed, setSessionSeed] = useState(1);
 
   const query = useQuery({
-    queryKey: ["ifrs-standard-question-bank"],
-    queryFn: () => listQuestions({ data: { track: "IFRS" } }),
+    queryKey: ["ifrs-standard-question-bank-v2", standardCode],
+    queryFn: () => listQuestions({ data: { standardCode } }),
     staleTime: 5 * 60_000,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    refetchOnMount: false,
     retry: 1,
   });
 
@@ -154,26 +158,19 @@ export function IfrsQuestionBank({
     };
   }, []);
 
-  const merged = useMemo(() => {
-    const byId = new Map<string, ExamQuestion>();
-    for (const question of IFRS_LOCAL_QUESTIONS) byId.set(question.id, question);
-    for (const question of query.data?.questions ?? []) {
-      if (question.track === "IFRS") byId.set(question.id, question);
-    }
+  // No placeholder questions from a previous selection may be displayed or scored.
+  const bankReady = !query.isPlaceholderData && query.data?.standardCode === standardCode;
+  const merged = useMemo(() => bankReady
+    ? (query.data?.questions ?? []).map(normalizeQuestion).filter(question => question.standardCode === standardCode)
+    : [], [bankReady, query.data?.questions, standardCode]);
 
-    return Array.from(byId.values())
-      .map(normalizeQuestion)
-      .filter((question) => question.standardCode !== null);
-  }, [query.data?.questions]);
-
+  // Unvisited standards show published built-in counts; selected standard may
+  // also include approved public additions from the existing service.
   const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const question of merged) {
-      if (!question.standardCode) continue;
-      map.set(question.standardCode, (map.get(question.standardCode) ?? 0) + 1);
-    }
+    const map = new Map(Object.entries(IFRS_LOCAL_QUESTION_COUNTS));
+    if (bankReady) map.set(standardCode, merged.length);
     return map;
-  }, [merged]);
+  }, [bankReady, merged, standardCode]);
 
   const standardsWithQuestions = useMemo(
     () =>
@@ -377,7 +374,7 @@ export function IfrsQuestionBank({
   ).length;
 
   return (
-    <section className="mx-auto max-w-6xl">
+    <section data-ifrs-standard-bank={standardCode} data-bank-status={bankReady ? "ready" : query.isError ? "error" : "loading"} data-local-count={IFRS_LOCAL_QUESTION_COUNTS[standardCode] ?? 0} data-loaded-count={merged.length} className="mx-auto max-w-6xl">
       <div className="mb-5 grid gap-3 md:grid-cols-3">
         <button
           type="button"
@@ -615,13 +612,12 @@ export function IfrsQuestionBank({
             )}
           </div>
 
-          {query.isError && (
-            <div className="mt-4 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-3 text-[11px] leading-5 text-amber-100/80">
-              {lang === "ar"
-                ? "تعذر تحميل أسئلة قاعدة البيانات، لذلك يتم عرض بنك الأسئلة المدمج مؤقتاً."
-                : "Database questions could not be loaded, so the built-in question set is shown as a fallback."}
+          {bankReady && query.data?.remoteAvailable === false && (
+            <div role="status" className="mt-4 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-3 text-[11px] leading-5 text-amber-100/80">
+              {lang === "ar" ? "الأسئلة الإضافية غير متاحة حاليًا؛ يُعرض بنك المعيار المنشور." : "Additional public questions are unavailable; the published standard bank is shown."}
             </div>
           )}
+          <p className="mt-3 text-[11px] leading-5 text-[#AFA69D]">{lang === "ar" ? "أعداد المعايير الأخرى تخص البنك المنشور؛ تُحدّث عند فتح المعيار." : "Other standards show built-in counts; the selected count updates on load."}</p>
         </aside>
 
         <div className="min-w-0">
@@ -679,7 +675,12 @@ export function IfrsQuestionBank({
               </div>
             </div>
 
-            {pool.length === 0 || !currentQuestion ? (
+            {!bankReady ? (
+              <div className="mt-8 rounded-2xl border border-[#A88765]/20 bg-white/60 p-6 text-sm" role={query.isError ? "alert" : "status"}>
+                <p>{query.isError ? (lang === "ar" ? "تعذر تحميل أسئلة المعيار." : "Unable to load this standard's questions.") : (lang === "ar" ? "جارٍ تحميل أسئلة المعيار…" : "Loading this standard's questions…")}</p>
+                {query.isError && <button type="button" onClick={()=>void query.refetch()} className="mt-3 min-h-11 rounded-xl border border-[#A88765]/40 px-4 font-bold">{lang === "ar" ? "إعادة المحاولة" : "Retry"}</button>}
+              </div>
+            ) : pool.length === 0 || !currentQuestion ? (
               <div className="mt-8 rounded-2xl border border-[#A88765]/20 bg-white/60 p-8 text-center">
                 <CircleHelp className="mx-auto size-9 text-[#7C6045]/60" />
                 <p className="mt-3 text-sm font-bold text-[#6B6259]">
@@ -718,7 +719,7 @@ export function IfrsQuestionBank({
                   </span>
                 </div>
 
-                <div className="mt-4 rounded-3xl border border-[#A88765]/20 bg-white p-5 sm:p-6">
+                <div data-ifrs-practice-question={currentQuestion.id} data-question-standard={currentQuestion.standardCode} className="mt-4 rounded-3xl border border-[#A88765]/20 bg-white p-5 sm:p-6">
                   <p className="text-xs font-bold text-[#8A8078]">{currentQuestion.topic}</p>
                   <h4 className="mt-3 text-lg font-black leading-8 sm:text-xl">
                     {currentQuestion.question[lang]}

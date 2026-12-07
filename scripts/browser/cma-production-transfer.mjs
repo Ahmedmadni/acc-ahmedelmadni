@@ -207,8 +207,17 @@ try {
       await page.locator('[data-ifrs-practice-mounted="IFRS 16"]').waitFor({timeout:60000});
       await page.getByRole("combobox",{name:"Choose standard"}).waitFor({timeout:60000});
       assert.equal(await page.getByRole("combobox",{name:"Choose standard"}).inputValue(),"IFRS 16");
+      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor({timeout:60000});
+      await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').waitFor();
       const ifrsPractice=await snapshot(page);
-      if(profile) assert.ok(ifrsPractice.ifrsQuestionDataChunks.length>0,"Opening practice must fetch the deferred IFRS bank");
+      assert.deepEqual(ifrsPractice.ifrsQuestionDataChunks, [], "Standard practice must not fetch the full IFRS bank");
+      await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IAS 2");
+      await page.locator('[data-ifrs-standard-bank="IAS 2"][data-bank-status="ready"][data-loaded-count="31"]').waitFor({timeout:60000});
+      await page.locator('[data-ifrs-practice-question][data-question-standard="IAS 2"]').waitFor();
+      assert.equal(await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').count(),0,"Old questions must not survive a standard change");
+      await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IFRS 16");
+      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor();
+      assert.deepEqual((await snapshot(page)).ifrsQuestionDataChunks, [], "Switching standards must not fetch the full bank");
       console.log("IFRS_DEFERRED_TRANSFER="+JSON.stringify({width,catalogBytes:ifrsCatalog.resourceTransferBytes,lessonBytes:ifrs16.resourceTransferBytes,practiceBytes:ifrsPractice.resourceTransferBytes,questionChunks:ifrsPractice.ifrsQuestionDataChunks}));
       if(profile) assert.ok(ifrs16.ifrsStudyContentChunks.length>0,"Client-side IFRS navigation must load its own study content");
       // Anonymous visitors must still be redirected out of protected CRM.

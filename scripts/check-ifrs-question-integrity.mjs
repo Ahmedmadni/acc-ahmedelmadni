@@ -21,6 +21,7 @@ let sourceItems;
 let detectStandard;
 let indexed;
 let reorderChoices;
+let getStandardQuestions;
 try {
   const bank = await server.ssrLoadModule("/src/data/ifrs-question-bank.ts");
   const standards = await server.ssrLoadModule("/src/data/ifrs-standards.ts");
@@ -28,6 +29,7 @@ try {
   questions = bank.IFRS_LOCAL_QUESTIONS;
   sourceItems = bank.IFRS_LOCAL_QUESTION_SOURCE_ITEMS;
   detectStandard = bank.detectIfrsStandardCode;
+  getStandardQuestions = bank.getIfrsStandardQuestions;
   indexed = new Set(standards.IFRS_STANDARDS.map((standard) => standard.code));
   reorderChoices = choiceOrder.reorderIfrsChoices;
 } finally {
@@ -54,6 +56,18 @@ const publishedMetadata = JSON.parse(await readFile(metadataPath, "utf8"));
 if (publishedMetadata.total !== expectedMetadata.total) failures.push("IFRS question metadata total is stale");
 if (JSON.stringify(publishedMetadata.counts) !== JSON.stringify(expectedMetadata.counts)) failures.push("IFRS per-standard metadata is stale; run node scripts/check-ifrs-question-integrity.mjs --write-metadata");
 
+// Every scoped bucket must exactly match the original filtered array, including
+// ordering, IDs, translations, answer keys and references.
+let scopedTotal = 0;
+for (const code of indexed) {
+  const expected = questions.filter(question => detectStandard(question) === code);
+  const actual = getStandardQuestions(code);
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) failures.push(code + ": standard bucket differs from original bank");
+  scopedTotal += actual.length;
+}
+if (scopedTotal !== questions.length) failures.push("Standard buckets do not cover the entire IFRS bank");
+if (getStandardQuestions("UNKNOWN").length !== 0) failures.push("Unknown standard returned questions");
+console.log("IFRS_SCOPED_BANK="+JSON.stringify({standards:indexed.size,questions:scopedTotal}));
 const seenIds = new Set();
 const seenPrompts = new Map();
 const answerPositions = [0, 0, 0, 0];
