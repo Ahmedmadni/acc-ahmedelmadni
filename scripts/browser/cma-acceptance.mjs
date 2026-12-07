@@ -121,6 +121,22 @@ try {
       await page.locator('[data-cma-unit-bank="1"][data-bank-status="ready"]').waitFor();
       await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
       await page.getByRole("heading",{name:"Core concepts",exact:true}).waitFor();
+      await page.waitForFunction(() => {
+        const guide = document.getElementById("cma-study-guide");
+        if (!guide) return false;
+        const top = guide.getBoundingClientRect().top;
+        const headerBottom = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
+        return top >= headerBottom - 2 && top < window.innerHeight / 2;
+      }, undefined, {timeout: 15000});
+      assert.equal(await page.getByRole("button", {name:"Open guide and questions", exact:true}).count(),0,"Topic grid must not precede the open lesson");
+      const openedTopic = await page.locator("[data-cma-active-topic]").getAttribute("data-cma-active-topic");
+      await page.getByRole("button",{name:"Close practice",exact:true}).click();
+      await page.locator("#cma-study-guide").waitFor({state:"detached"});
+      const restoredTopic = page.locator('[id="cma-topic-'+openedTopic+'"]');
+      await restoredTopic.waitFor({state:"visible"});
+      assert.equal(await restoredTopic.evaluate(el=>document.activeElement===el),true,"Closing the lesson must restore focus to its topic");
+      await restoredTopic.click();
+      await page.locator('#cma-study-guide[data-cma-lesson-status="ready"]').waitFor({timeout:60000});
       const lessonTransfer=await transferSnapshot(page);
       assert.ok(lessonTransfer.lessonContentModules.length>0,"Selecting a topic must fetch the deferred lesson content");
       assert.ok(lessonTransfer.sourceUnits.includes(1),"Opening Unit 1 should fetch its publisher source");
