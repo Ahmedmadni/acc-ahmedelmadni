@@ -152,6 +152,23 @@ try {
       assert.match(await page.title(), /IFRS 16.*Leases/);
       assert.equal(await page.locator("[data-ifrs-practice-mounted]").count(),0,"Reading IFRS must not mount the quiz");
       await page.locator("[data-ifrs-practice-idle]").waitFor();
+      const practiceHeading = page.locator("[data-ifrs-practice-heading]");
+      await practiceHeading.waitFor();
+      const headingContrast = await practiceHeading.evaluate(el => {
+        const luminance = color => {
+          const rgb = color.match(/\d+(?:\.\d+)?/g).slice(0,3).map(value => {
+            const s = Number(value)/255;
+            return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
+          });
+          return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+        };
+        const style = getComputedStyle(el);
+        const a = luminance(style.color), b = luminance(style.backgroundColor);
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      });
+      assert.ok(headingContrast >= 4.5, "IFRS practice heading must have at least 4.5:1 text contrast");
+      assert.match(await practiceHeading.innerText(), /32 questions/);
+      assert.equal(await practiceHeading.evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,"Practice heading must fit the viewport");
       const ifrs16Direct=await snapshot(page);
       assert.deepEqual(ifrs16Direct.ifrsQuestionDataChunks, [], "Direct IFRS lesson must not fetch the question data");
 
