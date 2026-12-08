@@ -247,7 +247,7 @@ function StandardLearningPage() {
               {isArabic ? "صفحة تعليمية مستقلة" : "Standalone learning guide"}
             </span>
             <span className="rounded-full border border-emerald-500/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
-              {page.questionCount} {isArabic ? "سؤالًا مرتبطًا" : "linked questions"}
+              {page.questionCount} {isArabic ? "سؤالًا في البنك الأساسي" : "questions in the built-in bank"}
             </span>
           </div>
 
@@ -272,8 +272,8 @@ function StandardLearningPage() {
             >
               <CircleHelp className="size-4" />
               {isArabic
-                ? `ابدأ ${page.questionCount} سؤالًا`
-                : `Start ${page.questionCount} questions`}
+                ? "ابدأ تدريب المعيار"
+                : "Start standard practice"}
             </a>
             <a
               href="#example"
@@ -555,14 +555,14 @@ function StandardLearningPage() {
               <p className="text-xs font-black text-[#d8bd9c]">{standard.code}</p>
               <h2 data-ifrs-practice-heading className="mt-2 w-fit max-w-full rounded-md bg-[#806246] px-3 py-2 font-display text-2xl font-black leading-[1.45] text-white sm:text-3xl">
                 {isArabic
-                  ? `اختبر فهمك — ${page.questionCount} سؤالًا`
-                  : `Test your understanding — ${page.questionCount} questions`}
+                  ? `اختبر فهمك — ${page.questionCount} سؤالًا أساسيًا`
+                  : `Test your understanding — ${page.questionCount} questions in the built-in bank`}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-[#d8c9b8]">
               {isArabic
-                ? "الأسئلة مرتبطة مباشرة بالمعيار نفسه وتشمل الفهم والتطبيق والأخطاء الشائعة."
-                : "Questions are tied directly to this Standard and cover understanding, application and common pitfalls."}
+                ? "الأسئلة مرتبطة بهذا المعيار وتشمل الفهم والتطبيق والأخطاء الشائعة. قد يضم التدريب أسئلة إضافية معتمدة عند الاتصال بالإنترنت."
+                : "Questions cover understanding, application, and common pitfalls for this Standard. Practice may include additional approved questions online."}
             </p>
           </div>
           {practiceOpen ? (
