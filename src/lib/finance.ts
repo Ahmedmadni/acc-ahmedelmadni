@@ -62,11 +62,14 @@ export function irr(cashflows: number[], guessPct = 10): number | null {
     !cashflows.every(Number.isFinite) ||
     !cashflows.some((c) => c > 0) ||
     !cashflows.some((c) => c < 0)
-  ) return null;
-  const scale = Math.max(...cashflows.map(Math.abs));
+  ) {
+    return null;
+  }
+  const scale = cashflows.reduce((max, c) => Math.max(max, Math.abs(c)), 0);
   const flows = cashflows.map((c) => c / scale);
   const f = (r: number) => flows.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
-  const df = (r: number) => flows.reduce((a, c, t) => t === 0 ? a : a - (t * c) / Math.pow(1 + r, t + 1), 0);
+  const df = (r: number) =>
+    flows.reduce((a, c, t) => (t === 0 ? a : a - (t * c) / Math.pow(1 + r, t + 1)), 0);
   const valid = (r: number) => {
     if (!Number.isFinite(r) || r <= -1) return false;
     const magnitude = flows.reduce((a, c, t) => a + Math.abs(c) / Math.pow(1 + r, t), 0);
@@ -88,7 +91,8 @@ export function irr(cashflows: number[], guessPct = 10): number | null {
   const fhi = f(hi);
   if (valid(lo)) return lo * 100;
   if (valid(hi)) return hi * 100;
-  if (!Number.isFinite(flo) || !Number.isFinite(fhi) || Math.sign(flo) === Math.sign(fhi)) return null;
+  if (!Number.isFinite(flo) || !Number.isFinite(fhi) || Math.sign(flo) === Math.sign(fhi))
+    return null;
   for (let i = 0; i < 200; i++) {
     const mid = (lo + hi) / 2;
     if (valid(mid)) return mid * 100;
