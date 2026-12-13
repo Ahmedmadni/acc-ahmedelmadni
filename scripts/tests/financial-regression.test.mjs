@@ -86,3 +86,12 @@ test("loan lease and bond schedules remain accurate near zero rates", () => {
     near(bondPrice(1000, 10, rate, 2, 2).price, 1200);
   }
 });
+
+test("depreciation rejects invalid cost residual and useful life", () => {
+  for (const method of ["SL", "DDB", "SYD"]) {
+    for (const args of [[-100, 0, 5], [100, 101, 5], [100, -1, 5], [100, 0, 0], [100, 0, 2.5], [100, 0, Infinity], [NaN, 0, 5]]) {
+      assert.deepEqual(depreciation(...args, method), []);
+    }
+    near(depreciation(100, 100, 1, method)[0].expense, 0);
+  }
+});

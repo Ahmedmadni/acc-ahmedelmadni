@@ -297,6 +297,9 @@ export function depreciation(
   life: number,
   method: "SL" | "DDB" | "SYD",
 ): DepRow[] {
+  if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || salvage < 0 || salvage > cost || !Number.isSafeInteger(life) || life <= 0) {
+    return [];
+  }
   const rows: DepRow[] = [];
   let book = cost;
   let acc = 0;
