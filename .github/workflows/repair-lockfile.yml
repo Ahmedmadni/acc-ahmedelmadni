@@ -1,0 +1,27 @@
+name: Generate lockfile repair
+on:
+  push:
+    branches: [fix/financial-engine-hardening-v1]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org
+      - run: git diff --exit-code -- package.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repaired-package-lock
+          path: package-lock.json
+      - run: npm ci
+      - run: npm run ifrs:check-content
+      - run: npm run cma:check-content
+      - run: npm run lint
+      - run: npm run build
