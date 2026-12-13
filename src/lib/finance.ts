@@ -169,6 +169,9 @@ export function dcf(ratePct: number, cashflows: number[], terminalGrowthPct = 0)
 
 /** Discounted Payback */
 export function payback(cashflows: number[], ratePct = 0) {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return { years: null, cumulative: [] };
+  }
   const r = ratePct / 100;
   let cum = 0;
   const cumulative: number[] = [];
@@ -188,6 +191,9 @@ export function payback(cashflows: number[], ratePct = 0) {
 
 /** Profitability Index */
 export function profitabilityIndex(ratePct: number, cashflows: number[]): number {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return NaN;
+  }
   if (cashflows.length === 0) return 0;
   const initial = cashflows[0];
   const r = ratePct / 100;
