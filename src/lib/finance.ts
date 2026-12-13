@@ -57,40 +57,55 @@ export function npv(ratePct: number, cashflows: number[]): number {
 
 /** IRR via Newton-Raphson with bisection fallback. Returns percent. */
 export function irr(cashflows: number[], guessPct = 10): number | null {
-  if (cashflows.length < 2) return null;
-  const f = (r: number) => cashflows.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
-  const df = (r: number) => cashflows.reduce((a, c, t) => a - (t * c) / Math.pow(1 + r, t + 1), 0);
-
+  if (
+    cashflows.length < 2 ||
+    !cashflows.every(Number.isFinite) ||
+    !cashflows.some((c) => c > 0) ||
+    !cashflows.some((c) => c < 0)
+  ) {
+    return null;
+  }
+  const scale = cashflows.reduce((max, c) => Math.max(max, Math.abs(c)), 0);
+  const flows = cashflows.map((c) => c / scale);
+  const f = (r: number) => flows.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
+  const df = (r: number) =>
+    flows.reduce((a, c, t) => (t === 0 ? a : a - (t * c) / Math.pow(1 + r, t + 1)), 0);
+  const valid = (r: number) => {
+    if (!Number.isFinite(r) || r <= -1) return false;
+    const magnitude = flows.reduce((a, c, t) => a + Math.abs(c) / Math.pow(1 + r, t), 0);
+    return Number.isFinite(magnitude) && magnitude > 0 && Math.abs(f(r)) <= 1e-9 * magnitude;
+  };
   let r = guessPct / 100;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 100 && Number.isFinite(r) && r > -1; i++) {
+    if (valid(r)) return r * 100;
     const v = f(r);
     const d = df(r);
     if (!Number.isFinite(v) || !Number.isFinite(d) || d === 0) break;
-    const nr = r - v / d;
-    if (!Number.isFinite(nr)) break;
-    if (Math.abs(nr - r) < 1e-8) return nr * 100;
-    r = nr;
-    if (r <= -0.999) r = -0.99;
+    const next = r - v / d;
+    if (next === r) break;
+    r = next;
   }
-  // bisection fallback
-  let lo = -0.99,
-    hi = 10;
+  let lo = -0.99;
+  let hi = 10;
   let flo = f(lo);
-  let fhi = f(hi);
-  if (flo * fhi > 0) return null;
+  const fhi = f(hi);
+  if (valid(lo)) return lo * 100;
+  if (valid(hi)) return hi * 100;
+  if (!Number.isFinite(flo) || !Number.isFinite(fhi) || Math.sign(flo) === Math.sign(fhi))
+    return null;
   for (let i = 0; i < 200; i++) {
     const mid = (lo + hi) / 2;
+    if (valid(mid)) return mid * 100;
     const fm = f(mid);
-    if (Math.abs(fm) < 1e-7) return mid * 100;
-    if (flo * fm < 0) {
+    if (!Number.isFinite(fm) || mid === lo || mid === hi) break;
+    if (Math.sign(flo) !== Math.sign(fm)) {
       hi = mid;
-      fhi = fm;
     } else {
       lo = mid;
       flo = fm;
     }
   }
-  return ((lo + hi) / 2) * 100;
+  return null;
 }
 
 /** Monthly amortization schedule for an installment loan */
