@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amortize, depreciation, irr, leaseLiability, npv } from "../../src/lib/finance.ts";
+import { amortize, depreciation, fv, irr, leaseLiability, npv, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -66,4 +66,13 @@ test("NPV rejects invalid discount rates and nonfinite flows", () => {
     assert.ok(Number.isNaN(npv(10, flows)));
   }
   near(npv(-99, [-100, 1]), 0);
+});
+
+test("annuities retain precision near zero interest", () => {
+  for (const rate of [0, 1e-14, -1e-14]) {
+    near(pvAnnuity(100, rate, 12), 1200);
+    near(fv(0, rate, 12, 100), 1200);
+  }
+  near(pvAnnuity(100, 10, 2), 100 / 1.1 + 100 / 1.21);
+  near(fv(0, 10, 2, 100), 210);
 });
