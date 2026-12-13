@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amortize, depreciation, fv, irr, leaseLiability, npv, pvAnnuity } from "../../src/lib/finance.ts";
+import { amortize, bondPrice, depreciation, fv, irr, leaseLiability, npv, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -75,4 +75,14 @@ test("annuities retain precision near zero interest", () => {
   }
   near(pvAnnuity(100, 10, 2), 100 / 1.1 + 100 / 1.21);
   near(fv(0, 10, 2, 100), 210);
+});
+
+test("loan lease and bond schedules remain accurate near zero rates", () => {
+  for (const rate of [0, 1e-14, -1e-14]) {
+    const loan = amortize(1200, rate, 1, 12);
+    near(loan.payment, 100);
+    near(loan.rows.at(-1).balance, 0);
+    near(leaseLiability(100, rate, 1, 12).initialLiability, 1200);
+    near(bondPrice(1000, 10, rate, 2, 2).price, 1200);
+  }
 });
