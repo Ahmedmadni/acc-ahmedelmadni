@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { amortize, depreciation, irr, leaseLiability, npv } from "../../src/lib/finance.ts";
+
+function near(actual, expected, tolerance = 1e-6) {
+  assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
+    `Expected ${expected}, got ${actual}`);
+}
+
+test("NPV includes time zero and discounts later flows", () => {
+  near(npv(10, [-1000, 550, 605]), 0);
+  near(npv(0, [-1000, 550, 605]), 155);
+  near(npv(-50, [-100, 50]), 0);
+});
+
+test("IRR handles positive, zero and negative returns and scale", () => {
+  for (const scale of [1e-9, 1, 1e12]) {
+    near(irr([-100 * scale, 110 * scale]), 10);
+  }
+  near(irr([-100, 100]), 0);
+  near(irr([-100, 80]), -20);
+  near(irr([-1000, 550, 605]), 10);
+  for (const flows of [[], [100], [0, 0], [1, 2], [-1, -2], [-1, Infinity], [-1, NaN], [-100, 50, -100]]) {
+    assert.equal(irr(flows), null);
+  }
+});
+
+test("loan schedule reconciles principal and interest", () => {
+  const loan = amortize(1000, 10, 2, 1);
+  near(loan.payment, 576.190476190476);
+  near(loan.rows.reduce((sum, row) => sum + row.principal, 0), 1000);
+  near(loan.totalInterest, 152.380952380952);
+  near(loan.rows.at(-1).balance, 0);
+  near(amortize(1200, 0, 1).payment, 100);
+});
+
+test("lease payment timing and schedule reconcile", () => {
+  const end = leaseLiability(100, 10, 2, 1, "end");
+  const begin = leaseLiability(100, 10, 2, 1, "begin");
+  near(end.initialLiability, 100 / 1.1 + 100 / 1.21);
+  near(begin.initialLiability, 100 + 100 / 1.1);
+  for (const schedule of [end, begin]) {
+    near(schedule.rows.at(-1).closing, 0);
+    near(schedule.initialLiability + schedule.totalInterest, 200);
+  }
+});
+
+test("depreciation schedules respect residual value", () => {
+  for (const method of ["SL", "SYD", "DDB"]) {
+    const rows = depreciation(1000, 100, 5, method);
+    assert.equal(rows.length, 5);
+    for (const row of rows) {
+      assert.ok(row.expense >= 0 && row.bookValue >= 100 - 1e-6);
+      near(row.accumulated + row.bookValue, 1000);
+    }
+  }
+  near(depreciation(1000, 100, 5, "SL").at(-1).bookValue, 100);
+  near(depreciation(1000, 100, 5, "SYD").at(-1).bookValue, 100);
+});
