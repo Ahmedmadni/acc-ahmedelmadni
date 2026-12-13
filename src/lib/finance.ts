@@ -329,7 +329,8 @@ export function depreciation(
   } else if (method === "DDB") {
     const rate = 2 / life;
     for (let i = 1; i <= life; i++) {
-      let exp = book * rate;
+      // Allocate the remaining depreciable amount in the final year.
+      let exp = i === life ? book - salvage : book * rate;
       if (book - exp < salvage) exp = book - salvage;
       if (exp < 0) exp = 0;
       acc += exp;
