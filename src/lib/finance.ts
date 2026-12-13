@@ -168,7 +168,8 @@ export function dcf(ratePct: number, cashflows: number[], terminalGrowthPct = 0)
   const g = terminalGrowthPct / 100;
   const pvCashflows = cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t + 1), 0);
   const lastCf = cashflows[cashflows.length - 1] ?? 0;
-  const terminalValue = r > g ? (lastCf * (1 + g)) / (r - g) : 0;
+  // Gordon growth requires the discount rate to exceed perpetual growth.
+  const terminalValue = r > g ? (lastCf * (1 + g)) / (r - g) : NaN;
   const pvTerminal = terminalValue / Math.pow(1 + r, cashflows.length);
   return { pvCashflows, terminalValue, pvTerminal, enterpriseValue: pvCashflows + pvTerminal };
 }
