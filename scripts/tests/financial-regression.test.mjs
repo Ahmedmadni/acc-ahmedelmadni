@@ -135,3 +135,12 @@ test("depreciation rejects excessive schedule sizes", () => {
     assert.deepEqual(depreciation(1000, 0, 100001, method), []);
   }
 });
+
+test("DCF does not report a valid enterprise value when growth meets or exceeds discount rate", () => {
+  for (const growth of [10, 11]) {
+    const result = dcf(10, [100], growth);
+    near(result.pvCashflows, 100 / 1.1);
+    assert.ok(Number.isNaN(result.terminalValue));
+    assert.ok(Number.isNaN(result.enterpriseValue));
+  }
+});
