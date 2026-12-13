@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amortize, bondPrice, dcf, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -153,4 +153,24 @@ test("DDB reconciles depreciable amount over useful life", () => {
     near(rows.reduce((sum, row) => sum + row.expense, 0), 1000 - salvage);
     assert.ok(rows.every(row => row.bookValue >= salvage && row.expense >= 0));
   }
+});
+
+test("time value helpers reject invalid domains and preserve valid negative rates", () => {
+  for (const rate of [-100, -101, NaN, Infinity]) {
+    assert.ok(Number.isNaN(pv(100, rate, 2)));
+    assert.ok(Number.isNaN(pvAnnuity(100, rate, 2)));
+    assert.ok(Number.isNaN(fv(100, rate, 2)));
+  }
+  for (const periods of [-1, NaN, Infinity]) {
+    assert.ok(Number.isNaN(pv(100, 10, periods)));
+    assert.ok(Number.isNaN(pvAnnuity(100, 10, periods)));
+    assert.ok(Number.isNaN(fv(100, 10, periods)));
+  }
+  near(pv(81, -10, 2), 100);
+  near(fv(100, -10, 2), 81);
+  near(effectiveRate(12, 12), 12.68250301319698);
+  for (const frequency of [0, -1, 2.5, Infinity]) {
+    assert.ok(Number.isNaN(effectiveRate(12, frequency)));
+  }
+  assert.ok(Number.isNaN(effectiveRate(-1200, 12)));
 });
