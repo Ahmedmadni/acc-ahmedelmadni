@@ -129,6 +129,9 @@ export function amortize(
 ): { payment: number; rows: AmortRow[]; totalInterest: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
+  if (![principal, annualRatePct, years, paymentsPerYear].every(Number.isFinite) || principal < 0 || years <= 0 || !Number.isSafeInteger(paymentsPerYear) || paymentsPerYear <= 0 || !Number.isSafeInteger(n) || n <= 0 || n > 100000 || r <= -1) {
+    return { payment: NaN, rows: [], totalInterest: NaN };
+  }
   const payment = r === 0 ? principal / n : (principal * r) / -Math.expm1(-n * Math.log1p(r));
   const rows: AmortRow[] = [];
   let balance = principal;
@@ -244,6 +247,9 @@ export function leaseLiability(
 ): { initialLiability: number; rows: LeaseRow[]; totalInterest: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
+  if (![payment, annualRatePct, years, paymentsPerYear].every(Number.isFinite) || payment < 0 || years <= 0 || !Number.isSafeInteger(paymentsPerYear) || paymentsPerYear <= 0 || !Number.isSafeInteger(n) || n <= 0 || n > 100000 || r <= -1) {
+    return { initialLiability: NaN, rows: [], totalInterest: NaN };
+  }
   const pvOrdinary = pvAnnuity(payment, annualRatePct / paymentsPerYear, n);
   const initialLiability = timing === "begin" ? pvOrdinary * (1 + r) : pvOrdinary;
   const rows: LeaseRow[] = [];
