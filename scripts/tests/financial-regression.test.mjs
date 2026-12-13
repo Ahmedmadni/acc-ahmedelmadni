@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amortize, bondPrice, depreciation, fv, irr, leaseLiability, npv, pvAnnuity } from "../../src/lib/finance.ts";
+import { amortize, bondPrice, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -94,4 +94,15 @@ test("depreciation rejects invalid cost residual and useful life", () => {
     }
     near(depreciation(100, 100, 1, method)[0].expense, 0);
   }
+});
+
+test("payback and profitability index validate discount inputs", () => {
+  near(payback([-100, 60, 60]).years, 1 + 40 / 60);
+  near(profitabilityIndex(10, [-100, 110]), 1);
+  for (const rate of [-100, -101, NaN, Infinity]) {
+    assert.deepEqual(payback([-100, 110], rate), { years: null, cumulative: [] });
+    assert.ok(Number.isNaN(profitabilityIndex(rate, [-100, 110])));
+  }
+  assert.deepEqual(payback([-100, Infinity]), { years: null, cumulative: [] });
+  assert.ok(Number.isNaN(profitabilityIndex(10, [-100, NaN])));
 });
