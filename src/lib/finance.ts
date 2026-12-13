@@ -30,12 +30,14 @@ export const fmtNum = (n: number, locale = "ar-SA", d = 2) =>
 
 /** Present Value of a single future amount: PV = FV / (1+r)^n */
 export function pv(fv: number, ratePct: number, periods: number): number {
+  if (![fv, ratePct, periods].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   return fv / Math.pow(1 + r, periods);
 }
 
 /** Present Value of an ordinary annuity (payments at period end) */
 export function pvAnnuity(pmt: number, ratePct: number, periods: number): number {
+  if (![pmt, ratePct, periods].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   if (r === 0) return pmt * periods;
   return pmt * (-Math.expm1(-periods * Math.log1p(r)) / r);
@@ -43,6 +45,7 @@ export function pvAnnuity(pmt: number, ratePct: number, periods: number): number
 
 /** Future Value of a single present amount + optional annuity */
 export function fv(pv0: number, ratePct: number, periods: number, pmt = 0): number {
+  if (![pv0, ratePct, periods, pmt].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   const fvLump = pv0 * Math.pow(1 + r, periods);
   const fvAnn = r === 0 ? pmt * periods : pmt * (Math.expm1(periods * Math.log1p(r)) / r);
@@ -210,8 +213,9 @@ export function profitabilityIndex(ratePct: number, cashflows: number[]): number
 
 /** Effective Annual Rate */
 export function effectiveRate(nominalPct: number, periodsPerYear: number): number {
+  if (!Number.isFinite(nominalPct) || !Number.isSafeInteger(periodsPerYear) || periodsPerYear <= 0 || nominalPct / 100 / periodsPerYear <= -1) return NaN;
   const r = nominalPct / 100;
-  return (Math.pow(1 + r / periodsPerYear, periodsPerYear) - 1) * 100;
+  return Math.expm1(periodsPerYear * Math.log1p(r / periodsPerYear)) * 100;
 }
 
 /** Bond price (clean) */
