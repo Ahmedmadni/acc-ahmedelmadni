@@ -23,10 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run ifrs:check-content
       - run: npm run cma:check-content
-      - run: npm run lint
-      - run: npm run build
-
-      - name: Commit validated lockfile to repair branch
+      - name: Commit install-validated lockfile to repair branch
         if: github.ref == 'refs/heads/fix/financial-engine-hardening-v1'
         run: |
           git config user.name 'github-actions[bot]'
@@ -36,3 +33,6 @@ jobs:
             git commit -m 'fix: synchronize npm lockfile with manifest'
             git push origin HEAD:refs/heads/fix/financial-engine-hardening-v1
           fi
+
+      - run: npm run lint
+      - run: npm run build
