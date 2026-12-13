@@ -158,6 +158,9 @@ export function vat(amount: number, ratePct: number, mode: "exclusive" | "inclus
 
 /** DCF with terminal value (Gordon growth) */
 export function dcf(ratePct: number, cashflows: number[], terminalGrowthPct = 0) {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !Number.isFinite(terminalGrowthPct) || terminalGrowthPct <= -100 || !cashflows.every(Number.isFinite)) {
+    return { pvCashflows: NaN, terminalValue: NaN, pvTerminal: NaN, enterpriseValue: NaN };
+  }
   const r = ratePct / 100;
   const g = terminalGrowthPct / 100;
   const pvCashflows = cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t + 1), 0);
