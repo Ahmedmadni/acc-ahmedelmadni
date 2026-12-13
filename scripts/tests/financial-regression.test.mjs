@@ -144,3 +144,13 @@ test("DCF does not report a valid enterprise value when growth meets or exceeds 
     assert.ok(Number.isNaN(result.enterpriseValue));
   }
 });
+
+test("DDB reconciles depreciable amount over useful life", () => {
+  for (const salvage of [0, 100, 500]) {
+    const rows = depreciation(1000, salvage, 5, "DDB");
+    near(rows[0].expense, 400);
+    near(rows[4].bookValue, salvage);
+    near(rows.reduce((sum, row) => sum + row.expense, 0), 1000 - salvage);
+    assert.ok(rows.every(row => row.bookValue >= salvage && row.expense >= 0));
+  }
+});
