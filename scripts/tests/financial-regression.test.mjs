@@ -57,3 +57,13 @@ test("depreciation schedules respect residual value", () => {
   near(depreciation(1000, 100, 5, "SL").at(-1).bookValue, 100);
   near(depreciation(1000, 100, 5, "SYD").at(-1).bookValue, 100);
 });
+
+test("NPV rejects invalid discount rates and nonfinite flows", () => {
+  for (const rate of [-100, -101, Infinity, -Infinity, NaN]) {
+    assert.ok(Number.isNaN(npv(rate, [-100, 110])));
+  }
+  for (const flows of [[-100, Infinity], [-100, NaN], [-100, -Infinity]]) {
+    assert.ok(Number.isNaN(npv(10, flows)));
+  }
+  near(npv(-99, [-100, 1]), 0);
+});

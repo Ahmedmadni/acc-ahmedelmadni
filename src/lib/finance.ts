@@ -51,8 +51,13 @@ export function fv(pv0: number, ratePct: number, periods: number, pmt = 0): numb
 
 /** NPV given an initial outflow (cashflows[0] typically negative) */
 export function npv(ratePct: number, cashflows: number[]): number {
+  // A discount rate at or below -100% has no valid discount factor.
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return NaN;
+  }
   const r = ratePct / 100;
-  return cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t), 0);
+  const result = cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t), 0);
+  return Number.isFinite(result) ? result : NaN;
 }
 
 /** IRR via Newton-Raphson with bisection fallback. Returns percent. */
