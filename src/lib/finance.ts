@@ -129,7 +129,7 @@ export function amortize(
 ): { payment: number; rows: AmortRow[]; totalInterest: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
-  const payment = r === 0 ? principal / n : (principal * r) / (1 - Math.pow(1 + r, -n));
+  const payment = r === 0 ? principal / n : (principal * r) / -Math.expm1(-n * Math.log1p(r));
   const rows: AmortRow[] = [];
   let balance = principal;
   let totalInterest = 0;
@@ -212,7 +212,7 @@ export function bondPrice(
   const n = Math.round(years * freq);
   const c = (face * couponPct) / 100 / freq;
   const y = yieldPct / 100 / freq;
-  const pvCoupons = y === 0 ? c * n : c * ((1 - Math.pow(1 + y, -n)) / y);
+  const pvCoupons = y === 0 ? c * n : pvAnnuity(c, yieldPct / freq, n);
   const pvFace = face / Math.pow(1 + y, n);
   return { price: pvCoupons + pvFace, coupon: c, pvCoupons, pvFace };
 }
@@ -235,7 +235,7 @@ export function leaseLiability(
 ): { initialLiability: number; rows: LeaseRow[]; totalInterest: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
-  const pvOrdinary = r === 0 ? payment * n : payment * ((1 - Math.pow(1 + r, -n)) / r);
+  const pvOrdinary = pvAnnuity(payment, annualRatePct / paymentsPerYear, n);
   const initialLiability = timing === "begin" ? pvOrdinary * (1 + r) : pvOrdinary;
   const rows: LeaseRow[] = [];
   let balance = initialLiability;
