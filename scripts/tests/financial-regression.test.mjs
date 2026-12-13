@@ -118,3 +118,14 @@ test("DCF discounts annual cash flows and terminal value", () => {
   assert.ok(Number.isNaN(dcf(10, [Infinity]).enterpriseValue));
   assert.ok(Number.isNaN(dcf(10, [100], -100).enterpriseValue));
 });
+
+test("loan and lease reject invalid or excessive schedule inputs", () => {
+  for (const args of [[100, 10, 0, 12], [100, 10, Infinity, 12], [100, 10, 1, 0], [100, 10, 1, 2.5], [-100, 10, 1, 12], [100, -100, 1, 1], [100, 10, 100001, 1]]) {
+    const loan = amortize(...args);
+    const lease = leaseLiability(...args);
+    assert.deepEqual(loan.rows, []);
+    assert.deepEqual(lease.rows, []);
+    assert.ok(Number.isNaN(loan.payment));
+    assert.ok(Number.isNaN(lease.initialLiability));
+  }
+});
