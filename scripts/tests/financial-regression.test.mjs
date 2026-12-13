@@ -129,3 +129,9 @@ test("loan and lease reject invalid or excessive schedule inputs", () => {
     assert.ok(Number.isNaN(lease.initialLiability));
   }
 });
+
+test("depreciation rejects excessive schedule sizes", () => {
+  for (const method of ["SL", "DDB", "SYD"]) {
+    assert.deepEqual(depreciation(1000, 0, 100001, method), []);
+  }
+});
