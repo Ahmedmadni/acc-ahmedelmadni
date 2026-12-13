@@ -38,14 +38,14 @@ export function pv(fv: number, ratePct: number, periods: number): number {
 export function pvAnnuity(pmt: number, ratePct: number, periods: number): number {
   const r = ratePct / 100;
   if (r === 0) return pmt * periods;
-  return pmt * ((1 - Math.pow(1 + r, -periods)) / r);
+  return pmt * (-Math.expm1(-periods * Math.log1p(r)) / r);
 }
 
 /** Future Value of a single present amount + optional annuity */
 export function fv(pv0: number, ratePct: number, periods: number, pmt = 0): number {
   const r = ratePct / 100;
   const fvLump = pv0 * Math.pow(1 + r, periods);
-  const fvAnn = r === 0 ? pmt * periods : pmt * ((Math.pow(1 + r, periods) - 1) / r);
+  const fvAnn = r === 0 ? pmt * periods : pmt * (Math.expm1(periods * Math.log1p(r)) / r);
   return fvLump + fvAnn;
 }
 
