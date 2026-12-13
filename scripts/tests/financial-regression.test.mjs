@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amortize, bondPrice, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
+import { amortize, bondPrice, dcf, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -105,4 +105,16 @@ test("payback and profitability index validate discount inputs", () => {
   }
   assert.deepEqual(payback([-100, Infinity]), { years: null, cumulative: [] });
   assert.ok(Number.isNaN(profitabilityIndex(10, [-100, NaN])));
+});
+
+test("DCF discounts annual cash flows and terminal value", () => {
+  const result = dcf(10, [100, 110], 0);
+  near(result.pvCashflows, 100 / 1.1 + 110 / 1.21);
+  near(result.terminalValue, 1100);
+  near(result.enterpriseValue, result.pvCashflows + 1100 / 1.21);
+  for (const rate of [-100, -101, NaN, Infinity]) {
+    assert.ok(Number.isNaN(dcf(rate, [100]).enterpriseValue));
+  }
+  assert.ok(Number.isNaN(dcf(10, [Infinity]).enterpriseValue));
+  assert.ok(Number.isNaN(dcf(10, [100], -100).enterpriseValue));
 });
