@@ -40,6 +40,8 @@ jobs:
           cache: npm
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
+      - name: Financial calculation regression
+        run: node --test scripts/tests/financial-regression.test.mjs
       - name: IFRS content integrity
         run: npm run ifrs:check-content
       - name: IFRS source catalogue, permission-aware importer and examples
