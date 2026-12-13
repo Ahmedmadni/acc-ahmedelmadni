@@ -81,7 +81,7 @@ test("Pinned Lovable build config matches the clean-install lockfile",()=>{
   const pkg=JSON.parse(readFileSync(new URL("../../package.json",import.meta.url),"utf8"));
   const lock=JSON.parse(readFileSync(new URL("../../package-lock.json",import.meta.url),"utf8"));
   const requested=pkg.devDependencies["@lovable.dev/vite-tanstack-config"];
-  assert.equal(requested,"2.27.1","Keep the verified compatible Lovable build config pin");
+  assert.equal(requested,"2.28.0","Keep the required Lovable build config pin");
   assert.equal(lock.packages[""].devDependencies["@lovable.dev/vite-tanstack-config"],requested);
   assert.equal(lock.packages["node_modules/@lovable.dev/vite-tanstack-config"].version,requested);
 });
