@@ -292,6 +292,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-receivables": {
     topicId: "su2-receivables",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "مصفوفة أعمار الذمم",
+          "en": "Receivables aging matrix"
+        },
+        "body": {
+          "ar": "ذمم غير متأخرة 200,000 بنسبة خسارة متوقعة 1%، ومتأخرة 50,000 بنسبة 8%: المخصص المطلوب 6,000. إذا كان المخصص الدائن قبل التسوية 2,500، فمصروف التسوية 3,500 وصافي الذمم 244,000. النسب افتراضية؛ وفق IFRS 9 يجب مراعاة المعلومات المستقبلية المعقولة، ووفق ASC 326 تُطبق متطلبات الخسائر الائتمانية المتوقعة ذات الصلة.",
+          "en": "Current receivables of 200,000 at a 1% expected loss rate and overdue receivables of 50,000 at 8% require an allowance of 6,000. An existing credit allowance of 2,500 requires a 3,500 adjustment; net receivables are 244,000. Rates are illustrative; IFRS 9 requires reasonable forward-looking information, while ASC 326 has its own expected credit loss requirements."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.1: الاعتراف بالذمم، مخصص الخسائر، نسب المبيعات وأعمار الأرصدة والشطب والتخصيم.",
       en: "Study Unit 2, section 2.1: receivable recognition, loss allowance, sales/aging methods, write-offs and factoring.",
@@ -323,6 +335,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-inventory-fundamentals": {
     topicId: "su2-inventory-fundamentals",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تكلفة الشراء والضريبة القابلة للاسترداد",
+          "en": "Purchase cost and recoverable tax"
+        },
+        "body": {
+          "ar": "شراء مواد بمبلغ 100,000 وخصم تجاري 5,000 ونقل 3,000 وضريبة قابلة للاسترداد 14,250: تكلفة المخزون 98,000، وتثبت الضريبة القابلة للاسترداد منفصلة. بافتراض عدم وجود تكاليف أخرى، لا تحمل المصروفات البيعية على المخزون. راجع IAS 2 وASC 330.",
+          "en": "Materials priced at 100,000 with a trade discount of 5,000, freight of 3,000 and recoverable tax of 14,250 have inventory cost of 98,000. Recoverable tax is recorded separately. Assuming no other costs, selling expenses are excluded from inventory. See IAS 2 and ASC 330."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.2: تحديد الملكية وتكلفة المخزون والجرد الدوري والمستمر وأخطاء القطع.",
       en: "Study Unit 2, section 2.2: ownership and cost, periodic/perpetual records, physical counts and cutoff errors.",
@@ -354,6 +378,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-cost-flow": {
     topicId: "su2-cost-flow",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "مقارنة FIFO والمتوسط وLIFO",
+          "en": "FIFO, average and LIFO comparison"
+        },
+        "body": {
+          "ar": "مخزون أول المدة 100 وحدة بسعر 10، وشراء 100 وحدة بسعر 14، وبيع 120 وحدة بعد الشراء. تكلفة المبيعات وفق FIFO تساوي 1,280 والمخزون 1,120؛ المتوسط المرجح 1,440 والمخزون 960؛ LIFO يساوي 1,600 والمخزون 800. يسمح IAS 2 باستخدام FIFO والمتوسط للمخزون القابل للتبادل ولا يسمح بـ LIFO؛ قد يسمح به US GAAP.",
+          "en": "Opening inventory of 100 units at 10, a purchase of 100 at 14 and a sale of 120 after the purchase yield FIFO COGS of 1,280 and inventory of 1,120; weighted average COGS of 1,440 and inventory of 960; LIFO COGS of 1,600 and inventory of 800. IAS 2 permits FIFO and weighted average for interchangeable inventory but prohibits LIFO, which US GAAP may permit."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.3: تعيين التكلفة بالتحديد المحدد والمتوسط وFIFO وLIFO، مع أثر دوري/مستمر.",
       en: "Study Unit 2, section 2.3: specific identification, averages, FIFO and periodic/perpetual LIFO.",
@@ -385,6 +421,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-subsequent-measurement": {
     topicId: "su2-subsequent-measurement",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "انخفاض المخزون وعكسه",
+          "en": "Inventory write-down and reversal"
+        },
+        "body": {
+          "ar": "تكلفة مخزون 80,000 وسعر بيع متوقع 75,000 وتكاليف إكمال وبيع 7,000: صافي القيمة القابلة للتحقق 68,000 والانخفاض 12,000. إذا ارتفع صافي القيمة لاحقًا إلى 76,000 مع بقاء المخزون، يسمح IAS 2 بعكس 8,000 عند تحقق الشروط، دون تجاوز التكلفة الأصلية. في US GAAP لا يعكس عادة انخفاض المخزون السنوي لاحقًا؛ وتختلف قاعدة القياس للمخزون باستخدام LIFO أو طريقة التجزئة.",
+          "en": "Inventory cost of 80,000, expected selling price of 75,000 and completion and selling costs of 7,000 yield NRV of 68,000 and a write-down of 12,000. If NRV subsequently rises to 76,000 while inventory remains, IAS 2 permits an 8,000 reversal when criteria are met, capped at original cost. US GAAP generally does not reverse annual inventory write-downs subsequently; measurement differs for LIFO or retail-method inventory."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.4: قياس المخزون الأمريكي بعد الاعتراف والأرضية والسقف وصافي القيمة وفروق IFRS.",
       en: "Study Unit 2, section 2.4: U.S. subsequent valuation, market floor/ceiling, NRV and IFRS comparison.",
