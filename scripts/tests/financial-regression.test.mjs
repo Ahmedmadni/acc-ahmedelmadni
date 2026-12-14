@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, altmanZScore } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,15 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("Altman Z-score distinguishes undefined inputs from distress", () => {
+  const input = {workingCapital:20,totalAssets:100,retainedEarnings:10,ebit:10,marketValueEquity:50,totalLiabilities:50,sales:100};
+  near(altmanZScore(input).z,2.31);
+  assert.equal(altmanZScore(input).zone,"grey");
+  for (const invalid of [{totalAssets:0},{totalLiabilities:0},{totalAssets:-1},{ebit:Infinity}]) {
+    const result = altmanZScore({...input,...invalid});
+    assert.ok(Number.isNaN(result.z));
+    assert.equal(result.zone,"undefined");
+  }
 });
