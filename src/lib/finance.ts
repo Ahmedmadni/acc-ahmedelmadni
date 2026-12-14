@@ -520,14 +520,14 @@ export type AltmanZone = "safe" | "grey" | "distress";
 /** Original 1968 Altman Z-Score model, for publicly-traded manufacturing
  * companies. Zones: Z > 2.99 safe, 1.81-2.99 grey, Z < 1.81 distress. */
 export function altmanZScore(i: AltmanZInput) {
-  const safe = (a: number, b: number) => (b === 0 ? 0 : a / b);
+  const safe = (a: number, b: number) => (Number.isFinite(a) && Number.isFinite(b) && b > 0 ? a / b : NaN);
   const x1 = safe(i.workingCapital, i.totalAssets);
   const x2 = safe(i.retainedEarnings, i.totalAssets);
   const x3 = safe(i.ebit, i.totalAssets);
   const x4 = safe(i.marketValueEquity, i.totalLiabilities);
   const x5 = safe(i.sales, i.totalAssets);
   const z = 1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5;
-  const zone: AltmanZone = z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
+  const zone: AltmanZone | "undefined" = !Number.isFinite(z) ? "undefined" : z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
   return { x1, x2, x3, x4, x5, z, zone };
 }
 
