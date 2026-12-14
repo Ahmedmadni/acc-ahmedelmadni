@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,20 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("tax calculators reject invalid rates and preserve valid arithmetic", () => {
+  near(zakat(10000,2.5),250);
+  near(wht(1000,5).net,950);
+  near(corporateTax(1000,20).tax,200);
+  near(corporateTax(-1000,20).tax,0);
+  near(deferredTax(1000,800,20).deferredTaxLiability,40);
+  near(deferredTax(800,1000,20).deferredTaxAsset,40);
+  for (const rate of [-1,101,NaN,Infinity]) {
+    assert.ok(Number.isNaN(zakat(1000,rate)));
+    assert.ok(Number.isNaN(wht(1000,rate).tax));
+    assert.ok(Number.isNaN(corporateTax(1000,rate).tax));
+    assert.ok(Number.isNaN(deferredTax(1000,800,rate).deferredTaxLiability));
+  }
+  assert.ok(Number.isNaN(wht(-100,5).tax));
 });
