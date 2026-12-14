@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -173,4 +173,16 @@ test("time value helpers reject invalid domains and preserve valid negative rate
     assert.ok(Number.isNaN(effectiveRate(12, frequency)));
   }
   assert.ok(Number.isNaN(effectiveRate(-1200, 12)));
+});
+
+test("inventory reconciles costing methods and rejects invalid transactions", () => {
+  const buys = [{type:"buy",qty:10,price:5},{type:"buy",qty:10,price:7}];
+  for (const [method, expected] of [["FIFO",64],["LIFO",80],["WA",72]]) {
+    const result = inventory([...buys,{type:"sell",qty:12,price:0}],method);
+    near(result.cogs,expected);
+    near(result.endingQty,8);
+    near(result.cogs+result.endingValue,120);
+    assert.ok(Number.isNaN(inventory([...buys,{type:"sell",qty:21,price:0}],method).cogs));
+    assert.ok(Number.isNaN(inventory([{type:"buy",qty:-1,price:5}],method).cogs));
+  }
 });
