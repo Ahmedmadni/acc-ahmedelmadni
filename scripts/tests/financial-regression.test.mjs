@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, vatPenalty, tieredCommission } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,16 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("VAT penalty and progressive commission validate inputs", () => {
+  const input = {taxDue:1000,lateRegistration:true,registrationPenalty:100,lateFilingRatePct:5,latePaymentMonths:2,latePaymentRatePctPerMonth:5};
+  near(vatPenalty(input).total,250);
+  assert.ok(Number.isNaN(vatPenalty({...input,taxDue:-1}).total));
+  assert.ok(Number.isNaN(vatPenalty({...input,latePaymentMonths:Infinity}).total));
+  const tiers = [{upTo:1000,ratePct:5},{upTo:Infinity,ratePct:10}];
+  near(tieredCommission(1500,tiers).commission,100);
+  assert.ok(Number.isNaN(tieredCommission(-1,tiers).commission));
+  assert.ok(Number.isNaN(tieredCommission(1000,[{upTo:1000,ratePct:-5}]).commission));
+  assert.ok(Number.isNaN(tieredCommission(1000,[tiers[0],tiers[0]]).commission));
 });
