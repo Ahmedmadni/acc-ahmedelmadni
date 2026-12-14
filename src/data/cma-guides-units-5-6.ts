@@ -133,6 +133,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-foundations": {
     topicId: "su6-ir-foundations",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "خلق القيمة عبر الزمن",
+          "en": "Value creation over time"
+        },
+        "body": {
+          "ar": "شركة مقاولات تستثمر في تدريب العاملين وصيانة المعدات؛ قد تنخفض السيولة قصيرة الأجل بينما تتحسن القدرة التشغيلية والسلامة مستقبلًا. يوضح التقرير المتكامل العلاقة بين الاستراتيجية والموارد والنتائج على المدى القصير والمتوسط والطويل، ولا يفترض أن كل استثمار يخلق قيمة بالضرورة.",
+          "en": "A contractor invests in staff training and equipment maintenance. Short-term liquidity may decline while future operational capacity and safety improve. Integrated reporting explains links between strategy, resources and outcomes over the short, medium and long term without assuming every investment creates value."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.1: الفرق بين التفكير المتكامل وعملية التقرير ومنتج التقرير والجهة المستفيدة أولًا.",
       en: "SU 6 §6.1: distinguish integrated thinking, integrated reporting as a process and the resulting report.",
@@ -164,6 +176,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-capitals": {
     topicId: "su6-ir-capitals",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "رؤوس الأموال الستة",
+          "en": "Six capitals"
+        },
+        "body": {
+          "ar": "في مشروع بنية تحتية: التمويل يمثل رأس المال المالي، والمعدات المصنع، والخبرة الفنية الفكري، ومهارات العمال البشري، وعلاقات العملاء والمجتمع الاجتماعي والعلاقات، والمياه والطاقة والموارد الطبيعية رأس المال الطبيعي. التصنيف وسيلة لفهم الاعتماد المتبادل وليس قيدًا محاسبيًا أو إلزامًا بقياس كل رأس مال نقديًا.",
+          "en": "In an infrastructure project, funding illustrates financial capital, equipment manufactured capital, technical know-how intellectual capital, worker skills human capital, customer and community relationships social and relationship capital, and water, energy and natural resources natural capital. The categories explain interdependencies; they are not journal entries or a requirement to monetize every capital."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.2: أنواع رؤوس الأموال الستة والمدخلات والأنشطة والمخرجات والنتائج.",
       en: "SU 6 §6.2: six capitals and the input–activity–output–outcome value-creation cycle.",
@@ -195,6 +219,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-principles-elements": {
     topicId: "su6-ir-principles-elements",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "ربط المخاطر والاستراتيجية والأداء",
+          "en": "Connecting risk, strategy and performance"
+        },
+        "body": {
+          "ar": "إذا كان تعطل المعدات خطرًا جوهريًا، يوضح التقرير نموذج الأعمال والخطر وخطة الصيانة والموارد المخصصة ومؤشر ساعات التعطل والنتائج والتوقعات. يطبق ذلك الترابط والتركيز الاستراتيجي والأهمية النسبية والإيجاز والموثوقية والاكتمال والاتساق والقابلية للمقارنة، مع مراعاة علاقات أصحاب المصلحة.",
+          "en": "If equipment downtime is a material risk, explain the business model, risk, maintenance strategy, allocated resources, downtime KPI, results and outlook. This illustrates connectivity, strategic focus, materiality, conciseness, reliability and completeness, consistency and comparability, and stakeholder relationships."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.3: مبادئ إعداد التقرير وعناصره وفق إطار IFRS Foundation، مع الفصل عن الإرشادات العامة.",
       en: "SU 6 §6.3: IFRS Foundation guiding principles and content elements, distinct from general reporting guidance.",
@@ -226,6 +262,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-adoption": {
     topicId: "su6-ir-adoption",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "خطة تطبيق التقرير المتكامل",
+          "en": "Integrated reporting implementation"
+        },
+        "body": {
+          "ar": "ابدأ بتحديد المسؤوليات والموضوعات الجوهرية ومصادر البيانات، ثم اربط مؤشرات الأداء بالاستراتيجية وحدد ضوابط التحقق واعتماد التقرير. مثال: انخفاض ساعات التعطل من 500 إلى 400 يمثل تحسنًا بنسبة 20% عند ثبات نطاق القياس؛ لا يثبت وحده أثرًا ماليًا أو سببية. الإطار المتكامل لا يحل محل القوائم المالية أو متطلبات الإفصاح النظامية.",
+          "en": "Assign responsibilities, identify material matters and data sources, link KPIs to strategy, and establish validation and approval controls. Downtime falling from 500 to 400 hours is a 20% reduction if measurement scope is unchanged; it does not alone establish financial impact or causality. The Integrated Reporting Framework does not replace financial statements or mandatory disclosures."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.4: المنافع التشغيلية والإدارية وعقبات البيانات والتأكيد وتطبيق الإطار.",
       en: "SU 6 §6.4: decision and stakeholder benefits versus data, assurance and governance implementation challenges.",
