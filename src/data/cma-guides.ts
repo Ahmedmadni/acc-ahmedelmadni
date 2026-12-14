@@ -34,6 +34,18 @@ export interface CmaTopicGuide {
 export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   "su1-accounting-concepts": {
     topicId: "su1-accounting-concepts",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "من الاستحقاق إلى النقد",
+          "en": "Accrual to cash"
+        },
+        "body": {
+          "ar": "في مشروع مقاولات، إيراد معترف به 120,000 وتحصيلات 90,000 ومصروفات 75,000 منها 60,000 مدفوعة. بافتراض عدم وجود أرصدة افتتاحية أو بنود أخرى، الربح 45,000 والتدفق التشغيلي 30,000؛ الفرق = زيادة الذمم 30,000 ناقص زيادة المستحقات 15,000. الاعتراف بالإيراد يفترض تحقق شروط المعيار وليس مجرد إصدار الفاتورة.",
+          "en": "A contractor recognizes revenue of 120,000, collects 90,000 and incurs expenses of 75,000, paying 60,000. With no opening balances or other items, profit is 45,000 and operating cash flow is 30,000. The difference is the 30,000 receivable increase less the 15,000 payable increase. Revenue recognition assumes the applicable criteria are met, not merely invoicing."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.1: هدف التقرير العام ومستخدميه، الاستحقاق، خصائص المعلومات وترابط القوائم.",
       en: "Study Unit 1, section 1.1: general-purpose reporting, users, accruals, information quality and connections among statements.",
@@ -65,6 +77,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-financial-position": {
     topicId: "su1-financial-position",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "رأس المال العامل وتصنيف الالتزامات",
+          "en": "Working capital and liability classification"
+        },
+        "body": {
+          "ar": "إذا بلغت الأصول المتداولة 240,000 والالتزامات المتداولة 160,000 فإن رأس المال العامل 80,000 ونسبة التداول 1.5. إعادة تصنيف قرض قدره 40,000 إلى المتداول تخفض رأس المال العامل إلى 40,000 والنسبة إلى 1.2 دون تغيير إجمالي الالتزامات. وفق IAS 1 يُنظر إلى حق تأجيل التسوية القائم في تاريخ التقرير؛ وقد تختلف قواعد إعادة التمويل في US GAAP (ASC 470).",
+          "en": "Current assets of 240,000 and current liabilities of 160,000 yield working capital of 80,000 and a current ratio of 1.5. Reclassifying 40,000 of debt as current reduces these to 40,000 and 1.2 without changing total liabilities. IAS 1 considers the right to defer settlement existing at the reporting date; US GAAP refinancing rules (ASC 470) may differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.2: معادلة المركز المالي، تحليل الحركة وتصنيف المتداول وغير المتداول وحدود القياس.",
       en: "Study Unit 1, section 1.2: accounting equation, transaction effects, current/noncurrent presentation and measurement limits.",
@@ -96,6 +120,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-income-comprehensive": {
     topicId: "su1-income-comprehensive",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الربح والدخل الشامل الآخر",
+          "en": "Profit and other comprehensive income"
+        },
+        "body": {
+          "ar": "إذا كان صافي الربح 180,000 وخسارة ترجمة عملات أجنبية مؤهلة للإثبات في الدخل الشامل الآخر 25,000 بعد الضريبة، فإن إجمالي الدخل الشامل 155,000. لا تُعامل كل خسائر العملات باعتبارها دخلًا شاملًا آخر؛ تختلف فروق ترجمة العمليات الأجنبية عن فروق تسوية المعاملات النقدية. راجع IAS 21 وASC 830.",
+          "en": "Net income of 180,000 and an eligible foreign-operation translation loss of 25,000 in OCI, after tax, give total comprehensive income of 155,000. Not all currency losses belong in OCI: foreign-operation translation differs from monetary transaction settlement. See IAS 21 and ASC 830."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.3: عناصر الدخل، تكلفة التصنيع والمبيعات، قائمة متعددة الخطوات، العمليات المتوقفة والدخل الشامل الآخر.",
       en: "Study Unit 1, section 1.3: income elements, manufacturing and sales costs, multistep presentation, discontinued operations and OCI.",
@@ -127,6 +163,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-equity": {
     topicId: "su1-equity",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تسوية الأرباح المبقاة",
+          "en": "Retained earnings reconciliation"
+        },
+        "body": {
+          "ar": "رصيد افتتاحي 300,000 وصافي ربح 85,000 وتوزيعات نقدية معترف بها 20,000 ينتج عنها رصيد ختامي 365,000، بافتراض عدم وجود تعديلات أخرى. إصدار أسهم نقدًا بمبلغ 50,000 يزيد رأس المال وعلاوة الإصدار بحسب شروط الإصدار ولا يعد إيرادًا أو زيادة في الأرباح المبقاة.",
+          "en": "Opening retained earnings of 300,000, net income of 85,000 and recognized cash dividends of 20,000 yield closing retained earnings of 365,000 absent other adjustments. A 50,000 cash share issue increases share capital and additional paid-in capital as applicable, not revenue or retained earnings."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.4: تسوية عناصر الحقوق، التغييرات المحاسبية، إصدار الأسهم وأسهم الخزينة والتوزيعات والتقسيم.",
       en: "Study Unit 1, section 1.4: equity rollforwards, accounting changes, share issues, treasury stock, dividends and splits.",
@@ -158,6 +206,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-cash-flows": {
     topicId: "su1-cash-flows",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تسوية التدفقات بالطريقة غير المباشرة",
+          "en": "Indirect cash flow reconciliation"
+        },
+        "body": {
+          "ar": "صافي الربح 100,000 والإهلاك 20,000 وزيادة الذمم 15,000 وزيادة المخزون 10,000 وزيادة الدائنين 5,000: التدفق التشغيلي 100,000. شراء معدات نقدًا 40,000 استثماري، واقتراض نقدي 25,000 تمويلي، وصافي زيادة النقد 85,000 بافتراض عدم وجود حركات أخرى. راجع IAS 7 وASC 230؛ لا تفترض تطابق تصنيف الفوائد والتوزيعات بين الإطارين، وراع تعديلات IAS 7 المرتبطة بـ IFRS 18 عند سريانها.",
+          "en": "Net income 100,000, depreciation 20,000, receivables increase 15,000, inventory increase 10,000 and payables increase 5,000 yield operating cash flow of 100,000. Cash equipment purchases of 40,000 are investing and cash borrowing of 25,000 is financing; cash rises 85,000 absent other movements. See IAS 7 and ASC 230; interest and dividend classifications can differ, including IAS 7 amendments linked to IFRS 18 when effective."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.5: الأنشطة الثلاثة، التسوية غير المباشرة والإفصاح عن استثمار أو تمويل بلا حركة نقدية.",
       en: "Study Unit 1, section 1.5: three cash-flow categories, indirect reconciliation and noncash investing/financing disclosures.",
@@ -189,6 +249,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-consolidation": {
     topicId: "su1-consolidation",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "إلغاء الربح الداخلي غير المحقق",
+          "en": "Eliminating unrealized intragroup profit"
+        },
+        "body": {
+          "ar": "باعت الأم مخزونًا للتابعة بمبلغ 80,000 وتكلفته 60,000، وبقي نصفه لدى التابعة في نهاية الفترة. يُلغى كامل البيع الداخلي 80,000 وتُخفض تكلفة المبيعات بمبلغ 70,000 صافيًا ويُخفض المخزون 10,000؛ فينخفض الربح الموحد 10,000 قبل الضريبة. المثال يفترض عدم وجود معاملات أخرى، ولا يتناول أثر الضرائب. راجع IFRS 10 وASC 810.",
+          "en": "A parent sells inventory to its subsidiary for 80,000 at a cost of 60,000; half remains at year-end. Eliminate internal sales of 80,000, reduce cost of sales by a net 70,000 and inventory by 10,000, reducing consolidated pretax profit by 10,000. The example assumes no other transactions and excludes tax effects. See IFRS 10 and ASC 810."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.6: السيطرة ونموذجا VOE/VIE، الاستحواذ، العرض الموحد وإلغاء العمليات الداخلية.",
       en: "Study Unit 1, section 1.6: VOE/VIE control, acquisition accounting, consolidation and intercompany eliminations.",
