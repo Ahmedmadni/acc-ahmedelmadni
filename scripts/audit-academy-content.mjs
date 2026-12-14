@@ -29,6 +29,7 @@ try {
   const { CMA_LOCAL_QUESTIONS: questions } = await load("data/cma-question-bank");
   const { IFRS_STANDARDS: standards } = await load("data/ifrs-standards");
   const { IFRS_STANDARD_STUDY_EXPANSIONS: expansions } = await load("data/ifrs-standard-study-expansions");
+  const { IFRS_LOCAL_QUESTIONS: fullBank, detectIfrsStandardCode } = await load("data/ifrs-question-bank");
   const { IFRS_REVIEWED_EXTRACT_QUESTIONS: extracts } = await load("data/ifrs-quiz-reviewed-extracts");
   const { IFRS_REVIEWED_EXTENSION_QUESTIONS: extensions } = await load("data/ifrs-quiz-reviewed-extensions");
   const reviewed = [...extracts, ...extensions];
@@ -49,18 +50,21 @@ try {
   const ifrs = standards.map((s) => {
     const e = expansions[s.code];
     const qs = reviewed.filter((q) => standardOf(q) === s.code);
+    const all = fullBank.filter((q) => detectIfrsStandardCode(q) === s.code);
     return {
       code: s.code, sections: e?.sections?.length ?? 0,
       workedExamples: e?.workedExamples?.length ?? 0,
+      questions: all.length,
+      incompleteQuestions: all.filter((q) => !completeQuestion(q)).length,
       reviewedExtractQuestions: qs.length,
       incompleteReviewedQuestions: qs.filter((q) => !completeQuestion(q)).length,
     };
   });
   console.log(JSON.stringify({
-    scope: "CMA local bank; IFRS reviewed extracts and extensions only (not the full IFRS bank). Structural audit, not scientific certification.",
+    scope: "CMA and IFRS local banks; remote account-specific questions excluded. Structural audit, not scientific certification.",
     cma: { topics: cma, totalLocalQuestions: questions.length, duplicateQuestionIds: duplicates(questions),
       duplicateTopicIds: duplicates(topics), unmappedQuestionIds: questions.filter((q) => !topicIds.has(q.topicId)).map((q) => q.id) },
-    ifrs: { standards: ifrs, totalReviewedQuestions: reviewed.length, duplicateReviewedIds: duplicates(reviewed),
+    ifrs: { standards: ifrs, totalLocalQuestions: fullBank.length, duplicateQuestionIds: duplicates(fullBank), unmappedQuestionIds: fullBank.filter((q) => !standardIds.has(detectIfrsStandardCode(q))).map((q) => q.id), totalReviewedQuestions: reviewed.length, duplicateReviewedIds: duplicates(reviewed),
       unmappedReviewedIds: reviewed.filter((q) => !standardIds.has(standardOf(q))).map((q) => q.id) },
   }, null, 2));
 } finally {
