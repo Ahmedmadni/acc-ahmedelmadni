@@ -4,6 +4,18 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   "su5-revenue-contracts": {
     topicId: "su5-revenue-contracts",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "توزيع سعر الصفقة",
+          "en": "Transaction price allocation"
+        },
+        "body": {
+          "ar": "عقد بسعر 90,000 يتضمن التزامين متميزين بأسعار بيع مستقلة 80,000 و20,000. بافتراض عدم وجود خصم مخصص لأحدهما، يوزع السعر 72,000 و18,000؛ يُعترف بكل مبلغ عند الوفاء بالتزام الأداء المعني. راجع IFRS 15 وASC 606.",
+          "en": "A 90,000 contract contains two distinct obligations with standalone selling prices of 80,000 and 20,000. Assuming no discount specifically attributable to one obligation, allocate 72,000 and 18,000; recognize each when its performance obligation is satisfied. See IFRS 15 and ASC 606."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.1: نموذج ASC 606 ذي الخطوات الخمس، شروط العقد، الأداء المتميز، السعر والعرض.",
       en: "SU 5 §5.1: ASC 606's five steps, contract criteria, distinct performance, transaction price and presentation.",
@@ -35,6 +47,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su5-over-time": {
     topicId: "su5-over-time",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "قياس تقدم مشروع مقاولات",
+          "en": "Construction progress measurement"
+        },
+        "body": {
+          "ar": "عقد بقيمة مليون وتكلفة متوقعة 800,000 وتكلفة مؤهلة متكبدة 320,000: نسبة الإنجاز 40% والإيراد التراكمي 400,000 والربح 80,000، بشرط تحقق الاعتراف على مدى الزمن وأن تعكس طريقة التكلفة إلى التكلفة الأداء بصدق. الفواتير ليست مقياسًا تلقائيًا للإنجاز.",
+          "en": "A contract priced at 1,000,000 with expected cost 800,000 and eligible incurred cost 320,000 has 40% progress, cumulative revenue 400,000 and profit 80,000, provided over-time recognition criteria are met and cost-to-cost faithfully depicts performance. Billings are not automatically a measure of progress."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.2: معايير الإنجاز على مدى الزمن والقياس بالمدخلات أو المخرجات وتسوية التقديرات.",
       en: "SU 5 §5.2: over-time criteria, input and output measures and revised progress estimates.",
@@ -66,6 +90,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su5-impairment-disposal": {
     topicId: "su5-impairment-disposal",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "اختبار انخفاض القيمة",
+          "en": "Impairment testing"
+        },
+        "body": {
+          "ar": "أصل قيمته الدفترية 100,000 وقيمته الاستخدامية 75,000 وقيمته العادلة ناقص تكاليف الاستبعاد 80,000. وفق IAS 36 المبلغ القابل للاسترداد 80,000 والخسارة 20,000. بالنسبة لأصل طويل الأجل محتفظ به للاستخدام ضمن ASC 360، يُختبر الاسترداد أولًا بالتدفقات غير المخصومة، ثم تُقاس الخسارة بالقيمة العادلة إذا فشل الاختبار.",
+          "en": "An asset has carrying amount 100,000, value in use 75,000 and fair value less costs of disposal 80,000. IAS 36 recoverable amount is 80,000 and impairment is 20,000. For a long-lived asset held for use under ASC 360, first test recoverability using undiscounted cash flows, then measure impairment using fair value if the test fails."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.3: انخفاض الأصول الملموسة وغير الملموسة والشهرة واستبعاد الممتلكات والمعدات وفق US GAAP.",
       en: "SU 5 §5.3: U.S. GAAP impairment of held-and-used long-lived assets, indefinite intangibles and goodwill, plus PPE disposal.",
