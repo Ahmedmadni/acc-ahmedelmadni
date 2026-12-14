@@ -467,16 +467,19 @@ export interface BreakEvenInput {
   actualUnits: number;
 }
 export function breakEven(i: BreakEvenInput) {
+  if (![i.fixedCosts, i.pricePerUnit, i.variableCostPerUnit, i.targetProfit, i.actualUnits].every(Number.isFinite) || i.fixedCosts < 0 || i.pricePerUnit < 0 || i.variableCostPerUnit < 0 || i.actualUnits < 0) {
+    return { contributionMargin: NaN, contributionMarginRatio: NaN, breakEvenUnits: NaN, breakEvenRevenue: NaN, targetProfitUnits: NaN, targetProfitRevenue: NaN, marginOfSafetyUnits: NaN, marginOfSafetyRevenue: NaN, marginOfSafetyPct: NaN };
+  }
   const contributionMargin = i.pricePerUnit - i.variableCostPerUnit;
-  const contributionMarginRatio = i.pricePerUnit === 0 ? 0 : contributionMargin / i.pricePerUnit;
-  const breakEvenUnits = contributionMargin === 0 ? 0 : i.fixedCosts / contributionMargin;
+  const contributionMarginRatio = i.pricePerUnit === 0 ? NaN : contributionMargin / i.pricePerUnit;
+  const breakEvenUnits = contributionMargin <= 0 ? NaN : i.fixedCosts / contributionMargin;
   const breakEvenRevenue = breakEvenUnits * i.pricePerUnit;
   const targetProfitUnits =
-    contributionMargin === 0 ? 0 : (i.fixedCosts + i.targetProfit) / contributionMargin;
+    contributionMargin <= 0 ? NaN : (i.fixedCosts + i.targetProfit) / contributionMargin;
   const targetProfitRevenue = targetProfitUnits * i.pricePerUnit;
   const marginOfSafetyUnits = i.actualUnits - breakEvenUnits;
   const marginOfSafetyRevenue = marginOfSafetyUnits * i.pricePerUnit;
-  const marginOfSafetyPct = i.actualUnits === 0 ? 0 : marginOfSafetyUnits / i.actualUnits;
+  const marginOfSafetyPct = i.actualUnits === 0 ? NaN : marginOfSafetyUnits / i.actualUnits;
   return {
     contributionMargin,
     contributionMarginRatio,
