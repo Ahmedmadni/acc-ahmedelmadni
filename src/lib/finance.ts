@@ -600,6 +600,9 @@ export interface GoodwillImpairmentInput {
  * assets (shown here as a single remainder, since the split across
  * individual assets depends on their carrying amounts). */
 export function goodwillImpairment(i: GoodwillImpairmentInput) {
+  if (![i.cguCarryingAmount, i.goodwillCarryingAmount, i.recoverableAmount].every(Number.isFinite) || i.cguCarryingAmount < 0 || i.goodwillCarryingAmount < 0 || i.goodwillCarryingAmount > i.cguCarryingAmount || i.recoverableAmount < 0) {
+    return { totalImpairment: NaN, goodwillImpairmentAmount: NaN, otherAssetsImpairment: NaN, remainingGoodwill: NaN };
+  }
   const totalImpairment = Math.max(0, i.cguCarryingAmount - i.recoverableAmount);
   const goodwillImpairmentAmount = Math.min(i.goodwillCarryingAmount, totalImpairment);
   const otherAssetsImpairment = totalImpairment - goodwillImpairmentAmount;
@@ -616,9 +619,12 @@ export interface InventoryNrvItem {
 /** IAS 2: inventory is carried at the lower of cost and net realizable
  * value (estimated selling price less costs to complete and sell). */
 export function inventoryNrv(item: InventoryNrvItem) {
-  const nrv = Math.max(0, item.sellingPrice - item.costToComplete - item.sellingCosts);
-  const carryingValue = Math.min(item.cost, nrv);
-  const writeDown = Math.max(0, item.cost - nrv);
+  if (![item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].every(Number.isFinite) || [item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].some(v => v < 0)) {
+    return { nrv: NaN, carryingValue: NaN, writeDown: NaN };
+  }
+  const nrv = item.sellingPrice - item.costToComplete - item.sellingCosts;
+  const carryingValue = Math.max(0, Math.min(item.cost, nrv));
+  const writeDown = item.cost - carryingValue;
   return { nrv, carryingValue, writeDown };
 }
 
@@ -640,7 +646,7 @@ export function marketMultiplesValuation(i: MarketMultiplesInput) {
   const equityViaEvEbitda = i.ebitda * i.evEbitdaMultiple - i.netDebt;
   const equityViaPB = i.bookValue * i.pbMultiple;
   const averageEquityValue = (equityViaPE + equityViaEvEbitda + equityViaPB) / 3;
-  const perShare = (v: number) => (i.sharesOutstanding === 0 ? 0 : v / i.sharesOutstanding);
+  const perShare = (v: number) => (Number.isFinite(v) && Number.isFinite(i.sharesOutstanding) && i.sharesOutstanding > 0 ? v / i.sharesOutstanding : NaN);
   return {
     equityViaPE,
     equityViaEvEbitda,
