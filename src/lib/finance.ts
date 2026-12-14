@@ -435,7 +435,11 @@ export interface RatiosInput {
   payables: number;
 }
 export function ratios(i: RatiosInput) {
-  const safe = (a: number, b: number) => (b === 0 ? 0 : a / b);
+  const safe = (a: number, b: number) => {
+    if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return NaN;
+    const result = a / b;
+    return Number.isFinite(result) ? result : NaN;
+  };
   return {
     currentRatio: safe(i.currentAssets, i.currentLiabilities),
     quickRatio: safe(i.currentAssets - i.inventory, i.currentLiabilities),

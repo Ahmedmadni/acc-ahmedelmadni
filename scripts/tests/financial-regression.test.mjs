@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -196,4 +196,17 @@ test("IFRS 16 commencement liability excludes payment made at commencement", () 
   near(end.commencementPayment, 0);
   near(end.commencementLiability, 100 / 1.1 + 100 / 1.21);
   near(leaseLiability(100, 10, 1, 1, "begin").commencementLiability, 0);
+});
+
+test("financial ratios distinguish zero numerators from undefined denominators", () => {
+  const input = {currentAssets:200,currentLiabilities:100,inventory:50,cash:20,totalLiabilities:100,totalEquity:100,totalAssets:200,revenue:400,cogs:300,netIncome:0,ebit:40,interestExpense:10,receivables:40,payables:30};
+  const result = ratios(input);
+  near(result.currentRatio,2);
+  near(result.quickRatio,1.5);
+  near(result.grossMargin,25);
+  near(result.netMargin,0);
+  near(result.interestCoverage,4);
+  assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
+  assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
+  assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
 });
