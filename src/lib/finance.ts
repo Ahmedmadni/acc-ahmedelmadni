@@ -498,6 +498,9 @@ export interface WaccInput {
   taxRatePct: number;
 }
 export function wacc(i: WaccInput) {
+  if (![i.equityValue, i.debtValue, i.costOfEquityPct, i.costOfDebtPct, i.taxRatePct].every(Number.isFinite) || i.equityValue < 0 || i.debtValue < 0 || i.taxRatePct < 0 || i.taxRatePct > 100 || !Number.isFinite(i.equityValue + i.debtValue) || i.equityValue + i.debtValue <= 0) {
+    return { totalValue: i.equityValue + i.debtValue, equityWeight: NaN, debtWeight: NaN, afterTaxCostOfDebt: NaN, waccPct: NaN };
+  }
   const totalValue = i.equityValue + i.debtValue;
   const equityWeight = totalValue === 0 ? 0 : i.equityValue / totalValue;
   const debtWeight = totalValue === 0 ? 0 : i.debtValue / totalValue;
