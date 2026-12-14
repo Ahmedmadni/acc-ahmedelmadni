@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, goodwillImpairment, inventoryNrv, marketMultiplesValuation } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,19 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("impairment allocation, negative NRV and undefined share price", () => {
+  const g = goodwillImpairment({cguCarryingAmount:1000,goodwillCarryingAmount:100,recoverableAmount:800});
+  near(g.goodwillImpairmentAmount,100);
+  near(g.otherAssetsImpairment,100);
+  assert.ok(Number.isNaN(goodwillImpairment({cguCarryingAmount:100,goodwillCarryingAmount:200,recoverableAmount:50}).totalImpairment));
+  const n = inventoryNrv({cost:100,sellingPrice:20,costToComplete:30,sellingCosts:10});
+  near(n.nrv,-20);
+  near(n.carryingValue,0);
+  near(n.writeDown,100);
+  assert.ok(Number.isNaN(inventoryNrv({cost:-1,sellingPrice:20,costToComplete:0,sellingCosts:0}).nrv));
+  const m = {netIncome:10,peMultiple:10,ebitda:20,evEbitdaMultiple:5,netDebt:0,bookValue:50,pbMultiple:2,sharesOutstanding:10};
+  near(marketMultiplesValuation(m).averagePrice,10);
+  assert.ok(Number.isNaN(marketMultiplesValuation({...m,sharesOutstanding:0}).averagePrice));
 });
