@@ -186,3 +186,14 @@ test("inventory reconciles costing methods and rejects invalid transactions", ()
     assert.ok(Number.isNaN(inventory([{type:"buy",qty:-1,price:5}],method).cogs));
   }
 });
+
+test("IFRS 16 commencement liability excludes payment made at commencement", () => {
+  const begin = leaseLiability(100, 10, 2, 1, "begin");
+  near(begin.commencementPayment, 100);
+  near(begin.commencementLiability, 100 / 1.1);
+  near(begin.initialLiability, begin.commencementPayment + begin.commencementLiability);
+  const end = leaseLiability(100, 10, 2, 1, "end");
+  near(end.commencementPayment, 0);
+  near(end.commencementLiability, 100 / 1.1 + 100 / 1.21);
+  near(leaseLiability(100, 10, 1, 1, "begin").commencementLiability, 0);
+});

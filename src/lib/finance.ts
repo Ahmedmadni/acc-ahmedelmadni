@@ -249,11 +249,11 @@ export function leaseLiability(
   years: number,
   paymentsPerYear = 12,
   timing: "end" | "begin" = "end",
-): { initialLiability: number; rows: LeaseRow[]; totalInterest: number } {
+): { initialLiability: number; rows: LeaseRow[]; totalInterest: number; commencementLiability: number; commencementPayment: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
   if (![payment, annualRatePct, years, paymentsPerYear].every(Number.isFinite) || payment < 0 || years <= 0 || !Number.isSafeInteger(paymentsPerYear) || paymentsPerYear <= 0 || !Number.isSafeInteger(n) || n <= 0 || n > 100000 || r <= -1) {
-    return { initialLiability: NaN, rows: [], totalInterest: NaN };
+    return { initialLiability: NaN, rows: [], totalInterest: NaN, commencementLiability: NaN, commencementPayment: NaN };
   }
   const pvOrdinary = pvAnnuity(payment, annualRatePct / paymentsPerYear, n);
   const initialLiability = timing === "begin" ? pvOrdinary * (1 + r) : pvOrdinary;
@@ -276,7 +276,13 @@ export function leaseLiability(
     totalInterest += interest;
     rows.push({ period: i, opening, payment, interest, principal, closing: balance });
   }
-  return { initialLiability, rows, totalInterest };
+  // IFRS 16: payments made at commencement are excluded from the liability.
+  // Keep initialLiability as the pre-payment schedule opening for compatibility.
+  const commencementPayment = timing === "begin" ? payment : 0;
+  const commencementLiability = timing === "begin"
+    ? pvAnnuity(payment, annualRatePct / paymentsPerYear, n - 1)
+    : initialLiability;
+  return { initialLiability, rows, totalInterest, commencementLiability, commencementPayment };
 }
 
 /** Saudi Zakat */
