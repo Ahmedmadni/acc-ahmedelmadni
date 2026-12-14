@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, wacc } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,12 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("WACC validates capital structure and tax rate", () => {
+  const input = {equityValue:600,debtValue:400,costOfEquityPct:12,costOfDebtPct:5,taxRatePct:20};
+  near(wacc(input).waccPct,8.8);
+  near(wacc({...input,debtValue:0}).waccPct,12);
+  near(wacc({...input,equityValue:0}).waccPct,4);
+  for (const invalid of [{equityValue:0,debtValue:0},{equityValue:-1},{taxRatePct:101},{costOfDebtPct:Infinity}]) assert.ok(Number.isNaN(wacc({...input,...invalid}).waccPct));
 });
