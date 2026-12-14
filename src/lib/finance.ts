@@ -361,6 +361,17 @@ export interface InvTxn {
   price: number;
 }
 export function inventory(txns: InvTxn[], method: "FIFO" | "LIFO" | "WA") {
+  let available = 0;
+  for (const t of txns) {
+    if (!Number.isFinite(t.qty) || t.qty < 0 || !Number.isFinite(t.price) || t.price < 0 ||
+        (t.type !== "buy" && t.type !== "sell")) {
+      return { cogs: NaN, endingQty: NaN, endingValue: NaN };
+    }
+    available += t.type === "buy" ? t.qty : -t.qty;
+    if (!Number.isFinite(available) || available < -1e-10) {
+      return { cogs: NaN, endingQty: NaN, endingValue: NaN };
+    }
+  }
   let cogs = 0;
   if (method === "WA") {
     let qty = 0,
