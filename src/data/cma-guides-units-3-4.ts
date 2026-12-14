@@ -97,6 +97,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-ppe": {
     topicId: "su3-ppe",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الإهلاك والمكونات",
+          "en": "Depreciation and components"
+        },
+        "body": {
+          "ar": "آلة تكلفتها 120,000 وقيمتها المتبقية 20,000 وعمرها خمس سنوات: الإهلاك السنوي بالقسط الثابت 20,000 والقيمة الدفترية بعد سنتين 80,000. وفق IAS 16 تُهلك المكونات الجوهرية ذات الأعمار المختلفة منفصلة؛ ويُراجع العمر والقيمة المتبقية سنويًا. لا يُفترض تطابق قواعد المكونات مع US GAAP.",
+          "en": "A machine costing 120,000 with residual value 20,000 and five-year life has annual straight-line depreciation of 20,000 and carrying amount of 80,000 after two years. IAS 16 requires separate depreciation of significant components with different useful lives and annual review of useful life and residual value; US GAAP component rules differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.4: تكلفة الأصل والإنفاق اللاحق والقيمة الدفترية وأربع طرق للإهلاك.",
       en: "SU 3 §3.4: initial cost, subsequent outlays, carrying value and four depreciation approaches.",
@@ -128,6 +140,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-intangibles": {
     topicId: "su3-intangibles",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "البحث والتطوير",
+          "en": "Research and development"
+        },
+        "body": {
+          "ar": "أنفقت منشأة 40,000 على البحث و90,000 على التطوير بعد تحقق جميع شروط الرسملة في IAS 38. تُحمّل 40,000 على المصروفات وتُرسمل 90,000؛ لا تستعاد مصروفات سابقة لمجرد تحقق الشروط لاحقًا. وفق ASC 730 تُحمّل تكاليف البحث والتطوير عادة على المصروفات مع استثناءات، منها بعض تكاليف البرمجيات.",
+          "en": "A company spends 40,000 on research and 90,000 on development after all IAS 38 capitalization criteria are met. Expense 40,000 and capitalize 90,000; previously expensed amounts are not reinstated merely because criteria are met later. ASC 730 generally expenses R&D, subject to exceptions including certain software costs."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.5: التكاليف القابلة للرسملة، البحث والتطوير، العمر النافع، البراءة والشهرة.",
       en: "SU 3 §3.5: capitalizable intangible costs, R&D, finite lives, patents and goodwill.",
@@ -190,6 +214,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-leases": {
     topicId: "su4-leases",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "قياس التزام الإيجار",
+          "en": "Lease liability measurement"
+        },
+        "body": {
+          "ar": "ثلاث دفعات سنوية في نهاية السنة كل منها 10,000 بمعدل خصم 5%: القيمة الحالية 27,232.48 تقريبًا. فائدة السنة الأولى 1,361.62، والالتزام بعد الدفعة 18,594.10 تقريبًا. وفق IFRS 16 يُثبت أصل حق الاستخدام مع مراعاة التعديلات اللازمة؛ ويختلف نمط مصروف الإيجار التشغيلي للمستأجر وفق ASC 842.",
+          "en": "Three year-end payments of 10,000 discounted at 5% yield approximately 27,232.48. First-year interest is 1,361.62 and liability after payment is approximately 18,594.10. IFRS 16 recognizes a right-of-use asset subject to applicable adjustments; ASC 842 operating lease expense patterns differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.2: تصنيف المستأجر والعرض المبدئي واللاحق لحق الاستخدام والالتزام.",
       en: "SU 4 §4.2: lessee classification and initial/subsequent ROU and liability presentation.",
@@ -221,6 +257,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-income-taxes": {
     topicId: "su4-income-taxes",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الفرق المؤقت والضريبة المؤجلة",
+          "en": "Temporary difference and deferred tax"
+        },
+        "body": {
+          "ar": "أصل قيمته الدفترية 150,000 وأساسه الضريبي 100,000، ومعدل الضريبة المفترض 20%: الفرق المؤقت الخاضع للضريبة 50,000 والالتزام الضريبي المؤجل 10,000، بافتراض عدم انطباق استثناء الاعتراف. راجع IAS 12 وASC 740؛ المعدل تعليمي وليس بيانًا لمعدل نظامي.",
+          "en": "An asset with carrying amount 150,000 and tax base 100,000 at an assumed 20% tax rate has a taxable temporary difference of 50,000 and deferred tax liability of 10,000, assuming no recognition exception applies. See IAS 12 and ASC 740; the rate is illustrative, not a statutory rate."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.3: التخصيص داخل الفترة وبين الفترات، الفروق المؤقتة والدائمة وDTA/DTL.",
       en: "SU 4 §4.3: intra/interperiod allocation, temporary/permanent differences, DTA and DTL.",
