@@ -546,6 +546,9 @@ export interface VatPenaltyInput {
  * month or part-month of delay); always verify current amounts with
  * ZATCA. */
 export function vatPenalty(i: VatPenaltyInput) {
+  if (![i.taxDue, i.registrationPenalty, i.lateFilingRatePct, i.latePaymentMonths, i.latePaymentRatePctPerMonth].every(Number.isFinite) || i.taxDue < 0 || i.registrationPenalty < 0 || i.lateFilingRatePct < 0 || i.lateFilingRatePct > 100 || i.latePaymentMonths < 0 || i.latePaymentRatePctPerMonth < 0 || i.latePaymentRatePctPerMonth > 100) {
+    return { registrationAmount: NaN, filingAmount: NaN, paymentAmount: NaN, total: NaN };
+  }
   const registrationAmount = i.lateRegistration ? i.registrationPenalty : 0;
   const filingAmount = i.taxDue * (i.lateFilingRatePct / 100);
   const paymentAmount =
@@ -562,7 +565,10 @@ export interface CommissionTier {
  * each tier's rate applies only to the slice of sales within that tier. */
 export function tieredCommission(salesAmount: number, tiers: CommissionTier[]) {
   const sorted = [...tiers].sort((a, b) => a.upTo - b.upTo);
-  let remaining = Math.max(0, salesAmount);
+  if (!Number.isFinite(salesAmount) || salesAmount < 0 || sorted.some((tier, index) => !(tier.upTo > (index === 0 ? 0 : sorted[index - 1].upTo)) || !Number.isFinite(tier.ratePct) || tier.ratePct < 0 || tier.ratePct > 100)) {
+    return { commission: NaN, breakdown: [], effectiveRatePct: NaN };
+  }
+  let remaining = salesAmount;
   let prevThreshold = 0;
   let commission = 0;
   const breakdown: { from: number; to: number; amount: number; commission: number }[] = [];
