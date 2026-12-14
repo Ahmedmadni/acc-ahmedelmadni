@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, breakEven } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -209,4 +209,15 @@ test("financial ratios distinguish zero numerators from undefined denominators",
   assert.ok(Number.isNaN(ratios({...input,currentLiabilities:0}).currentRatio));
   assert.ok(Number.isNaN(ratios({...input,revenue:0}).netMargin));
   assert.ok(Number.isNaN(ratios({...input,cash:Infinity}).cashRatio));
+});
+
+test("break-even distinguishes achievable and undefined sales targets", () => {
+  const input = {fixedCosts:1000,pricePerUnit:20,variableCostPerUnit:10,targetProfit:500,actualUnits:200};
+  const result = breakEven(input);
+  near(result.breakEvenUnits,100);
+  near(result.targetProfitUnits,150);
+  near(result.marginOfSafetyPct,0.5);
+  for (const pricePerUnit of [0,5,10]) assert.ok(Number.isNaN(breakEven({...input,pricePerUnit}).breakEvenUnits));
+  assert.ok(Number.isNaN(breakEven({...input,actualUnits:0}).marginOfSafetyPct));
+  assert.ok(Number.isNaN(breakEven({...input,fixedCosts:-1}).breakEvenUnits));
 });
