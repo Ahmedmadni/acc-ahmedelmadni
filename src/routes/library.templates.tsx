@@ -182,8 +182,8 @@ function TemplatesPage() {
         </h1>
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#D8D1C8]">
           {isAR
-            ? "نماذج Word وExcel احترافية جاهزة للتحميل والاستخدام الفوري — متوافقة مع متطلبات زاتكا ومعايير IFRS."
-            : "Professional Word & Excel templates ready for immediate use — ZATCA and IFRS compliant."}
+            ? "نماذج Excel عربية احترافية جاهزة للتحميل والاستخدام الفوري، مع تعليمات استخدام داخل كل ملف."
+            : "Professional Arabic Excel templates ready for immediate use, with instructions inside each file."}
         </p>
 
         <div className="mx-auto mt-6 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
@@ -221,7 +221,7 @@ function TemplatesPage() {
           />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-1.5">
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.filter((c) => c.id === "all" || templates.some((t) => t.category === c.id)).map((c) => (
             <button
               key={c.id}
               type="button"
