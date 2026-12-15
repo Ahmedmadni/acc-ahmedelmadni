@@ -471,16 +471,19 @@ export interface BreakEvenInput {
   actualUnits: number;
 }
 export function breakEven(i: BreakEvenInput) {
+  if (![i.fixedCosts, i.pricePerUnit, i.variableCostPerUnit, i.targetProfit, i.actualUnits].every(Number.isFinite) || i.fixedCosts < 0 || i.pricePerUnit < 0 || i.variableCostPerUnit < 0 || i.actualUnits < 0) {
+    return { contributionMargin: NaN, contributionMarginRatio: NaN, breakEvenUnits: NaN, breakEvenRevenue: NaN, targetProfitUnits: NaN, targetProfitRevenue: NaN, marginOfSafetyUnits: NaN, marginOfSafetyRevenue: NaN, marginOfSafetyPct: NaN };
+  }
   const contributionMargin = i.pricePerUnit - i.variableCostPerUnit;
-  const contributionMarginRatio = i.pricePerUnit === 0 ? 0 : contributionMargin / i.pricePerUnit;
-  const breakEvenUnits = contributionMargin === 0 ? 0 : i.fixedCosts / contributionMargin;
+  const contributionMarginRatio = i.pricePerUnit === 0 ? NaN : contributionMargin / i.pricePerUnit;
+  const breakEvenUnits = contributionMargin <= 0 ? NaN : i.fixedCosts / contributionMargin;
   const breakEvenRevenue = breakEvenUnits * i.pricePerUnit;
   const targetProfitUnits =
-    contributionMargin === 0 ? 0 : (i.fixedCosts + i.targetProfit) / contributionMargin;
+    contributionMargin <= 0 ? NaN : (i.fixedCosts + i.targetProfit) / contributionMargin;
   const targetProfitRevenue = targetProfitUnits * i.pricePerUnit;
   const marginOfSafetyUnits = i.actualUnits - breakEvenUnits;
   const marginOfSafetyRevenue = marginOfSafetyUnits * i.pricePerUnit;
-  const marginOfSafetyPct = i.actualUnits === 0 ? 0 : marginOfSafetyUnits / i.actualUnits;
+  const marginOfSafetyPct = i.actualUnits === 0 ? NaN : marginOfSafetyUnits / i.actualUnits;
   return {
     contributionMargin,
     contributionMarginRatio,
@@ -502,6 +505,9 @@ export interface WaccInput {
   taxRatePct: number;
 }
 export function wacc(i: WaccInput) {
+  if (![i.equityValue, i.debtValue, i.costOfEquityPct, i.costOfDebtPct, i.taxRatePct].every(Number.isFinite) || i.equityValue < 0 || i.debtValue < 0 || i.taxRatePct < 0 || i.taxRatePct > 100 || !Number.isFinite(i.equityValue + i.debtValue) || i.equityValue + i.debtValue <= 0) {
+    return { totalValue: i.equityValue + i.debtValue, equityWeight: NaN, debtWeight: NaN, afterTaxCostOfDebt: NaN, waccPct: NaN };
+  }
   const totalValue = i.equityValue + i.debtValue;
   const equityWeight = totalValue === 0 ? 0 : i.equityValue / totalValue;
   const debtWeight = totalValue === 0 ? 0 : i.debtValue / totalValue;
@@ -524,14 +530,14 @@ export type AltmanZone = "safe" | "grey" | "distress";
 /** Original 1968 Altman Z-Score model, for publicly-traded manufacturing
  * companies. Zones: Z > 2.99 safe, 1.81-2.99 grey, Z < 1.81 distress. */
 export function altmanZScore(i: AltmanZInput) {
-  const safe = (a: number, b: number) => (b === 0 ? 0 : a / b);
+  const safe = (a: number, b: number) => (Number.isFinite(a) && Number.isFinite(b) && b > 0 ? a / b : NaN);
   const x1 = safe(i.workingCapital, i.totalAssets);
   const x2 = safe(i.retainedEarnings, i.totalAssets);
   const x3 = safe(i.ebit, i.totalAssets);
   const x4 = safe(i.marketValueEquity, i.totalLiabilities);
   const x5 = safe(i.sales, i.totalAssets);
   const z = 1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5;
-  const zone: AltmanZone = z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
+  const zone: AltmanZone | "undefined" = !Number.isFinite(z) ? "undefined" : z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
   return { x1, x2, x3, x4, x5, z, zone };
 }
 
@@ -550,6 +556,9 @@ export interface VatPenaltyInput {
  * month or part-month of delay); always verify current amounts with
  * ZATCA. */
 export function vatPenalty(i: VatPenaltyInput) {
+  if (![i.taxDue, i.registrationPenalty, i.lateFilingRatePct, i.latePaymentMonths, i.latePaymentRatePctPerMonth].every(Number.isFinite) || i.taxDue < 0 || i.registrationPenalty < 0 || i.lateFilingRatePct < 0 || i.lateFilingRatePct > 100 || i.latePaymentMonths < 0 || i.latePaymentRatePctPerMonth < 0 || i.latePaymentRatePctPerMonth > 100) {
+    return { registrationAmount: NaN, filingAmount: NaN, paymentAmount: NaN, total: NaN };
+  }
   const registrationAmount = i.lateRegistration ? i.registrationPenalty : 0;
   const filingAmount = i.taxDue * (i.lateFilingRatePct / 100);
   const paymentAmount =
@@ -566,7 +575,10 @@ export interface CommissionTier {
  * each tier's rate applies only to the slice of sales within that tier. */
 export function tieredCommission(salesAmount: number, tiers: CommissionTier[]) {
   const sorted = [...tiers].sort((a, b) => a.upTo - b.upTo);
-  let remaining = Math.max(0, salesAmount);
+  if (!Number.isFinite(salesAmount) || salesAmount < 0 || sorted.some((tier, index) => !(tier.upTo > (index === 0 ? 0 : sorted[index - 1].upTo)) || !Number.isFinite(tier.ratePct) || tier.ratePct < 0 || tier.ratePct > 100)) {
+    return { commission: NaN, breakdown: [], effectiveRatePct: NaN };
+  }
+  let remaining = salesAmount;
   let prevThreshold = 0;
   let commission = 0;
   const breakdown: { from: number; to: number; amount: number; commission: number }[] = [];
@@ -604,6 +616,9 @@ export interface GoodwillImpairmentInput {
  * assets (shown here as a single remainder, since the split across
  * individual assets depends on their carrying amounts). */
 export function goodwillImpairment(i: GoodwillImpairmentInput) {
+  if (![i.cguCarryingAmount, i.goodwillCarryingAmount, i.recoverableAmount].every(Number.isFinite) || i.cguCarryingAmount < 0 || i.goodwillCarryingAmount < 0 || i.goodwillCarryingAmount > i.cguCarryingAmount || i.recoverableAmount < 0) {
+    return { totalImpairment: NaN, goodwillImpairmentAmount: NaN, otherAssetsImpairment: NaN, remainingGoodwill: NaN };
+  }
   const totalImpairment = Math.max(0, i.cguCarryingAmount - i.recoverableAmount);
   const goodwillImpairmentAmount = Math.min(i.goodwillCarryingAmount, totalImpairment);
   const otherAssetsImpairment = totalImpairment - goodwillImpairmentAmount;
@@ -620,9 +635,12 @@ export interface InventoryNrvItem {
 /** IAS 2: inventory is carried at the lower of cost and net realizable
  * value (estimated selling price less costs to complete and sell). */
 export function inventoryNrv(item: InventoryNrvItem) {
-  const nrv = Math.max(0, item.sellingPrice - item.costToComplete - item.sellingCosts);
-  const carryingValue = Math.min(item.cost, nrv);
-  const writeDown = Math.max(0, item.cost - nrv);
+  if (![item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].every(Number.isFinite) || [item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].some(v => v < 0)) {
+    return { nrv: NaN, carryingValue: NaN, writeDown: NaN };
+  }
+  const nrv = item.sellingPrice - item.costToComplete - item.sellingCosts;
+  const carryingValue = Math.max(0, Math.min(item.cost, nrv));
+  const writeDown = item.cost - carryingValue;
   return { nrv, carryingValue, writeDown };
 }
 
@@ -644,7 +662,7 @@ export function marketMultiplesValuation(i: MarketMultiplesInput) {
   const equityViaEvEbitda = i.ebitda * i.evEbitdaMultiple - i.netDebt;
   const equityViaPB = i.bookValue * i.pbMultiple;
   const averageEquityValue = (equityViaPE + equityViaEvEbitda + equityViaPB) / 3;
-  const perShare = (v: number) => (i.sharesOutstanding === 0 ? 0 : v / i.sharesOutstanding);
+  const perShare = (v: number) => (Number.isFinite(v) && Number.isFinite(i.sharesOutstanding) && i.sharesOutstanding > 0 ? v / i.sharesOutstanding : NaN);
   return {
     equityViaPE,
     equityViaEvEbitda,
