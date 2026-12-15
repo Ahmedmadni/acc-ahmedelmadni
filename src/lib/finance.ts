@@ -287,20 +287,24 @@ export function leaseLiability(
 
 /** Saudi Zakat */
 export function zakat(base: number, ratePct = 2.5775): number {
+  if (!Number.isFinite(base) || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return NaN;
   return Math.max(0, base) * (ratePct / 100);
 }
 /** Withholding Tax */
 export function wht(amount: number, ratePct: number) {
+  if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return { tax: NaN, net: NaN };
   const tax = amount * (ratePct / 100);
   return { tax, net: amount - tax };
 }
 /** Corporate Tax */
 export function corporateTax(profit: number, ratePct = 20) {
+  if (!Number.isFinite(profit) || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return { tax: NaN, profitAfterTax: NaN };
   const tax = Math.max(0, profit) * (ratePct / 100);
   return { tax, profitAfterTax: profit - tax };
 }
 /** Deferred Tax — IAS 12 */
 export function deferredTax(carryingAmount: number, taxBase: number, ratePct: number) {
+  if (![carryingAmount, taxBase, ratePct].every(Number.isFinite) || ratePct < 0 || ratePct > 100) return { temporaryDifference: NaN, deferredTaxLiability: NaN, deferredTaxAsset: NaN };
   const td = carryingAmount - taxBase;
   const dt = td * (ratePct / 100);
   return {
