@@ -6,3 +6,4 @@
 - Homepage service details must reference existing catalog IDs; register new offerings in the shared catalog using existing form groups so request links preselect the correct service without changing submission behavior.
 - Keep the expanded homepage services section in normal document flow rather than a sticky outgoing layer so every service remains reachable on shorter desktop viewports.
 - Keep digital service scopes in bilingual static data and render them in a presentation-only homepage accordion using the shared accessible controls, so service requests and submission behavior remain unchanged.
+- Serve template files only through the public template download route, which checks publication and redirects to a short-lived signed link; keep the storage bucket private and never link visitors to a storage URL, so unpublished files stay unreachable.

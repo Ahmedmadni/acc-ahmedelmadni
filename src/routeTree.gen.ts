@@ -48,6 +48,7 @@ import { Route as KnowledgeCategorySlugIndexRouteImport } from './routes/knowled
 import { Route as KnowledgeCategorySlugArticleSlugRouteImport } from './routes/knowledge.$categorySlug.$articleSlug'
 import { Route as LibraryStandardsStandardSlugRouteImport } from './routes/library.standards_.$standardSlug'
 import { Route as ApiPublicHooksGenerateArticlesRouteImport } from './routes/api/public/hooks/generate-articles'
+import { Route as ApiPublicTemplatesIdDownloadRouteImport } from './routes/api/public/templates/$id.download'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -254,6 +255,12 @@ const ApiPublicHooksGenerateArticlesRoute =
     path: '/api/public/hooks/generate-articles',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicTemplatesIdDownloadRoute =
+  ApiPublicTemplatesIdDownloadRouteImport.update({
+    id: '/api/public/templates/$id/download',
+    path: '/api/public/templates/$id/download',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -294,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -333,6 +341,7 @@ export interface FileRoutesByTo {
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
   '/knowledge/$categorySlug': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -375,6 +384,7 @@ export interface FileRoutesById {
   '/library/standards_/$standardSlug': typeof LibraryStandardsStandardSlugRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -417,6 +427,7 @@ export interface FileRouteTypes {
     | '/library/standards/$standardSlug'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/library/standards/$standardSlug'
     | '/knowledge/$categorySlug'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   id:
     | '__root__'
     | '/'
@@ -497,6 +509,7 @@ export interface FileRouteTypes {
     | '/library/standards_/$standardSlug'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -524,6 +537,7 @@ export interface RootRouteChildren {
   KnowledgeCategorySlugArticleSlugRoute: typeof KnowledgeCategorySlugArticleSlugRoute
   KnowledgeCategorySlugIndexRoute: typeof KnowledgeCategorySlugIndexRoute
   ApiPublicHooksGenerateArticlesRoute: typeof ApiPublicHooksGenerateArticlesRoute
+  ApiPublicTemplatesIdDownloadRoute: typeof ApiPublicTemplatesIdDownloadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -801,6 +815,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksGenerateArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/templates/$id/download': {
+      id: '/api/public/templates/$id/download'
+      path: '/api/public/templates/$id/download'
+      fullPath: '/api/public/templates/$id/download'
+      preLoaderRoute: typeof ApiPublicTemplatesIdDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -877,6 +898,7 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeCategorySlugArticleSlugRoute: KnowledgeCategorySlugArticleSlugRoute,
   KnowledgeCategorySlugIndexRoute: KnowledgeCategorySlugIndexRoute,
   ApiPublicHooksGenerateArticlesRoute: ApiPublicHooksGenerateArticlesRoute,
+  ApiPublicTemplatesIdDownloadRoute: ApiPublicTemplatesIdDownloadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
