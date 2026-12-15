@@ -56,6 +56,12 @@ jobs:
         run: node --test scripts/tests/study-notebook.test.mjs
       - name: CMA content integrity
         run: npm run cma:check-content
+      - name: Academy coverage audit
+        run: node scripts/audit-academy-content.mjs > academy-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-content-audit
+          path: academy-audit.json
       - name: CMA translation validation
         run: node --test scripts/tests/cma-translation.test.mjs
       - name: Exam extraction answer and review gates
