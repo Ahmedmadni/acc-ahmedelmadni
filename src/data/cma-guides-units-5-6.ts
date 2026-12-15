@@ -4,6 +4,18 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   "su5-revenue-contracts": {
     topicId: "su5-revenue-contracts",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "توزيع سعر الصفقة",
+          "en": "Transaction price allocation"
+        },
+        "body": {
+          "ar": "عقد بسعر 90,000 يتضمن التزامين متميزين بأسعار بيع مستقلة 80,000 و20,000. بافتراض عدم وجود خصم مخصص لأحدهما، يوزع السعر 72,000 و18,000؛ يُعترف بكل مبلغ عند الوفاء بالتزام الأداء المعني. راجع IFRS 15 وASC 606.",
+          "en": "A 90,000 contract contains two distinct obligations with standalone selling prices of 80,000 and 20,000. Assuming no discount specifically attributable to one obligation, allocate 72,000 and 18,000; recognize each when its performance obligation is satisfied. See IFRS 15 and ASC 606."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.1: نموذج ASC 606 ذي الخطوات الخمس، شروط العقد، الأداء المتميز، السعر والعرض.",
       en: "SU 5 §5.1: ASC 606's five steps, contract criteria, distinct performance, transaction price and presentation.",
@@ -35,6 +47,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su5-over-time": {
     topicId: "su5-over-time",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "قياس تقدم مشروع مقاولات",
+          "en": "Construction progress measurement"
+        },
+        "body": {
+          "ar": "عقد بقيمة مليون وتكلفة متوقعة 800,000 وتكلفة مؤهلة متكبدة 320,000: نسبة الإنجاز 40% والإيراد التراكمي 400,000 والربح 80,000، بشرط تحقق الاعتراف على مدى الزمن وأن تعكس طريقة التكلفة إلى التكلفة الأداء بصدق. الفواتير ليست مقياسًا تلقائيًا للإنجاز.",
+          "en": "A contract priced at 1,000,000 with expected cost 800,000 and eligible incurred cost 320,000 has 40% progress, cumulative revenue 400,000 and profit 80,000, provided over-time recognition criteria are met and cost-to-cost faithfully depicts performance. Billings are not automatically a measure of progress."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.2: معايير الإنجاز على مدى الزمن والقياس بالمدخلات أو المخرجات وتسوية التقديرات.",
       en: "SU 5 §5.2: over-time criteria, input and output measures and revised progress estimates.",
@@ -66,6 +90,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su5-impairment-disposal": {
     topicId: "su5-impairment-disposal",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "اختبار انخفاض القيمة",
+          "en": "Impairment testing"
+        },
+        "body": {
+          "ar": "أصل قيمته الدفترية 100,000 وقيمته الاستخدامية 75,000 وقيمته العادلة ناقص تكاليف الاستبعاد 80,000. وفق IAS 36 المبلغ القابل للاسترداد 80,000 والخسارة 20,000. بالنسبة لأصل طويل الأجل محتفظ به للاستخدام ضمن ASC 360، يُختبر الاسترداد أولًا بالتدفقات غير المخصومة، ثم تُقاس الخسارة بالقيمة العادلة إذا فشل الاختبار.",
+          "en": "An asset has carrying amount 100,000, value in use 75,000 and fair value less costs of disposal 80,000. IAS 36 recoverable amount is 80,000 and impairment is 20,000. For a long-lived asset held for use under ASC 360, first test recoverability using undiscounted cash flows, then measure impairment using fair value if the test fails."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 5، 5.3: انخفاض الأصول الملموسة وغير الملموسة والشهرة واستبعاد الممتلكات والمعدات وفق US GAAP.",
       en: "SU 5 §5.3: U.S. GAAP impairment of held-and-used long-lived assets, indefinite intangibles and goodwill, plus PPE disposal.",
@@ -97,6 +133,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-foundations": {
     topicId: "su6-ir-foundations",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "خلق القيمة عبر الزمن",
+          "en": "Value creation over time"
+        },
+        "body": {
+          "ar": "شركة مقاولات تستثمر في تدريب العاملين وصيانة المعدات؛ قد تنخفض السيولة قصيرة الأجل بينما تتحسن القدرة التشغيلية والسلامة مستقبلًا. يوضح التقرير المتكامل العلاقة بين الاستراتيجية والموارد والنتائج على المدى القصير والمتوسط والطويل، ولا يفترض أن كل استثمار يخلق قيمة بالضرورة.",
+          "en": "A contractor invests in staff training and equipment maintenance. Short-term liquidity may decline while future operational capacity and safety improve. Integrated reporting explains links between strategy, resources and outcomes over the short, medium and long term without assuming every investment creates value."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.1: الفرق بين التفكير المتكامل وعملية التقرير ومنتج التقرير والجهة المستفيدة أولًا.",
       en: "SU 6 §6.1: distinguish integrated thinking, integrated reporting as a process and the resulting report.",
@@ -128,6 +176,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-capitals": {
     topicId: "su6-ir-capitals",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "رؤوس الأموال الستة",
+          "en": "Six capitals"
+        },
+        "body": {
+          "ar": "في مشروع بنية تحتية: التمويل يمثل رأس المال المالي، والمعدات المصنع، والخبرة الفنية الفكري، ومهارات العمال البشري، وعلاقات العملاء والمجتمع الاجتماعي والعلاقات، والمياه والطاقة والموارد الطبيعية رأس المال الطبيعي. التصنيف وسيلة لفهم الاعتماد المتبادل وليس قيدًا محاسبيًا أو إلزامًا بقياس كل رأس مال نقديًا.",
+          "en": "In an infrastructure project, funding illustrates financial capital, equipment manufactured capital, technical know-how intellectual capital, worker skills human capital, customer and community relationships social and relationship capital, and water, energy and natural resources natural capital. The categories explain interdependencies; they are not journal entries or a requirement to monetize every capital."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.2: أنواع رؤوس الأموال الستة والمدخلات والأنشطة والمخرجات والنتائج.",
       en: "SU 6 §6.2: six capitals and the input–activity–output–outcome value-creation cycle.",
@@ -159,6 +219,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-principles-elements": {
     topicId: "su6-ir-principles-elements",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "ربط المخاطر والاستراتيجية والأداء",
+          "en": "Connecting risk, strategy and performance"
+        },
+        "body": {
+          "ar": "إذا كان تعطل المعدات خطرًا جوهريًا، يوضح التقرير نموذج الأعمال والخطر وخطة الصيانة والموارد المخصصة ومؤشر ساعات التعطل والنتائج والتوقعات. يطبق ذلك الترابط والتركيز الاستراتيجي والأهمية النسبية والإيجاز والموثوقية والاكتمال والاتساق والقابلية للمقارنة، مع مراعاة علاقات أصحاب المصلحة.",
+          "en": "If equipment downtime is a material risk, explain the business model, risk, maintenance strategy, allocated resources, downtime KPI, results and outlook. This illustrates connectivity, strategic focus, materiality, conciseness, reliability and completeness, consistency and comparability, and stakeholder relationships."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.3: مبادئ إعداد التقرير وعناصره وفق إطار IFRS Foundation، مع الفصل عن الإرشادات العامة.",
       en: "SU 6 §6.3: IFRS Foundation guiding principles and content elements, distinct from general reporting guidance.",
@@ -190,6 +262,18 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   },
   "su6-ir-adoption": {
     topicId: "su6-ir-adoption",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "خطة تطبيق التقرير المتكامل",
+          "en": "Integrated reporting implementation"
+        },
+        "body": {
+          "ar": "ابدأ بتحديد المسؤوليات والموضوعات الجوهرية ومصادر البيانات، ثم اربط مؤشرات الأداء بالاستراتيجية وحدد ضوابط التحقق واعتماد التقرير. مثال: انخفاض ساعات التعطل من 500 إلى 400 يمثل تحسنًا بنسبة 20% عند ثبات نطاق القياس؛ لا يثبت وحده أثرًا ماليًا أو سببية. الإطار المتكامل لا يحل محل القوائم المالية أو متطلبات الإفصاح النظامية.",
+          "en": "Assign responsibilities, identify material matters and data sources, link KPIs to strategy, and establish validation and approval controls. Downtime falling from 500 to 400 hours is a 20% reduction if measurement scope is unchanged; it does not alone establish financial impact or causality. The Integrated Reporting Framework does not replace financial statements or mandatory disclosures."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 6، 6.4: المنافع التشغيلية والإدارية وعقبات البيانات والتأكيد وتطبيق الإطار.",
       en: "SU 6 §6.4: decision and stakeholder benefits versus data, assurance and governance implementation challenges.",

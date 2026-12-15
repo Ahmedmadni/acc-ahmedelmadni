@@ -4,6 +4,18 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   "su3-equity-securities": {
     topicId: "su3-equity-securities",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "قياس استثمار الأسهم",
+          "en": "Equity investment measurement"
+        },
+        "body": {
+          "ar": "شراء أسهم غير محتفظ بها للمتاجرة بمبلغ 50,000 وارتفاع قيمتها إلى 56,000. وفق ASC 321 يُثبت الربح 6,000 عادة في صافي الدخل. وفق IFRS 9 يكون الأصل هو القيمة العادلة من خلال الربح أو الخسارة، مع إمكانية اختيار غير قابل للإلغاء عند الاعتراف الأولي لبعض استثمارات الأسهم غير المحتفظ بها للمتاجرة لعرض تغيرات القيمة في الدخل الشامل الآخر دون إعادة تدويرها إلى الربح عند البيع.",
+          "en": "An equity investment not held for trading costs 50,000 and rises to 56,000. ASC 321 generally recognizes the 6,000 gain in net income. IFRS 9 defaults to fair value through profit or loss, with an irrevocable initial election for eligible non-trading equity investments to present fair value changes in OCI without recycling to profit on disposal."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.1: استثمارات الأسهم غير الخاضعة لحقوق الملكية أو التوحيد، وإعادة القياس والتوزيعات.",
       en: "SU 3 §3.1: equity holdings outside the equity method and consolidation, fair-value remeasurement and dividends.",
@@ -35,6 +47,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-equity-method": {
     topicId: "su3-equity-method",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "طريقة حقوق الملكية",
+          "en": "Equity method rollforward"
+        },
+        "body": {
+          "ar": "استثمار بنسبة 30% مع نفوذ مهم بتكلفة 300,000؛ ربح الشركة الزميلة 100,000 وتوزيعاتها 20,000. بافتراض عدم وجود فروق أساس أو تعديلات أخرى، حصة الربح 30,000 والتوزيعات 6,000 والقيمة الدفترية 324,000. التوزيعات تخفض الاستثمار ولا تمثل إيرادًا إضافيًا. راجع IAS 28 وASC 323.",
+          "en": "A 30% investment with significant influence costs 300,000; associate profit is 100,000 and dividends are 20,000. With no basis differences or other adjustments, share of profit is 30,000, dividends are 6,000 and carrying amount is 324,000. Dividends reduce the investment rather than creating additional income. See IAS 28 and ASC 323."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.2: النفوذ المهم وحركة رصيد الاستثمار وحصة الأرباح والتوزيعات.",
       en: "SU 3 §3.2: significant influence, investment rollforward, share of results and distributions.",
@@ -66,6 +90,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-debt-securities": {
     topicId: "su3-debt-securities",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تصنيف أدوات الدين",
+          "en": "Debt instrument classification"
+        },
+        "body": {
+          "ar": "سند تكلفته 100,000 وقيمته العادلة 97,000. إذا كان مصنفًا بالقيمة العادلة من خلال الربح أو الخسارة، فإن خسارة إعادة القياس 3,000 بافتراض عدم وجود حركات أخرى. لا تُعمم النتيجة على التكلفة المطفأة. يعتمد IFRS 9 على نموذج الأعمال وخصائص التدفقات التعاقدية، بينما تختلف فئات ASC 320.",
+          "en": "A debt security costs 100,000 and has fair value of 97,000. If classified at fair value through profit or loss, the remeasurement loss is 3,000 absent other movements. Do not generalize this result to amortized cost. IFRS 9 uses the business model and contractual cash flow characteristics; ASC 320 categories differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.3: HTM وAFS والمتاجرة، وعرض القيمة والفوائد والتغيرات غير المحققة.",
       en: "SU 3 §3.3: HTM, AFS and trading classifications, measurement, interest and unrealized changes.",
@@ -97,6 +133,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-ppe": {
     topicId: "su3-ppe",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الإهلاك والمكونات",
+          "en": "Depreciation and components"
+        },
+        "body": {
+          "ar": "آلة تكلفتها 120,000 وقيمتها المتبقية 20,000 وعمرها خمس سنوات: الإهلاك السنوي بالقسط الثابت 20,000 والقيمة الدفترية بعد سنتين 80,000. وفق IAS 16 تُهلك المكونات الجوهرية ذات الأعمار المختلفة منفصلة؛ ويُراجع العمر والقيمة المتبقية سنويًا. لا يُفترض تطابق قواعد المكونات مع US GAAP.",
+          "en": "A machine costing 120,000 with residual value 20,000 and five-year life has annual straight-line depreciation of 20,000 and carrying amount of 80,000 after two years. IAS 16 requires separate depreciation of significant components with different useful lives and annual review of useful life and residual value; US GAAP component rules differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.4: تكلفة الأصل والإنفاق اللاحق والقيمة الدفترية وأربع طرق للإهلاك.",
       en: "SU 3 §3.4: initial cost, subsequent outlays, carrying value and four depreciation approaches.",
@@ -128,6 +176,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su3-intangibles": {
     topicId: "su3-intangibles",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "البحث والتطوير",
+          "en": "Research and development"
+        },
+        "body": {
+          "ar": "أنفقت منشأة 40,000 على البحث و90,000 على التطوير بعد تحقق جميع شروط الرسملة في IAS 38. تُحمّل 40,000 على المصروفات وتُرسمل 90,000؛ لا تستعاد مصروفات سابقة لمجرد تحقق الشروط لاحقًا. وفق ASC 730 تُحمّل تكاليف البحث والتطوير عادة على المصروفات مع استثناءات، منها بعض تكاليف البرمجيات.",
+          "en": "A company spends 40,000 on research and 90,000 on development after all IAS 38 capitalization criteria are met. Expense 40,000 and capitalize 90,000; previously expensed amounts are not reinstated merely because criteria are met later. ASC 730 generally expenses R&D, subject to exceptions including certain software costs."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 3، 3.5: التكاليف القابلة للرسملة، البحث والتطوير، العمر النافع، البراءة والشهرة.",
       en: "SU 3 §3.5: capitalizable intangible costs, R&D, finite lives, patents and goodwill.",
@@ -159,6 +219,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-contingencies-warranties": {
     topicId: "su4-contingencies-warranties",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "مخصص ضمان المنتجات",
+          "en": "Product warranty provision"
+        },
+        "body": {
+          "ar": "باعت منشأة 1,000 وحدة بضمان تأكيدي، وتتوقع تكلفة إصلاح 40 لكل وحدة مع احتمال إصلاح 5% لكل وحدة. إذا كانت هذه أفضل تقديرات الالتزام الجماعي وتحققت شروط الاعتراف، فالمخصص 2,000. يُثبت مصروف الضمان مقابل المخصص؛ ويختلف ضمان الخدمة المنفصل الذي يخضع لمتطلبات الإيراد. راجع IAS 37 وASC 450.",
+          "en": "A company sells 1,000 units with assurance warranties, expecting repair cost of 40 per unit and a 5% repair probability per unit. If this is the best estimate of the population obligation and recognition criteria are met, provision is 2,000. Recognize warranty expense and liability; separate service warranties follow revenue requirements. See IAS 37 and ASC 450."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.1: احتمال الخسارة وقابليتها للتقدير، ونوعا الضمان ومخصص كل منهما.",
       en: "SU 4 §4.1: probability/estimability of loss and assurance versus service warranty accounting.",
@@ -190,6 +262,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-leases": {
     topicId: "su4-leases",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "قياس التزام الإيجار",
+          "en": "Lease liability measurement"
+        },
+        "body": {
+          "ar": "ثلاث دفعات سنوية في نهاية السنة كل منها 10,000 بمعدل خصم 5%: القيمة الحالية 27,232.48 تقريبًا. فائدة السنة الأولى 1,361.62، والالتزام بعد الدفعة 18,594.10 تقريبًا. وفق IFRS 16 يُثبت أصل حق الاستخدام مع مراعاة التعديلات اللازمة؛ ويختلف نمط مصروف الإيجار التشغيلي للمستأجر وفق ASC 842.",
+          "en": "Three year-end payments of 10,000 discounted at 5% yield approximately 27,232.48. First-year interest is 1,361.62 and liability after payment is approximately 18,594.10. IFRS 16 recognizes a right-of-use asset subject to applicable adjustments; ASC 842 operating lease expense patterns differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.2: تصنيف المستأجر والعرض المبدئي واللاحق لحق الاستخدام والالتزام.",
       en: "SU 4 §4.2: lessee classification and initial/subsequent ROU and liability presentation.",
@@ -221,6 +305,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-income-taxes": {
     topicId: "su4-income-taxes",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الفرق المؤقت والضريبة المؤجلة",
+          "en": "Temporary difference and deferred tax"
+        },
+        "body": {
+          "ar": "أصل قيمته الدفترية 150,000 وأساسه الضريبي 100,000، ومعدل الضريبة المفترض 20%: الفرق المؤقت الخاضع للضريبة 50,000 والالتزام الضريبي المؤجل 10,000، بافتراض عدم انطباق استثناء الاعتراف. راجع IAS 12 وASC 740؛ المعدل تعليمي وليس بيانًا لمعدل نظامي.",
+          "en": "An asset with carrying amount 150,000 and tax base 100,000 at an assumed 20% tax rate has a taxable temporary difference of 50,000 and deferred tax liability of 10,000, assuming no recognition exception applies. See IAS 12 and ASC 740; the rate is illustrative, not a statutory rate."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.3: التخصيص داخل الفترة وبين الفترات، الفروق المؤقتة والدائمة وDTA/DTL.",
       en: "SU 4 §4.3: intra/interperiod allocation, temporary/permanent differences, DTA and DTL.",
@@ -252,6 +348,18 @@ export const CMA_TOPIC_GUIDES_3_4: Record<string, CmaTopicGuide> = {
   },
   "su4-bonds": {
     topicId: "su4-bonds",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "السندات ومعدل الفائدة الفعلي",
+          "en": "Bonds and effective interest"
+        },
+        "body": {
+          "ar": "سند اسمي 100,000 بفائدة نقدية سنوية 5%، وقيمة دفترية افتتاحية 95,000 ومعدل فعلي 6%. مصروف الفائدة 5,700 والنقد المدفوع 5,000 وإطفاء الخصم 700 والقيمة الدفترية الختامية 95,700. المثال يفترض فترة سنوية كاملة ولا يتضمن تكاليف إصدار إضافية.",
+          "en": "A bond with face value 100,000, annual cash coupon 5%, opening carrying amount 95,000 and effective rate 6% has interest expense 5,700, cash paid 5,000, discount amortization 700 and closing carrying amount 95,700. The example assumes a full annual period and no additional issuance costs."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 4، 4.4: علاوة وخصم إصدار السندات وأثر طريقة الفائدة الفعلية على المصروف والرصيد.",
       en: "SU 4 §4.4: bond premium/discount and the effective-interest effects on expense and carrying amount.",

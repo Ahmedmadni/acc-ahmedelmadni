@@ -14,6 +14,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "موازنة إيرادات خدمات المعدات",
+          "en": "Equipment service revenue budget"
+        },
+        "body": {
+          "ar": "تخطط شركة لتقديم 1,200 ساعة تشغيل بسعر 180 و800 ساعة بسعر 150. الإيراد المتوقع 336,000. إذا انخفضت ساعات الفئة الأولى 10% مع ثبات الأسعار والفئة الثانية، يصبح الإيراد 314,400. افصل الإيراد المتوقع عن التحصيل النقدي.",
+          "en": "A company budgets 1,200 equipment hours at 180 and 800 hours at 150. Revenue is 336,000. If first-category hours fall 10% with other assumptions unchanged, revenue becomes 314,400. Separate expected revenue from cash collection."
+        }
+      },
+      {
         heading: {
           ar: "الكميات والأسعار وليس الإجمالي فقط",
           en: "Forecast volume and price separately",
@@ -67,6 +77,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "موازنة إنتاج الركام",
+          "en": "Aggregate production budget"
+        },
+        "body": {
+          "ar": "مبيعات متوقعة 10,000 طن ومخزون ختامي مستهدف 1,500 طن وافتتاحي 1,000 طن: الإنتاج 10,500 طن. إذا كان العائد من الخام 90% فإن المدخلات المطلوبة 11,666.67 طن تقريبًا، قبل تعديل مخزون الخام. لا تضف الفقد مرة أخرى.",
+          "en": "Expected sales of 10,000 tonnes, target closing inventory 1,500 and opening inventory 1,000 imply production of 10,500 tonnes. At a 90% raw material yield, required input is approximately 11,666.67 tonnes before raw inventory adjustments. Do not count loss twice."
+        }
+      },
+      {
         heading: { ar: "جسر المخزون التام", en: "Finished-goods inventory bridge" },
         body: {
           ar: "إذا مبيعات أبريل 1,000 وحدة، وأول مخزون 150 وآخر مطلوب 20% من مبيعات مايو البالغة 1,300، فمخزون أبريل الأخير 260 والإنتاج 1,000+260−150=1,110. يصبح 260 مخزون أول مايو، لا قيمة جديدة تختار من الصفر. عند ربط الشهور احسب مخزون آخر الفترة وفق الشهر اللاحق حتى لو كان خارج ربع الموازنة، وإلا يختل إنتاج آخر شهر.",
@@ -116,6 +136,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
       en: "Direct labor hours = production × standard hours per unit; wage cost = hours × wage rate. Include applicable employee benefits under the chosen policy without counting them again in overhead. Variable factory overhead follows a driver such as labor hours; fixed overhead follows capacity commitments, not an arbitrary unit multiplication. After material, labor and factory costs, value ending finished inventory under the cost-flow policy, then COGS = opening finished goods + completed manufacturing cost − closing finished goods. Budget research, design, selling and administration separately; some follow sales, not production. Full manufacturing cost informs external inventory projections, while variable contribution informs management decisions.",
     },
     lessonSections: [
+      {
+        "heading": {
+          "ar": "موازنة العمالة والتكاليف الصناعية",
+          "en": "Labor and overhead budget"
+        },
+        "body": {
+          "ar": "إنتاج 2,000 وحدة يحتاج 1.5 ساعة لكل وحدة بمعدل 40 للساعة. الأجور المباشرة 120,000، والتكاليف الصناعية المتغيرة بمعدل 10 لكل ساعة تساوي 30,000، والثابتة 50,000؛ إجمالي الصناعية غير المباشرة 80,000. لا تخلط الأجور المباشرة مع الصناعية غير المباشرة.",
+          "en": "Production of 2,000 units requires 1.5 hours per unit at 40 per hour. Direct labor is 120,000; variable overhead at 10 per hour is 30,000 and fixed overhead 50,000, totaling 80,000 overhead. Do not combine direct labor with overhead."
+        }
+      },
       {
         heading: {
           ar: "الأجور والمزايا ومسببات الصناعية",
@@ -170,6 +200,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "تحصيل المستخلصات وشراء المعدات",
+          "en": "Progress billing collections and capital purchases"
+        },
+        "body": {
+          "ar": "مستخلصات الشهر 300,000 والسابق 200,000، وتحصيل 60% في شهر الفوترة و40% في التالي دون تعثر أو احتجاز. التحصيل 260,000. شراء معدات نقدًا بمبلغ 100,000 يخفض النقد ويزيد الأصول، ولا يعد مصروفًا تشغيليًا كاملًا عند الشراء.",
+          "en": "Current progress billings are 300,000 and prior month billings 200,000, collected 60% in billing month and 40% next month without default or retention. Collections are 260,000. A cash equipment purchase of 100,000 reduces cash and increases assets; it is not entirely an operating expense at purchase."
+        }
+      },
+      {
         heading: { ar: "جدول أفواج المبيعات", en: "Schedule receipts from each sales cohort" },
         body: {
           ar: "إذا يُحصّل 30% فورًا و60% في الشهر التالي و10% بعد شهرين، ومبيعات يناير 100,000 وفبراير 120,000 ومارس 150,000، فإن تحصيل مارس =10% من يناير 10,000 +60% من فبراير 72,000 +30% من مارس 45,000 =127,000. لا تستخدم 150,000 كتحصيل مارس، ولا تهمل ذمم يناير لأن تأخرها معلوم. إذا تضمنت النسب تعثرًا لا يتوقع تحصيله، لا تفترض أنها جميعًا ستُسترد.",
@@ -220,6 +260,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "تمويل الحد الأدنى للنقد",
+          "en": "Minimum cash financing"
+        },
+        "body": {
+          "ar": "رصيد افتتاحي 50,000 وتحصيلات 260,000 ومدفوعات تشغيلية 220,000 وشراء معدات 100,000: النقد قبل التمويل سالب 10,000. إذا كان الحد الأدنى 30,000، يلزم اقتراض 40,000 بافتراض عدم وجود فوائد أو رسوم في الفترة. الرصيد الختامي 30,000.",
+          "en": "Opening cash 50,000, collections 260,000, operating payments 220,000 and equipment purchase 100,000 yield pre-financing cash of negative 10,000. A minimum cash balance of 30,000 requires borrowing 40,000, assuming no current-period interest or fees. Closing cash is 30,000."
+        }
+      },
+      {
         heading: {
           ar: "مدفوعات مشتريات الشهر والشهر السابق",
           en: "Pay for current and prior purchases",
@@ -269,6 +319,16 @@ export const CMA_TOPIC_GUIDES_14: Record<string, CmaTopicGuide> = {
       en: "A pro forma income statement combines forecast revenue, COGS, selling/admin, depreciation and financing expense on an accrual basis. The forecast balance sheet carries ending budget cash, uncollected receivables, ending inventories, property after purchases and depreciation, payables/debt and equity after earnings and distributions. Projected cash flows regroup receipts and payments by operating, investing and financing nature. Reconcile cash across statements, assets = liabilities + equity and retained-earnings movement. These are assumption-driven projections, not audited actual results.",
     },
     lessonSections: [
+      {
+        "heading": {
+          "ar": "تسوية القوائم التقديرية",
+          "en": "Pro forma statement reconciliation"
+        },
+        "body": {
+          "ar": "ميزانية افتتاحية: نقد 50,000 وذمم 80,000 وأصول ثابتة صافية 200,000؛ دائنون 70,000 وحقوق ملكية 260,000. خلال الفترة إيراد 300,000 وتحصيل 260,000 ومصروفات نقدية مدفوعة 220,000 وإهلاك 10,000 وشراء معدات نقدًا 100,000 واقتراض 40,000. بافتراض عدم تغير الدائنين أو وجود ضرائب وتوزيعات، الربح 70,000 والنقد 30,000 والذمم 120,000 والأصول الثابتة 290,000. إجمالي الأصول 440,000 يساوي الدائنين 70,000 والقرض 40,000 والحقوق 330,000.",
+          "en": "Opening balance sheet: cash 50,000, receivables 80,000, net PPE 200,000; payables 70,000 and equity 260,000. Period revenue 300,000, collections 260,000, paid operating expenses 220,000, depreciation 10,000, cash equipment purchase 100,000 and borrowing 40,000. Assuming unchanged payables and no taxes or dividends, profit is 70,000, cash 30,000, receivables 120,000 and PPE 290,000. Assets of 440,000 equal payables 70,000, debt 40,000 and equity 330,000."
+        }
+      },
       {
         heading: { ar: "من الربح إلى المركز المالي", en: "Roll earnings into financial position" },
         body: {

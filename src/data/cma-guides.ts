@@ -34,6 +34,18 @@ export interface CmaTopicGuide {
 export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   "su1-accounting-concepts": {
     topicId: "su1-accounting-concepts",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "من الاستحقاق إلى النقد",
+          "en": "Accrual to cash"
+        },
+        "body": {
+          "ar": "في مشروع مقاولات، إيراد معترف به 120,000 وتحصيلات 90,000 ومصروفات 75,000 منها 60,000 مدفوعة. بافتراض عدم وجود أرصدة افتتاحية أو بنود أخرى، الربح 45,000 والتدفق التشغيلي 30,000؛ الفرق = زيادة الذمم 30,000 ناقص زيادة المستحقات 15,000. الاعتراف بالإيراد يفترض تحقق شروط المعيار وليس مجرد إصدار الفاتورة.",
+          "en": "A contractor recognizes revenue of 120,000, collects 90,000 and incurs expenses of 75,000, paying 60,000. With no opening balances or other items, profit is 45,000 and operating cash flow is 30,000. The difference is the 30,000 receivable increase less the 15,000 payable increase. Revenue recognition assumes the applicable criteria are met, not merely invoicing."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.1: هدف التقرير العام ومستخدميه، الاستحقاق، خصائص المعلومات وترابط القوائم.",
       en: "Study Unit 1, section 1.1: general-purpose reporting, users, accruals, information quality and connections among statements.",
@@ -65,6 +77,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-financial-position": {
     topicId: "su1-financial-position",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "رأس المال العامل وتصنيف الالتزامات",
+          "en": "Working capital and liability classification"
+        },
+        "body": {
+          "ar": "إذا بلغت الأصول المتداولة 240,000 والالتزامات المتداولة 160,000 فإن رأس المال العامل 80,000 ونسبة التداول 1.5. إعادة تصنيف قرض قدره 40,000 إلى المتداول تخفض رأس المال العامل إلى 40,000 والنسبة إلى 1.2 دون تغيير إجمالي الالتزامات. وفق IAS 1 يُنظر إلى حق تأجيل التسوية القائم في تاريخ التقرير؛ وقد تختلف قواعد إعادة التمويل في US GAAP (ASC 470).",
+          "en": "Current assets of 240,000 and current liabilities of 160,000 yield working capital of 80,000 and a current ratio of 1.5. Reclassifying 40,000 of debt as current reduces these to 40,000 and 1.2 without changing total liabilities. IAS 1 considers the right to defer settlement existing at the reporting date; US GAAP refinancing rules (ASC 470) may differ."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.2: معادلة المركز المالي، تحليل الحركة وتصنيف المتداول وغير المتداول وحدود القياس.",
       en: "Study Unit 1, section 1.2: accounting equation, transaction effects, current/noncurrent presentation and measurement limits.",
@@ -96,6 +120,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-income-comprehensive": {
     topicId: "su1-income-comprehensive",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "الربح والدخل الشامل الآخر",
+          "en": "Profit and other comprehensive income"
+        },
+        "body": {
+          "ar": "إذا كان صافي الربح 180,000 وخسارة ترجمة عملات أجنبية مؤهلة للإثبات في الدخل الشامل الآخر 25,000 بعد الضريبة، فإن إجمالي الدخل الشامل 155,000. لا تُعامل كل خسائر العملات باعتبارها دخلًا شاملًا آخر؛ تختلف فروق ترجمة العمليات الأجنبية عن فروق تسوية المعاملات النقدية. راجع IAS 21 وASC 830.",
+          "en": "Net income of 180,000 and an eligible foreign-operation translation loss of 25,000 in OCI, after tax, give total comprehensive income of 155,000. Not all currency losses belong in OCI: foreign-operation translation differs from monetary transaction settlement. See IAS 21 and ASC 830."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.3: عناصر الدخل، تكلفة التصنيع والمبيعات، قائمة متعددة الخطوات، العمليات المتوقفة والدخل الشامل الآخر.",
       en: "Study Unit 1, section 1.3: income elements, manufacturing and sales costs, multistep presentation, discontinued operations and OCI.",
@@ -127,6 +163,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-equity": {
     topicId: "su1-equity",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تسوية الأرباح المبقاة",
+          "en": "Retained earnings reconciliation"
+        },
+        "body": {
+          "ar": "رصيد افتتاحي 300,000 وصافي ربح 85,000 وتوزيعات نقدية معترف بها 20,000 ينتج عنها رصيد ختامي 365,000، بافتراض عدم وجود تعديلات أخرى. إصدار أسهم نقدًا بمبلغ 50,000 يزيد رأس المال وعلاوة الإصدار بحسب شروط الإصدار ولا يعد إيرادًا أو زيادة في الأرباح المبقاة.",
+          "en": "Opening retained earnings of 300,000, net income of 85,000 and recognized cash dividends of 20,000 yield closing retained earnings of 365,000 absent other adjustments. A 50,000 cash share issue increases share capital and additional paid-in capital as applicable, not revenue or retained earnings."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.4: تسوية عناصر الحقوق، التغييرات المحاسبية، إصدار الأسهم وأسهم الخزينة والتوزيعات والتقسيم.",
       en: "Study Unit 1, section 1.4: equity rollforwards, accounting changes, share issues, treasury stock, dividends and splits.",
@@ -158,6 +206,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-cash-flows": {
     topicId: "su1-cash-flows",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تسوية التدفقات بالطريقة غير المباشرة",
+          "en": "Indirect cash flow reconciliation"
+        },
+        "body": {
+          "ar": "صافي الربح 100,000 والإهلاك 20,000 وزيادة الذمم 15,000 وزيادة المخزون 10,000 وزيادة الدائنين 5,000: التدفق التشغيلي 100,000. شراء معدات نقدًا 40,000 استثماري، واقتراض نقدي 25,000 تمويلي، وصافي زيادة النقد 85,000 بافتراض عدم وجود حركات أخرى. راجع IAS 7 وASC 230؛ لا تفترض تطابق تصنيف الفوائد والتوزيعات بين الإطارين، وراع تعديلات IAS 7 المرتبطة بـ IFRS 18 عند سريانها.",
+          "en": "Net income 100,000, depreciation 20,000, receivables increase 15,000, inventory increase 10,000 and payables increase 5,000 yield operating cash flow of 100,000. Cash equipment purchases of 40,000 are investing and cash borrowing of 25,000 is financing; cash rises 85,000 absent other movements. See IAS 7 and ASC 230; interest and dividend classifications can differ, including IAS 7 amendments linked to IFRS 18 when effective."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.5: الأنشطة الثلاثة، التسوية غير المباشرة والإفصاح عن استثمار أو تمويل بلا حركة نقدية.",
       en: "Study Unit 1, section 1.5: three cash-flow categories, indirect reconciliation and noncash investing/financing disclosures.",
@@ -189,6 +249,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su1-consolidation": {
     topicId: "su1-consolidation",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "إلغاء الربح الداخلي غير المحقق",
+          "en": "Eliminating unrealized intragroup profit"
+        },
+        "body": {
+          "ar": "باعت الأم مخزونًا للتابعة بمبلغ 80,000 وتكلفته 60,000، وبقي نصفه لدى التابعة في نهاية الفترة. يُلغى كامل البيع الداخلي 80,000 وتُخفض تكلفة المبيعات بمبلغ 70,000 صافيًا ويُخفض المخزون 10,000؛ فينخفض الربح الموحد 10,000 قبل الضريبة. المثال يفترض عدم وجود معاملات أخرى، ولا يتناول أثر الضرائب. راجع IFRS 10 وASC 810.",
+          "en": "A parent sells inventory to its subsidiary for 80,000 at a cost of 60,000; half remains at year-end. Eliminate internal sales of 80,000, reduce cost of sales by a net 70,000 and inventory by 10,000, reducing consolidated pretax profit by 10,000. The example assumes no other transactions and excludes tax effects. See IFRS 10 and ASC 810."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 1، المبحث 1.6: السيطرة ونموذجا VOE/VIE، الاستحواذ، العرض الموحد وإلغاء العمليات الداخلية.",
       en: "Study Unit 1, section 1.6: VOE/VIE control, acquisition accounting, consolidation and intercompany eliminations.",
@@ -220,6 +292,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-receivables": {
     topicId: "su2-receivables",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "مصفوفة أعمار الذمم",
+          "en": "Receivables aging matrix"
+        },
+        "body": {
+          "ar": "ذمم غير متأخرة 200,000 بنسبة خسارة متوقعة 1%، ومتأخرة 50,000 بنسبة 8%: المخصص المطلوب 6,000. إذا كان المخصص الدائن قبل التسوية 2,500، فمصروف التسوية 3,500 وصافي الذمم 244,000. النسب افتراضية؛ وفق IFRS 9 يجب مراعاة المعلومات المستقبلية المعقولة، ووفق ASC 326 تُطبق متطلبات الخسائر الائتمانية المتوقعة ذات الصلة.",
+          "en": "Current receivables of 200,000 at a 1% expected loss rate and overdue receivables of 50,000 at 8% require an allowance of 6,000. An existing credit allowance of 2,500 requires a 3,500 adjustment; net receivables are 244,000. Rates are illustrative; IFRS 9 requires reasonable forward-looking information, while ASC 326 has its own expected credit loss requirements."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.1: الاعتراف بالذمم، مخصص الخسائر، نسب المبيعات وأعمار الأرصدة والشطب والتخصيم.",
       en: "Study Unit 2, section 2.1: receivable recognition, loss allowance, sales/aging methods, write-offs and factoring.",
@@ -251,6 +335,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-inventory-fundamentals": {
     topicId: "su2-inventory-fundamentals",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "تكلفة الشراء والضريبة القابلة للاسترداد",
+          "en": "Purchase cost and recoverable tax"
+        },
+        "body": {
+          "ar": "شراء مواد بمبلغ 100,000 وخصم تجاري 5,000 ونقل 3,000 وضريبة قابلة للاسترداد 14,250: تكلفة المخزون 98,000، وتثبت الضريبة القابلة للاسترداد منفصلة. بافتراض عدم وجود تكاليف أخرى، لا تحمل المصروفات البيعية على المخزون. راجع IAS 2 وASC 330.",
+          "en": "Materials priced at 100,000 with a trade discount of 5,000, freight of 3,000 and recoverable tax of 14,250 have inventory cost of 98,000. Recoverable tax is recorded separately. Assuming no other costs, selling expenses are excluded from inventory. See IAS 2 and ASC 330."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.2: تحديد الملكية وتكلفة المخزون والجرد الدوري والمستمر وأخطاء القطع.",
       en: "Study Unit 2, section 2.2: ownership and cost, periodic/perpetual records, physical counts and cutoff errors.",
@@ -282,6 +378,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-cost-flow": {
     topicId: "su2-cost-flow",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "مقارنة FIFO والمتوسط وLIFO",
+          "en": "FIFO, average and LIFO comparison"
+        },
+        "body": {
+          "ar": "مخزون أول المدة 100 وحدة بسعر 10، وشراء 100 وحدة بسعر 14، وبيع 120 وحدة بعد الشراء. تكلفة المبيعات وفق FIFO تساوي 1,280 والمخزون 1,120؛ المتوسط المرجح 1,440 والمخزون 960؛ LIFO يساوي 1,600 والمخزون 800. يسمح IAS 2 باستخدام FIFO والمتوسط للمخزون القابل للتبادل ولا يسمح بـ LIFO؛ قد يسمح به US GAAP.",
+          "en": "Opening inventory of 100 units at 10, a purchase of 100 at 14 and a sale of 120 after the purchase yield FIFO COGS of 1,280 and inventory of 1,120; weighted average COGS of 1,440 and inventory of 960; LIFO COGS of 1,600 and inventory of 800. IAS 2 permits FIFO and weighted average for interchangeable inventory but prohibits LIFO, which US GAAP may permit."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.3: تعيين التكلفة بالتحديد المحدد والمتوسط وFIFO وLIFO، مع أثر دوري/مستمر.",
       en: "Study Unit 2, section 2.3: specific identification, averages, FIFO and periodic/perpetual LIFO.",
@@ -313,6 +421,18 @@ export const CMA_TOPIC_GUIDES: Record<string, CmaTopicGuide> = {
   },
   "su2-subsequent-measurement": {
     topicId: "su2-subsequent-measurement",
+    lessonSections: [
+      {
+        "heading": {
+          "ar": "انخفاض المخزون وعكسه",
+          "en": "Inventory write-down and reversal"
+        },
+        "body": {
+          "ar": "تكلفة مخزون 80,000 وسعر بيع متوقع 75,000 وتكاليف إكمال وبيع 7,000: صافي القيمة القابلة للتحقق 68,000 والانخفاض 12,000. إذا ارتفع صافي القيمة لاحقًا إلى 76,000 مع بقاء المخزون، يسمح IAS 2 بعكس 8,000 عند تحقق الشروط، دون تجاوز التكلفة الأصلية. في US GAAP لا يعكس عادة انخفاض المخزون السنوي لاحقًا؛ وتختلف قاعدة القياس للمخزون باستخدام LIFO أو طريقة التجزئة.",
+          "en": "Inventory cost of 80,000, expected selling price of 75,000 and completion and selling costs of 7,000 yield NRV of 68,000 and a write-down of 12,000. If NRV subsequently rises to 76,000 while inventory remains, IAS 2 permits an 8,000 reversal when criteria are met, capped at original cost. US GAAP generally does not reverse annual inventory write-downs subsequently; measurement differs for LIFO or retail-method inventory."
+        }
+      }
+    ],
     scope: {
       ar: "الوحدة 2، المبحث 2.4: قياس المخزون الأمريكي بعد الاعتراف والأرضية والسقف وصافي القيمة وفروق IFRS.",
       en: "Study Unit 2, section 2.4: U.S. subsequent valuation, market floor/ceiling, NRV and IFRS comparison.",
