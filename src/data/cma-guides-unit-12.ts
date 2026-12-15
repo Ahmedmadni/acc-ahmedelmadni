@@ -14,6 +14,16 @@ export const CMA_TOPIC_GUIDES_12: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "اختبار خطأ التوقع خارج العينة",
+          "en": "Out-of-sample forecast error"
+        },
+        "body": {
+          "ar": "توقع النموذج تكلفة 78,000 وبلغ الفعلي 82,000. الخطأ الفعلي ناقص المتوقع 4,000، والخطأ المطلق النسبي إلى الفعلي 4.88% تقريبًا. راقب الأخطاء عبر فترات متعددة قبل إعادة تقدير النموذج.",
+          "en": "A model forecasts cost of 78,000 and actual cost is 82,000. Actual minus forecast is 4,000; absolute error relative to actual is about 4.88%. Monitor errors across multiple periods before refitting."
+        }
+      },
+      {
         heading: {
           ar: "اقرأ الميل والوحدات قبل التعويض",
           en: "Interpret coefficients and units before substitution",
@@ -120,6 +130,16 @@ export const CMA_TOPIC_GUIDES_12: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "قيمة المعلومات الكاملة",
+          "en": "Expected value of perfect information"
+        },
+        "body": {
+          "ar": "احتمال الطلب المرتفع 60% والمنخفض 40%. البديل أ يحقق 200,000 أو خسارة 50,000، والبديل ب يحقق 80,000 في الحالتين. أفضل قيمة متوقعة دون معلومات 100,000 للبديل أ؛ مع معلومات كاملة 152,000، وقيمة المعلومات الكاملة 52,000، بافتراض الحياد تجاه المخاطر.",
+          "en": "High demand has probability 60% and low demand 40%. Option A earns 200,000 or loses 50,000; B earns 80,000 in either state. Best expected value without information is 100,000 for A; with perfect information it is 152,000, giving EVPI of 52,000 under risk neutrality."
+        }
+      },
+      {
         heading: { ar: "من جدول العائد إلى اختيار البديل", en: "Construct and compare payoffs" },
         body: {
           ar: "افترض احتمال طلب قوي 40% وضعيف 60%. قرار A يعطي 80,000 عند القوي و20,000 عند الضعيف؛ قيمته 0.4×80,000+0.6×20,000=44,000. قرار B يعطي 55,000 و35,000؛ قيمته 43,000. يفوز A بمقدار 1,000 في المتوسط رغم أن B أفضل في حالة الضعف، ومن ثم من المهم عرض مجال النتائج إلى جانب المتوسط. عند الطلبات الموسمية أدخل قيمة تصفية المخزون غير المباع في كل خلية بدل إضافتها مرتين بعد المتوسط.",
@@ -219,6 +239,16 @@ export const CMA_TOPIC_GUIDES_12: Record<string, CmaTopicGuide> = {
       en: "Vision describes the desired future; mission explains the organization's purpose and distinctive activity. SWOT separates internal strengths and weaknesses from external opportunities and threats; wider environmental analysis considers political, economic, social and technological change. Leadership turns the analysis into measurable objectives and strategic choices, then into capacity, capital projects, operating budgets, owners and performance measures. Scenario planning tests plausible alternative futures; contingency planning specifies responses to interruption or shocks. A forecast informs a plan but cannot promise that the future will match it.",
     },
     lessonSections: [
+      {
+        "heading": {
+          "ar": "حساسية الربح للخطة",
+          "en": "Profit sensitivity to plan assumptions"
+        },
+        "body": {
+          "ar": "مبيعات مليون وتكاليف متغيرة 60% وتكاليف ثابتة 300,000 تعطي ربحًا 100,000. انخفاض المبيعات 10% يخفض الربح إلى 60,000 مع ثبات الافتراضات. نقطة التعادل 750,000 من المبيعات. استخدم السيناريو لتقييم هامش الأمان لا كتوقع مؤكد.",
+          "en": "Sales of 1,000,000, variable costs of 60% and fixed costs of 300,000 yield profit of 100,000. A 10% sales decline reduces profit to 60,000 under unchanged assumptions. Break-even sales are 750,000. Use scenarios to assess the safety margin, not as certain forecasts."
+        }
+      },
       {
         heading: {
           ar: "ترجمة الهدف إلى موازنة ومسؤوليات",
