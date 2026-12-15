@@ -6,6 +6,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
     topicId: "su5-revenue-contracts",
     lessonSections: [
       {
+        heading: { ar: "سؤال وجواب: ضمان أم التزام أداء؟", en: "Q&A: warranty or performance obligation?" },
+        body: {
+          ar: "س: باعت شركة معدات مع ضمان سنتين ضد عيوب الصناعة وخيار صيانة مدفوع. ج: ضمان العيوب ضمان تأكيدي يعالج كمخصص لا التزام أداء، أما الصيانة الاختيارية فالتزام أداء منفصل يوزع له جزء من السعر ويعترف به على مدة الخدمة. الخلط بينهما يعجل الإيراد خطأ.",
+          en: "Q: Equipment is sold with a two-year defect warranty and optional paid maintenance. A: The defect warranty is assurance-type, provided for, not a performance obligation; optional maintenance is a separate obligation allocated part of the price and recognised over the service period. Confusing them accelerates revenue wrongly.",
+        },
+      },
+      {
         "heading": {
           "ar": "توزيع سعر الصفقة",
           "en": "Transaction price allocation"
@@ -48,6 +55,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   "su5-over-time": {
     topicId: "su5-over-time",
     lessonSections: [
+      {
+        heading: { ar: "سؤال وجواب: إيراد على مدى زمني أم نقطة زمنية؟", en: "Q&A: over time or point in time?" },
+        body: {
+          ar: "س: متى يعترف مقاول بالإيراد على مدى زمني؟ ج: إذا استهلك العميل المنفعة أثناء الأداء، أو سيطر على الأصل أثناء إنشائه، أو لم يكن للأصل استخدام بديل وللمقاول حق قابل للتنفيذ في الدفع عن الأداء المنجز. غياب الشروط الثلاثة يعني نقطة زمنية عند التسليم.",
+          en: "Q: When does a contractor recognise revenue over time? A: If the customer consumes benefits as performed, controls the asset as created, or the asset has no alternative use and the contractor has an enforceable right to payment for performance to date. None of the three means point in time at delivery.",
+        },
+      },
       {
         "heading": {
           "ar": "قياس تقدم مشروع مقاولات",
@@ -92,6 +106,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
     topicId: "su5-impairment-disposal",
     lessonSections: [
       {
+        heading: { ar: "سؤال وجواب: أصل محتفظ به للبيع", en: "Q&A: held-for-sale asset" },
+        body: {
+          ar: "س: آلة دفترها 500,000 وقيمتها العادلة ناقص تكاليف البيع 430,000 واستوفت شروط الاحتفاظ للبيع. ج: تقاس بـ430,000 ويعترف بخسارة 70,000 ويتوقف الإهلاك. الاستمرار في الإهلاك بعد التصنيف خطأ شائع.",
+          en: "Q: A machine carries at 500,000, fair value less costs to sell 430,000, and meets held-for-sale criteria. A: Measure at 430,000, recognise a 70,000 loss and stop depreciation. Continuing depreciation after classification is a common error.",
+        },
+      },
+      {
         "heading": {
           "ar": "اختبار انخفاض القيمة",
           "en": "Impairment testing"
@@ -134,6 +155,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   "su6-ir-foundations": {
     topicId: "su6-ir-foundations",
     lessonSections: [
+      {
+        heading: { ar: "سؤال وجواب: تقرير متكامل أم مجمع؟", en: "Q&A: integrated or merely combined?" },
+        body: {
+          ar: "س: هل وضع تقرير الاستدامة داخل التقرير السنوي يجعله متكاملًا؟ ج: لا؛ التكامل في ربط الاستراتيجية والحوكمة والأداء والتوقعات برؤوس الأموال والمقايضات عبر الآجال، لا في تجميع وثيقتين.",
+          en: "Q: Does placing a sustainability report inside the annual report make it integrated? A: No; integration links strategy, governance, performance and prospects to capitals and trade-offs over time horizons, not binding two documents together.",
+        },
+      },
       {
         "heading": {
           "ar": "خلق القيمة عبر الزمن",
@@ -178,6 +206,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
     topicId: "su6-ir-capitals",
     lessonSections: [
       {
+        heading: { ar: "سؤال وجواب: رؤوس الأموال الستة", en: "Q&A: the six capitals" },
+        body: {
+          ar: "س: ما رؤوس الأموال في الإطار الدولي؟ ج: المالي والمصنّع والفكري والبشري والاجتماعي والعلاقاتي والطبيعي. خفض تدريب العمال يرفع المالي قصيرًا ويآكل البشري؛ التقرير الجيد يظهر المقايضة.",
+          en: "Q: What are the framework's capitals? A: Financial, manufactured, intellectual, human, social and relationship, and natural. Cutting training lifts financial capital short-term while eroding human capital; a good report shows the trade-off.",
+        },
+      },
+      {
         "heading": {
           "ar": "رؤوس الأموال الستة",
           "en": "Six capitals"
@@ -221,6 +256,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
     topicId: "su6-ir-principles-elements",
     lessonSections: [
       {
+        heading: { ar: "سؤال وجواب: مادية التقرير المتكامل", en: "Q&A: materiality in integrated reporting" },
+        body: {
+          ar: "س: ما معيار إدراج موضوع في التقرير المتكامل؟ ج: أثره الجوهري في قدرة المنشأة على خلق القيمة عبر الآجال، لا مجرد اهتمام إعلامي به. الإيجاز والتركيز الاستراتيجي مبدآن موجهان مع الاتصال والموثوقية.",
+          en: "Q: What earns a topic a place in the integrated report? A: Material effect on the organisation's ability to create value over time, not media attention alone. Conciseness and strategic focus guide alongside connectivity and reliability.",
+        },
+      },
+      {
         "heading": {
           "ar": "ربط المخاطر والاستراتيجية والأداء",
           "en": "Connecting risk, strategy and performance"
@@ -263,6 +305,13 @@ export const CMA_TOPIC_GUIDES_5_6: Record<string, CmaTopicGuide> = {
   "su6-ir-adoption": {
     topicId: "su6-ir-adoption",
     lessonSections: [
+      {
+        heading: { ar: "سؤال وجواب: تبني التقارير المتكاملة", en: "Q&A: adopting integrated reporting" },
+        body: {
+          ar: "س: من أين تبدأ شركة مقاولات؟ ج: من التفكير المتكامل داخليًا: ربط السلامة وتدريب المشغلين وصيانة المعدات بهوامش المشاريع في لوحة مؤشرات واحدة، ثم التقرير الخارجي. تقرير بلا تغيير إداري تسويق.",
+          en: "Q: Where does a contractor start? A: With internal integrated thinking: linking safety, operator training and equipment maintenance to project margins in one dashboard, then external reporting. A report without management change is marketing.",
+        },
+      },
       {
         "heading": {
           "ar": "خطة تطبيق التقرير المتكامل",
