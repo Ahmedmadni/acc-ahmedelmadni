@@ -1,4 +1,5 @@
 import { IFRS_BOOK2_STUDY_EXPANSIONS } from "./ifrs-book2-study-expansions";
+import { IFRS_APPLIED_EXAMPLES } from "./ifrs-applied-examples";
 
 export type StudyText = { ar: string; en: string };
 
@@ -5574,7 +5575,12 @@ export const IFRS_STANDARD_STUDY_EXPANSIONS: Partial<Record<string, StandardStud
   Object.fromEntries(
     Object.keys(BASE_IFRS_STANDARD_STUDY_EXPANSIONS).map((code) => {
       const base = BASE_IFRS_STANDARD_STUDY_EXPANSIONS[code];
-      const addition = IFRS_BOOK2_STUDY_EXPANSIONS[code];
+      const book2 = IFRS_BOOK2_STUDY_EXPANSIONS[code];
+      const applied = IFRS_APPLIED_EXAMPLES[code];
+      const addition = book2 || applied ? {
+        sections: [...(book2?.sections ?? []), ...(applied?.sections ?? [])],
+        workedExamples: [...(book2?.workedExamples ?? []), ...(applied?.workedExamples ?? [])],
+      } : undefined;
       if (!base) throw new Error(`Missing base study expansion for ${code}`);
       return [
         code,
