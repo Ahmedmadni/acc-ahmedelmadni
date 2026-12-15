@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { useSiteLang } from "@/lib/use-site-lang";
+import { usePublicLibraryItems } from "@/lib/library/public-items";
 
 export const Route = createFileRoute("/library/courses")({
   head: () => ({
@@ -251,9 +252,29 @@ function CoursesPage() {
   const [level, setLevel] = useState<LevelKey>("all");
   const [price, setPrice] = useState<PriceKey>("all");
 
+  const dbCourses = usePublicLibraryItems("course");
+  const courses = useMemo(
+    () =>
+      dbCourses
+        ? dbCourses.map((c) => ({
+            id: c.id,
+            ar: c.title_ar,
+            en: c.title_en ?? c.title_ar,
+            cat: c.category_slug,
+            level: c.level ?? "beginner",
+            lang: c.tags?.includes("ar") ? "ar" : "en",
+            price: c.is_free ? "free" : "paid",
+            lessons: Number(c.tags?.find((x) => x.startsWith("lessons:"))?.slice(8)) || 0,
+            hours: c.duration_hours ?? 0,
+            desc: { ar: c.description_ar ?? "", en: c.description_en ?? c.description_ar ?? "" },
+            platform: { name: c.provider ?? "", icon: "🎓", color: "#0056d2", url: c.url ?? undefined },
+          }))
+        : t.library.courses.map((c) => ({ ...c, platform: COURSE_PLATFORMS[c.id] ?? SOON })),
+    [dbCourses],
+  );
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return t.library.courses.filter((c) => {
+    return courses.filter((c) => {
       if (cat !== "all" && c.cat !== cat) return false;
       if (level !== "all" && c.level !== level) return false;
       if (price !== "all" && c.price !== price) return false;
@@ -263,7 +284,7 @@ function CoursesPage() {
       }
       return true;
     });
-  }, [query, cat, level, price]);
+  }, [courses, query, cat, level, price]);
 
   return (
     <section className="relative py-10">
@@ -329,7 +350,7 @@ function CoursesPage() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((c, i) => {
-              const platform = COURSE_PLATFORMS[c.id] ?? SOON;
+              const platform = c.platform ?? SOON;
               const disabled = !platform.url;
               return (
                 <motion.div

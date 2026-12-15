@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ExternalLink, Search, Filter } from "lucide-react";
 import { useSiteLang } from "@/lib/use-site-lang";
+import { usePublicLibraryItems } from "@/lib/library/public-items";
 
 export const Route = createFileRoute("/library/books")({
   head: () => ({
@@ -669,15 +670,33 @@ function BooksPage() {
   const [cat, setCat] = useState<string>("all");
   const [price, setPrice] = useState<"all" | "free" | "paid">("all");
 
+  const dbBooks = usePublicLibraryItems("book");
+  const books: Book[] = useMemo(
+    () =>
+      dbBooks
+        ? dbBooks.map((b) => ({
+            id: b.id,
+            title: { ar: b.title_ar, en: b.title_en ?? b.title_ar },
+            description: { ar: b.description_ar ?? "", en: b.description_en ?? b.description_ar ?? "" },
+            category: b.category_slug,
+            type: (b.tags?.[0] as Book["type"]) ?? "كتاب",
+            free: b.is_free,
+            lang: b.tags?.includes("EN") ? "EN" : "AR",
+            url: b.url ?? "",
+            publisher: b.provider ?? b.author ?? "",
+          }))
+        : BOOKS,
+    [dbBooks],
+  );
   const categories = useMemo(() => {
     const set = new Set<string>();
-    BOOKS.forEach((b) => set.add(b.category));
+    books.forEach((b) => set.add(b.category));
     return ["all", ...Array.from(set)];
-  }, []);
+  }, [books]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BOOKS.filter((b) => {
+    return books.filter((b) => {
       if (cat !== "all" && b.category !== cat) return false;
       if (price === "free" && !b.free) return false;
       if (price === "paid" && b.free) return false;
@@ -688,7 +707,7 @@ function BooksPage() {
       }
       return true;
     });
-  }, [query, cat, price]);
+  }, [books, query, cat, price]);
 
   return (
     <section className="relative py-10">
