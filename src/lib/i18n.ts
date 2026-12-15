@@ -936,7 +936,7 @@ export const t = {
         lessons: 32,
         hours: 22,
         desc: {
-          ar: "المعايير الدولية لإعداد التقارير المالية بشرح تطبيقي وأمثلة عملية.",
+          ar: "المعايير الدولية لإعداد التقارير المالية بشرح تطبيقي وأمثلة عملية. كورس مدفوع — السعر لدى المنصة.",
           en: "International Financial Reporting Standards with applied examples.",
         },
       },
@@ -951,7 +951,7 @@ export const t = {
         lessons: 48,
         hours: 80,
         desc: {
-          ar: "تحضير كامل لاختبار CMA – الجزئين الأول والثاني.",
+          ar: "تحضير كامل لاختبار CMA – الجزئين الأول والثاني. كورس مدفوع — السعر لدى المنصة.",
           en: "Full CMA prep — Parts 1 & 2.",
         },
       },
@@ -966,7 +966,7 @@ export const t = {
         lessons: 60,
         hours: 120,
         desc: {
-          ar: "أقوى شهادة محاسبية أمريكية – FAR, AUD, REG, BEC.",
+          ar: "أقوى شهادة محاسبية أمريكية – FAR, AUD, REG, BEC. كورس مدفوع — السعر لدى المنصة.",
           en: "Top US accounting cert — FAR, AUD, REG, BEC.",
         },
       },
@@ -981,7 +981,7 @@ export const t = {
         lessons: 40,
         hours: 60,
         desc: {
-          ar: "زمالة الهيئة السعودية للمحاسبين القانونيين.",
+          ar: "زمالة الهيئة السعودية للمحاسبين القانونيين. كورس مدفوع — السعر لدى المنصة.",
           en: "Saudi Organization for Chartered & Professional Accountants fellowship.",
         },
       },

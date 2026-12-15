@@ -34,7 +34,7 @@ type Book = {
 const BOOKS: Book[] = [
   {
     id: "qa-book-1",
-    title: { ar: "ACCA_Subjects_and_Grading محتويات الشهادة كاملة", en: "ACCA_Subjects_and_Grading محتويات الشهادة كاملة" },
+    title: { ar: "ACCA — مواد الشهادة ونظام التقييم", en: "ACCA — مواد الشهادة ونظام التقييم" },
     description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (0.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (0.3 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
@@ -89,7 +89,7 @@ const BOOKS: Book[] = [
   },
   {
     id: "qa-book-6",
-    title: { ar: "ACCA_Advanced_Financial_Management_AFM", en: "ACCA_Advanced_Financial_Management_AFM" },
+    title: { ar: "ACCA AFM — الإدارة المالية المتقدمة", en: "ACCA AFM — الإدارة المالية المتقدمة" },
     description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (6.1 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (6.1 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
@@ -454,7 +454,7 @@ const BOOKS: Book[] = [
     id: "ahmed-qa-summaries-archive",
     title: { ar: "ملخصات سؤال وجواب — نسخة أرشيف الإنترنت", en: "Q&A Summaries \u2014 Internet Archive Copy" },
     description: { ar: "نفس ملخصات سؤال وجواب (39 ملفًا) محفوظة على أرشيف الإنترنت للتحميل المباشر.", en: "The same Q&A summaries (39 files) preserved on the Internet Archive for direct download." },
-    category: "شهادات مهنية",
+    category: "الشهادات المهنية",
     type: "مرجع",
     free: true,
     lang: "AR",
@@ -516,7 +516,7 @@ const BOOKS: Book[] = [
       en: "Intermediate Accounting — Kieso",
     },
     description: {
-      ar: "المرجع الأكاديمي الأشهر للمحاسبة المتوسطة والمتقدمة — يُعتمد في CPA وCMA",
+      ar: "المرجع الأكاديمي الأشهر للمحاسبة المتوسطة والمتقدمة — يُعتمد في CPA وCMA — السعر لدى الناشر",
       en: "The world's leading intermediate accounting textbook — used in CPA and CMA prep",
     },
     category: "الشهادات المهنية",
@@ -530,7 +530,7 @@ const BOOKS: Book[] = [
     id: "horngren-cost",
     title: { ar: "Cost Accounting — Horngren", en: "Cost Accounting: A Managerial Emphasis" },
     description: {
-      ar: "المرجع العالمي الأشهر في محاسبة التكاليف والإدارة — يُعتمد في CMA",
+      ar: "المرجع العالمي الأشهر في محاسبة التكاليف والإدارة — يُعتمد في CMA — السعر لدى الناشر",
       en: "The world's leading cost accounting textbook — used in CMA prep",
     },
     category: "التقارير والتحليل",
@@ -547,7 +547,7 @@ const BOOKS: Book[] = [
       en: "Financial Accounting — Warren",
     },
     description: {
-      ar: "من أشهر كتب المحاسبة المالية الجامعية عالمياً — مثالي للأساسيات",
+      ar: "من أشهر كتب المحاسبة المالية الجامعية عالمياً — مثالي للأساسيات — السعر لدى الناشر",
       en: "One of the most popular financial accounting textbooks worldwide",
     },
     category: "الأساسيات",
@@ -561,7 +561,7 @@ const BOOKS: Book[] = [
     id: "wiley-cma",
     title: { ar: "CMA Exam Review — Wiley CMAexcel", en: "Wiley CMAexcel Learning System" },
     description: {
-      ar: "الدليل الرسمي للتحضير لاختبار CMA من Wiley — الجزءان الأول والثاني",
+      ar: "الدليل الرسمي للتحضير لاختبار CMA من Wiley — الجزءان الأول والثاني — السعر لدى الناشر",
       en: "Official CMA exam prep guide from Wiley — Parts 1 and 2",
     },
     category: "الشهادات المهنية",
