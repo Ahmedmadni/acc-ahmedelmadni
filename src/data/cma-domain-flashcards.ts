@@ -96,6 +96,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "إجمالي المقبوضات التشغيلية النقدية ناقص المدفوعات التشغيلية النقدية وفق تصنيف المعيار المطبق.",
         "en": "Operating cash receipts less operating cash payments, classified under the applicable accounting standard."
       }
+    },
+    {
+      "id": "external-reporting-orig-1",
+      "front": { "ar": "متى يتوقف إهلاك أصل محتفظ به للبيع؟", "en": "When does depreciation stop for a held-for-sale asset?" },
+      "back": { "ar": "عند استيفاء شروط التصنيف، ويقاس بالأدنى من الدفترية والقيمة العادلة ناقص تكاليف البيع.", "en": "When classification criteria are met; measure at lower of carrying amount and fair value less costs to sell." }
+    },
+    {
+      "id": "external-reporting-orig-2",
+      "front": { "ar": "ما القيمة القابلة للاسترداد؟", "en": "What is recoverable amount?" },
+      "back": { "ar": "الأعلى من القيمة العادلة ناقص تكاليف البيع والقيمة في الاستخدام.", "en": "Higher of fair value less costs of disposal and value in use." }
     }
   ],
   "planning-budgeting": [
@@ -186,6 +196,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "تضيف الموازنة المتجددة فترة جديدة مع انتهاء فترة سابقة، بينما تنتهي الموازنة السنوية عند نهاية السنة المحددة.",
         "en": "A rolling budget adds a new period as one expires, while a fixed-horizon annual budget ends at its specified year-end."
       }
+    },
+    {
+      "id": "planning-budgeting-orig-1",
+      "front": { "ar": "كيف يفصل فرق الحجم عن الأداء؟", "en": "How are volume and performance variances separated?" },
+      "back": { "ar": "جسر من الموازنة الثابتة إلى المرنة ثم الفعلي.", "en": "Bridge static budget to flexible budget, then to actual." }
+    },
+    {
+      "id": "planning-budgeting-orig-2",
+      "front": { "ar": "ما أثر ركود الموازنة؟", "en": "Effect of budgetary slack?" },
+      "back": { "ar": "أهداف سهلة وتخصيص موارد مشوه وثقة أقل في الموازنة.", "en": "Easy targets, distorted resource allocation and less budget credibility." }
     }
   ],
   "performance-mgmt": [
@@ -276,6 +296,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "مركز الربح مسؤول عن الإيرادات والتكاليف، ومركز الاستثمار يمتد تقييمه إلى الأصول أو رأس المال المستخدم ضمن صلاحياته.",
         "en": "A profit center is responsible for revenues and costs; an investment center also considers assets or capital employed within its authority."
       }
+    },
+    {
+      "id": "performance-mgmt-orig-1",
+      "front": { "ar": "متى يقبل مشروع يخفض ROI؟", "en": "When accept a project diluting ROI?" },
+      "back": { "ar": "إذا زاد الدخل المتبقي، أي عائده فوق تكلفة رأس المال.", "en": "If residual income rises, i.e. return exceeds capital cost." }
+    },
+    {
+      "id": "performance-mgmt-orig-2",
+      "front": { "ar": "حد سعر التحويل الأدنى بطاقة فائضة؟", "en": "Transfer-price floor with spare capacity?" },
+      "back": { "ar": "التكلفة المتغيرة الإضافية؛ وبطاقة ممتلئة تضاف تكلفة الفرصة.", "en": "Incremental variable cost; at full capacity add opportunity cost." }
     }
   ],
   "cost-mgmt": [
@@ -366,6 +396,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "التكلفة الأولية = المواد المباشرة + العمل المباشر؛ تكلفة التحويل = العمل المباشر + التكاليف الصناعية غير المباشرة.",
         "en": "Prime costs = direct materials + direct labor; conversion costs = direct labor + manufacturing overhead."
       }
+    },
+    {
+      "id": "cost-mgmt-orig-1",
+      "front": { "ar": "معادلة العالي والمنخفض؟", "en": "High-low formula?" },
+      "back": { "ar": "المعدل المتغير = فرق التكلفة ÷ فرق النشاط، ثم الثابت من أي نقطة.", "en": "Variable rate = cost difference / activity difference; fixed from either point." }
+    },
+    {
+      "id": "cost-mgmt-orig-2",
+      "front": { "ar": "متى يزيد ربح التكلفة الكلية؟", "en": "When is absorption profit higher?" },
+      "back": { "ar": "عندما يزيد المخزون فتؤجل ثابتة صناعية في المخزون.", "en": "When inventory rises, deferring fixed overhead in inventory." }
     }
   ],
   "internal-controls": [
@@ -456,6 +496,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "لإثبات متابعة الاستثناءات والتحقق من التصحيحات وإتاحة مسار مراجعة مستقل، لا مجرد إتمام المطابقة شكليًا.",
         "en": "To evidence exception follow-up, verify corrections and support independent review rather than merely completing reconciliation formally."
       }
+    },
+    {
+      "id": "internal-controls-orig-1",
+      "front": { "ar": "مثال فصل صلاحيات في المدفوعات؟", "en": "Segregation example in payments?" },
+      "back": { "ar": "من ينشئ المورد لا يعتمد فواتيره ولا يحرر الدفع، مع مطابقة ثلاثية.", "en": "Vendor creator must not approve invoices or release payment; use three-way matching." }
+    },
+    {
+      "id": "internal-controls-orig-2",
+      "front": { "ar": "من يملك المخاطر في الخط الأول؟", "en": "Who owns risk in the first line?" },
+      "back": { "ar": "الإدارة التشغيلية.", "en": "Operating management." }
     }
   ],
   "technology-analytics": [
@@ -546,6 +596,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "افحص الاكتمال والدقة والاتساق والتكرار والتوقيت، وطابق عينات مع المصدر، ووثق القيود المؤثرة.",
         "en": "Check completeness, accuracy, consistency, duplication and timeliness; reconcile samples to the source and document material limitations."
       }
+    },
+    {
+      "id": "technology-analytics-orig-1",
+      "front": { "ar": "أنواع التحليلات الأربعة؟", "en": "Four analytics types?" },
+      "back": { "ar": "وصفي وتشخيصي وتنبؤي وتوجيهي.", "en": "Descriptive, diagnostic, predictive, prescriptive." }
+    },
+    {
+      "id": "technology-analytics-orig-2",
+      "front": { "ar": "أقل صلاحية لازمة تعني؟", "en": "Least privilege means?" },
+      "back": { "ar": "منح كل مستخدم الصلاحيات الضرورية لعمله فقط.", "en": "Grant each user only access necessary for their job." }
     }
   ],
   "financial-statement-analysis": [
@@ -636,6 +696,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "(قيمة الفترة الحالية − قيمة فترة الأساس) ÷ قيمة فترة الأساس × 100%، إذا كان الأساس غير صفري، مع الحذر من القيم السالبة.",
         "en": "(Current-period value − base-period value) ÷ base-period value × 100%, with a nonzero base and caution for negative values."
       }
+    },
+    {
+      "id": "financial-statement-analysis-orig-1",
+      "front": { "ar": "معادلة دورة تحويل النقد؟", "en": "Cash conversion cycle formula?" },
+      "back": { "ar": "DSO + DIO − DPO.", "en": "DSO + DIO \u2212 DPO." }
+    },
+    {
+      "id": "financial-statement-analysis-orig-2",
+      "front": { "ar": "علامة ضعف جودة أرباح؟", "en": "Sign of weak earnings quality?" },
+      "back": { "ar": "ربح متزايد مع تدفق تشغيلي ضعيف وذمم تنمو أسرع من المبيعات.", "en": "Rising profit with weak operating cash flow and receivables outgrowing sales." }
     }
   ],
   "corporate-finance": [
@@ -726,6 +796,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "العائد المتوقع للسوق ناقص معدل العائد الخالي من المخاطر، باستخدام أفق وأساس قياس متسقين.",
         "en": "Expected market return less the risk-free rate, using a consistent horizon and measurement basis."
       }
+    },
+    {
+      "id": "corporate-finance-orig-1",
+      "front": { "ar": "تكلفة الدين في WACC؟", "en": "Cost of debt in WACC?" },
+      "back": { "ar": "بعد الضريبة: المعدل × (1 − معدل الضريبة) عند قابلية الفائدة للخصم.", "en": "After tax: rate \u00d7 (1 \u2212 tax rate) when interest is deductible." }
+    },
+    {
+      "id": "corporate-finance-orig-2",
+      "front": { "ar": "نموذج جوردون؟", "en": "Gordon model?" },
+      "back": { "ar": "P0 = D1 ÷ (ke − g) بشرط ke أكبر من g.", "en": "P0 = D1 / (ke \u2212 g), requiring ke > g." }
     }
   ],
   "decision-analysis": [
@@ -816,6 +896,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "قارن الإيرادات التفاضلية بالتكاليف التفاضلية، وراعِ تكلفة الفرصة البديلة إن وجدت وتأثير الطلب على العملاء والأسعار.",
         "en": "Compare incremental revenue with incremental costs, considering any opportunity cost and effects on existing customers and prices."
       }
+    },
+    {
+      "id": "decision-analysis-orig-1",
+      "front": { "ar": "نقطة التعادل بالوحدات؟", "en": "Break-even units?" },
+      "back": { "ar": "التكاليف الثابتة ÷ هامش مساهمة الوحدة.", "en": "Fixed costs / unit contribution margin." }
+    },
+    {
+      "id": "decision-analysis-orig-2",
+      "front": { "ar": "قرار إيقاف خط يعتمد على؟", "en": "Drop-line decision depends on?" },
+      "back": { "ar": "هامش المساهمة المفقود مقابل الثابتة القابلة للتجنب فقط.", "en": "Lost contribution versus avoidable fixed cost only." }
     }
   ],
   "risk-mgmt": [
@@ -906,6 +996,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "نقل الخطر يشارك طرفًا آخر بعض تبعاته، مثل التأمين، وقد تبقى مخاطر التحمل والاستثناءات والطرف المقابل.",
         "en": "Risk transfer shifts or shares some consequences with another party, such as insurance; deductibles, exclusions and counterparty risks may remain."
       }
+    },
+    {
+      "id": "risk-mgmt-orig-1",
+      "front": { "ar": "استجابات المخاطر الأربع؟", "en": "Four risk responses?" },
+      "back": { "ar": "تجنب وتخفيف ونقل وقبول واعٍ.", "en": "Avoid, reduce, transfer, consciously accept." }
+    },
+    {
+      "id": "risk-mgmt-orig-2",
+      "front": { "ar": "شهية مقابل تحمل المخاطر؟", "en": "Appetite versus tolerance?" },
+      "back": { "ar": "الشهية مستوى عام، والتحمل انحراف مسموح حول هدف.", "en": "Appetite is broad level; tolerance is allowable deviation around an objective." }
     }
   ],
   "investment-decisions": [
@@ -996,6 +1096,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "العادية تجمع التدفقات غير المخصومة؛ والمخصومة تجمع القيم الحالية للتدفقات حتى استرداد الاستثمار، وقد لا يتحقق الاسترداد.",
         "en": "Simple payback accumulates undiscounted cash flows; discounted payback accumulates present values until recovery, which may never occur."
       }
+    },
+    {
+      "id": "investment-decisions-orig-1",
+      "front": { "ar": "NPV أم IRR عند التعارض لمشاريع متنافية؟", "en": "NPV or IRR when mutually exclusive projects conflict?" },
+      "back": { "ar": "NPV لأنه يقيس زيادة الثروة بالمبلغ.", "en": "NPV, as it measures wealth added in currency." }
+    },
+    {
+      "id": "investment-decisions-orig-2",
+      "front": { "ar": "فترة الاسترداد تقيس؟", "en": "Payback measures?" },
+      "back": { "ar": "السيولة والزمن لاسترداد الاستثمار، لا ربحية ما بعده.", "en": "Liquidity and time to recover investment, not later profitability." }
     }
   ],
   "professional-ethics": [
@@ -1086,6 +1196,16 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
         "ar": "حافظ على إجراءات التحقق الجوهرية، وأبلغ عن القيود أو التأخير اللازم، ولا تعرض نتائج غير مؤكدة على أنها مؤكدة.",
         "en": "Retain material verification procedures, communicate limitations or necessary delay, and do not present uncertain results as certain."
       }
+    },
+    {
+      "id": "professional-ethics-orig-1",
+      "front": { "ar": "معايير IMA الأخلاقية؟", "en": "IMA ethical standards?" },
+      "back": { "ar": "الكفاءة والسرية والنزاهة والمصداقية.", "en": "Competence, confidentiality, integrity, credibility." }
+    },
+    {
+      "id": "professional-ethics-orig-2",
+      "front": { "ar": "عوامل مثلث الاحتيال؟", "en": "Fraud triangle factors?" },
+      "back": { "ar": "ضغط وفرصة وتبرير.", "en": "Pressure, opportunity, rationalisation." }
     }
   ]
 };
