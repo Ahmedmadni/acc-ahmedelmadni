@@ -4,6 +4,15 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   "su7-cost-terms": {
     topicId: "su7-cost-terms",
+    lessonSections: [
+      {
+        heading: { ar: "هدف التكلفة يغير الحكم", en: "The cost object changes the answer" },
+        body: {
+          ar: "إيجار مستودع المعدات 30,000 شهريًا يخدم 3 مشاريع مقاولات. إذا كان هدف التكلفة هو المستودع نفسه فالإيجار تكلفة مباشرة له، أما إذا كان الهدف كل مشروع فهو تكلفة غير مباشرة تُخصص بمسبب مثل أيام استخدام المعدات. خطأ شائع: وصف التكلفة بأنها مباشرة أو غير مباشرة دون تحديد الهدف أولًا.",
+          en: "Equipment-yard rent of 30,000 a month serves three construction projects. If the cost object is the yard itself, rent is direct; if the object is each project, rent is indirect and allocated by a driver such as equipment-days. Common error: calling a cost direct or indirect without first defining the object.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 7، 7.1: هدف التكلفة ومسببها، التتبع والتخصيص، التصنيع والتكاليف القابلة للرسملة.",
       en: "SU 7 §7.1: cost objects and drivers, tracing versus allocation, manufacturing and inventoriable costs.",
@@ -35,6 +44,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su7-cost-behavior": {
     topicId: "su7-cost-behavior",
+    lessonSections: [
+      {
+        heading: { ar: "طريقة العالي والمنخفض بحذر", en: "High-low method with care" },
+        body: {
+          ar: "تكاليف صيانة كسّارة: عند 4,000 طن بلغت 26,000، وعند 7,000 طن بلغت 35,000. المعدل المتغير = (35,000−26,000)÷(7,000−4,000)=3 للطن، والثابت = 26,000−3×4,000=14,000. عند 6,000 طن التوقع 32,000. تحقق أن النقطتين داخل المدى الملائم وخاليتان من أعطال استثنائية قبل اعتماد المعادلة.",
+          en: "Crusher maintenance cost 26,000 at 4,000 tons and 35,000 at 7,000 tons. Variable rate = (35,000\u221226,000)/(7,000\u22124,000)=3 per ton; fixed cost = 26,000\u22123\u00d74,000=14,000. Forecast at 6,000 tons is 32,000. Confirm both points lie inside the relevant range and exclude abnormal breakdowns before relying on the equation.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 7، 7.2: ثابت ومتغير ومختلط، تكلفة الوحدة والمجموع، وحدود المدى الملائم.",
       en: "SU 7 §7.2: fixed, variable and mixed costs, unit versus total behavior and relevant range.",
@@ -66,6 +84,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su7-costing-techniques": {
     topicId: "su7-costing-techniques",
+    lessonSections: [
+      {
+        heading: { ar: "معدل التحميل المحدد مقدمًا", en: "Predetermined overhead rate" },
+        body: {
+          ar: "قدرت ورشة صيانة تكاليف صناعية غير مباشرة 480,000 وساعات عمل مباشرة 24,000 ساعة، فالمعدل 20 للساعة. أمر إصلاح استهلك 35 ساعة فيُحمّل 700. إذا بلغت الصناعية الفعلية 500,000 والمحملة 490,000 فالفرق 10,000 نقص تحميل يُسوّى بحسب جوهريته.",
+          en: "A maintenance workshop budgets overhead of 480,000 and 24,000 direct labor hours, so the rate is 20 per hour. A repair job using 35 hours absorbs 700. If actual overhead is 500,000 and applied overhead 490,000, the 10,000 underapplied amount is disposed of according to materiality.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 7، 7.3: التكلفة الفعلية والعادية والعادية الموسعة والمعيارية والربط بأنظمة التجميع.",
       en: "SU 7 §7.3: actual, normal, extended-normal and standard costing and their relation to accumulation systems.",
@@ -97,6 +124,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su7-absorption-variable": {
     topicId: "su7-absorption-variable",
+    lessonSections: [
+      {
+        heading: { ar: "أثر تغير المخزون على الربح", en: "Inventory change and profit" },
+        body: {
+          ar: "سعر البيع 100، والتكلفة المتغيرة 60، والثابتة الصناعية 200,000. أُنتج 10,000 وبِيع 8,000. ربح التكلفة المتغيرة = 8,000×40−200,000=120,000. في التكلفة الكلية تُرحّل ثابتة 20 للوحدة ×2,000 وحدة مخزون =40,000، فيكون الربح 160,000. الفرق سببه توقيت الاعتراف بالثابتة لا كفاءة التشغيل.",
+          en: "Price is 100, variable cost 60 and fixed factory overhead 200,000. Production is 10,000 and sales 8,000. Variable-costing profit = 8,000\u00d740\u2212200,000=120,000. Absorption costing defers 20 per unit \u00d72,000 inventory units =40,000, giving profit of 160,000. The gap is timing of fixed-cost recognition, not operating efficiency.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 7، 7.4: تكلفة المنتج وهوامش الربح تحت الامتصاص والمتغير وتسوية فروق المخزون.",
       en: "SU 7 §7.4: product cost, margins and inventory-income reconciliation under absorption and variable costing.",
@@ -128,6 +164,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su8-job-order": {
     topicId: "su8-job-order",
+    lessonSections: [
+      {
+        heading: { ar: "تكلفة أمر مقاولات", en: "Costing a construction job" },
+        body: {
+          ar: "أمر تشطيب: مواد مباشرة 180,000، أجور مباشرة 90,000، ومعدل تحميل 60% من الأجور المباشرة. الصناعية المحملة 54,000 وإجمالي تكلفة الأمر 324,000. عند إتمام 70% من العمل لا تُعترف الإيرادات تلقائيًا بنفس النسبة؛ راجع شروط العقد ومعيار الإيراد قبل الاعتراف.",
+          en: "A fit-out job uses direct materials of 180,000 and direct labor of 90,000, with overhead applied at 60% of direct labor. Applied overhead is 54,000 and total job cost 324,000. Completing 70% of the work does not automatically justify recognizing 70% of revenue; check contract terms and the revenue standard first.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 8، 8.1: بطاقة تكلفة الأمر، تدفق المخزون، تحميل الصناعية والتلف وإعادة العمل.",
       en: "SU 8 §8.1: job sheets, inventory cost flow, overhead application, spoilage and rework.",
@@ -159,6 +204,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su8-process": {
     topicId: "su8-process",
+    lessonSections: [
+      {
+        heading: { ar: "الوحدات المعادلة FIFO", en: "Equivalent units under FIFO" },
+        body: {
+          ar: "مخزون أول المدة 1,000 وحدة مكتملة 40%، بدأ 9,000، وأُكمل 8,500، ومخزون آخر المدة 1,500 مكتملة 60%. وحدات FIFO المعادلة للتحويل = إكمال الأول 600 + بدأ وأُكمل 7,500 + آخر المدة 900 = 9,000. الخلط بين المتوسط المرجح وFIFO يغير تكلفة الوحدة عند تغير الأسعار.",
+          en: "Beginning inventory is 1,000 units 40% complete, 9,000 started, 8,500 completed and ending inventory 1,500 units 60% complete. FIFO equivalent units for conversion = 600 to finish beginning + 7,500 started and completed + 900 ending = 9,000. Mixing weighted-average with FIFO distorts unit cost when prices change.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 8، 8.2: تجميع التكلفة لكل مرحلة، نقل الوحدات والتكلفة والوحدات المكافئة مفهوميًا.",
       en: "SU 8 §8.2: departmental accumulation, transferred costs and conceptual equivalent units.",
@@ -190,6 +244,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su8-abc": {
     topicId: "su8-abc",
+    lessonSections: [
+      {
+        heading: { ar: "ABC يكشف تكلفة التعقيد", en: "ABC reveals complexity cost" },
+        body: {
+          ar: "منتج قياسي 10,000 وحدة ومنتج خاص 1,000 وحدة. مجمع إعداد الآلات 90,000 بعدد إعدادات 10 للقياسي و50 للخاص. نصيب القياسي 15,000 (1.50 للوحدة) والخاص 75,000 (75 للوحدة). التخصيص بساعات العمل وحده كان سيخفي أن التعقيد لا الحجم هو مسبب التكلفة.",
+          en: "A standard product makes 10,000 units and a special product 1,000. The setup pool is 90,000 with 10 setups for standard and 50 for special. Standard absorbs 15,000 (1.50 per unit) and special 75,000 (75 per unit). Allocating by labor hours alone would hide that complexity, not volume, drives the cost.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 8، 8.3: هرَم الأنشطة، التخصيص على مرحلتين، الدعم المتبادل ودقة تسعير المنتجات.",
       en: "SU 8 §8.3: activity hierarchy, two-stage assignments, product cross-subsidy and management use.",
@@ -221,6 +284,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su8-life-cycle": {
     topicId: "su8-life-cycle",
+    lessonSections: [
+      {
+        heading: { ar: "تكلفة دورة الحياة والتكلفة المستهدفة", en: "Life-cycle and target costing" },
+        body: {
+          ar: "سعر سوق مستهدف 500 وهامش ربح مطلوب 20% من السعر، فالتكلفة المسموحة 400. إذا كانت التكلفة الحالية المتوقعة 450 فالفجوة 50 تُعالج بإعادة تصميم قبل الإنتاج لا بخفض جودة بعد البيع. تكلفة دورة الحياة تضيف الصيانة والضمان والتخلص إلى تكلفة التصنيع.",
+          en: "Target market price is 500 with a required margin of 20% of price, so allowable cost is 400. If expected cost is 450, close the 50 gap by redesign before production, not by cutting quality after sale. Life-cycle costing adds maintenance, warranty and disposal to manufacturing cost.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 8، 8.4: ما قبل الإنتاج وأثناءه وبعده، تسعير العمر الكامل وآثار التصميم.",
       en: "SU 8 §8.4: upstream, production and downstream costs, whole-life pricing and design trade-offs.",
@@ -283,6 +355,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su9-overhead": {
     topicId: "su9-overhead",
+    lessonSections: [
+      {
+        heading: { ar: "نقص وزيادة التحميل", en: "Under- and overapplied overhead" },
+        body: {
+          ar: "صناعية فعلية 520,000 ومحملة 500,000، فنقص التحميل 20,000. إذا كان غير جوهري يُقفل في تكلفة المبيعات فيزيدها، وإذا كان جوهريًا يوزع على المخزون وتكلفة المبيعات بنسب أرصدتها. لا تخلط بين نقص التحميل وانحراف الإنفاق؛ الأول نتيجة معدل وحجم معًا.",
+          en: "Actual overhead is 520,000 and applied overhead 500,000, so underapplied overhead is 20,000. If immaterial, close it to cost of goods sold; if material, prorate it across inventory and cost of goods sold. Underapplied overhead is not the same as a spending variance; it reflects both rate and volume.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 9، 9.2: مجمعات الصناعية ومعدلات التحميل والطاقة وفروق التحميل وتسويتها.",
       en: "SU 9 §9.2: overhead pools, capacity denominators, departmental rates and disposal of application differences.",
@@ -314,6 +395,15 @@ export const CMA_TOPIC_GUIDES_7_9: Record<string, CmaTopicGuide> = {
   },
   "su9-service-departments": {
     topicId: "su9-service-departments",
+    lessonSections: [
+      {
+        heading: { ar: "الطريقة المباشرة مقابل التدرجية", en: "Direct versus step-down allocation" },
+        body: {
+          ar: "قسم صيانة تكلفته 100,000 يخدم الإنتاج أ بنسبة 60% وب بنسبة 30% وقسم تقنية المعلومات بنسبة 10%. بالطريقة المباشرة يتجاهل خدمته لتقنية المعلومات فيوزع 66,667 و33,333. بالتدرجية إذا وُزع أولًا تحمل تقنية المعلومات 10,000 ثم يعاد توزيع تكلفتها، فتتغير تكلفة المنتج النهائية.",
+          en: "A maintenance department costing 100,000 serves Production A 60%, B 30% and IT 10%. The direct method ignores service to IT and allocates 66,667 and 33,333. Under step-down, if maintenance is allocated first, IT bears 10,000 and its cost is then reallocated, changing final product cost.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 9، 9.3: التخصيص المباشر والتنازلي والتبادلي والمعدل الواحد أو المزدوج.",
       en: "SU 9 §9.3: direct, step-down and reciprocal methods plus single versus dual service rates.",

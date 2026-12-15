@@ -4,6 +4,15 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   "su10-jit-lean": {
     topicId: "su10-jit-lean",
+    lessonSections: [
+      {
+        heading: { ar: "JIT ومخاطر الاعتماد على مورد واحد", en: "JIT and single-supplier risk" },
+        body: {
+          ar: "خفض مخزون المواد من 45 يومًا إلى 7 أيام حرر نقدية وخفّض التلف، لكنه جعل خط الإنتاج حساسًا لتأخر مورد واحد. الحل الرشيق ليس صفر مخزون دائمًا؛ حدد مخزون أمان للمواد الحرجة وقارن تكلفة الاحتفاظ بتكلفة توقف الخط يومًا واحدًا.",
+          en: "Cutting materials inventory from 45 days to 7 freed cash and reduced spoilage, but made the line sensitive to one supplier's delay. Lean does not always mean zero inventory; set safety stock for critical items and compare holding cost with the cost of one day of line stoppage.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 10، 10.1: نظم السحب والإنتاج في الوقت المناسب والخلايا الإنتاجية ومبادئ الإدارة الرشيقة.",
       en: "SU 10 §10.1: pull systems, just-in-time, manufacturing cells and lean resource principles.",
@@ -54,6 +63,15 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su10-erp-outsourcing": {
     topicId: "su10-erp-outsourcing",
+    lessonSections: [
+      {
+        heading: { ar: "قرار الاستعانة الخارجية", en: "Outsourcing decision" },
+        body: {
+          ar: "تكلفة تشغيل داخلي لأسطول نقل 900,000 منها 250,000 ثابتة لا يمكن تجنبها، وعرض خارجي 700,000. المقارنة الصحيحة: تكلفة قابلة للتجنب 650,000 مقابل 700,000، فالإبقاء داخليًا أوفر 50,000 قبل الجودة والمخاطر. إدخال الثابتة غير القابلة للتجنب يقلب القرار خطأ.",
+          en: "Running a transport fleet in-house costs 900,000, of which 250,000 is unavoidable fixed cost; an outside quote is 700,000. Compare avoidable cost of 650,000 with 700,000: keeping it in-house saves 50,000 before quality and risk. Including unavoidable fixed cost reverses the decision wrongly.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 10، 10.2: تفجير قائمة المواد MRP، تخطيط موارد التصنيع والمؤسسة، والتعهيد.",
       en: "SU 10 §10.2: bill-of-materials explosion, MRP/MRP II/ERP integration and outsourcing.",
@@ -107,6 +125,15 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su10-capacity": {
     topicId: "su10-capacity",
+    lessonSections: [
+      {
+        heading: { ar: "الطاقة العملية مقابل النظرية", en: "Practical versus theoretical capacity" },
+        body: {
+          ar: "طاقة نظرية 100,000 ساعة وطاقة عملية 80,000 بعد الصيانة والإجازات، وصناعية ثابتة 1,600,000. المعدل بالطاقة العملية 20 للساعة، وبالنظرية 16. استخدام النظرية يخفض تكلفة الوحدة ظاهريًا ويخفي تكلفة الطاقة غير المستغلة عن الإدارة.",
+          en: "Theoretical capacity is 100,000 hours and practical capacity 80,000 after maintenance and holidays; fixed overhead is 1,600,000. The practical-capacity rate is 20 per hour versus 16 on theoretical. Using theoretical capacity understates unit cost and hides unused-capacity cost from management.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 10، 10.3: الطاقة النظرية والعملية والطبيعية وتكلفة الموارد غير المستغلة.",
       en: "SU 10 §10.3: theoretical, practical and normal capacity and unused-resource costs.",
@@ -157,6 +184,15 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su11-value-chain": {
     topicId: "su11-value-chain",
+    lessonSections: [
+      {
+        heading: { ar: "سلسلة القيمة في المقاولات", en: "Value chain in contracting" },
+        body: {
+          ar: "هامش مشروع مقاولات لا يصنع في التنفيذ فقط؛ التسعير الدقيق والشراء المبكر وإدارة المطالبات وتقليل إعادة العمل كلها حلقات قيمة. إذا خسر المشروع بسبب إعادة عمل 4% من الإيراد، فالعلاج في ضبط الجودة قبل الصب لا في خفض أجور العمالة.",
+          en: "A contracting margin is not made in execution alone; accurate estimating, early procurement, claims management and less rework are all value links. If a project loses 4% of revenue to rework, the fix is quality control before pouring concrete, not cutting labor wages.",
+        },
+      },
+    ],
     scope: {
       ar: "الوحدة 11، 11.1: سلسلة القيمة، نشاط يضيف قيمة، سلسلة التوريد وهندسة القيمة في مرحلة التصميم.",
       en: "SU 11 §11.1: value-chain activities, customer value, supply links and design-stage value engineering.",
