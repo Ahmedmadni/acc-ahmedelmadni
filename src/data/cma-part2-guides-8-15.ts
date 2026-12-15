@@ -1,5 +1,6 @@
 import { CMA_PART2_TOPICS_8_15 } from "@/data/cma-part2-topics-8-15";
 import type { CmaTopicGuide, CmaStudyUnitCase } from "@/data/cma-guides";
+import { CMA_PART2_DEEP_DIVE_8_15 } from "@/data/cma-part2-deep-dive-8-15";
 
 type Row = readonly [
   id: string, conceptAr: string, conceptEn: string,
@@ -416,6 +417,7 @@ export const CMA_PART2_GUIDES_8_15: Record<string, CmaTopicGuide> = Object.fromE
         { heading: { ar: "المفاهيم والتمييز", en: "Concepts and distinctions" }, body: { ar: conceptsAr, en: conceptsEn } },
         { heading: { ar: "منهج الحل والتحليل", en: "Method and calculation" }, body: { ar: methodAr, en: methodEn } },
         { heading: { ar: "تفسير النتيجة واتخاذ القرار", en: "Interpretation and decision" }, body: { ar: judgmentAr, en: judgmentEn } },
+        ...(CMA_PART2_DEEP_DIVE_8_15[id] ?? []),
       ],
       workflow: {
         ar: `حدد واقعة ${topic.titleAr} والبدائل المتاحة؛ ثبت وحدات القياس والفترة والافتراضات؛ طبّق العلاقة أو معيار الحكم المناسب؛ تحقق من الأثر التفاضلي والمخاطر ثم وثّق النتيجة.`,
