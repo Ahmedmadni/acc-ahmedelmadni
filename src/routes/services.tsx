@@ -14,6 +14,8 @@ import {
   type ServiceEntry,
 } from "@/lib/services-catalog";
 import { playClick, playHover } from "@/lib/sound";
+import { usePublicLibraryItems } from "@/lib/library/public-items";
+import { useMemo } from "react";
 
 export const Route = createFileRoute("/services")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({
@@ -106,8 +108,18 @@ function ServicesPage({ lang, initialService }: { lang: Lang; initialService?: s
   const [selected, setSelected] = useState<string | undefined>(initialService);
   const m = useMotionSafe();
 
-  const filtered =
-    category === "all" ? SERVICES_CATALOG : SERVICES_CATALOG.filter((s) => s.category === category);
+  const dbServices = usePublicLibraryItems("service");
+  const catalog = useMemo(() => {
+    if (!dbServices) return SERVICES_CATALOG;
+    const byId = new Map(dbServices.map((d) => [d.tags?.[0], d]));
+    const known = SERVICES_CATALOG.filter((s) => byId.has(s.id)).map((s) => {
+      const d = byId.get(s.id)!;
+      return { ...s, titleAr: d.title_ar, titleEn: d.title_en ?? s.titleEn, descAr: d.description_ar ?? s.descAr, descEn: d.description_en ?? s.descEn, category: (d.category_slug as ServiceCategoryId) ?? s.category };
+    });
+    const extra = dbServices.filter((d) => !SERVICES_CATALOG.some((s) => s.id === d.tags?.[0]));
+    return [...known, ...extra.map((d) => ({ ...SERVICES_CATALOG[0], id: d.tags?.[0] ?? d.id, titleAr: d.title_ar, titleEn: d.title_en ?? d.title_ar, descAr: d.description_ar ?? "", descEn: d.description_en ?? "", category: d.category_slug as ServiceCategoryId }))];
+  }, [dbServices]);
+  const filtered = category === "all" ? catalog : catalog.filter((s) => s.category === category);
 
   const requestService = (id: string) => {
     setSelected(id);
