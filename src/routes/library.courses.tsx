@@ -62,7 +62,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "Coursera",
     icon: "🎓",
     color: "#0056d2",
-    url: "https://www.coursera.org/specializations/ifrs",
+    url: "https://www.coursera.org/specializations/financial-reporting-accounting-standards",
   },
   "cert-cma": {
     name: "Udemy",
@@ -80,7 +80,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "SOCPA",
     icon: "🏛️",
     color: "#0d7a5f",
-    url: "https://socpa.org.sa/en/Education/Pages/default.aspx",
+    url: "https://socpa.org.sa/Training-Course/Home.aspx",
   },
   "rep-mgmt": {
     name: "Coursera",
@@ -89,10 +89,10 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     url: "https://www.coursera.org/learn/uva-darden-managerial-accounting",
   },
   "rep-cost": {
-    name: "YouTube",
-    icon: "🎬",
-    color: "#ff0033",
-    url: "https://www.youtube.com/@AccountingLectures/playlists",
+    name: "Saylor Academy",
+    icon: "🎓",
+    color: "#1f6f8b",
+    url: "https://learn.saylor.org/course/bus105",
   },
   "aud-1": {
     name: "Coursera",
@@ -140,7 +140,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "OpenLearn",
     icon: "📚",
     color: "#7b1fa2",
-    url: "https://www.open.edu/openlearn/money-business/introducing-bookkeeping-and-accounting/content-section-overview",
+    url: "https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/",
   },
   "free-financial-accounting": {
     name: "Saylor Academy",
@@ -190,11 +190,35 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     color: "#0d7a5f",
     url: "https://zatca.gov.sa/ar/Education/Pages/default.aspx",
   },
+  "ar-edraak-accounting-mgmt": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://www.edraak.info/en/programs/course/afm101-vt4_2019/",
+  },
+  "ar-edraak-non-accountants": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://edraak.org/en/programs/course/afna102-v2026-t3/",
+  },
+  "ar-edraak-cma-reports": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://www.edraak.org/en/programs/course/cma-c1-v1/",
+  },
+  "ar-zatca-einvoicing-journey": {
+    name: "ZATCA",
+    icon: "🏛️",
+    color: "#0d7a5f",
+    url: "https://zatca.gov.sa/ar/MediaCenter/News/Pages/E-Invoicing-Instructional-Journey.aspx",
+  },
   "free-audit-basics": {
     name: "OpenLearn",
     icon: "📚",
     color: "#7b1fa2",
-    url: "https://www.open.edu/openlearn/money-business",
+    url: "https://www.open.edu/openlearn/money-business/fundamentals-accounting",
   },
 };
 
@@ -344,6 +368,10 @@ function CoursesPage() {
                     <span className="inline-flex items-center gap-1">
                       <Layers className="size-3 text-[#A88765]" />
                       {t.library.cats[c.cat as Exclude<CatKey, "all">][lang]}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GraduationCap className="size-3 text-[#A88765]" />
+                      {t.library.levels[c.level as Exclude<LevelKey, "all">][lang]}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3 text-[#A88765]" />

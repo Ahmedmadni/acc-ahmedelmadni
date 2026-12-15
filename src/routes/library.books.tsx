@@ -24,7 +24,7 @@ type Book = {
   title: { ar: string; en: string };
   description: { ar: string; en: string };
   category: string;
-  type: "PDF" | "Excel" | "كتاب";
+  type: "PDF" | "Excel" | "كتاب" | "مرجع";
   free: boolean;
   lang: "AR" | "EN";
   url: string;
@@ -34,13 +34,13 @@ type Book = {
 const BOOKS: Book[] = [
   {
     id: "ifrs-standards",
-    title: { ar: "معايير IFRS — النص الرسمي الكامل", en: "IFRS Standards — Full Official Text" },
+    title: { ar: "معايير IFRS — قائمة المعايير الرسمية", en: "IFRS Standards — Official List of Standards" },
     description: {
       ar: "النص الرسمي لمعايير IFRS الصادر عن مجلس معايير المحاسبة الدولية IASB",
       en: "Official IFRS standards issued by the IASB",
     },
     category: "IFRS",
-    type: "PDF",
+    type: "مرجع",
     free: true,
     lang: "EN",
     url: "https://www.ifrs.org/issued-standards/list-of-standards/",
@@ -57,7 +57,7 @@ const BOOKS: Book[] = [
       en: "Official guide for VAT implementation in Saudi Arabia",
     },
     category: "الضرائب والزكاة",
-    type: "PDF",
+    type: "مرجع",
     free: true,
     lang: "AR",
     url: "https://zatca.gov.sa/ar/VAT/Pages/VAT-Guide.aspx",
@@ -74,7 +74,7 @@ const BOOKS: Book[] = [
       en: "Official guide for preparing the annual zakat return",
     },
     category: "الضرائب والزكاة",
-    type: "PDF",
+    type: "مرجع",
     free: true,
     lang: "AR",
     url: "https://zatca.gov.sa/ar/Zakat/Pages/default.aspx",
@@ -94,7 +94,7 @@ const BOOKS: Book[] = [
     type: "كتاب",
     free: false,
     lang: "EN",
-    url: "https://www.wiley.com/en-us/Intermediate+Accounting%2C+18th+Edition-p-9781119929734",
+    url: "https://www.wileyplus.com/accounting/intermediate-accounting-19th-edition-eprof23641/",
     publisher: "Wiley",
   },
   {
@@ -125,7 +125,7 @@ const BOOKS: Book[] = [
     type: "كتاب",
     free: false,
     lang: "EN",
-    url: "https://www.cengage.com/c/financial-accounting-16e-warren/9780357947975/",
+    url: "https://www.cengage.ca/c/isbn/9780357539842/?filterBy=Higher-Education",
     publisher: "Cengage",
   },
   {
@@ -169,7 +169,7 @@ const BOOKS: Book[] = [
     category: "IFRS",
     type: "PDF",
     free: true,
-    lang: "AR",
+    lang: "EN",
     url: "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2023/issued/part-a/ias-16-property-plant-and-equipment.pdf",
     publisher: "IASB",
   },
@@ -187,9 +187,52 @@ const BOOKS: Book[] = [
     url: "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2023/issued/part-a/ifrs-16-leases.pdf",
     publisher: "IASB",
   },
+  {
+    id: "socpa-quality-standards",
+    title: { ar: "معايير الجودة المعتمدة — SOCPA", en: "Approved Quality Standards — SOCPA" },
+    description: {
+      ar: "وثيقة اعتماد معايير الجودة الدولية للتطبيق في المملكة والترجمة العربية المعتمدة من الهيئة السعودية للمراجعين والمحاسبين",
+      en: "Endorsement document and approved Arabic translation of international quality management standards by SOCPA",
+    },
+    category: "المراجعة والتدقيق",
+    type: "مرجع",
+    free: true,
+    lang: "AR",
+    url: "https://socpa.org.sa/Socpa/Professional-standards/Quality-standards/3002.aspx",
+    publisher: "SOCPA",
+  },
+  {
+    id: "socpa-ethics-code",
+    title: { ar: "الميثاق الدولي لسلوك وآداب المهنة — SOCPA", en: "IESBA Code of Ethics — SOCPA" },
+    description: {
+      ar: "وثيقة اعتماد الميثاق الدولي لسلوك وآداب المهنة للتطبيق في المملكة وترجمته العربية المعتمدة",
+      en: "Endorsement document and approved Arabic translation of the IESBA Code of Ethics for Saudi Arabia",
+    },
+    category: "المراجعة والتدقيق",
+    type: "مرجع",
+    free: true,
+    lang: "AR",
+    url: "https://socpa.org.sa/ethics",
+    publisher: "SOCPA",
+  },
+  {
+    id: "socpa-ifrs-endorsement",
+    title: { ar: "وثيقة اعتماد المعايير الدولية للتقرير المالي في السعودية", en: "IFRS Endorsement Document for Saudi Arabia" },
+    description: {
+      ar: "وثيقة اعتماد المعايير الدولية للتقرير المالي للتطبيق في المملكة الصادرة عن الهيئة السعودية للمراجعين والمحاسبين",
+      en: "SOCPA document endorsing IFRS for adoption in Saudi Arabia",
+    },
+    category: "IFRS",
+    type: "PDF",
+    free: true,
+    lang: "AR",
+    url: "https://socpa.org.sa/SOCPA/files/3d/3d34a947-ca98-40f2-a48f-6d013140740a.pdf",
+    publisher: "SOCPA",
+  },
+
 ];
 
-const typeIcon = (t: Book["type"]) => (t === "PDF" ? "📄" : t === "Excel" ? "📊" : "📖");
+const typeIcon = (t: Book["type"]) => (t === "PDF" ? "📄" : t === "Excel" ? "📊" : t === "مرجع" ? "🔗" : "📖");
 
 function BooksPage() {
   const [lang] = useSiteLang();
