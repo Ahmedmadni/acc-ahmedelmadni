@@ -17,6 +17,7 @@ import { IFRS_REVIEWED_EXTRACT_QUESTIONS } from "@/data/ifrs-quiz-reviewed-extra
 import { IFRS_REVIEWED_EXTENSION_QUESTIONS } from "@/data/ifrs-quiz-reviewed-extensions";
 import { IFRSQUIZ_IMPORTED_QUESTIONS } from "@/data/ifrsquiz-imported-questions";
 import { IFRS_ORIGINAL_ADDITIONAL_QUESTIONS } from "@/data/ifrs-original-practice-20261115";
+import { IFRS_SBR_ORIGINAL_QUESTIONS } from "@/data/ifrs-sbr-original-questions";
 
 import { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
 export { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
@@ -41,6 +42,7 @@ const layers: ExamQuestion[][] = [
   IFRS_REVIEWED_EXTENSION_QUESTIONS,
   IFRSQUIZ_IMPORTED_QUESTIONS,
   IFRS_ORIGINAL_ADDITIONAL_QUESTIONS,
+  IFRS_SBR_ORIGINAL_QUESTIONS,
 ];
 
 /** Unmerged local items, retained so audits can detect IDs hidden by Map replacement. */
