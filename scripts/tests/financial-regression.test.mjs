@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax } from "../../src/lib/finance.ts";
+import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax, altmanZScore, breakEven, goodwillImpairment, inventoryNrv, marketMultiplesValuation, tieredCommission, vatPenalty, wacc } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -225,4 +225,61 @@ test("tax calculators reject invalid rates and preserve valid arithmetic", () =>
     assert.ok(Number.isNaN(deferredTax(1000,800,rate).deferredTaxLiability));
   }
   assert.ok(Number.isNaN(wht(-100,5).tax));
+});
+
+test("break-even distinguishes achievable and undefined sales targets", () => {
+  const input = {fixedCosts:1000,pricePerUnit:20,variableCostPerUnit:10,targetProfit:500,actualUnits:200};
+  const result = breakEven(input);
+  near(result.breakEvenUnits,100);
+  near(result.targetProfitUnits,150);
+  near(result.marginOfSafetyPct,0.5);
+  for (const pricePerUnit of [0,5,10]) assert.ok(Number.isNaN(breakEven({...input,pricePerUnit}).breakEvenUnits));
+  assert.ok(Number.isNaN(breakEven({...input,actualUnits:0}).marginOfSafetyPct));
+  assert.ok(Number.isNaN(breakEven({...input,fixedCosts:-1}).breakEvenUnits));
+});
+
+test("WACC validates capital structure and tax rate", () => {
+  const input = {equityValue:600,debtValue:400,costOfEquityPct:12,costOfDebtPct:5,taxRatePct:20};
+  near(wacc(input).waccPct,8.8);
+  near(wacc({...input,debtValue:0}).waccPct,12);
+  near(wacc({...input,equityValue:0}).waccPct,4);
+  for (const invalid of [{equityValue:0,debtValue:0},{equityValue:-1},{taxRatePct:101},{costOfDebtPct:Infinity}]) assert.ok(Number.isNaN(wacc({...input,...invalid}).waccPct));
+});
+
+test("Altman Z-score distinguishes undefined inputs from distress", () => {
+  const input = {workingCapital:20,totalAssets:100,retainedEarnings:10,ebit:10,marketValueEquity:50,totalLiabilities:50,sales:100};
+  near(altmanZScore(input).z,2.31);
+  assert.equal(altmanZScore(input).zone,"grey");
+  for (const invalid of [{totalAssets:0},{totalLiabilities:0},{totalAssets:-1},{ebit:Infinity}]) {
+    const result = altmanZScore({...input,...invalid});
+    assert.ok(Number.isNaN(result.z));
+    assert.equal(result.zone,"undefined");
+  }
+});
+
+test("VAT penalty and progressive commission validate inputs", () => {
+  const input = {taxDue:1000,lateRegistration:true,registrationPenalty:100,lateFilingRatePct:5,latePaymentMonths:2,latePaymentRatePctPerMonth:5};
+  near(vatPenalty(input).total,250);
+  assert.ok(Number.isNaN(vatPenalty({...input,taxDue:-1}).total));
+  assert.ok(Number.isNaN(vatPenalty({...input,latePaymentMonths:Infinity}).total));
+  const tiers = [{upTo:1000,ratePct:5},{upTo:Infinity,ratePct:10}];
+  near(tieredCommission(1500,tiers).commission,100);
+  assert.ok(Number.isNaN(tieredCommission(-1,tiers).commission));
+  assert.ok(Number.isNaN(tieredCommission(1000,[{upTo:1000,ratePct:-5}]).commission));
+  assert.ok(Number.isNaN(tieredCommission(1000,[tiers[0],tiers[0]]).commission));
+});
+
+test("impairment allocation, negative NRV and undefined share price", () => {
+  const g = goodwillImpairment({cguCarryingAmount:1000,goodwillCarryingAmount:100,recoverableAmount:800});
+  near(g.goodwillImpairmentAmount,100);
+  near(g.otherAssetsImpairment,100);
+  assert.ok(Number.isNaN(goodwillImpairment({cguCarryingAmount:100,goodwillCarryingAmount:200,recoverableAmount:50}).totalImpairment));
+  const n = inventoryNrv({cost:100,sellingPrice:20,costToComplete:30,sellingCosts:10});
+  near(n.nrv,-20);
+  near(n.carryingValue,0);
+  near(n.writeDown,100);
+  assert.ok(Number.isNaN(inventoryNrv({cost:-1,sellingPrice:20,costToComplete:0,sellingCosts:0}).nrv));
+  const m = {netIncome:10,peMultiple:10,ebitda:20,evEbitdaMultiple:5,netDebt:0,bookValue:50,pbMultiple:2,sharesOutstanding:10};
+  near(marketMultiplesValuation(m).averagePrice,10);
+  assert.ok(Number.isNaN(marketMultiplesValuation({...m,sharesOutstanding:0}).averagePrice));
 });
