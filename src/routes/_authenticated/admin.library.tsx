@@ -698,7 +698,7 @@ function ArticlesPanel() {
     <div>
       <div className="mb-4 flex items-center justify-between">
         <div className="text-sm text-white/60">
-          عدد المقالات: <span className="font-bold text-white">{articles.length}</span>
+          عدد المقالات: <span className="font-bold text-white">{data?.total ?? articles.length}</span>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
