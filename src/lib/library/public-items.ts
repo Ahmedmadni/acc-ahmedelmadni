@@ -23,7 +23,7 @@ export type PublicLibraryItem = {
 /** Published library_items of one type, managed from /admin/library.
  *  Returns null while loading or when the table has no published rows,
  *  so callers keep their built-in fallback list. */
-export function usePublicLibraryItems(type: "course" | "book") {
+export function usePublicLibraryItems(type: "course" | "book" | "service") {
   const [items, setItems] = useState<PublicLibraryItem[] | null>(null);
   useEffect(() => {
     let alive = true;

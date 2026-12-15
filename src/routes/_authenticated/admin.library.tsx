@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_authenticated/admin/library")({
   component: AdminLibraryPage,
 });
 
-const ITEM_TYPES = ["course", "book", "video", "external_link", "tool"] as const;
+const ITEM_TYPES = ["course", "book", "video", "external_link", "tool", "service"] as const;
 type ItemType = (typeof ITEM_TYPES)[number];
 
 const TYPE_LABEL: Record<ItemType, string> = {
@@ -58,6 +58,7 @@ const TYPE_LABEL: Record<ItemType, string> = {
   video: "فيديو",
   external_link: "رابط",
   tool: "أداة",
+  service: "خدمة",
 };
 
 const CATEGORIES = ["fundamentals", "reporting", "tax", "audit", "software", "certifications"];
@@ -111,6 +112,7 @@ function AdminLibraryPage() {
             <TabsTrigger value="video">فيديوهات</TabsTrigger>
             <TabsTrigger value="external_link">روابط</TabsTrigger>
             <TabsTrigger value="tool">أدوات</TabsTrigger>
+            <TabsTrigger value="service">الخدمات</TabsTrigger>
           </TabsList>
 
           <TabsContent value="articles" className="mt-6">
