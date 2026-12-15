@@ -36,7 +36,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-1",
     title: { ar: "ACCA — مواد الشهادة ونظام التقييم", en: "ACCA — مواد الشهادة ونظام التقييم" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (0.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (0.3 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «ACCA — مواد الشهادة ونظام التقييم» من مكتبة أحمد المدني (0.3 MB). العلم للتعلم.", en: "Arabic Q&A summary on ACCA — مواد الشهادة ونظام التقييم from Ahmed Elmadni's library (0.3 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -47,7 +47,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-2",
     title: { ar: "CPA EXAM", en: "CPA EXAM" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (0.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (0.3 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «CPA EXAM» من مكتبة أحمد المدني (0.3 MB). العلم للتعلم.", en: "Arabic Q&A summary on CPA EXAM from Ahmed Elmadni's library (0.3 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -58,7 +58,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-3",
     title: { ar: "02 - GloBE Commentaries (2026)", en: "02 - GloBE Commentaries (2026)" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (4.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (4.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «02 - GloBE Commentaries (2026)» من مكتبة أحمد المدني (4.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on 02 - GloBE Commentaries (2026) from Ahmed Elmadni's library (4.5 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -69,7 +69,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-4",
     title: { ar: "2024 • LEVEL 1 • VOLUME 1", en: "2024 • LEVEL 1 • VOLUME 1" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (8.2 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (8.2 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «2024 • LEVEL 1 • VOLUME 1» من مكتبة أحمد المدني (8.2 MB). العلم للتعلم.", en: "Arabic Q&A summary on 2024 • LEVEL 1 • VOLUME 1 from Ahmed Elmadni's library (8.2 MB). Learning for knowledge." },
     category: "CFA",
     type: "PDF",
     free: true,
@@ -80,7 +80,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-5",
     title: { ar: "ACCA Management Accounting (MA) المحاسبة الإدارية", en: "ACCA Management Accounting (MA) المحاسبة الإدارية" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (7.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (7.3 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «ACCA Management Accounting (MA) المحاسبة الإدارية» من مكتبة أحمد المدني (7.3 MB). العلم للتعلم.", en: "Arabic Q&A summary on ACCA Management Accounting (MA) المحاسبة الإدارية from Ahmed Elmadni's library (7.3 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -91,7 +91,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-6",
     title: { ar: "ACCA AFM — الإدارة المالية المتقدمة", en: "ACCA AFM — الإدارة المالية المتقدمة" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (6.1 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (6.1 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «ACCA AFM — الإدارة المالية المتقدمة» من مكتبة أحمد المدني (6.1 MB). العلم للتعلم.", en: "Arabic Q&A summary on ACCA AFM — الإدارة المالية المتقدمة from Ahmed Elmadni's library (6.1 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -102,7 +102,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-7",
     title: { ar: "ADIT PAPER 1 Principles of International Taxation", en: "ADIT PAPER 1 Principles of International Taxation" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.0 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.0 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «ADIT PAPER 1 Principles of International Taxation» من مكتبة أحمد المدني (3.0 MB). العلم للتعلم.", en: "Arabic Q&A summary on ADIT PAPER 1 Principles of International Taxation from Ahmed Elmadni's library (3.0 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -113,7 +113,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-8",
     title: { ar: "Acca FR", en: "Acca FR" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (1.8 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (1.8 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «Acca FR» من مكتبة أحمد المدني (1.8 MB). العلم للتعلم.", en: "Arabic Q&A summary on Acca FR from Ahmed Elmadni's library (1.8 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -124,7 +124,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-9",
     title: { ar: "Advanced International Taxation (Thematic)", en: "Advanced International Taxation (Thematic)" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (7.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (7.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «Advanced International Taxation (Thematic)» من مكتبة أحمد المدني (7.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on Advanced International Taxation (Thematic) from Ahmed Elmadni's library (7.5 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -135,7 +135,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-11",
     title: { ar: "BAR تحليل الأعمال وإعداد التقارير", en: "BAR تحليل الأعمال وإعداد التقارير" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «BAR تحليل الأعمال وإعداد التقارير» من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary on BAR تحليل الأعمال وإعداد التقارير from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -146,7 +146,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-12",
     title: { ar: "Business and Technology (BT) الأعمال والتكنولوجيا - منسق", en: "Business and Technology (BT) الأعمال والتكنولوجيا - منسق" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «Business and Technology (BT) الأعمال والتكنولوجيا - منسق» من مكتبة أحمد المدني (11.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on Business and Technology (BT) الأعمال والتكنولوجيا - منسق from Ahmed Elmadni's library (11.5 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -157,7 +157,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-13",
     title: { ar: "CPA AUDIT", en: "CPA AUDIT" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (23.7 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (23.7 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «CPA AUDIT» من مكتبة أحمد المدني (23.7 MB). العلم للتعلم.", en: "Arabic Q&A summary on CPA AUDIT from Ahmed Elmadni's library (23.7 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -168,7 +168,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-14",
     title: { ar: "CPA ISC مادة أنظمة المعلومات والضوابط", en: "CPA ISC مادة أنظمة المعلومات والضوابط" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (7.7 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (7.7 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «CPA ISC مادة أنظمة المعلومات والضوابط» من مكتبة أحمد المدني (7.7 MB). العلم للتعلم.", en: "Arabic Q&A summary on CPA ISC مادة أنظمة المعلومات والضوابط from Ahmed Elmadni's library (7.7 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -179,7 +179,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-15",
     title: { ar: "CPA REG ضرائب وقانون الشركات", en: "CPA REG ضرائب وقانون الشركات" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «CPA REG ضرائب وقانون الشركات» من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary on CPA REG ضرائب وقانون الشركات from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -190,7 +190,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-16",
     title: { ar: "CPA Tax Compliance and Planning (TCP)", en: "CPA Tax Compliance and Planning (TCP)" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (6.6 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (6.6 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «CPA Tax Compliance and Planning (TCP)» من مكتبة أحمد المدني (6.6 MB). العلم للتعلم.", en: "Arabic Q&A summary on CPA Tax Compliance and Planning (TCP) from Ahmed Elmadni's library (6.6 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -201,7 +201,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-17",
     title: { ar: "TRANSFER PRICING OPTION", en: "TRANSFER PRICING OPTION" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (10.2 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (10.2 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «TRANSFER PRICING OPTION» من مكتبة أحمد المدني (10.2 MB). العلم للتعلم.", en: "Arabic Q&A summary on TRANSFER PRICING OPTION from Ahmed Elmadni's library (10.2 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -212,7 +212,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-18",
     title: { ar: "Tax Challenges Arising from the Digitalisation of the Economy", en: "Tax Challenges Arising from the Digitalisation of the Economy" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.8 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.8 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «Tax Challenges Arising from the Digitalisation of the Economy» من مكتبة أحمد المدني (3.8 MB). العلم للتعلم.", en: "Arabic Q&A summary on Tax Challenges Arising from the Digitalisation of the Economy from Ahmed Elmadni's library (3.8 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -223,7 +223,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-19",
     title: { ar: "المحاسبة الإدارية والحكومية Socpa", en: "المحاسبة الإدارية والحكومية Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.1 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.1 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «المحاسبة الإدارية والحكومية Socpa» من مكتبة أحمد المدني (3.1 MB). العلم للتعلم.", en: "Arabic Q&A summary on المحاسبة الإدارية والحكومية Socpa from Ahmed Elmadni's library (3.1 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
@@ -234,7 +234,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-20",
     title: { ar: "س و ج  Performance Management (PM)", en: "س و ج  Performance Management (PM)" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (20.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (20.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج  Performance Management (PM)» من مكتبة أحمد المدني (20.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج  Performance Management (PM) from Ahmed Elmadni's library (20.5 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -245,7 +245,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-21",
     title: { ar: "س و ج  SBL", en: "س و ج  SBL" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.3 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج  SBL» من مكتبة أحمد المدني (11.3 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج  SBL from Ahmed Elmadni's library (11.3 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -256,7 +256,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-22",
     title: { ar: "س و ج  SBR", en: "س و ج  SBR" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (12.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (12.4 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج  SBR» من مكتبة أحمد المدني (12.4 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج  SBR from Ahmed Elmadni's library (12.4 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -267,7 +267,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-23",
     title: { ar: "س و ج  قانون الدخل", en: "س و ج  قانون الدخل" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج  قانون الدخل» من مكتبة أحمد المدني (3.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج  قانون الدخل from Ahmed Elmadni's library (3.5 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -278,7 +278,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-24",
     title: { ar: "س و ج ACCA Audit AA & AAA", en: "س و ج ACCA Audit AA & AAA" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (17.3 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (17.3 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج ACCA Audit AA & AAA» من مكتبة أحمد المدني (17.3 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج ACCA Audit AA & AAA from Ahmed Elmadni's library (17.3 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -289,7 +289,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-25",
     title: { ar: "س و ج ACCA Financial Accounting (FA)", en: "س و ج ACCA Financial Accounting (FA)" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (8.2 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (8.2 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج ACCA Financial Accounting (FA)» من مكتبة أحمد المدني (8.2 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج ACCA Financial Accounting (FA) from Ahmed Elmadni's library (8.2 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -300,7 +300,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-26",
     title: { ar: "س و ج ACCA LW", en: "س و ج ACCA LW" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (5.9 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (5.9 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج ACCA LW» من مكتبة أحمد المدني (5.9 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج ACCA LW from Ahmed Elmadni's library (5.9 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -311,7 +311,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-27",
     title: { ar: "س و ج ACCA TAX", en: "س و ج ACCA TAX" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (20.2 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (20.2 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج ACCA TAX» من مكتبة أحمد المدني (20.2 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج ACCA TAX from Ahmed Elmadni's library (20.2 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -322,7 +322,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-28",
     title: { ar: "س و ج CMA", en: "س و ج CMA" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (16.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (16.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج CMA» من مكتبة أحمد المدني (16.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج CMA from Ahmed Elmadni's library (16.5 MB). Learning for knowledge." },
     category: "CMA",
     type: "PDF",
     free: true,
@@ -333,7 +333,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-29",
     title: { ar: "س و ج FMAA", en: "س و ج FMAA" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (4.7 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (4.7 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج FMAA» من مكتبة أحمد المدني (4.7 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج FMAA from Ahmed Elmadni's library (4.7 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -344,7 +344,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-30",
     title: { ar: "س و ج اجراءات ضريبية موحدة", en: "س و ج اجراءات ضريبية موحدة" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (5.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (5.4 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «س و ج اجراءات ضريبية موحدة» من مكتبة أحمد المدني (5.4 MB). العلم للتعلم.", en: "Arabic Q&A summary on س و ج اجراءات ضريبية موحدة from Ahmed Elmadni's library (5.4 MB). Learning for knowledge." },
     category: "ضرائب دولية وADIT",
     type: "PDF",
     free: true,
@@ -355,7 +355,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-31",
     title: { ar: "سؤال وجواب  FM متوسط HRP", en: "سؤال وجواب  FM متوسط HRP" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (9.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (9.4 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «سؤال وجواب  FM متوسط HRP» من مكتبة أحمد المدني (9.4 MB). العلم للتعلم.", en: "Arabic Q&A summary on سؤال وجواب  FM متوسط HRP from Ahmed Elmadni's library (9.4 MB). Learning for knowledge." },
     category: "ACCA",
     type: "PDF",
     free: true,
@@ -366,7 +366,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-32",
     title: { ar: "سؤال وجواب CIA المراجعة الداخلية", en: "سؤال وجواب CIA المراجعة الداخلية" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (12.0 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (12.0 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «سؤال وجواب CIA المراجعة الداخلية» من مكتبة أحمد المدني (12.0 MB). العلم للتعلم.", en: "Arabic Q&A summary on سؤال وجواب CIA المراجعة الداخلية from Ahmed Elmadni's library (12.0 MB). Learning for knowledge." },
     category: "CIA",
     type: "PDF",
     free: true,
@@ -377,7 +377,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-33",
     title: { ar: "سؤال وجواب CPA FAR", en: "سؤال وجواب CPA FAR" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (12.0 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (12.0 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «سؤال وجواب CPA FAR» من مكتبة أحمد المدني (12.0 MB). العلم للتعلم.", en: "Arabic Q&A summary on سؤال وجواب CPA FAR from Ahmed Elmadni's library (12.0 MB). Learning for knowledge." },
     category: "CPA",
     type: "PDF",
     free: true,
@@ -388,7 +388,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-34",
     title: { ar: "سؤال وجواب معايير المحاسبة المصرية", en: "سؤال وجواب معايير المحاسبة المصرية" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (16.5 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (16.5 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «سؤال وجواب معايير المحاسبة المصرية» من مكتبة أحمد المدني (16.5 MB). العلم للتعلم.", en: "Arabic Q&A summary on سؤال وجواب معايير المحاسبة المصرية from Ahmed Elmadni's library (16.5 MB). Learning for knowledge." },
     category: "معايير محاسبة",
     type: "PDF",
     free: true,
@@ -399,7 +399,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-35",
     title: { ar: "مادة الزكاة والضريبة Socpa", en: "مادة الزكاة والضريبة Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.7 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.7 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «مادة الزكاة والضريبة Socpa» من مكتبة أحمد المدني (3.7 MB). العلم للتعلم.", en: "Arabic Q&A summary on مادة الزكاة والضريبة Socpa from Ahmed Elmadni's library (3.7 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
@@ -410,7 +410,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-36",
     title: { ar: "مادة المحاسبة المالية Socpa", en: "مادة المحاسبة المالية Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.2 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.2 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «مادة المحاسبة المالية Socpa» من مكتبة أحمد المدني (11.2 MB). العلم للتعلم.", en: "Arabic Q&A summary on مادة المحاسبة المالية Socpa from Ahmed Elmadni's library (11.2 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
@@ -421,7 +421,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-37",
     title: { ar: "مادة المراجعة Socpa", en: "مادة المراجعة Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (4.8 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (4.8 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «مادة المراجعة Socpa» من مكتبة أحمد المدني (4.8 MB). العلم للتعلم.", en: "Arabic Q&A summary on مادة المراجعة Socpa from Ahmed Elmadni's library (4.8 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
@@ -432,7 +432,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-38",
     title: { ar: "مادة بيئة الاعمال Socpa", en: "مادة بيئة الاعمال Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (8.6 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (8.6 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «مادة بيئة الاعمال Socpa» من مكتبة أحمد المدني (8.6 MB). العلم للتعلم.", en: "Arabic Q&A summary on مادة بيئة الاعمال Socpa from Ahmed Elmadni's library (8.6 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
@@ -443,7 +443,7 @@ const BOOKS: Book[] = [
   {
     id: "qa-book-39",
     title: { ar: "ملخص مادة الأنظمة التجارية Socpa", en: "ملخص مادة الأنظمة التجارية Socpa" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (3.6 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (3.6 MB). Learning for knowledge." },
+    description: { ar: "ملخص سؤال وجواب بالعربية في «ملخص مادة الأنظمة التجارية Socpa» من مكتبة أحمد المدني (3.6 MB). العلم للتعلم.", en: "Arabic Q&A summary on ملخص مادة الأنظمة التجارية Socpa from Ahmed Elmadni's library (3.6 MB). Learning for knowledge." },
     category: "SOCPA",
     type: "PDF",
     free: true,
