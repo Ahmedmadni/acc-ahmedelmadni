@@ -132,17 +132,6 @@ const BOOKS: Book[] = [
     publisher: "أحمد المدني",
   },
   {
-    id: "qa-book-10",
-    title: { ar: "BAR تحليل الأعمال وإعدااد التقارير", en: "BAR تحليل الأعمال وإعدااد التقارير" },
-    description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
-    category: "CPA",
-    type: "PDF",
-    free: true,
-    lang: "AR",
-    url: "https://archive.org/download/book_qa/BAR%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D9%88%D8%A5%D8%B9%D8%AF%D8%A7%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1.pdf",
-    publisher: "أحمد المدني",
-  },
-  {
     id: "qa-book-11",
     title: { ar: "BAR تحليل الأعمال وإعداد التقارير", en: "BAR تحليل الأعمال وإعداد التقارير" },
     description: { ar: "ملخص سؤال وجواب بالعربية من مكتبة أحمد المدني (11.4 MB). العلم للتعلم.", en: "Arabic Q&A summary from Ahmed Elmadni's library (11.4 MB). Learning for knowledge." },
