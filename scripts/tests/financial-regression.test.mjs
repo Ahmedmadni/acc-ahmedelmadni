@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax, altmanZScore, breakEven, goodwillImpairment, inventoryNrv, marketMultiplesValuation, tieredCommission, vatPenalty, wacc } from "../../src/lib/finance.ts";
+import { vat, pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax, altmanZScore, breakEven, goodwillImpairment, inventoryNrv, marketMultiplesValuation, tieredCommission, vatPenalty, wacc } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -282,4 +282,19 @@ test("impairment allocation, negative NRV and undefined share price", () => {
   const m = {netIncome:10,peMultiple:10,ebitda:20,evEbitdaMultiple:5,netDebt:0,bookValue:50,pbMultiple:2,sharesOutstanding:10};
   near(marketMultiplesValuation(m).averagePrice,10);
   assert.ok(Number.isNaN(marketMultiplesValuation({...m,sharesOutstanding:0}).averagePrice));
+});
+
+test("VAT inclusive and exclusive calculations validate inputs", () => {
+  for (const [amount, mode] of [[100, "exclusive"], [115, "inclusive"]]) {
+    const result = vat(amount, 15, mode);
+    near(result.base, 100);
+    near(result.tax, 15);
+    near(result.total, 115);
+    for (const rate of [-1, -100, 101, NaN, Infinity]) {
+      assert.ok(Number.isNaN(vat(amount, rate, mode).total));
+    }
+    assert.ok(Number.isNaN(vat(Infinity, 15, mode).total));
+  }
+  near(vat(-100, 15, "exclusive").total, -115);
+  assert.ok(Number.isNaN(vat(100, 15, "invalid").total));
 });

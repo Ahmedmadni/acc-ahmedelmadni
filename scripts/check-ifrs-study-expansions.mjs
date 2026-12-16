@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { createServer } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -43,6 +44,19 @@ reviewedQuestions = [...reviewedQuestions, ...reviewedExtensionQuestions];
 const failures = [];
 const indexed = new Set(standards.map((standard) => standard.code));
 const officialReference = /^(?:IFRS|IAS) \d+/;
+const mappingDocument = await readFile(
+  new URL("../docs/STANDARDS_MAPPING_EGYPT_IFRS_SAUDI.md", import.meta.url),
+  "utf8",
+);
+const egyptianCounterparts = new Map(
+  [...mappingDocument.matchAll(/^\| ((?:IFRS|IAS) \d+) \| (\d+) \| \d+\/\d+ \|/gm)]
+    .map(([, code, easNumber]) => [code, easNumber]),
+);
+const isEgyptianCounterpart = (section) =>
+  section.title?.ar === "المقابل في معايير المحاسبة المصرية" &&
+  section.title?.en === "Egyptian Accounting Standards counterpart";
+const isOfficialReference = (reference) =>
+  officialReference.test(reference) && !/\bEAS\b/i.test(reference);
 const hasText = (value) =>
   value &&
   typeof value.ar === "string" &&
@@ -85,8 +99,15 @@ for (const [code, expansion] of Object.entries(expansions)) {
   for (const section of expansion.sections ?? []) {
     if (!hasText(section.title) || !hasText(section.explanation))
       failures.push(`${code}: incomplete bilingual study section`);
-    if (!officialReference.test(section.reference))
+    if (isEgyptianCounterpart(section)) {
+      const easNumber = egyptianCounterparts.get(code);
+      // A draft or missing counterpart cites only the international standard.
+      const expected = easNumber ? `EAS ${easNumber}; ${code}` : code;
+      if (section.reference !== expected)
+        failures.push(`${code}: Egyptian counterpart does not match the issued-standards mapping`);
+    } else if (!isOfficialReference(section.reference)) {
       failures.push(`${code}: non-IFRS public reference in study section`);
+    }
     if (!Array.isArray(section.keyPoints) || section.keyPoints.some((point) => !hasText(point)))
       failures.push(`${code}: incomplete key points`);
   }
@@ -94,7 +115,7 @@ for (const [code, expansion] of Object.entries(expansions)) {
   for (const example of expansion.workedExamples ?? []) {
     if (!hasText(example.title) || !hasText(example.facts) || !hasText(example.conclusion))
       failures.push(`${code}: incomplete bilingual worked example`);
-    if (!officialReference.test(example.reference))
+    if (!isOfficialReference(example.reference))
       failures.push(`${code}: non-IFRS public reference in worked example`);
     if (!Array.isArray(example.calculations) || example.calculations.some((item) => !hasText(item)))
       failures.push(`${code}: incomplete calculation steps`);
@@ -1128,7 +1149,7 @@ console.log(
       reviewed_source_questions: reviewedQuestions.length,
       open_practice_cases: openPracticeCases.length,
       companion_modules: companionModules.length,
-      public_reference_policy: "IFRS/IAS only",
+      public_reference_policy: "IFRS/IAS; mapped EAS references only in dedicated counterpart sections",
     },
     null,
     2,
