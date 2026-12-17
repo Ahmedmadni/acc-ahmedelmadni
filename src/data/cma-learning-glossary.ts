@@ -472,7 +472,7 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     {
       "ar": "التحليلات التشخيصية",
       "en": "Diagnostic analytics",
-      "meaningAr": "تحليل يفسر لماذا حدثت نتيجة ما.",
+      "meaningAr": "تحليل يبحث في البيانات لتفسير أسباب حدوث نتيجة معيّنة.",
       "meaningEn": "Analysis explaining why an outcome occurred."
     },
     {
@@ -706,14 +706,14 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     {
       "ar": "التكلفة الملائمة",
       "en": "Relevant cost",
-      "meaningAr": "تكلفة مستقبلية تختلف بين البدائل.",
+      "meaningAr": "تكلفة مستقبلية يتغيّر مقدارها بحسب البديل الذي يُختار.",
       "meaningEn": "Future cost that differs between alternatives."
     },
     {
       "ar": "هامش الأمان",
       "en": "Margin of safety",
       "meaningAr": "المبيعات الفعلية ناقص مبيعات التعادل.",
-      "meaningEn": "Actual sales less break-even sales."
+      "meaningEn": "The difference between actual sales and break-even sales, measured on the same basis."
     }
   ],
   "risk-mgmt": [
@@ -790,7 +790,7 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     {
       "ar": "تحمل المخاطر",
       "en": "Risk tolerance",
-      "meaningAr": "انحراف مسموح حول هدف محدد.",
+      "meaningAr": "مقدار التفاوت المقبول في الأداء مقارنةً بتحقيق هدف محدد.",
       "meaningEn": "Allowable deviation around a specific objective."
     }
   ],
