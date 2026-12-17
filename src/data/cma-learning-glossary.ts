@@ -947,3 +947,29 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     }
   ]
 };
+
+/** Presentation view only: every original row remains a distinct study note. */
+export interface CmaGlossaryGroup {
+  key: string;
+  primary: CmaGlossaryTerm;
+  variants: Array<{ key: string; term: CmaGlossaryTerm }>;
+}
+
+export function groupCmaGlossaryTerms(terms: readonly CmaGlossaryTerm[]): CmaGlossaryGroup[] {
+  const groups = new Map<string, CmaGlossaryGroup>();
+  for (const term of terms) {
+    const key = term.en.trim().toLowerCase();
+    const group = groups.get(key);
+    if (!group) {
+      groups.set(key, { key, primary: term, variants: [] });
+      continue;
+    }
+    // A content key survives reordering and distinguishes translated readings.
+    const variantKey = JSON.stringify([
+      term.en, term.ar, term.meaningEn, term.meaningAr, term.exampleEn, term.exampleAr,
+    ]);
+    const occurrence = group.variants.filter(({ key }) => key.startsWith(variantKey + ":")).length;
+    group.variants.push({ key: variantKey + ":" + occurrence, term });
+  }
+  return [...groups.values()];
+}
