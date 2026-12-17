@@ -785,13 +785,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "شهية المخاطر",
       "en": "Risk appetite",
       "meaningAr": "مستوى المخاطر العام الذي تقبله الإدارة لتحقيق أهدافها.",
-      "meaningEn": "Broad level of risk management accepts in pursuit of objectives."
+      "meaningEn": "Broad level of risk management accepts in pursuit of objectives.",
+      "exampleAr": "مثال افتراضي: تقبل منشأة بعض مخاطر الطلب عند تجربة أسواق جديدة، لكنها تتجنب التوسع الذي قد يعطّل خدمة عملائها الحاليين. يوضح ذلك نوع المخاطر التي تقبلها بوجه عام لتحقيق النمو.",
+      "exampleEn": "Illustration: An entity accepts some demand uncertainty when testing new markets, but avoids expansion that could disrupt service to existing customers. This describes the types of risk it is broadly willing to accept in pursuing growth."
     },
     {
       "ar": "تحمل المخاطر",
       "en": "Risk tolerance",
       "meaningAr": "مقدار التفاوت المقبول في الأداء مقارنةً بتحقيق هدف محدد.",
-      "meaningEn": "Allowable deviation around a specific objective."
+      "meaningEn": "Allowable deviation around a specific objective.",
+      "exampleAr": "مثال افتراضي: تستهدف منشأة تسليم 95% من الطلبات في موعدها كل شهر. تقبل انحرافًا لا يزيد على نقطتين مئويتين دون الهدف؛ لذا يقع معدل 93% داخل الحد، بينما يقع 92% خارجه.",
+      "exampleEn": "Illustration: An entity targets 95% on-time delivery each month and permits a shortfall of up to two percentage points. An on-time rate of 93% is within tolerance, while 92% is outside it."
     }
   ],
   "investment-decisions": [
