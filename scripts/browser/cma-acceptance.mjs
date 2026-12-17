@@ -399,12 +399,12 @@ try {
       await flashcards.getByText(`Card 1 / ${unit1FlashcardCount} · Reviewed 1 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
       assert.equal(await front.innerText(), firstFront);
       assert.equal(await back.count(), 0, "Revisiting hides the solution");
-      await flashcards.getByText("Due for review: 8", { exact: true }).waitFor();
+      await flashcards.getByText(`Due for review: ${unit1FlashcardCount}`, { exact: true }).waitFor();
       assert.equal(await flashcards.getByRole("button", { name: "Hard · 1 day", exact: true }).isDisabled(), true);
       await flashcards.getByRole("button", { name: "Show answer", exact: true }).click();
       await flashcards.getByRole("button", { name: "Hard · 1 day", exact: true }).click();
-      await flashcards.getByText("Due for review: 7", { exact: true }).waitFor();
-      await dashboard.locator('[data-cma-domain-progress="external-reporting"][data-reviewed="1"][data-difficult="1"][data-due="7"]').waitFor({ state: "attached" });
+      await flashcards.getByText(`Due for review: ${unit1FlashcardCount - 1}`, { exact: true }).waitFor();
+      await dashboard.locator(`[data-cma-domain-progress="external-reporting"][data-reviewed="1"][data-difficult="1"][data-due="${unit1FlashcardCount - 1}"]`).waitFor({ state: "attached" });
       await flashcards.getByRole("button", { name: "Review due card", exact: true }).click();
       await flashcards.getByText(`Card 2 / ${unit1FlashcardCount} · Reviewed 1 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
       assert.equal(await back.count(), 0, "Due-card navigation hides solution");
@@ -433,10 +433,10 @@ try {
       await flashcards.getByText(`Card 1 / ${unit1FlashcardCount} · Reviewed 1 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
       await flashcards.getByText("Difficult cards: 1", { exact: true }).waitFor();
       assert.equal(await back.count(), 0, "Reload restores progress, not revealed answer");
-      await flashcards.getByText("Due for review: 7", { exact: true }).waitFor();
+      await flashcards.getByText(`Due for review: ${unit1FlashcardCount - 1}`, { exact: true }).waitFor();
       await flashcards.getByRole("button", { name: "Restart review", exact: true }).click();
       await flashcards.getByText("Difficult cards: 0", { exact: true }).waitFor();
-      await flashcards.getByText("Due for review: 8", { exact: true }).waitFor();
+      await flashcards.getByText(`Due for review: ${unit1FlashcardCount}`, { exact: true }).waitFor();
       await flashcards.getByText(`Card 1 / ${unit1FlashcardCount} · Reviewed 0 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
       await dashboard.locator('[data-cma-domain-progress="external-reporting"][data-reviewed="0"][data-difficult="0"][data-due="8"]').waitFor({ state: "attached" });
       await dashboard.screenshot({ path: output + "/review-dashboard-" + width + ".png" });
