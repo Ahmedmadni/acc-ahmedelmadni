@@ -427,7 +427,7 @@ try {
       await domainRow.waitFor({ state: "visible" });
       assert.equal(await domainRow.getAttribute("data-reviewed"), "1");
       assert.equal(await domainRow.getAttribute("data-difficult"), "1");
-      assert.equal(await domainRow.getAttribute("data-due"), "7");
+      assert.equal(await domainRow.getAttribute("data-due"), String(unit1FlashcardCount - 1));
       await domainRow.getByRole("button", { name: "Open domain guide", exact: true }).click();
       await quickReview.click();
       await flashcards.getByText(`Card 1 / ${unit1FlashcardCount} · Reviewed 1 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
@@ -438,7 +438,7 @@ try {
       await flashcards.getByText("Difficult cards: 0", { exact: true }).waitFor();
       await flashcards.getByText(`Due for review: ${unit1FlashcardCount}`, { exact: true }).waitFor();
       await flashcards.getByText(`Card 1 / ${unit1FlashcardCount} · Reviewed 0 / ${unit1FlashcardCount}`, { exact: true }).waitFor();
-      await dashboard.locator('[data-cma-domain-progress="external-reporting"][data-reviewed="0"][data-difficult="0"][data-due="8"]').waitFor({ state: "attached" });
+      await dashboard.locator(`[data-cma-domain-progress="external-reporting"][data-reviewed="0"][data-difficult="0"][data-due="${unit1FlashcardCount}"]`).waitFor({ state: "attached" });
       await dashboard.screenshot({ path: output + "/review-dashboard-" + width + ".png" });
       await page.screenshot({ path: output + "/flashcards-en-" + width + ".png" });
       await english.click();
