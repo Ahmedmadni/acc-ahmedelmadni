@@ -161,13 +161,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة المرنة",
       "en": "Flexible budget",
       "meaningAr": "موازنة يعاد حسابها على مستوى النشاط الفعلي لفصل أثر الحجم عن الأداء.",
-      "meaningEn": "Budget recalculated at actual activity to separate volume from performance."
+      "meaningEn": "Budget recalculated at actual activity to separate volume from performance.",
+      "exampleAr": "مثال افتراضي: تتوقع ورشة قبل بدء الشهر تكلفة ثابتة قدرها 12,000 وتكلفة متغيرة قدرها 3 للوحدة. تضع موازنة قدرها 15,000 عند 1,000 وحدة، و16,500 عند 1,500 وحدة.",
+      "exampleEn": "Illustration: Before the month starts, a workshop expects fixed costs of 12,000 and variable costs of 3 per unit. Its flexible budget allows 15,000 at 1,000 units and 16,500 at 1,500 units."
     },
     {
       "ar": "ركود الموازنة",
       "en": "Budgetary slack",
       "meaningAr": "تضخيم مصروفات أو تخفيض إيرادات متعمد لتسهيل تحقيق الهدف.",
-      "meaningEn": "Deliberately padding expenses or understating revenue to ease target achievement."
+      "meaningEn": "Deliberately padding expenses or understating revenue to ease target achievement.",
+      "exampleAr": "مثال افتراضي: يتوقع مدير أن تبلغ المبيعات 250 وحدة، لكنه يقترح عمدًا هدفًا قدره 210 وحدات ليصبح تحقيق مكافأة الموازنة أسهل. الفرق البالغ 40 وحدة يمثل تراخيًا متعمدًا في الموازنة.",
+      "exampleEn": "Illustration: A manager expects sales of 250 units but deliberately proposes a target of 210 units to make the budget-based bonus easier to earn. The 40-unit gap is intentional budgetary slack."
     }
   ],
   "performance-mgmt": [
@@ -707,13 +711,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "التكلفة الملائمة",
       "en": "Relevant cost",
       "meaningAr": "تكلفة مستقبلية يتغيّر مقدارها بحسب البديل الذي يُختار.",
-      "meaningEn": "Future cost that differs between alternatives."
+      "meaningEn": "Future cost that differs between alternatives.",
+      "exampleAr": "مثال افتراضي: تكلفة شراء قطعة مستقبلًا 9,000، وتكلفة تصنيعها التي يمكن تجنبها بالشراء 7,000. الإيجار القائم لا يتغير بين الخيارين، لذا فرق التكلفة الملائمة 2,000 ولا يدخل الإيجار في المقارنة.",
+      "exampleEn": "Illustration: A component would cost 9,000 to buy, and its avoidable cost to make is 7,000. Existing rent is unchanged either way; it is excluded from the comparison, leaving a relevant cost difference of 2,000."
     },
     {
       "ar": "هامش الأمان",
       "en": "Margin of safety",
       "meaningAr": "المبيعات الفعلية ناقص مبيعات التعادل.",
-      "meaningEn": "The difference between actual sales and break-even sales, measured on the same basis."
+      "meaningEn": "The difference between actual sales and break-even sales, measured on the same basis.",
+      "exampleAr": "مثال افتراضي: باعت منشأة 1,350 وحدة خلال الشهر، وكانت مبيعات التعادل 1,000 وحدة. هامش الأمان الفعلي 350 وحدة، وهو مقدار انخفاض المبيعات الذي يوصلها إلى التعادل.",
+      "exampleEn": "Illustration: An entity sold 1,350 units during the month, while break-even sales were 1,000 units. Its actual margin of safety was 350 units, the decline in sales that would bring it to break-even."
     }
   ],
   "risk-mgmt": [
