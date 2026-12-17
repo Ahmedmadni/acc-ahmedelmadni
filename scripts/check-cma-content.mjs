@@ -318,7 +318,7 @@ const { CMA_PART2_EXTENDED_WORKED } = readDataFile("cma-part2-extended-worked");
 const { CMA_PART1_FURTHER_WORKED } = readDataFile("cma-part1-further-worked");
 const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
-const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_GLOSSARY, groupCmaGlossaryTerms } = readDataFile("cma-learning-glossary");
 const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
 const { CMA_DOMAIN_FLASHCARDS } = readDataFile("cma-domain-flashcards");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
@@ -400,9 +400,26 @@ check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
   const terms = CMA_DOMAIN_GLOSSARY[domainId];
-  check(terms?.length >= 8, "Expected at least eight key terms for domain "+domainId);
-  check(new Set(terms.map(t => t.en.trim().toLowerCase())).size === terms.length, "Duplicate English glossary terms in "+domainId);
-  check(new Set(terms.map(t => t.ar.trim())).size === terms.length, "Duplicate Arabic glossary terms in "+domainId);
+  const groups = groupCmaGlossaryTerms(terms ?? []);
+  check(groups.length >= 8, "Expected at least eight unique key terms for domain "+domainId);
+  check(new Set(groups.map(group => group.key)).size === groups.length, "Duplicate glossary group IDs in "+domainId);
+  check(new Set(groups.map(group => group.primary.en.trim().toLowerCase())).size === groups.length, "Duplicate canonical English glossary terms in "+domainId);
+  check(new Set(groups.map(group => group.primary.ar.trim())).size === groups.length, "Duplicate canonical Arabic glossary terms in "+domainId);
+  const arabicOwners = new Map();
+  const remaining = new Map();
+  for (const term of terms) remaining.set(term, (remaining.get(term) ?? 0) + 1);
+  for (const group of groups) {
+    check(new Set(group.variants.map(variant => variant.key)).size === group.variants.length, "Duplicate variant IDs for "+group.key);
+    for (const term of [group.primary, ...group.variants.map(variant => variant.term)]) {
+      check(term.en.trim().toLowerCase() === group.key, "Glossary variant grouped under the wrong term: "+term.en);
+      check((remaining.get(term) ?? 0) > 0, "Glossary presentation added or duplicated a source entry: "+term.en);
+      remaining.set(term, remaining.get(term) - 1);
+      const label = term.ar.trim();
+      check(!arabicOwners.has(label) || arabicOwners.get(label) === group.key, "Arabic glossary label spans different terms in "+domainId+": "+label);
+      arabicOwners.set(label, group.key);
+    }
+  }
+  check([...remaining.values()].every(count => count === 0), "Glossary presentation omitted a source entry in "+domainId);
   for (const term of terms) {
     check(term.ar.length > 3 && term.en.length > 3 &&
       term.meaningAr.length > 35 && term.meaningEn.length > 35,
@@ -410,7 +427,8 @@ for (const domainId of domainSet) {
   }
 }
 const glossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + terms.length, 0);
-check(glossaryCount >= 96, "Expected at least 96 bilingual CMA glossary terms");
+const canonicalGlossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + groupCmaGlossaryTerms(terms).length, 0);
+check(canonicalGlossaryCount >= 96, "Expected at least 96 unique bilingual CMA glossary terms");
 console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 CMA domains");
 
 let glossaryExamples = 0;
