@@ -79,13 +79,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "أصل العقد",
       "en": "Contract asset",
       "meaningAr": "حق في مقابل عن أداء منجز لم يصبح غير مشروط بعد.",
-      "meaningEn": "Right to consideration for performance completed that is not yet unconditional."
+      "meaningEn": "Right to consideration for performance completed that is not yet unconditional.",
+      "exampleAr": "مثال افتراضي: سلّمت منشأة وحدة للعميل، لكن حقها في المقابل عن تلك الوحدة مشروط بتسليم وحدة ثانية. ما دام الشرط قائمًا، تعرض حقها عن الوحدة المسلّمة أصلَ عقد، لا ذمة مدينة.",
+      "exampleEn": "Illustration: An entity transfers one unit to its customer, but its right to payment for that unit depends on transferring a second unit. While that condition remains, it presents the right for the delivered unit as a contract asset rather than a receivable."
     },
     {
       "ar": "القيمة في الاستخدام",
       "en": "Value in use",
       "meaningAr": "القيمة الحالية للتدفقات النقدية المتوقعة من أصل أو وحدة توليد نقد.",
-      "meaningEn": "Present value of expected cash flows from an asset or cash-generating unit."
+      "meaningEn": "Present value of expected cash flows from an asset or cash-generating unit.",
+      "exampleAr": "مثال افتراضي مبسّط: إذا كان صافي التدفق النقدي الوحيد المتوقع من أصل بحالته الحالية 11,000 في نهاية سنة، وكان معدل الخصم المناسب 10%، فإن قيمته في الاستخدام تساوي 11,000 ÷ 1.10 = 10,000.",
+      "exampleEn": "Simplified illustration: If the only expected net cash flow from an asset in its current condition is 11,000 at the end of one year and the appropriate discount rate is 10%, its value in use is 11,000 ÷ 1.10 = 10,000."
     }
   ],
   "planning-budgeting": [
