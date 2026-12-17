@@ -6,6 +6,9 @@ const ifrsMetadata = JSON.parse(fs.readFileSync(new URL("../../src/data/ifrs-que
 const expectedIfrs16Questions = ifrsMetadata.counts["IFRS 16"];
 assert.ok(Number.isInteger(expectedIfrs16Questions) && expectedIfrs16Questions > 0, "Missing IFRS 16 question count");
 
+const expectedIas2Questions = ifrsMetadata.counts["IAS 2"];
+assert.ok(Number.isInteger(expectedIas2Questions) && expectedIas2Questions > 0, "Missing IAS 2 question count");
+
 const base = new URL(process.env.CMA_SMOKE_URL ?? "http://127.0.0.1:4174");
 const browser = await chromium.launch({ headless: true });
 const results = [];
@@ -233,16 +236,16 @@ try {
       await page.locator('[data-ifrs-practice-mounted="IFRS 16"]').waitFor({timeout:60000});
       await page.getByRole("combobox",{name:"Choose standard"}).waitFor({timeout:60000});
       assert.equal(await page.getByRole("combobox",{name:"Choose standard"}).inputValue(),"IFRS 16");
-      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor({timeout:60000});
+      await page.locator(`[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="${expectedIfrs16Questions}"]`).waitFor({timeout:60000});
       await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').waitFor();
       const ifrsPractice=await snapshot(page);
       assert.deepEqual(ifrsPractice.ifrsQuestionDataChunks, [], "Standard practice must not fetch the full IFRS bank");
       await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IAS 2");
-      await page.locator('[data-ifrs-standard-bank="IAS 2"][data-bank-status="ready"][data-loaded-count="31"]').waitFor({timeout:60000});
+      await page.locator(`[data-ifrs-standard-bank="IAS 2"][data-bank-status="ready"][data-loaded-count="${expectedIas2Questions}"]`).waitFor({timeout:60000});
       await page.locator('[data-ifrs-practice-question][data-question-standard="IAS 2"]').waitFor();
       assert.equal(await page.locator('[data-ifrs-practice-question][data-question-standard="IFRS 16"]').count(),0,"Old questions must not survive a standard change");
       await page.getByRole("combobox",{name:"Choose standard"}).selectOption("IFRS 16");
-      await page.locator('[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="32"]').waitFor();
+      await page.locator(`[data-ifrs-standard-bank="IFRS 16"][data-bank-status="ready"][data-loaded-count="${expectedIfrs16Questions}"]`).waitFor();
       assert.deepEqual((await snapshot(page)).ifrsQuestionDataChunks, [], "Switching standards must not fetch the full bank");
       // Adaptive answers update analytics, not the current session ordering.
       await page.getByRole("button",{name:/Adaptive Practice/}).click();
