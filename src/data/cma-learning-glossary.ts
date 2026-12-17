@@ -79,13 +79,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "أصل العقد",
       "en": "Contract asset",
       "meaningAr": "حق في مقابل عن أداء منجز لم يصبح غير مشروط بعد.",
-      "meaningEn": "Right to consideration for performance completed that is not yet unconditional."
+      "meaningEn": "Right to consideration for performance completed that is not yet unconditional.",
+      "exampleAr": "مثال افتراضي: سلّمت منشأة وحدة للعميل، لكن حقها في المقابل عن تلك الوحدة مشروط بتسليم وحدة ثانية. ما دام الشرط قائمًا، تعرض حقها عن الوحدة المسلّمة أصلَ عقد، لا ذمة مدينة.",
+      "exampleEn": "Illustration: An entity transfers one unit to its customer, but its right to payment for that unit depends on transferring a second unit. While that condition remains, it presents the right for the delivered unit as a contract asset rather than a receivable."
     },
     {
       "ar": "القيمة في الاستخدام",
       "en": "Value in use",
       "meaningAr": "القيمة الحالية للتدفقات النقدية المتوقعة من أصل أو وحدة توليد نقد.",
-      "meaningEn": "Present value of expected cash flows from an asset or cash-generating unit."
+      "meaningEn": "Present value of expected cash flows from an asset or cash-generating unit.",
+      "exampleAr": "مثال افتراضي مبسّط: إذا كان صافي التدفق النقدي الوحيد المتوقع من أصل بحالته الحالية 11,000 في نهاية سنة، وكان معدل الخصم المناسب 10%، فإن قيمته في الاستخدام تساوي 11,000 ÷ 1.10 = 10,000.",
+      "exampleEn": "Simplified illustration: If the only expected net cash flow from an asset in its current condition is 11,000 at the end of one year and the appropriate discount rate is 10%, its value in use is 11,000 ÷ 1.10 = 10,000."
     }
   ],
   "planning-budgeting": [
@@ -157,13 +161,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الموازنة المرنة",
       "en": "Flexible budget",
       "meaningAr": "موازنة يعاد حسابها على مستوى النشاط الفعلي لفصل أثر الحجم عن الأداء.",
-      "meaningEn": "Budget recalculated at actual activity to separate volume from performance."
+      "meaningEn": "Budget recalculated at actual activity to separate volume from performance.",
+      "exampleAr": "مثال افتراضي: تتوقع ورشة قبل بدء الشهر تكلفة ثابتة قدرها 12,000 وتكلفة متغيرة قدرها 3 للوحدة. تضع موازنة قدرها 15,000 عند 1,000 وحدة، و16,500 عند 1,500 وحدة.",
+      "exampleEn": "Illustration: Before the month starts, a workshop expects fixed costs of 12,000 and variable costs of 3 per unit. Its flexible budget allows 15,000 at 1,000 units and 16,500 at 1,500 units."
     },
     {
       "ar": "ركود الموازنة",
       "en": "Budgetary slack",
       "meaningAr": "تضخيم مصروفات أو تخفيض إيرادات متعمد لتسهيل تحقيق الهدف.",
-      "meaningEn": "Deliberately padding expenses or understating revenue to ease target achievement."
+      "meaningEn": "Deliberately padding expenses or understating revenue to ease target achievement.",
+      "exampleAr": "مثال افتراضي: يتوقع مدير أن تبلغ المبيعات 250 وحدة، لكنه يقترح عمدًا هدفًا قدره 210 وحدات ليصبح تحقيق مكافأة الموازنة أسهل. الفرق البالغ 40 وحدة يمثل تراخيًا متعمدًا في الموازنة.",
+      "exampleEn": "Illustration: A manager expects sales of 250 units but deliberately proposes a target of 210 units to make the budget-based bonus easier to earn. The 40-unit gap is intentional budgetary slack."
     }
   ],
   "performance-mgmt": [
@@ -235,13 +243,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "الدخل المتبقي",
       "en": "Residual income",
       "meaningAr": "ربح القسم ناقص تكلفة رأس المال المستثمر فيه.",
-      "meaningEn": "Division profit less a capital charge on invested capital."
+      "meaningEn": "Division profit less a capital charge on invested capital.",
+      "exampleAr": "مثال افتراضي: ربح تشغيلي قدره 80,000 وأصول مستثمرة قدرها 500,000 ومعدل مطلوب 10% ينتج عنها دخل متبقٍ قدره 30,000.",
+      "exampleEn": "Illustration: Operating profit of 80,000 less a 10% capital charge on invested assets of 500,000 leaves residual income of 30,000."
     },
     {
       "ar": "سعر التحويل",
       "en": "Transfer price",
       "meaningAr": "سعر بيع داخلي بين أقسام المنشأة نفسها.",
-      "meaningEn": "Internal selling price between divisions of the same entity."
+      "meaningEn": "Internal selling price between divisions of the same entity.",
+      "exampleAr": "مثال افتراضي: إذا نقل قسم الإنتاج 200 قطعة لقسم التجميع بسعر داخلي 30 للقطعة، تبلغ قيمة التحويل بين القسمين 6,000.",
+      "exampleEn": "Illustration: If production transfers 200 parts to assembly at an internal price of 30 each, the transfer is recorded between divisions at 6,000."
     }
   ],
   "cost-mgmt": [
@@ -313,13 +325,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مسبب التكلفة",
       "en": "Cost driver",
       "meaningAr": "مقياس نشاط يفسر سببيًا استهلاك الموارد.",
-      "meaningEn": "Activity measure that causally explains resource consumption."
+      "meaningEn": "Activity measure that causally explains resource consumption.",
+      "exampleAr": "مثال افتراضي: إذا كانت تكلفة إعداد الآلات تتأثر بعدد مرات الإعداد، فإن تنفيذ 7 عمليات إعداد لمنتج و3 لآخر يحمّل الأول 70% من مجمع التكلفة.",
+      "exampleEn": "Illustration: If setup costs are assigned by number of setups, a product requiring seven of ten setups receives 70% of the setup cost pool."
     },
     {
       "ar": "المدى الملائم",
       "en": "Relevant range",
       "meaningAr": "نطاق نشاط تظل فيه افتراضات سلوك التكلفة صالحة.",
-      "meaningEn": "Activity range within which cost-behavior assumptions hold."
+      "meaningEn": "Activity range within which cost-behavior assumptions hold.",
+      "exampleAr": "مثال افتراضي: إيجار ورشة واحدة ثابت ما دام الإنتاج لا يتجاوز 2,000 وحدة شهريًا. إذا تطلب إنتاج 2,100 وحدة ورشة ثانية، يصبح افتراض ثبات الإيجار غير صالح.",
+      "exampleEn": "Illustration: One workshop's rent is fixed up to 2,000 units per month. If 2,100 units require a second workshop, the original fixed-rent assumption no longer applies."
     }
   ],
   "internal-controls": [
@@ -391,13 +407,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "فصل الصلاحيات",
       "en": "Segregation of duties",
       "meaningAr": "توزيع الاعتماد والتنفيذ والتسجيل على أشخاص مختلفين لمنع الاحتيال والخطأ.",
-      "meaningEn": "Splitting authorisation, execution and recording among different people."
+      "meaningEn": "Splitting authorisation, execution and recording among different people.",
+      "exampleAr": "مثال افتراضي: يعتمد مسؤول المشتريات الفاتورة، ويطلق موظف آخر الدفع، ويراجع موظف مستقل كشف البنك؛ فلا ينفرد شخص واحد بتنفيذ المعاملة والتحقق منها.",
+      "exampleEn": "Illustration: One employee approves an invoice, another releases payment, and an independent employee reconciles the bank statement; no one controls the transaction and its review."
     },
     {
       "ar": "خطوط الدفاع",
       "en": "Lines of defense",
       "meaningAr": "الإدارة التشغيلية أولًا، وظائف المخاطر والامتثال ثانيًا، المراجعة الداخلية ثالثًا.",
-      "meaningEn": "Operations first, risk and compliance second, internal audit third."
+      "meaningEn": "Operations first, risk and compliance second, internal audit third.",
+      "exampleAr": "مثال افتراضي: في إدارة مخزون افتراضية، ينفذ فريق التشغيل الضوابط، ويراقب فريق المخاطر الالتزام بها، ويقدم التدقيق الداخلي تأكيدًا مستقلًا حول فعاليتها.",
+      "exampleEn": "Illustration: For inventory, operations runs the controls, risk staff monitor adherence, and internal audit independently assesses whether the controls work."
     }
   ],
   "technology-analytics": [
@@ -468,14 +488,18 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     {
       "ar": "التحليلات التشخيصية",
       "en": "Diagnostic analytics",
-      "meaningAr": "تحليل يفسر لماذا حدثت نتيجة ما.",
-      "meaningEn": "Analysis explaining why an outcome occurred."
+      "meaningAr": "تحليل يبحث في البيانات لتفسير أسباب حدوث نتيجة معيّنة.",
+      "meaningEn": "Analysis explaining why an outcome occurred.",
+      "exampleAr": "مثال افتراضي: بعد ارتفاع المرتجعات، حلل فريق بيانات الطلبات بحسب نوع التغليف، فوجد الزيادة متركزة في نوع محدد وبدأ التحقق من علاقته بالتلف.",
+      "exampleEn": "Illustration: After returns increased, a team segmented orders by packaging type, found the increase concentrated in one type and investigated whether it contributed to damage."
     },
     {
       "ar": "حوكمة البيانات",
       "en": "Data governance",
       "meaningAr": "سياسات ومسؤوليات تضمن جودة البيانات وأمنها واستخدامها الصحيح.",
-      "meaningEn": "Policies and accountabilities ensuring data quality, security and proper use."
+      "meaningEn": "Policies and accountabilities ensuring data quality, security and proper use.",
+      "exampleAr": "مثال افتراضي: تحدد منشأة مسؤولًا عن بيانات الموردين، وتوثق قواعد تعديل الحسابات البنكية، وتحصر الوصول في الأدوار المخوّلة وتراجع جودة السجل دوريًا.",
+      "exampleEn": "Illustration: An entity assigns ownership of supplier data, documents bank-detail change rules, limits access to authorized roles and periodically checks record quality."
     }
   ],
   "financial-statement-analysis": [
@@ -547,13 +571,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "دورة تحويل النقد",
       "en": "Cash conversion cycle",
       "meaningAr": "أيام الذمم زائد أيام المخزون ناقص أيام الدائنين.",
-      "meaningEn": "Receivable days plus inventory days less payable days."
+      "meaningEn": "Receivable days plus inventory days less payable days.",
+      "exampleAr": "مثال افتراضي: إذا بقي المخزون 38 يومًا، واستغرق التحصيل 27 يومًا، وسُددت مستحقات الموردين بعد 30 يومًا، بلغت دورة تحويل النقد 35 يومًا.",
+      "exampleEn": "Illustration: With 38 inventory days, 27 receivable days and 30 payable days, the cash conversion cycle is 35 days."
     },
     {
       "ar": "جودة الأرباح",
       "en": "Earnings quality",
       "meaningAr": "مدى اتساق الربح مع التدفق النقدي وقابليته للتكرار.",
-      "meaningEn": "How well profit converts to cash and can recur."
+      "meaningEn": "How well profit converts to cash and can recur.",
+      "exampleAr": "مثال افتراضي: ارتفع الربح بسبب مكسب غير متكرر من بيع آلة، بينما لم يتحسن النشاط المعتاد. يفصل المحلل ذلك المكسب عند تقييم استدامة الأرباح.",
+      "exampleEn": "Illustration: Profit rose because of a one-off gain on selling a machine while normal operations did not improve. An analyst separates the gain when assessing earnings persistence."
     }
   ],
   "corporate-finance": [
@@ -625,13 +653,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تكلفة رأس المال المرجحة",
       "en": "WACC",
       "meaningAr": "متوسط تكلفة الدين بعد الضريبة والملكية بأوزان القيمة السوقية.",
-      "meaningEn": "Market-weighted average of after-tax debt cost and equity cost."
+      "meaningEn": "Market-weighted average of after-tax debt cost and equity cost.",
+      "exampleAr": "مثال افتراضي: بافتراض تمويل 60% بحقوق ملكية تكلفتها 10% و40% بدين تكلفته بعد الضريبة 5%، يكون المتوسط المرجح لتكلفة رأس المال 8%.",
+      "exampleEn": "Illustration: With 60% equity costing 10% and 40% debt costing 5% after tax, the weighted average cost of capital is 8%."
     },
     {
       "ar": "بيتا",
       "en": "Beta",
       "meaningAr": "حساسية عائد أصل لعائد السوق في الخطر المنتظم.",
-      "meaningEn": "Sensitivity of an asset's return to market return for systematic risk."
+      "meaningEn": "Sensitivity of an asset's return to market return for systematic risk.",
+      "exampleAr": "مثال افتراضي: إذا كانت بيتا سهم في نموذج مبسط 1.2، ارتبط تغير عائد السوق الزائد بنقطة مئوية واحدة بتغير مقدّر قدره 1.2 نقطة في عائد السهم الزائد، وليس نتيجة مضمونة.",
+      "exampleEn": "Illustration: With an estimated beta of 1.2, a one-percentage-point change in the market's excess return corresponds to an estimated 1.2-point change in the stock's excess return, not a guaranteed outcome."
     }
   ],
   "decision-analysis": [
@@ -702,14 +734,18 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
     {
       "ar": "التكلفة الملائمة",
       "en": "Relevant cost",
-      "meaningAr": "تكلفة مستقبلية تختلف بين البدائل.",
-      "meaningEn": "Future cost that differs between alternatives."
+      "meaningAr": "تكلفة مستقبلية يتغيّر مقدارها بحسب البديل الذي يُختار.",
+      "meaningEn": "Future cost that differs between alternatives.",
+      "exampleAr": "مثال افتراضي: تكلفة شراء قطعة مستقبلًا 9,000، وتكلفة تصنيعها التي يمكن تجنبها بالشراء 7,000. الإيجار القائم لا يتغير بين الخيارين، لذا فرق التكلفة الملائمة 2,000 ولا يدخل الإيجار في المقارنة.",
+      "exampleEn": "Illustration: A component would cost 9,000 to buy, and its avoidable cost to make is 7,000. Existing rent is unchanged either way; it is excluded from the comparison, leaving a relevant cost difference of 2,000."
     },
     {
       "ar": "هامش الأمان",
       "en": "Margin of safety",
       "meaningAr": "المبيعات الفعلية ناقص مبيعات التعادل.",
-      "meaningEn": "Actual sales less break-even sales."
+      "meaningEn": "The difference between actual sales and break-even sales, measured on the same basis.",
+      "exampleAr": "مثال افتراضي: باعت منشأة 1,350 وحدة خلال الشهر، وكانت مبيعات التعادل 1,000 وحدة. هامش الأمان الفعلي 350 وحدة، وهو مقدار انخفاض المبيعات الذي يوصلها إلى التعادل.",
+      "exampleEn": "Illustration: An entity sold 1,350 units during the month, while break-even sales were 1,000 units. Its actual margin of safety was 350 units, the decline in sales that would bring it to break-even."
     }
   ],
   "risk-mgmt": [
@@ -781,13 +817,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "شهية المخاطر",
       "en": "Risk appetite",
       "meaningAr": "مستوى المخاطر العام الذي تقبله الإدارة لتحقيق أهدافها.",
-      "meaningEn": "Broad level of risk management accepts in pursuit of objectives."
+      "meaningEn": "Broad level of risk management accepts in pursuit of objectives.",
+      "exampleAr": "مثال افتراضي: تقبل منشأة بعض مخاطر الطلب عند تجربة أسواق جديدة، لكنها تتجنب التوسع الذي قد يعطّل خدمة عملائها الحاليين. يوضح ذلك نوع المخاطر التي تقبلها بوجه عام لتحقيق النمو.",
+      "exampleEn": "Illustration: An entity accepts some demand uncertainty when testing new markets, but avoids expansion that could disrupt service to existing customers. This describes the types of risk it is broadly willing to accept in pursuing growth."
     },
     {
       "ar": "تحمل المخاطر",
       "en": "Risk tolerance",
-      "meaningAr": "انحراف مسموح حول هدف محدد.",
-      "meaningEn": "Allowable deviation around a specific objective."
+      "meaningAr": "مقدار التفاوت المقبول في الأداء مقارنةً بتحقيق هدف محدد.",
+      "meaningEn": "Allowable deviation around a specific objective.",
+      "exampleAr": "مثال افتراضي: تستهدف منشأة تسليم 95% من الطلبات في موعدها كل شهر. تقبل انحرافًا لا يزيد على نقطتين مئويتين دون الهدف؛ لذا يقع معدل 93% داخل الحد، بينما يقع 92% خارجه.",
+      "exampleEn": "Illustration: An entity targets 95% on-time delivery each month and permits a shortfall of up to two percentage points. An on-time rate of 93% is within tolerance, while 92% is outside it."
     }
   ],
   "investment-decisions": [
@@ -859,13 +899,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "مؤشر الربحية",
       "en": "Profitability index",
       "meaningAr": "القيمة الحالية للتدفقات الداخلة مقسومة على الاستثمار الأولي.",
-      "meaningEn": "Present value of inflows divided by initial investment."
+      "meaningEn": "Present value of inflows divided by initial investment.",
+      "exampleAr": "مثال افتراضي: إذا بلغت القيمة الحالية للتدفقات الداخلة لمشروع 126,000، وكان الاستثمار الأولي 105,000 دون تدفقات خارجة لاحقة، فإن مؤشر الربحية يساوي 1.20.",
+      "exampleEn": "Illustration: If the present value of a project's inflows is 126,000, the initial investment is 105,000 and there are no later outflows, the profitability index is 1.20."
     },
     {
       "ar": "الخيار الحقيقي",
       "en": "Real option",
       "meaningAr": "مرونة إدارية للتوسع أو التأجيل أو التخلي عن مشروع.",
-      "meaningEn": "Managerial flexibility to expand, defer or abandon a project."
+      "meaningEn": "Managerial flexibility to expand, defer or abandon a project.",
+      "exampleAr": "مثال افتراضي: تبدأ منشأة بخط تجريبي ويمكنها توسيعه لاحقًا إذا اتضح ارتفاع الطلب، دون التزام بالتوسع من البداية. هذه المرونة تمثل خيار توسع حقيقي.",
+      "exampleEn": "Illustration: An entity starts with a pilot line and may expand if demand proves strong, without committing to expansion upfront. That flexibility is a real option to expand."
     }
   ],
   "professional-ethics": [
@@ -937,13 +981,17 @@ export const CMA_DOMAIN_GLOSSARY: Record<CmaDomain, CmaGlossaryTerm[]> = {
       "ar": "تعارض المصالح",
       "en": "Conflict of interest",
       "meaningAr": "مصلحة شخصية قد تؤثر في الحكم المهني وتستوجب الإفصاح والتنحي.",
-      "meaningEn": "Personal interest that may affect professional judgment, requiring disclosure and recusal."
+      "meaningEn": "Personal interest that may affect professional judgment, requiring disclosure and recusal.",
+      "exampleAr": "مثال افتراضي: يشارك موظف في تقييم عروض الموردين ويملك قريب له حصة في أحد المتنافسين. يفصح عن العلاقة ويحيل تقييم العرض إلى مراجع مستقل.",
+      "exampleEn": "Illustration: An employee scores supplier bids and a relative owns part of one bidder. The employee discloses the relationship and refers evaluation of the bid to an independent reviewer."
     },
     {
       "ar": "مثلث الاحتيال",
       "en": "Fraud triangle",
       "meaningAr": "ضغط وفرصة وتبرير كعوامل لحدوث الاحتيال.",
-      "meaningEn": "Pressure, opportunity and rationalisation as fraud factors."
+      "meaningEn": "Pressure, opportunity and rationalisation as fraud factors.",
+      "exampleAr": "مثال افتراضي: قد يواجه موظف ضغطًا ماليًا، وتتيح له مراجعة ضعيفة فرصة للتلاعب، ويبرر لنفسه أنه سيعيد المبلغ. اجتماع العوامل إشارة خطر لا إثبات احتيال.",
+      "exampleEn": "Illustration: An employee may face financial pressure, perceive an opportunity because reviews are weak, and rationalize the act by intending to repay the money. These factors indicate risk, not proof of fraud."
     }
   ]
 };
