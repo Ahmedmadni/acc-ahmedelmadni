@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
 
+const ifrsMetadata = JSON.parse(fs.readFileSync(new URL("../../src/data/ifrs-question-metadata.json", import.meta.url), "utf8"));
+const expectedIfrs16Questions = ifrsMetadata.counts["IFRS 16"];
+assert.ok(Number.isInteger(expectedIfrs16Questions) && expectedIfrs16Questions > 0, "Missing IFRS 16 question count");
+
 const base = new URL(process.env.CMA_SMOKE_URL ?? "http://127.0.0.1:4174");
 const browser = await chromium.launch({ headless: true });
 const results = [];
@@ -172,7 +176,7 @@ try {
         return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
       });
       assert.ok(headingContrast >= 4.5, "IFRS practice heading must have at least 4.5:1 text contrast");
-      assert.match(await practiceHeading.innerText(), /32 questions/);
+      assert.equal((await practiceHeading.innerText()).trim(), `Test your understanding — ${expectedIfrs16Questions} questions in the built-in bank`);
       assert.equal(await practiceHeading.evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,"Practice heading must fit the viewport");
       const ifrs16Direct=await snapshot(page);
       assert.deepEqual(ifrs16Direct.ifrsQuestionDataChunks, [], "Direct IFRS lesson must not fetch the question data");
