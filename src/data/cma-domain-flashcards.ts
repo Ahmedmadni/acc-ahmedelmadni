@@ -505,7 +505,7 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
     {
       "id": "internal-controls-orig-2",
       "front": { "ar": "من يملك المخاطر في الخط الأول؟", "en": "Who owns risk in the first line?" },
-      "back": { "ar": "الإدارة التشغيلية.", "en": "Operating management." }
+      "back": { "ar": "تملك الإدارة التشغيلية المخاطر في الخط الأول.", "en": "Operating management." }
     }
   ],
   "technology-analytics": [
@@ -700,7 +700,7 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
     {
       "id": "financial-statement-analysis-orig-1",
       "front": { "ar": "معادلة دورة تحويل النقد؟", "en": "Cash conversion cycle formula?" },
-      "back": { "ar": "DSO + DIO − DPO.", "en": "DSO + DIO \u2212 DPO." }
+      "back": { "ar": "دورة تحويل النقد = DSO + DIO − DPO.", "en": "Cash conversion cycle = DSO + DIO − DPO." }
     },
     {
       "id": "financial-statement-analysis-orig-2",
@@ -1205,7 +1205,7 @@ export const CMA_DOMAIN_FLASHCARDS: Record<CmaDomain, CmaFlashcard[]> = {
     {
       "id": "professional-ethics-orig-2",
       "front": { "ar": "عوامل مثلث الاحتيال؟", "en": "Fraud triangle factors?" },
-      "back": { "ar": "ضغط وفرصة وتبرير.", "en": "Pressure, opportunity, rationalisation." }
+      "back": { "ar": "عوامل مثلث الاحتيال هي الضغط والفرصة والتبرير.", "en": "Pressure, opportunity, rationalisation." }
     }
   ]
 };
