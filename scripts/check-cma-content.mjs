@@ -308,6 +308,7 @@ console.log("Validated source-review gates: "+reviewQueue.length+" imported reco
 const { CMA_PART2_QUESTIONS_1_7 } = readDataFile("cma-part2-questions-1-7");
 const { CMA_PART2_PRACTICE_1_7 } = readDataFile("cma-part2-practice-1-7");
 const { CMA_PART2_DEEP_DIVE_1_7 } = readDataFile("cma-part2-deep-dive-1-7");
+const { CMA_PART2_DEEP_DIVE_8_15 } = readDataFile("cma-part2-deep-dive-8-15");
 const { CMA_PART2_QUESTIONS_8_15 } = readDataFile("cma-part2-questions-8-15");
 const { CMA_PART2_PRACTICE_8_15 } = readDataFile("cma-part2-practice-8-15");
 const { CMA_PART2_2019_OUTLINE_ORIGINAL_QUESTIONS } = readDataFile("cma-part2-2019-outline-original");
@@ -1837,13 +1838,16 @@ for (const [unit, expected] of [4, 3, 2, 3, 5, 4, 5].entries()) {
     check(CMA_PART2_DEEP_DIVE_1_7[topic.id]?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
   }
 }
+check(Object.keys(CMA_PART2_DEEP_DIVE_8_15).length === 30, "Expected one deep dive for every Part 2 Unit 8–15 section");
 for (const [offset, expected] of [5, 3, 6, 3, 2, 6, 3, 2].entries()) {
   const unit = offset + 8;
   const topics = CMA_TOPICS.filter((topic) => topic.studyUnit === `p2-${unit}`);
   check(topics.length === expected, `Part 2 Unit ${unit}: missing sections`);
   for (const topic of topics) {
     const guide = CMA_TOPIC_GUIDES[topic.id];
-    check(topic.guidePages && guide?.lessonSections?.length === 3, `Missing three lessons: ${topic.id}`);
+    const deepDive = CMA_PART2_DEEP_DIVE_8_15[topic.id];
+    check(deepDive?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
+    check(topic.guidePages && guide?.lessonSections?.length === 4 && guide.lessonSections[3] === deepDive[0], `Expected three core lessons and the mapped deep dive: ${topic.id}`);
     check(guide.lessonSections.every((lesson) => lesson.heading.ar && lesson.heading.en && lesson.body.ar && lesson.body.en), `Incomplete lessons: ${topic.id}`);
     check(guide.practicalCase.scenarioAr && guide.practicalCase.scenarioEn && guide.practicalCase.solutionAr && guide.practicalCase.solutionEn, `Incomplete example: ${topic.id}`);
     check(CMA_PART2_QUESTIONS_8_15.filter((question) => question.topicId === topic.id).length === 4, `Missing questions: ${topic.id}`);
