@@ -16,6 +16,21 @@ async function verifyLayout(page, section, lang) {
 try {
   for (const width of [360, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
+    await page.goto(url("/library"), { waitUntil: "networkidle" });
+    const libraryEntry = page.locator("#dipifr-library-entry");
+    await libraryEntry.waitFor();
+    assert.ok(await libraryEntry.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "The main library entry does not overflow");
+    const expectedRoutes = {
+      start: "/library/standards#dipifr-start",
+      standards: "/library/standards",
+      glossary: "/library/glossary",
+      progress: "/library/standards#dipifr-progress",
+    };
+    for (const [id, href] of Object.entries(expectedRoutes)) {
+      assert.equal(await libraryEntry.locator(`[data-dipifr-library-link="${id}"]`).getAttribute("href"), href);
+    }
+    await libraryEntry.locator('[data-dipifr-library-link="standards"]').press("Enter");
+    await page.waitForURL("**/library/standards");
     for (const lang of ["en", "ar"]) {
       await page.goto(url("/library/standards"), { waitUntil: "networkidle" });
       const intro = page.locator("#dipifr-start");
