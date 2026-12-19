@@ -34,6 +34,7 @@ try {
         const glossary = page.locator("#dipifr-glossary");
         await page.locator(`#dipifr-glossary[lang="${lang}"]`).waitFor();
         await verifyLayout(page, glossary, lang);
+        assert.equal(await glossary.getByText(/draft pending independent review|مسودة بانتظار المراجعة المستقلة/i).count(), 0);
         assert.equal(await glossary.locator("dt").count(), code === "16" ? 22 : 19);
         assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), code === "16" ? 22 : 19);
         assert.equal(await glossary.locator("dt bdi[lang=en]").count(), code === "16" ? 22 : 19);
