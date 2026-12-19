@@ -1,0 +1,99 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen, Search } from "lucide-react";
+import { useContext } from "react";
+import { dipIfrGlossaries } from "@/components/library/DipIfrResources";
+import { LibLangCtx } from "@/lib/library-language-context";
+import {
+  dipIfrStandardFilters,
+  matchesDipIfrGlossaryQuery,
+  parseDipIfrGlossarySearch,
+} from "@/lib/dipifr-glossary-search";
+
+export const Route = createFileRoute("/library/glossary")({
+  validateSearch: parseDipIfrGlossarySearch,
+  head: () => ({
+    meta: [{ title: "مسرد IFRS وIAS | IFRS & IAS Glossary" }],
+    links: [{ rel: "canonical", href: "https://ahmedelmadni.com/library/glossary" }],
+  }),
+  component: GlossaryPage,
+});
+
+const standards = [
+  { code: "IAS 16", slug: "ias-16" },
+  { code: "IAS 23", slug: "ias-23" },
+] as const;
+const entries = standards.flatMap(({ code, slug }) =>
+  dipIfrGlossaries[code].terms.map(([id, titleAr, titleEn, paragraph, definitionAr, definitionEn]) => ({
+    id, code, slug, titleAr, titleEn, paragraph, definitionAr, definitionEn, href: dipIfrGlossaries[code].href,
+  })),
+);
+const inputClass = "min-h-11 min-w-0 w-full rounded-lg border border-[#A88765]/50 bg-[#191715] px-3 text-[#FCFBF9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+function GlossaryPage() {
+  const lang = useContext(LibLangCtx);
+  const ar = lang === "ar";
+  const { q = "", standard } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const matches = entries.filter(item =>
+    (!standard || item.slug === standard) &&
+    matchesDipIfrGlossaryQuery(q, [item.titleAr, item.titleEn, item.definitionAr, item.definitionEn, item.code, item.code.replace(" ", "")]),
+  );
+  const count = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB").format(matches.length);
+
+  return (
+    <section lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="library-glossary-title"
+      className="mx-auto min-w-0 max-w-5xl space-y-6 px-4 py-5 sm:px-6">
+      <header className="rounded-3xl border border-[#A88765]/30 bg-[#1C1B19] p-5 sm:p-7">
+        <div className="flex items-center gap-3">
+          <BookOpen aria-hidden="true" className="size-6 shrink-0 text-[#c9a986]" />
+          <h1 id="library-glossary-title" className="text-2xl font-bold">{ar ? "مسرد IFRS وIAS" : "IFRS & IAS glossary"}</h1>
+        </div>
+        <p className="mt-2">{ar ? "ابحث بالعربي أو الإنجليزي. اختر المعيار لتضييق النتائج، أو انتقل إلى المصطلح داخل صفحة شرحه." : "Search in Arabic or English. Select a standard to narrow the results, or open the term in its study page."}</p>
+        {standard && <Link to="/library/standards/$standardSlug" params={{ standardSlug: standard }} hash="dipifr-glossary" className={actionClass}>
+          {ar ? "اذهب لمسرد صفحة المعيار" : "Open glossary on the standard page"}
+        </Link>}
+      </header>
+      <form aria-label={ar ? "البحث في المسرد" : "Search glossary"} onSubmit={event => event.preventDefault()}
+        role="search" className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+        <label htmlFor="dipifr-glossary-query" className="block min-w-0">
+          <span className="mb-1 flex items-center gap-2"><Search aria-hidden="true" className="size-4" />{ar ? "ابحث عن مصطلح" : "Search for a term"}</span>
+          <input id="dipifr-glossary-query" type="search" dir="auto" value={q} maxLength={160} className={inputClass}
+            onChange={event => { const value = event.currentTarget.value; void navigate({ search: { q: value || undefined, standard }, replace: true, resetScroll: false }); }} />
+        </label>
+        <label htmlFor="dipifr-glossary-standard" className="block min-w-0">
+          <span className="mb-1 block">{ar ? "المعيار" : "Standard"}</span>
+          <select id="dipifr-glossary-standard" value={standard ?? ""} className={inputClass}
+            onChange={event => {
+              const value = dipIfrStandardFilters.find(code => code === event.currentTarget.value);
+              void navigate({ search: { q: q || undefined, standard: value }, replace: true, resetScroll: false });
+            }}>
+            <option value="">{ar ? "كل المعايير المتاحة" : "All available standards"}</option>
+            {standards.map(({ code, slug }) => <option key={slug} value={slug}>{code}</option>)}
+          </select>
+        </label>
+      </form>
+      <p role="status" aria-atomic="true" className="font-semibold"
+        data-glossary-count={matches.length}>{ar ? `عدد النتائج: ${count}` : `Results: ${count}`}</p>
+      {matches.length === 0 && <p>{ar ? "مفيش مصطلحات مطابقة. جرّب كلمة تانية أو اختَر كل المعايير." : "No terms match. Try a different word or select all standards."}</p>}
+      {matches.length > 0 && <ul aria-label={ar ? "مصطلحات المسرد" : "Glossary entries"} className="grid gap-4 sm:grid-cols-2">
+        {matches.map(item => (
+          <li key={item.slug + ":" + item.id} id={`glossary-${item.id}`}
+            className="min-w-0 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-4 [overflow-wrap:anywhere]">
+            <h2 className="font-bold"><bdi lang={lang}>{ar ? item.titleAr : item.titleEn}</bdi>{" · "}
+              <bdi lang={ar ? "en" : "ar"}>{ar ? item.titleEn : item.titleAr}</bdi></h2>
+            <p className="mt-2">{ar ? item.definitionAr : item.definitionEn}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4">
+              <a href={item.href} className={actionClass}><bdi>{item.code} ¶ {item.paragraph}</bdi></a>
+              <Link to="/library/standards/$standardSlug" params={{ standardSlug: item.slug }}
+                hash={`dipifr-term-${item.id}`} className={actionClass}
+                aria-label={ar ? `افتح المصطلح في الدرس: ${item.titleAr}` : `Open term in lesson: ${item.titleEn}`}>
+                {ar ? "افتح في الدرس" : "Open in lesson"}
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ul>}
+    </section>
+  );
+}
