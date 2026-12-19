@@ -1104,7 +1104,7 @@ export type Database = {
         | "succeeded"
         | "failed"
         | "skipped_duplicate"
-      library_item_type: "course" | "book" | "video" | "external_link" | "tool"
+      library_item_type: "course" | "book" | "video" | "external_link" | "tool" | "service"
       tax_declaration_type: "vat" | "zakat"
     }
     CompositeTypes: {
@@ -1249,7 +1249,7 @@ export const Constants = {
         "failed",
         "skipped_duplicate",
       ],
-      library_item_type: ["course", "book", "video", "external_link", "tool"],
+      library_item_type: ["course", "book", "video", "external_link", "tool", "service"],
       tax_declaration_type: ["vat", "zakat"],
     },
   },
