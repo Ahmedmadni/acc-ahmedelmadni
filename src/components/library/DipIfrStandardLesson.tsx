@@ -1,0 +1,84 @@
+type Localised = { ar: string; en: string };
+const text = (ar: string, en: string): Localised => ({ ar, en });
+const rule = (paragraph: string, title: Localised, body: Localised) => ({ paragraph, title, body });
+
+const lessons = {
+  "IAS 16": {
+    practice: "ias16-initial-cost-practice",
+    objectives: [
+      text("صنّف أربعة بنود على الأقل إلى تكلفة أصل أو مصروف، وفسّر حالة واحدة.", "Classify at least four items as asset cost or expense, and justify one decision."),
+      text("احسب إهلاك مكوّن رئيسي وحدد القيمة الدفترية قبل الاستبعاد.", "Calculate depreciation of a significant component and determine carrying amount before derecognition."),
+    ],
+    map: [
+      rule("6–7", text("حدّد الأصل والاعتراف", "Identify the asset and recognition"), text("أصل ملموس للاستخدام لأكثر من فترة: تحقّق من احتمال المنافع وإمكانية قياس التكلفة بموثوقية.", "For a tangible item held for use over more than one period, check probable benefits and reliable cost measurement.")),
+      rule("15–20A", text("قِس التكلفة حتى الجاهزية", "Measure cost until ready"), text("أضف التكاليف المباشرة والتقدير الأولي للتفكيك عند انطباقه. افصل التدريب ومبيعات منتجات التجهيز.", "Include directly attributable costs and the initial dismantling estimate when applicable. Separate training and sales of items produced before intended use.")),
+      rule("29–31, 43, 55", text("اختر النموذج وأهلك المكونات", "Choose a model and depreciate components"), text("طبّق نموذج القياس على الفئة. أهلك المكونات الجوهرية منفصلة من وقت إتاحة الأصل للتشغيل.", "Apply the measurement model to the class. Depreciate significant components separately once the asset is available for use.")),
+      rule("67–71", text("احسب نتيجة الاستبعاد", "Determine the disposal result"), text("عند الاستبعاد قارن صافي المتحصلات بالقيمة الدفترية، لا بالتكلفة الأصلية.", "On derecognition, compare net proceeds against carrying amount, not original cost.")),
+    ],
+    recall: [
+      rule("20A", text("هل نخصم متحصلات بيع منتجات التجهيز من تكلفة الأصل؟", "Do proceeds from products made during preparation reduce asset cost?"), text("لا؛ عالج متحصلات البيع وتكلفة المنتجات في الربح أو الخسارة وفق المعايير المنطبقة.", "No. Recognise those proceeds and the cost of the items in profit or loss under the applicable standards.")),
+      rule("55", text("هل ننتظر أول إنتاج لبدء الإهلاك؟", "Must we wait for the first production run to begin depreciation?"), text("لا؛ يبدأ عند إتاحة الأصل للاستخدام المقصود.", "No. Depreciation starts when the asset is available for intended use.")),
+    ],
+  },
+  "IAS 23": {
+    practice: "ias23-capitalisation-practice",
+    objectives: [
+      text("حدّد أشهر الرسملة مع ذكر شروط البدء الثلاثة.", "Identify the eligible months and state the three commencement conditions."),
+      text("احسب تكاليف الاقتراض المرسملة للمخصص والعام منفصلين، ثم حدّد بندَي الإفصاح.", "Calculate capitalised costs separately for specific and general borrowings, then identify the two disclosures."),
+    ],
+    map: [
+      rule("5, 8", text("هل الأصل مؤهل؟", "Is the asset qualifying?"), text("أصل يحتاج فترة زمنية جوهرية للإعداد؛ رسمل التكاليف المباشرة المؤهلة وعالج غيرها مصروفًا.", "For an asset requiring a substantial period to prepare, capitalise eligible directly attributable costs and expense the others.")),
+      rule("12–14", text("افصل الاقتراض المخصص والعام", "Separate specific and general borrowing"), text("المخصص: اطرح دخل الاستثمار المؤقت المرتبط به. العام: طبّق معدلًا مرجحًا على النفقات المؤهلة.", "For specific borrowing, deduct related temporary investment income. For general borrowing, apply a weighted rate to eligible expenditure.")),
+      rule("17, 20–22", text("ارسم خطًا زمنيًا للرسملة", "Build the capitalisation timeline"), text("اجتماع الشروط الثلاثة يبدأ الرسملة؛ راجع التوقف الممتد ثم اكتمال أنشطة الإعداد اللازمة جوهريًا.", "Begin when all three conditions are met; assess extended suspension and substantial completion of the necessary preparation activities.")),
+      rule("24–26", text("راجع الأجزاء والإفصاح", "Check usable parts and disclosure"), text("اختبر الإكمال للأجزاء القابلة للاستخدام منفصلة. أفصح عن المبلغ المرسمل ومعدل الرسملة المستخدم.", "Assess completion for separately usable parts. Disclose the amount capitalised and the capitalisation rate used.")),
+    ],
+    recall: [
+      rule("17", text("هل توقيع الاقتراض وحده يبدأ الرسملة؟", "Does signing the borrowing alone start capitalisation?"), text("لا؛ يلزم الإنفاق، وتكبّد تكاليف الاقتراض، وأنشطة إعداد الأصل.", "No. Asset expenditure, incurred borrowing costs and preparation activities must all be present.")),
+      rule("20–21", text("هل كل تأخر يعني تعليق الرسملة؟", "Does every delay suspend capitalisation?"), text("لا؛ فرّق بين التوقف الممتد وبين التأخر المؤقت اللازم للإعداد أو استمرار أعمال جوهرية.", "No. Distinguish extended interruption from a temporary necessary delay or continued substantial work.")),
+    ],
+  },
+} as const;
+
+export type DipIfrLessonCode = keyof typeof lessons;
+
+export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLessonCode; lang: "ar" | "en"; stage: "start" | "review" }) {
+  const lesson = lessons[code];
+  const t = (ar: string, en: string) => lang === "ar" ? ar : en;
+  const action = "inline-flex min-h-11 items-center rounded-xl border border-[#A88765]/30 px-3 font-semibold text-[#62482e] underline decoration-[#A88765] underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  return stage === "start" ? (
+    <section id="dipifr-lesson-start" aria-labelledby="dipifr-lesson-start-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
+      <p className="text-sm font-bold text-[#62482e]">{t("مسار مذاكرة المعيار", "Standard study path")} · <bdi>{code}</bdi></p>
+      <h2 id="dipifr-lesson-start-title" className="mt-1 text-xl font-black">{t("ابدأ بالأهداف وخريطة القرار", "Start with objectives and the decision map")}</h2>
+      <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-6">{lesson.objectives.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
+      <h3 id="dipifr-decision-map" className="mt-6 scroll-mt-28 font-black">{t("خريطة القرار بحسب الفقرات", "Decision map by paragraph")}</h3>
+      <ol className="mt-2 grid gap-2 md:grid-cols-2">
+        {lesson.map.map((item, index) => (
+          <li key={item.paragraph} className="min-w-0 rounded-xl border border-[#A88765]/20 bg-white p-3 text-sm leading-6">
+            <p className="font-bold">{index + 1}. {item.title[lang]}</p>
+            <p>{item.body[lang]}</p>
+            <bdi className="font-semibold text-[#62482e]">{code}:{item.paragraph}</bdi>
+          </li>
+        ))}
+      </ol>
+      <nav aria-label={t("خطوات الدرس", "Lesson steps")} className="mt-4 flex flex-wrap gap-2">
+        <a className={action} href="#expanded-study">{t("افهم الفقرات", "Study the explanation")}</a>
+        <a className={action} href={`#${lesson.practice}`}>{t("جرّب قبل الحل", "Try before the answer")}</a>
+        <a className={action} href="#dipifr-lesson-review">{t("راجع واستذكر", "Review and recall")}</a>
+        <a className={action} href="#dipifr-glossary">{t("مسرد المعيار", "Standard glossary")}</a>
+      </nav>
+    </section>
+  ) : (
+    <section id="dipifr-lesson-review" aria-labelledby="dipifr-lesson-review-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
+      <h2 id="dipifr-lesson-review-title" className="text-xl font-black">{t("ورقة ملخص وبطاقات استذكار", "Quick sheet and recall cards")}</h2>
+      <p className="mt-2 text-sm leading-6">{t("للمراجعة السريعة، أعد خريطة القرار من الذاكرة ثم جرّب البطاقات قبل كشف الحل.", "For a quick review, reconstruct the decision map from memory and try the flashcards before revealing each answer.")}</p>
+      <ul className="my-3 flex flex-wrap gap-2">{lesson.map.map(item => <li key={item.paragraph} className="rounded-lg bg-[#F3ECE3] px-3 py-2 text-sm font-semibold">{item.title[lang]} · <bdi>{code}:{item.paragraph}</bdi></li>)}</ul>
+      <div className="grid gap-2 sm:grid-cols-2">{lesson.recall.map(card => (
+        <details key={card.paragraph} className="min-w-0 rounded-xl border border-[#A88765]/25 bg-white px-3">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{card.title[lang]}</summary>
+          <p className="pb-3 text-sm leading-6">{card.body[lang]} <bdi className="font-semibold text-[#62482e]">{code}:{card.paragraph}</bdi></p>
+        </details>
+      ))}</div>
+      <a href="#dipifr-glossary" className={`mt-4 ${action}`}>{t("راجع المصطلحات بالعربية والإنجليزية", "Review Arabic and English terminology")}</a>
+    </section>
+  );
+}
