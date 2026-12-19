@@ -4,15 +4,6 @@ import type { CmaStudyUnitCase, CmaTopicGuide } from "@/data/cma-guides";
 export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   "su10-jit-lean": {
     topicId: "su10-jit-lean",
-    lessonSections: [
-      {
-        heading: { ar: "JIT ومخاطر الاعتماد على مورد واحد", en: "JIT and single-supplier risk" },
-        body: {
-          ar: "خفض مخزون المواد من 45 يومًا إلى 7 أيام حرر نقدية وخفّض التلف، لكنه جعل خط الإنتاج حساسًا لتأخر مورد واحد. الحل الرشيق ليس صفر مخزون دائمًا؛ حدد مخزون أمان للمواد الحرجة وقارن تكلفة الاحتفاظ بتكلفة توقف الخط يومًا واحدًا.",
-          en: "Cutting materials inventory from 45 days to 7 freed cash and reduced spoilage, but made the line sensitive to one supplier's delay. Lean does not always mean zero inventory; set safety stock for critical items and compare holding cost with the cost of one day of line stoppage.",
-        },
-      },
-    ],
     scope: {
       ar: "الوحدة 10، 10.1: نظم السحب والإنتاج في الوقت المناسب والخلايا الإنتاجية ومبادئ الإدارة الرشيقة.",
       en: "SU 10 §10.1: pull systems, just-in-time, manufacturing cells and lean resource principles.",
@@ -39,6 +30,13 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
           en: "Minimal inventory also reduces protection against late or defective deliveries. Before reducing buffers, measure lead times, on-time rates, yields and alternate supply for critical inputs. Prevent defects at source with traceability and appropriate sampling rather than relying on end-of-line sorting after stock accumulates. Storage handling may shrink, but authorization, separation of duties and matching purchase orders, receipts and invoices still matter.",
         },
       },
+      {
+        heading: { ar: "JIT ومخاطر الاعتماد على مورد واحد", en: "JIT and single-supplier risk" },
+        body: {
+          ar: "خفض مخزون المواد من 45 يومًا إلى 7 أيام حرر نقدية وخفّض التلف، لكنه جعل خط الإنتاج حساسًا لتأخر مورد واحد. الحل الرشيق ليس صفر مخزون دائمًا؛ حدد مخزون أمان للمواد الحرجة وقارن تكلفة الاحتفاظ بتكلفة توقف الخط يومًا واحدًا.",
+          en: "Cutting materials inventory from 45 days to 7 freed cash and reduced spoilage, but made the line sensitive to one supplier's delay. Lean does not always mean zero inventory; set safety stock for critical items and compare holding cost with the cost of one day of line stoppage.",
+        },
+      },
     ],
     workflow: {
       ar: "حدد القيمة والعمليات وأوقات النقل والتوقف؛ قِس مخزون تحت التشغيل وزمن الدورة والجودة؛ أعد ترتيب العمليات في خلايا وخفّض الإعداد؛ اتفق مع الموردين على تكرار تسليم موثوق؛ راقب الفاقد ونفّذ خطة بديلة للانقطاع.",
@@ -63,15 +61,6 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su10-erp-outsourcing": {
     topicId: "su10-erp-outsourcing",
-    lessonSections: [
-      {
-        heading: { ar: "قرار الاستعانة الخارجية", en: "Outsourcing decision" },
-        body: {
-          ar: "تكلفة تشغيل داخلي لأسطول نقل 900,000 منها 250,000 ثابتة لا يمكن تجنبها، وعرض خارجي 700,000. المقارنة الصحيحة: تكلفة قابلة للتجنب 650,000 مقابل 700,000، فالإبقاء داخليًا أوفر 50,000 قبل الجودة والمخاطر. إدخال الثابتة غير القابلة للتجنب يقلب القرار خطأ.",
-          en: "Running a transport fleet in-house costs 900,000, of which 250,000 is unavoidable fixed cost; an outside quote is 700,000. Compare avoidable cost of 650,000 with 700,000: keeping it in-house saves 50,000 before quality and risk. Including unavoidable fixed cost reverses the decision wrongly.",
-        },
-      },
-    ],
     scope: {
       ar: "الوحدة 10، 10.2: تفجير قائمة المواد MRP، تخطيط موارد التصنيع والمؤسسة، والتعهيد.",
       en: "SU 10 §10.2: bill-of-materials explosion, MRP/MRP II/ERP integration and outsourcing.",
@@ -101,6 +90,13 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
           en: "Before selecting ERP, map order, purchase, receipt, invoicing and ledger flows and the owner and control for each record. Extensive customization can conceal redundant processes; test conversion, correction and synchronization of inventory and receivables. For make-or-buy, compare avoidable in-house cost with supplier price, freight, inspection and transition; unavoidable committed depreciation is not a saving from outsourcing. Include supplier reliability, confidentiality and reversibility of the arrangement.",
         },
       },
+      {
+        heading: { ar: "قرار الاستعانة الخارجية", en: "Outsourcing decision" },
+        body: {
+          ar: "تكلفة تشغيل داخلي لأسطول نقل 900,000 منها 250,000 ثابتة لا يمكن تجنبها، وعرض خارجي 700,000. المقارنة الصحيحة: تكلفة قابلة للتجنب 650,000 مقابل 700,000، فالإبقاء داخليًا أوفر 50,000 قبل الجودة والمخاطر. إدخال الثابتة غير القابلة للتجنب يقلب القرار خطأ.",
+          en: "Running a transport fleet in-house costs 900,000, of which 250,000 is unavoidable fixed cost; an outside quote is 700,000. Compare avoidable cost of 650,000 with 700,000: keeping it in-house saves 50,000 before quality and risk. Including unavoidable fixed cost reverses the decision wrongly.",
+        },
+      },
     ],
     workflow: {
       ar: "ثبّت خطة الإنتاج والقوائم والمخزون والمهل؛ احسب الإجمالي ثم الصافي في كل مستوى؛ جدْول التوريد بالرجوع من تاريخ الحاجة؛ اربط سجل التشغيل بالفوترة والأستاذ في ERP؛ حلل تكلفة وظيفة التعهيد القابلة للتجنب ومخاطر الطرف الخارجي.",
@@ -125,15 +121,6 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su10-capacity": {
     topicId: "su10-capacity",
-    lessonSections: [
-      {
-        heading: { ar: "الطاقة العملية مقابل النظرية", en: "Practical versus theoretical capacity" },
-        body: {
-          ar: "طاقة نظرية 100,000 ساعة وطاقة عملية 80,000 بعد الصيانة والإجازات، وصناعية ثابتة 1,600,000. المعدل بالطاقة العملية 20 للساعة، وبالنظرية 16. استخدام النظرية يخفض تكلفة الوحدة ظاهريًا ويخفي تكلفة الطاقة غير المستغلة عن الإدارة.",
-          en: "Theoretical capacity is 100,000 hours and practical capacity 80,000 after maintenance and holidays; fixed overhead is 1,600,000. The practical-capacity rate is 20 per hour versus 16 on theoretical. Using theoretical capacity understates unit cost and hides unused-capacity cost from management.",
-        },
-      },
-    ],
     scope: {
       ar: "الوحدة 10، 10.3: الطاقة النظرية والعملية والطبيعية وتكلفة الموارد غير المستغلة.",
       en: "SU 10 §10.3: theoretical, practical and normal capacity and unused-resource costs.",
@@ -160,6 +147,13 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
           en: "Locate the bottleneck first: buying another machine in a faster stage may not increase final output when packaging constrains flow. Assess forecast demand, setups, staff skills and maintenance before committing capital. Compare expansion with overtime, outside capacity or redesign. Normal capacity can smooth seasonal demand in plans; practical capacity exposes the cost of available but unused resources. Choose the denominator for the decision and disclose the assumption.",
         },
       },
+      {
+        heading: { ar: "الطاقة العملية مقابل النظرية", en: "Practical versus theoretical capacity" },
+        body: {
+          ar: "طاقة نظرية 100,000 ساعة وطاقة عملية 80,000 بعد الصيانة والإجازات، وصناعية ثابتة 1,600,000. المعدل بالطاقة العملية 20 للساعة، وبالنظرية 16. استخدام النظرية يخفض تكلفة الوحدة ظاهريًا ويخفي تكلفة الطاقة غير المستغلة عن الإدارة.",
+          en: "Theoretical capacity is 100,000 hours and practical capacity 80,000 after maintenance and holidays; fixed overhead is 1,600,000. The practical-capacity rate is 20 per hour versus 16 on theoretical. Using theoretical capacity understates unit cost and hides unused-capacity cost from management.",
+        },
+      },
     ],
     workflow: {
       ar: "احسب مستويات الطاقة المختلفة؛ حدد المقام المناسب؛ اقسم تكلفة المورد الثابت عليه؛ قارن الحجم المحقق بالطاقة العملية؛ افحص سبب الفجوة والقيد والعائد من أي توسع.",
@@ -184,15 +178,6 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
   },
   "su11-value-chain": {
     topicId: "su11-value-chain",
-    lessonSections: [
-      {
-        heading: { ar: "سلسلة القيمة في المقاولات", en: "Value chain in contracting" },
-        body: {
-          ar: "هامش مشروع مقاولات لا يصنع في التنفيذ فقط؛ التسعير الدقيق والشراء المبكر وإدارة المطالبات وتقليل إعادة العمل كلها حلقات قيمة. إذا خسر المشروع بسبب إعادة عمل 4% من الإيراد، فالعلاج في ضبط الجودة قبل الصب لا في خفض أجور العمالة.",
-          en: "A contracting margin is not made in execution alone; accurate estimating, early procurement, claims management and less rework are all value links. If a project loses 4% of revenue to rework, the fix is quality control before pouring concrete, not cutting labor wages.",
-        },
-      },
-    ],
     scope: {
       ar: "الوحدة 11، 11.1: سلسلة القيمة، نشاط يضيف قيمة، سلسلة التوريد وهندسة القيمة في مرحلة التصميم.",
       en: "SU 11 §11.1: value-chain activities, customer value, supply links and design-stage value engineering.",
@@ -220,6 +205,13 @@ export const CMA_TOPIC_GUIDES_10_11: Record<string, CmaTopicGuide> = {
         body: {
           ar: "إذا كان سعر السوق المقبول 150 وهامش الربح المستهدف 30، فلا بد أن لا تتجاوز تكلفة العمر المستهدفة 120 للوحدة وفق هذا الهدف. افحص مع المصمم ما إذا كان تعديل في المواد يوفر 6 الآن لكنه يضيف 9 ضمانًا في المستقبل؛ هذا يزيد تكلفة العمر 3 ولا يصلح لتحقيق الهدف. قياس التكلفة عند تحمل المورد يختلف عن قرار التصميم الذي يلزم إنفاقًا في السنوات القادمة. وثّق المفاضلة بين خصائص الخدمة وتكلفة العميل والإنتاج معًا.",
           en: "If the market accepts a price of 150 and the target profit is 30, the implied target lifetime cost is 120 per unit for that objective. A material redesign that saves 6 now but adds 9 to expected warranty cost raises lifetime cost by 3 and does not meet the target. When cash is spent differs from when design commits future resources. Evaluate the feature, customer experience and production economics together.",
+        },
+      },
+      {
+        heading: { ar: "سلسلة القيمة في المقاولات", en: "Value chain in contracting" },
+        body: {
+          ar: "هامش مشروع مقاولات لا يصنع في التنفيذ فقط؛ التسعير الدقيق والشراء المبكر وإدارة المطالبات وتقليل إعادة العمل كلها حلقات قيمة. إذا خسر المشروع بسبب إعادة عمل 4% من الإيراد، فالعلاج في ضبط الجودة قبل الصب لا في خفض أجور العمالة.",
+          en: "A contracting margin is not made in execution alone; accurate estimating, early procurement, claims management and less rework are all value links. If a project loses 4% of revenue to rework, the fix is quality control before pouring concrete, not cutting labor wages.",
         },
       },
     ],
