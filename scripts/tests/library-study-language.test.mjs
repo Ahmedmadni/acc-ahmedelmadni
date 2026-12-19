@@ -23,6 +23,9 @@ test("CMA and IFRS both resolve within their nested study routes; other pages re
   assert.equal(studySectionForPath("/library/cma"), "cma");
   assert.equal(studySectionForPath("/library/cma/"), "cma");
   assert.equal(studySectionForPath("/library/standards"), "standards");
+  assert.equal(studySectionForPath("/library/glossary"), "standards");
+  assert.equal(studySectionForPath("/library/glossary/"), "standards");
+  assert.equal(studySectionForPath("/library/glossary-old"), null);
   assert.equal(studySectionForPath("/library/standards/ifrs-17"), "standards");
   assert.equal(studySectionForPath("/library/standards/ias-2"), "standards");
   assert.equal(studySectionForPath("/library/books"), null);

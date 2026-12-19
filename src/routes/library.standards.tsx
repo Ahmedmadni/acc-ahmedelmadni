@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
+  BookMarked,
   BookOpenText,
   Calculator,
   CircleHelp,
@@ -280,6 +281,10 @@ function StandardsPage() {
             <CircleHelp className="size-4" />
             {lang === "ar" ? "بنك الأسئلة والاختبارات" : "Question Bank & Quizzes"}
           </button>
+          <Link to="/library/glossary" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-[#e5c39c] hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2">
+            <BookMarked aria-hidden="true" className="size-4" />
+            {lang === "ar" ? "مسرد المصطلحات" : "IFRS Glossary"}
+          </Link>
         </nav>
 
         {section === "articles" ? (
