@@ -32,7 +32,8 @@ import { IfrsPpeBorrowingCapstone } from "@/components/library/IfrsPpeBorrowingC
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
-import { DipIfrGlossary } from "@/components/library/DipIfrResources";
+import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/library/DipIfrStandardLesson";
+import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -196,7 +197,8 @@ function StandardLearningPage() {
   const lang = useLibLang();
   const { standard, guide, deepDive, referenceNotes } = page;
   const practiceCases = getIfrsPracticeCases(standard.code);
-  const sectionLinks = SECTION_LINKS.filter(item => item.id !== "expanded-study" || page.studyExpansion).flatMap(item =>
+  const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
+  const sectionLinks = SECTION_LINKS.filter(item => (item.id !== "expanded-study" || page.studyExpansion) && (!lessonCode || item.id !== "pitfalls")).flatMap(item =>
     item.id === "example"
       ? [
           item,
@@ -206,7 +208,11 @@ function StandardLearningPage() {
           ...(standard.code === "IAS 23" ? [{ id: "ias16-ias23-capstone", ar: "حالة مشتركة: الأصل والاقتراض", en: "Integrated PPE and borrowing case" }] : []),
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
-      : [item],
+      : lessonCode && item.id === "summary"
+        ? [{ id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
+        : lessonCode && item.id === "checklist"
+          ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "مسرد المعيار", en: "Standard glossary" }, item]
+          : [item],
   );
   const [practiceCode, setPracticeCode] = useState<string | null>(null);
   const practiceOpen = practiceCode === standard.code;
@@ -314,17 +320,18 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? ["dipifr-standard-cheat-sheet", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
         <div className="mt-5">
           <div className="space-y-5">
+            {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
+            {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection
               id="summary"
               title={isArabic ? "الملخص التنفيذي" : "Executive summary"}
               body={page.executiveSummary[lang]}
               icon={FileText}
             />
-            <DipIfrGlossary lang={lang} code={standard.code} />
             <ContentSection
               id="scope"
               title={isArabic ? "الهدف والنطاق" : "Objective & scope"}
@@ -350,6 +357,7 @@ function StandardLearningPage() {
               body={guide.workflow[lang]}
               icon={ListChecks}
             />
+            {!lessonCode && (
             <ContentSection
               id="pitfalls"
               title={isArabic ? "أخطاء شائعة" : "Common pitfalls"}
@@ -357,6 +365,7 @@ function StandardLearningPage() {
               items={referenceNotes.pitfalls.map((item) => item[lang])}
               icon={TriangleAlert}
             />
+            )}
 
             {page.studyExpansion && (
               <IfrsStandardStudyExpansion expansion={page.studyExpansion} lang={lang} />
@@ -474,6 +483,20 @@ function StandardLearningPage() {
             {standard.code === "IAS 23" && <IfrsPpeBorrowingCapstone lang={lang} />}
 
             <IfrsOpenPracticeCases cases={practiceCases} lang={lang} />
+
+            {lessonCode && (
+              <>
+            <ContentSection
+              id="pitfalls"
+              title={isArabic ? "أخطاء شائعة" : "Common pitfalls"}
+              body={guide.pitfalls[lang]}
+              items={referenceNotes.pitfalls.map((item) => item[lang])}
+              icon={TriangleAlert}
+            />
+                <DipIfrStandardLesson code={lessonCode} lang={lang} stage="review" />
+                <DipIfrStandardGlossaryLink lang={lang} code={lessonCode} />
+              </>
+            )}
 
             <IfrsExternalStudySources standardCode={standard.code} lang={lang} />
 

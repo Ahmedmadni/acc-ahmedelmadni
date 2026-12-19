@@ -2,11 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
+  BookMarked,
   BookOpenText,
   Calculator,
   CircleHelp,
   ExternalLink,
   Info,
+  Lightbulb,
   Scale,
   Search,
   ShieldCheck,
@@ -194,57 +196,80 @@ function StandardsPage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.16),transparent_62%)]" />
 
       <div className="relative w-full px-4 sm:px-8 lg:px-16">
-        <section className="mx-auto max-w-6xl">
-          <div className="rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-6 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-3xl">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A88765]/30 bg-[#A88765]/10 px-3 py-1.5 text-xs font-bold text-[#c9a986]">
-                  <Scale className="size-4" />
-                  {lang === "ar" ? "مرجع IFRS / IAS" : "IFRS / IAS Reference"}
-                </div>
-                <h2 className="font-display text-3xl font-black leading-tight text-[#FCFBF9] sm:text-4xl lg:text-5xl">
-                  {lang === "ar"
-                    ? "المعايير الدولية — من الفهم إلى التطبيق"
-                    : "International standards — from understanding to application"}
+        <section aria-labelledby="dipifr-library-title" className="mx-auto max-w-6xl space-y-4">
+          <header className="rounded-[1.75rem] border border-[#A88765]/35 bg-[#1C1B19] p-5 sm:p-7">
+            <div className="mb-2 flex items-center gap-2 text-sm font-bold text-[#d6b38f]">
+              <Scale aria-hidden="true" className="size-4 shrink-0" />
+              <bdi>DipIFR · IFRS / IAS</bdi>
+            </div>
+            <h1 id="dipifr-library-title" className="font-display text-3xl font-black leading-tight text-[#FCFBF9] sm:text-5xl">
+              {lang === "ar" ? "مكتبة معايير التقرير المالي الدولية" : "IFRS Accounting Standards Study Library"}
+            </h1>
+            <p className="mt-2 max-w-xl text-sm leading-7 text-[#D8D1C8] sm:text-base">
+              {lang === "ar" ? "افهم المعيار، طبّقه على حالة، واختبر نفسك. شروح وتمارين أصلية تُراجع بجوار المصادر الرسمية." : "Understand a standard, apply it to a case, and test yourself. Use original study notes and practice alongside official sources."}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a href="#dipifr-start" className="inline-flex min-h-11 max-w-full items-center rounded-xl bg-[#F5F1EB] px-4 font-bold text-[#1C1B19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                {lang === "ar" ? "ابدأ مسار DipIFR" : "Start the DipIFR path"}
+              </a>
+              <Link to="/library/glossary" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-[#A88765]/55 px-4 font-bold text-[#F5F1EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <BookMarked aria-hidden="true" className="size-4 shrink-0 text-[#d6b38f]" />
+                {lang === "ar" ? "مسرد المصطلحات" : "Glossary"}
+              </Link>
+            </div>
+          </header>
+
+          <div data-dipifr-entry-board className="grid min-w-0 items-stretch gap-3 md:grid-cols-3">
+            {[
+              {
+                id: "quick-start", Icon: BookOpenText, ar: "ابدأ بسرعة", en: "Quick start",
+                textAr: "ابدأ بخريطة المنهج، ثم حدّد موعد جلسة مذاكرتك الأولى.",
+                textEn: "Open the syllabus map, then choose your first study session.",
+              },
+              {
+                id: "compare", Icon: Scale, ar: "قارن وطبّق", en: "Compare and apply",
+                textAr: "IAS 16 يعالج الأصل ذاته؛ IAS 23 يحدّد متى تدخل تكاليف الاقتراض في تكلفة أصل مؤهل.",
+                textEn: "IAS 16 addresses the asset itself; IAS 23 determines when borrowing costs enter a qualifying asset’s cost.",
+              },
+              {
+                id: "key-takeaways", Icon: Lightbulb, ar: "نقاط أساسية", en: "Key takeaways",
+                textAr: "استخدم المسرد للمصطلحات، وارجع لنص المعيار للتحقق. جرّب الأسئلة بعد قراءة الأمثلة.",
+                textEn: "Use the glossary for terms and the standards for verification. Try the questions after reading the examples.",
+              },
+            ].map(({ id, Icon, ar, en, textAr, textEn }) => (
+              <article key={id} id={`dipifr-entry-${id}`} className="min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] text-[#1C1B19]">
+                <h2 className="flex min-w-0 items-center gap-2 bg-[#1C1B19] px-4 py-3 font-bold text-[#F5F1EB]">
+                  <Icon aria-hidden="true" className="size-5 shrink-0 text-[#d6b38f]" />
+                  {lang === "ar" ? ar : en}
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#BDB4AA] sm:text-base">
-                  {lang === "ar"
-                    ? "شرح عملي أصلي بقلم المحاسب أحمد المدني لكل معيار IFRS وIAS: الهدف والنطاق، الاعتراف والقياس، العرض والإفصاح، خطوات التطبيق، الأخطاء الشائعة، مثال مبسط، ثم بنك أسئلة مباشر لكل معيار. المصادر الخارجية تستخدم للتحقق والتحديث فقط، وليست نصاً منقولاً."
-                    : "Original practical guidance authored for the site by accountant Ahmed Elmadani for every IFRS and IAS Standard: scope, recognition and measurement, presentation and disclosure, implementation workflow, common pitfalls, a simplified example, and a direct question bank. External sources are used for verification and updates only."}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 sm:min-w-[360px] sm:grid-cols-4">
-                {[
-                  { value: totals.all, ar: "إجمالي", en: "Total" },
-                  { value: totals.ifrs, ar: "IFRS", en: "IFRS" },
-                  { value: totals.ias, ar: "IAS", en: "IAS" },
-                  { value: totals.questions, ar: "سؤال", en: "Questions" },
-                ].map((item) => (
-                  <div
-                    key={item.en}
-                    className="rounded-2xl border border-[#A88765]/20 bg-white/[0.035] px-3 py-4 text-center"
-                  >
-                    <div className="font-display text-2xl font-black text-[#c9a986]">
-                      {item.value}
-                    </div>
-                    <div className="mt-1 text-[11px] font-bold text-[#8F877F]">
-                      {lang === "ar" ? item.ar : item.en}
-                    </div>
+                <div className="min-w-0 p-4 [overflow-wrap:anywhere]">
+                  <p className="text-sm leading-6">{lang === "ar" ? textAr : textEn}</p>
+                  <div className="mt-1 flex flex-wrap gap-x-3 text-sm font-semibold text-[#634932] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline">
+                    {id === "quick-start" ? (
+                      <><a href="#dipifr-start">{lang === "ar" ? "خريطة المنهج" : "Syllabus map"}</a><a href="#dipifr-progress">{lang === "ar" ? "خطة المذاكرة" : "Study plan"}</a></>
+                    ) : id === "compare" ? (
+                      <><Link to="/library/standards/$standardSlug" params={{ standardSlug: "ias-16" }}>IAS 16</Link><Link to="/library/standards/$standardSlug" params={{ standardSlug: "ias-23" }}>IAS 23</Link></>
+                    ) : (
+                      <><Link to="/library/glossary">{lang === "ar" ? "المسرد" : "Glossary"}</Link><a href={IFRS_NAVIGATOR_URL}>{lang === "ar" ? "المراجع الرسمية" : "Official references"}</a></>
+                    )}
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-[#A88765]/20 bg-[#151412] p-4 text-xs leading-6 text-[#AFA69D] sm:text-sm">
-              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-[#c9a986]" />
-              <p>
-                {lang === "ar"
-                  ? "تنبيه حقوق الاستخدام: لا تعرض هذه الصفحة النص الكامل الرسمي لمعايير IFRS. عند الحاجة للنص الملزم أو آخر التعديلات، استخدم رابط «المصدر الرسمي» لكل معيار أو متصفح المعايير لدى IFRS Foundation."
-                  : "Usage notice: this page does not reproduce the full official IFRS Standards. For authoritative wording and the latest amendments, use the official source links or the IFRS Foundation Standards Navigator."}
-              </p>
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
+
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 px-2 text-xs leading-6 text-[#D8D1C8]">
+            {[
+              { value: totals.all, ar: "معيارًا", en: "standards" },
+              { value: totals.ifrs, ar: "IFRS", en: "IFRS" },
+              { value: totals.ias, ar: "IAS", en: "IAS" },
+              { value: totals.questions, ar: "سؤالًا", en: "questions" },
+            ].map(item => <span key={item.en}><bdi>{item.value}</bdi> {lang === "ar" ? item.ar : item.en}</span>)}
+          </div>
+          <p className="flex items-start gap-2 px-2 text-xs leading-6 text-[#D8D1C8]">
+            <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#d6b38f]" />
+            {lang === "ar" ? "مادة تعليمية أصلية؛ نُحيل للنص الرسمي بدل إعادة نشر المعايير كاملة." : "Original study material; we link to authoritative wording instead of reproducing full standards."}
+          </p>
         </section>
 
         <DipIfrStart lang={lang} />
@@ -280,6 +305,10 @@ function StandardsPage() {
             <CircleHelp className="size-4" />
             {lang === "ar" ? "بنك الأسئلة والاختبارات" : "Question Bank & Quizzes"}
           </button>
+          <Link to="/library/glossary" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-[#e5c39c] hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2">
+            <BookMarked aria-hidden="true" className="size-4" />
+            {lang === "ar" ? "مسرد المصطلحات" : "IFRS Glossary"}
+          </Link>
         </nav>
 
         {section === "articles" ? (

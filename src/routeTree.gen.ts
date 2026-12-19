@@ -34,6 +34,7 @@ import { Route as LibraryArticlesRouteImport } from './routes/library.articles'
 import { Route as LibraryBooksRouteImport } from './routes/library.books'
 import { Route as LibraryCmaRouteImport } from './routes/library.cma'
 import { Route as LibraryCoursesRouteImport } from './routes/library.courses'
+import { Route as LibraryGlossaryRouteImport } from './routes/library.glossary'
 import { Route as LibraryStandardsRouteImport } from './routes/library.standards'
 import { Route as LibraryTemplatesRouteImport } from './routes/library.templates'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -177,6 +178,11 @@ const LibraryCoursesRoute = LibraryCoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => LibraryRoute,
 } as any)
+const LibraryGlossaryRoute = LibraryGlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
+  getParentRoute: () => LibraryRoute,
+} as any)
 const LibraryStandardsRoute = LibraryStandardsRouteImport.update({
   id: '/standards',
   path: '/standards',
@@ -285,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/library/books': typeof LibraryBooksRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/library/books': typeof LibraryBooksRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/library/books': typeof LibraryBooksRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -411,6 +420,7 @@ export interface FileRouteTypes {
     | '/library/books'
     | '/library/cma'
     | '/library/courses'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/library/books'
     | '/library/cma'
     | '/library/courses'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -493,6 +504,7 @@ export interface FileRouteTypes {
     | '/library/books'
     | '/library/cma'
     | '/library/courses'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -717,6 +729,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryCoursesRouteImport
       parentRoute: typeof LibraryRoute
     }
+    '/library/glossary': {
+      id: '/library/glossary'
+      path: '/glossary'
+      fullPath: '/library/glossary'
+      preLoaderRoute: typeof LibraryGlossaryRouteImport
+      parentRoute: typeof LibraryRoute
+    }
     '/library/standards': {
       id: '/library/standards'
       path: '/standards'
@@ -853,6 +872,7 @@ interface LibraryRouteChildren {
   LibraryBooksRoute: typeof LibraryBooksRoute
   LibraryCmaRoute: typeof LibraryCmaRoute
   LibraryCoursesRoute: typeof LibraryCoursesRoute
+  LibraryGlossaryRoute: typeof LibraryGlossaryRoute
   LibraryStandardsRoute: typeof LibraryStandardsRoute
   LibraryTemplatesRoute: typeof LibraryTemplatesRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
@@ -864,6 +884,7 @@ const LibraryRouteChildren: LibraryRouteChildren = {
   LibraryBooksRoute: LibraryBooksRoute,
   LibraryCmaRoute: LibraryCmaRoute,
   LibraryCoursesRoute: LibraryCoursesRoute,
+  LibraryGlossaryRoute: LibraryGlossaryRoute,
   LibraryStandardsRoute: LibraryStandardsRoute,
   LibraryTemplatesRoute: LibraryTemplatesRoute,
   LibraryIndexRoute: LibraryIndexRoute,

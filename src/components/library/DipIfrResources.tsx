@@ -38,7 +38,7 @@ export function DipIfrStart({ lang }: { lang: Lang }) {
   );
 }
 
-const glossaries = {
+export const dipIfrGlossaries = {
   "IAS 16": {
     href: "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
     terms: [
@@ -110,7 +110,7 @@ const reviewNotes = {
 export function DipIfrGlossary({ lang, code }: { lang: Lang; code: string }) {
   if (code !== "IAS 16" && code !== "IAS 23") return null;
   const ar = lang === "ar";
-  const { href, terms } = glossaries[code];
+  const { href, terms } = dipIfrGlossaries[code];
   const notes = reviewNotes[code];
   return (
     <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className={panel}>

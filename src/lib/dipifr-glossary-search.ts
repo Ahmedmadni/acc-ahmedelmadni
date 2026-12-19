@@ -1,0 +1,31 @@
+export const dipIfrStandardFilters = ["ias-16", "ias-23"] as const;
+export type DipIfrStandardFilter = (typeof dipIfrStandardFilters)[number];
+
+export function parseDipIfrGlossarySearch(input: Record<string, unknown>): {
+  q?: string;
+  standard?: DipIfrStandardFilter;
+} {
+  const q = typeof input.q === "string" ? input.q.slice(0, 160) : undefined;
+  const standard = dipIfrStandardFilters.find(code => code === input.standard);
+  return { q: q || undefined, standard };
+}
+
+export function normalizeDipIfrSearch(value: string): string {
+  return value.normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[ـء]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/[ىی]/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
+    .toLowerCase()
+    .replace(/\b(capitalis|capitaliz)(ation|ed|e|ing)\b/g, "capitalis$2")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+export function matchesDipIfrGlossaryQuery(query: string, fields: readonly string[]) {
+  const tokens = normalizeDipIfrSearch(query).split(" ").filter(Boolean);
+  const corpus = fields.map(normalizeDipIfrSearch).join(" ");
+  return tokens.every(token => corpus.includes(token));
+}
