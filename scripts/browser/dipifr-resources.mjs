@@ -23,7 +23,8 @@ try {
       }
       await page.locator(`#dipifr-start[lang="${lang}"]`).waitFor();
       await verifyLayout(page, intro, lang);
-      assert.equal(await intro.locator('a[href*="accaglobal.com"]').count(), 2);
+      assert.equal(await intro.locator('a[href*="accaglobal.com"]').count(), 3);
+      assert.equal(await intro.locator("ol").nth(1).locator("li").count(), 4);
       for (const [code, expected] of [["16", "carrying-amount"], ["23", "qualifying-asset"]]) {
         if (code === "23") await page.goto(new URL("/library/standards", origin).href, { waitUntil: "networkidle" });
         const next = intro.getByRole("link", { name: "IAS " + code, exact: true });
@@ -33,10 +34,10 @@ try {
         const glossary = page.locator("#dipifr-glossary");
         await page.locator(`#dipifr-glossary[lang="${lang}"]`).waitFor();
         await verifyLayout(page, glossary, lang);
-        assert.equal(await glossary.locator("dt").count(), 4);
-        assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), 4);
-        assert.equal(await glossary.locator("dt bdi[lang=en]").count(), 4);
-        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), 4);
+        assert.equal(await glossary.locator("dt").count(), 6);
+        assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), 6);
+        assert.equal(await glossary.locator("dt bdi[lang=en]").count(), 6);
+        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), 6);
         await glossary.locator("#dipifr-term-" + expected).waitFor();
       }
       await page.goto(new URL("/library/standards/ias-2", origin).href);
