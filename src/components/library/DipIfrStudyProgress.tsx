@@ -96,6 +96,7 @@ export function DipIfrStudyProgress({ lang }: { lang: Lang }) {
         <bdi>{number.format(reviewed)}/{number.format(topics.length)}</bdi>
         {" · "}{ar ? "أُتقنت: " : "Mastered: "}<bdi>{number.format(mastered)}/{number.format(topics.length)}</bdi>
       </p>
+      <p className="mt-2 text-sm">{ar ? "تُستعمل «الأصول الثابتة» كتسمية دراسية شائعة؛ اعتمد عناوين المعايير لتحديد نطاقها." : "‘Fixed assets’ is a common study label; use the applicable standards to determine scope."}</p>
       <ul className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
         {topics.map(topic => (
           <li key={topic.id} className="min-w-0 rounded-xl border border-[#A88765]/40 p-3">
