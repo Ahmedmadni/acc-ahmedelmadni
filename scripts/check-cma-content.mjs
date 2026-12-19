@@ -308,6 +308,7 @@ console.log("Validated source-review gates: "+reviewQueue.length+" imported reco
 const { CMA_PART2_QUESTIONS_1_7 } = readDataFile("cma-part2-questions-1-7");
 const { CMA_PART2_PRACTICE_1_7 } = readDataFile("cma-part2-practice-1-7");
 const { CMA_PART2_DEEP_DIVE_1_7 } = readDataFile("cma-part2-deep-dive-1-7");
+const { CMA_PART2_DEEP_DIVE_8_15 } = readDataFile("cma-part2-deep-dive-8-15");
 const { CMA_PART2_QUESTIONS_8_15 } = readDataFile("cma-part2-questions-8-15");
 const { CMA_PART2_PRACTICE_8_15 } = readDataFile("cma-part2-practice-8-15");
 const { CMA_PART2_2019_OUTLINE_ORIGINAL_QUESTIONS } = readDataFile("cma-part2-2019-outline-original");
@@ -318,7 +319,7 @@ const { CMA_PART2_EXTENDED_WORKED } = readDataFile("cma-part2-extended-worked");
 const { CMA_PART1_FURTHER_WORKED } = readDataFile("cma-part1-further-worked");
 const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
-const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_GLOSSARY, groupCmaGlossaryTerms } = readDataFile("cma-learning-glossary");
 const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
 const { CMA_DOMAIN_FLASHCARDS } = readDataFile("cma-domain-flashcards");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
@@ -400,9 +401,26 @@ check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
   const terms = CMA_DOMAIN_GLOSSARY[domainId];
-  check(terms?.length >= 8, "Expected at least eight key terms for domain "+domainId);
-  check(new Set(terms.map(t => t.en.trim().toLowerCase())).size === terms.length, "Duplicate English glossary terms in "+domainId);
-  check(new Set(terms.map(t => t.ar.trim())).size === terms.length, "Duplicate Arabic glossary terms in "+domainId);
+  const groups = groupCmaGlossaryTerms(terms ?? []);
+  check(groups.length >= 8, "Expected at least eight unique key terms for domain "+domainId);
+  check(new Set(groups.map(group => group.key)).size === groups.length, "Duplicate glossary group IDs in "+domainId);
+  check(new Set(groups.map(group => group.primary.en.trim().toLowerCase())).size === groups.length, "Duplicate canonical English glossary terms in "+domainId);
+  check(new Set(groups.map(group => group.primary.ar.trim())).size === groups.length, "Duplicate canonical Arabic glossary terms in "+domainId);
+  const arabicOwners = new Map();
+  const remaining = new Map();
+  for (const term of terms) remaining.set(term, (remaining.get(term) ?? 0) + 1);
+  for (const group of groups) {
+    check(new Set(group.variants.map(variant => variant.key)).size === group.variants.length, "Duplicate variant IDs for "+group.key);
+    for (const term of [group.primary, ...group.variants.map(variant => variant.term)]) {
+      check(term.en.trim().toLowerCase() === group.key, "Glossary variant grouped under the wrong term: "+term.en);
+      check((remaining.get(term) ?? 0) > 0, "Glossary presentation added or duplicated a source entry: "+term.en);
+      remaining.set(term, remaining.get(term) - 1);
+      const label = term.ar.trim();
+      check(!arabicOwners.has(label) || arabicOwners.get(label) === group.key, "Arabic glossary label spans different terms in "+domainId+": "+label);
+      arabicOwners.set(label, group.key);
+    }
+  }
+  check([...remaining.values()].every(count => count === 0), "Glossary presentation omitted a source entry in "+domainId);
   for (const term of terms) {
     check(term.ar.length > 3 && term.en.length > 3 &&
       term.meaningAr.length > 35 && term.meaningEn.length > 35,
@@ -410,7 +428,8 @@ for (const domainId of domainSet) {
   }
 }
 const glossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + terms.length, 0);
-check(glossaryCount >= 96, "Expected at least 96 bilingual CMA glossary terms");
+const canonicalGlossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + groupCmaGlossaryTerms(terms).length, 0);
+check(canonicalGlossaryCount >= 96, "Expected at least 96 unique bilingual CMA glossary terms");
 console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 CMA domains");
 
 let glossaryExamples = 0;
@@ -668,7 +687,7 @@ console.log("Independently recomputed "+workedCalculationCases.length+" bilingua
 
 check(CMA_GLEIM_2025_VOL1_QUESTIONS.length === 1060, "Expected all 1,060 questions from Volume 1");
 check(CMA_GLEIM_2025_VOL2_QUESTIONS.length === 1383, "Expected all 1,383 questions from Volume 2");
-check(CMA_LOCAL_QUESTIONS.length === 3771, "Expected 860 bilingual originals + 80 Part 2 English independent + 2,443 Part 1 publisher + 369 ICMA 2024 Part 2 publisher + 19 IMA 2020 sample questions");
+check(CMA_LOCAL_QUESTIONS.length === 3783, "Expected 872 bilingual originals + 80 Part 2 English independent + 2,443 Part 1 publisher + 369 ICMA 2024 Part 2 publisher + 19 IMA 2020 sample questions");
 check(new Set(CMA_LOCAL_QUESTIONS.map((q) => q.id)).size === CMA_LOCAL_QUESTIONS.length, "CMA question IDs must be unique");
 check(CMA_PART2_2026_INDEPENDENT_QUESTIONS.length === 36, "Expected 36 independent CMA Part 2 questions");
 
@@ -1819,13 +1838,16 @@ for (const [unit, expected] of [4, 3, 2, 3, 5, 4, 5].entries()) {
     check(CMA_PART2_DEEP_DIVE_1_7[topic.id]?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
   }
 }
+check(Object.keys(CMA_PART2_DEEP_DIVE_8_15).length === 30, "Expected one deep dive for every Part 2 Unit 8–15 section");
 for (const [offset, expected] of [5, 3, 6, 3, 2, 6, 3, 2].entries()) {
   const unit = offset + 8;
   const topics = CMA_TOPICS.filter((topic) => topic.studyUnit === `p2-${unit}`);
   check(topics.length === expected, `Part 2 Unit ${unit}: missing sections`);
   for (const topic of topics) {
     const guide = CMA_TOPIC_GUIDES[topic.id];
-    check(topic.guidePages && guide?.lessonSections?.length === 3, `Missing three lessons: ${topic.id}`);
+    const deepDive = CMA_PART2_DEEP_DIVE_8_15[topic.id];
+    check(deepDive?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
+    check(topic.guidePages && guide?.lessonSections?.length === 4 && guide.lessonSections[3] === deepDive[0], `Expected three core lessons and the mapped deep dive: ${topic.id}`);
     check(guide.lessonSections.every((lesson) => lesson.heading.ar && lesson.heading.en && lesson.body.ar && lesson.body.en), `Incomplete lessons: ${topic.id}`);
     check(guide.practicalCase.scenarioAr && guide.practicalCase.scenarioEn && guide.practicalCase.solutionAr && guide.practicalCase.solutionEn, `Incomplete example: ${topic.id}`);
     check(CMA_PART2_QUESTIONS_8_15.filter((question) => question.topicId === topic.id).length === 4, `Missing questions: ${topic.id}`);
@@ -2214,5 +2236,5 @@ for (const item of CMA_STUDY_UNIT_CASES) {
   );
 }
 console.log(
-  `CMA content valid: ${CMA_TOPICS.length} sections, ${Object.keys(CMA_TOPIC_GUIDES).length} guides, ${CMA_LOCAL_QUESTIONS.length} MCQs (860 bilingual originals + 80 English original Part 2 + 369 ICMA 2024 Part 2 + 2,443 English Part 1 source + 19 IMA 2020 samples), ${CMA_STUDY_UNIT_CASES.length} linked cases`,
+  `CMA content valid: ${CMA_TOPICS.length} sections, ${Object.keys(CMA_TOPIC_GUIDES).length} guides, ${CMA_LOCAL_QUESTIONS.length} MCQs (872 bilingual originals + 80 English original Part 2 + 369 ICMA 2024 Part 2 + 2,443 English Part 1 source + 19 IMA 2020 samples), ${CMA_STUDY_UNIT_CASES.length} linked cases`,
 );

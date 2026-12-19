@@ -25,6 +25,7 @@ const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBan
 import { IfrsOpenPracticeCases } from "@/components/library/IfrsOpenPracticeCases";
 import { IfrsExternalStudySources } from "@/components/library/IfrsExternalStudySources";
 import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
+import { Ias16InitialCostPractice } from "@/components/library/Ias16InitialCostPractice";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
@@ -192,8 +193,12 @@ function StandardLearningPage() {
   const { standard, guide, deepDive, referenceNotes } = page;
   const practiceCases = getIfrsPracticeCases(standard.code);
   const sectionLinks = SECTION_LINKS.filter(item => item.id !== "expanded-study" || page.studyExpansion).flatMap(item =>
-    item.id === "example" && practiceCases.length
-      ? [item, { id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }]
+    item.id === "example"
+      ? [
+          item,
+          ...(standard.code === "IAS 16" ? [{ id: "ias16-initial-cost-practice", ar: "تمرين تكلفة الأصل", en: "Initial-cost practice" }] : []),
+          ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
+        ]
       : [item],
   );
   const [practiceCode, setPracticeCode] = useState<string | null>(null);
@@ -448,6 +453,8 @@ function StandardLearningPage() {
             </section>
 
             <IfrsStandardCase deepDive={deepDive} lang={lang} />
+
+            {standard.code === "IAS 16" && <Ias16InitialCostPractice key={standard.code} lang={lang} />}
 
             <IfrsOpenPracticeCases cases={practiceCases} lang={lang} />
 
