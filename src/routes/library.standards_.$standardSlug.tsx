@@ -31,6 +31,7 @@ import { IfrsIas23CapitalisationPractice } from "@/components/library/IfrsIas23C
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
+import { DipIfrGlossary } from "@/components/library/DipIfrResources";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -321,6 +322,7 @@ function StandardLearningPage() {
               body={page.executiveSummary[lang]}
               icon={FileText}
             />
+            <DipIfrGlossary lang={lang} code={standard.code} />
             <ContentSection
               id="scope"
               title={isArabic ? "الهدف والنطاق" : "Objective & scope"}
