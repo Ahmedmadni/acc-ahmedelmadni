@@ -750,8 +750,8 @@ function CmaPage() {
                       : "Key terms for understanding this topic (expand)"}
                   </summary>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {lesson.CMA_DOMAIN_GLOSSARY[selected.domain].map((term) => (
-                      <div key={term.en} className="rounded-xl border border-[#A88765]/15 bg-[#F5F1EB] p-4">
+                    {lesson.groupCmaGlossaryTerms(lesson.CMA_DOMAIN_GLOSSARY[selected.domain]).map(({ key, primary: term, variants }) => (
+                      <div key={key} className="rounded-xl border border-[#A88765]/15 bg-[#F5F1EB] p-4">
                         <dt className="text-sm font-black leading-7 text-[#40382F]">
                           {lang === "ar" ? term.ar : term.en}
                         </dt>
@@ -765,6 +765,24 @@ function CmaPage() {
                             <CmaFormulaText text={lang === "ar" ? term.exampleAr : term.exampleEn} />
                           </dd>
                         )}
+                        {variants.map(({ key: variantKey, term: variant }) => (
+                          <dd key={variantKey} className="mt-3 border-t border-[#A88765]/20 pt-3 text-xs leading-7 text-[#604831]">
+                            <span className="block font-bold">
+                              {lang === "ar" ? "تعريف إضافي" : "Additional definition"}
+                            </span>
+                            <span className="block font-semibold">
+                              {lang === "ar" ? variant.ar : variant.en}
+                            </span>
+                            {lang === "ar" && <span className="block" dir="ltr">{variant.en}</span>}
+                            <span className="block">{lang === "ar" ? variant.meaningAr : variant.meaningEn}</span>
+                            {variant.exampleAr && variant.exampleEn && (
+                              <>
+                                <span className="block font-bold">{lang === "ar" ? "مثال تطبيقي" : "Applied example"}</span>
+                                <CmaFormulaText text={lang === "ar" ? variant.exampleAr : variant.exampleEn} />
+                              </>
+                            )}
+                          </dd>
+                        ))}
                       </div>
                     ))}
                   </dl>
