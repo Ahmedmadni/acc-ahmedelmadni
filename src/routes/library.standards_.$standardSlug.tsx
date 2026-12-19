@@ -28,6 +28,7 @@ import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
 import { Ias16InitialCostPractice } from "@/components/library/Ias16InitialCostPractice";
 import { Ias16LifecyclePractice } from "@/components/library/Ias16LifecyclePractice";
 import { IfrsIas23CapitalisationPractice } from "@/components/library/IfrsIas23CapitalisationPractice";
+import { IfrsPpeBorrowingCapstone } from "@/components/library/IfrsPpeBorrowingCapstone";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
@@ -202,6 +203,7 @@ function StandardLearningPage() {
           ...(standard.code === "IAS 16" ? [{ id: "ias16-initial-cost-practice", ar: "تمرين تكلفة الأصل", en: "Initial-cost practice" }] : []),
           ...(standard.code === "IAS 16" ? [{ id: "ias16-lifecycle-practice", ar: "تمرين الإهلاك والاستبعاد", en: "Depreciation and disposal practice" }] : []),
           ...(standard.code === "IAS 23" ? [{ id: "ias23-capitalisation-practice", ar: "تمرين رسملة الاقتراض", en: "Borrowing cost practice" }] : []),
+          ...(standard.code === "IAS 23" ? [{ id: "ias16-ias23-capstone", ar: "حالة مشتركة: الأصل والاقتراض", en: "Integrated PPE and borrowing case" }] : []),
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : [item],
@@ -463,7 +465,13 @@ function StandardLearningPage() {
             {standard.code === "IAS 16" && <Ias16InitialCostPractice key={standard.code} lang={lang} />}
 
             {standard.code === "IAS 16" && <Ias16LifecyclePractice lang={lang} />}
+            {standard.code === "IAS 16" && (
+              <a className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2" href="/library/standards/ias-23#ias16-ias23-capstone">
+                {isArabic ? "طبّق IAS 16 وIAS 23 في حالة مشتركة" : "Apply IAS 16 and IAS 23 in an integrated case"}
+              </a>
+            )}
             {standard.code === "IAS 23" && <IfrsIas23CapitalisationPractice lang={lang} />}
+            {standard.code === "IAS 23" && <IfrsPpeBorrowingCapstone lang={lang} />}
 
             <IfrsOpenPracticeCases cases={practiceCases} lang={lang} />
 
