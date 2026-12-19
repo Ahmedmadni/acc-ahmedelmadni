@@ -22,6 +22,18 @@ try {
       assert.equal(await field.locator("option").count(), 5);
       assert.ok(await section.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      const planner = section.locator("#dipifr-weekly-plan");
+      await planner.locator('[data-weekly-storage="available"]').waitFor();
+      const start = planner.locator('input[type="date"]');
+      await start.fill("2024-02-27");
+      assert.deepEqual(await planner.locator("time").evaluateAll(items => items.map(item => item.dateTime)),
+        ["2024-02-27", "2024-02-29", "2024-03-02", "2024-03-04"]);
+      const finished = planner.getByRole("checkbox").first();
+      if (!await finished.isChecked()) {
+        await finished.focus();
+        await page.keyboard.press("Space");
+      }
+      await planner.locator('[data-weekly-completed="1"][data-weekly-due="3"]').waitFor();
       const wanted = lang === "en" ? "mastered" : "not-started";
       await field.focus();
       await page.keyboard.press(lang === "en" ? "End" : "Home");
@@ -30,13 +42,24 @@ try {
       await page.reload({ waitUntil: "networkidle" });
       await section.locator('[data-storage="available"]').waitFor();
       assert.equal(await field.inputValue(), wanted);
+      await planner.locator('[data-weekly-storage="available"]').waitFor();
+      assert.equal(await start.inputValue(), "2024-02-27");
+      assert.equal(await finished.isChecked(), true);
     }
-    await page.evaluate(key => localStorage.setItem(key, "{invalid"), key);
+    await page.evaluate(key => {
+      localStorage.setItem(key, "{invalid");
+      localStorage.setItem("dipifr-weekly-study-v1", "{invalid-week");
+    }, key);
     await page.reload({ waitUntil: "networkidle" });
     await section.locator('[data-storage="temporary"]').waitFor();
     await field.selectOption("mastered");
     assert.equal(await page.evaluate(key => localStorage.getItem(key), key), "{invalid");
     assert.equal(await field.inputValue(), "mastered");
+    const invalidPlanner = section.locator("#dipifr-weekly-plan");
+    await invalidPlanner.locator('[data-weekly-storage="temporary"]').waitFor();
+    await invalidPlanner.locator('input[type="date"]').fill("2024-03-01");
+    assert.equal(await invalidPlanner.locator("time").count(), 4);
+    assert.equal(await page.evaluate(() => localStorage.getItem("dipifr-weekly-study-v1")), "{invalid-week");
     await page.close();
 
     const unavailable = await browser.newPage({ viewport: { width, height: 800 } });
