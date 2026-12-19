@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Search } from "lucide-react";
-import { useContext } from "react";
 import { dipIfrGlossaries } from "@/components/library/DipIfrResources";
-import { LibLangCtx } from "@/lib/library-language-context";
+import { useLibLang } from "@/lib/library-language-context";
 import {
   dipIfrStandardFilters,
   matchesDipIfrGlossaryQuery,
@@ -31,7 +30,7 @@ const inputClass = "min-h-11 min-w-0 w-full rounded-lg border border-[#A88765]/5
 const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function GlossaryPage() {
-  const lang = useContext(LibLangCtx);
+  const lang = useLibLang();
   const ar = lang === "ar";
   const { q = "", standard } = Route.useSearch();
   const navigate = Route.useNavigate();
