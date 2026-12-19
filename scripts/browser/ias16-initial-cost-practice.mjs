@@ -7,10 +7,10 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const width of [360, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
-    await page.goto(new URL("/library/standards/ias-16", origin).href);
+    await page.goto(new URL("/library/standards/ias-16", origin).href, { waitUntil: "networkidle" });
     const section = page.locator("#ias16-initial-cost-practice");
     await section.waitFor();
-    for (const lang of ["ar", "en"]) {
+    for (const lang of ["en", "ar"]) {
       if (await section.getAttribute("lang") !== lang) {
         await page.getByRole("button", { name: lang === "ar" ? "التبديل إلى العربية" : "Switch to English", exact: true }).click();
       }
@@ -41,7 +41,7 @@ try {
       await choice.first().selectOption("expense");
       assert.equal(await result.count(), 0, "Changing an answer hides the old solution");
       // Full reload resets the attempt; application language selection persists.
-      await page.reload();
+      await page.reload({ waitUntil: "networkidle" });
       await section.waitFor();
     }
     await page.goto(new URL("/library/standards/ias-23", origin).href);
