@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  matchesDipIfrGlossaryQuery,
+  normalizeDipIfrSearch,
+  parseDipIfrGlossarySearch,
+} from "../../src/lib/dipifr-glossary-search.ts";
+
+test("normalises Arabic marks, alef forms, extending marks and standard digits", () => {
+  for (const variant of ["إِهْلَاك", "اهلاك", "إهـلاك", "أهلاك"]) {
+    assert.equal(normalizeDipIfrSearch(variant), "اهلاك");
+  }
+  assert.equal(normalizeDipIfrSearch("IAS ١٦"), "ias 16");
+  assert.equal(normalizeDipIfrSearch("IAS ۲۳"), "ias 23");
+});
+
+test("matches bilingual terms and capitalization spelling without dropping query words", () => {
+  assert.equal(matchesDipIfrGlossaryQuery("اِهلاك depreciation", ["الإهلاك", "Depreciation"]), true);
+  assert.equal(matchesDipIfrGlossaryQuery("capitalization", ["Capitalisation rate"]), true);
+  assert.equal(matchesDipIfrGlossaryQuery("تكلفه", ["تكلفة"]), true);
+  assert.equal(matchesDipIfrGlossaryQuery("capitalization revenue", ["Capitalisation rate"]), false);
+  assert.equal(matchesDipIfrGlossaryQuery("depreciation", ["Borrowing costs"]), false);
+});
+
+test("only accepts supported standard codes and bounded text query", () => {
+  assert.deepEqual(parseDipIfrGlossarySearch({ q: "اِهلاك", standard: "ias-16" }), {
+    q: "اِهلاك", standard: "ias-16",
+  });
+  assert.deepEqual(parseDipIfrGlossarySearch({ q: 123, standard: "cma" }), {
+    q: undefined, standard: undefined,
+  });
+  assert.equal(parseDipIfrGlossarySearch({ q: "x".repeat(200) }).q.length, 160);
+});
