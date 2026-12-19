@@ -16,8 +16,19 @@ try {
       }
       await page.locator(`#ias16-ias23-capstone[lang="${lang}"]`).waitFor();
       assert.equal(await section.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
-      const solution = section.locator("details ol");
-      const reveal = section.locator("summary");
+      const solution = section.locator(":scope > details ol");
+      const reveal = section.locator(":scope > details > summary");
+      assert.equal(await reveal.count(), 0, "No solution before submitting an answer");
+      await section.locator('input[value="production"]').check();
+      assert.equal(await reveal.count(), 0, "Selection alone does not disclose the answer");
+      await section.locator('button[type="submit"]').focus();
+      await page.keyboard.press("Enter");
+      await section.getByRole("status").getByText(lang === "ar" ? /راجع الفرق/ : /Recheck the distinction/).waitFor();
+      await section.locator('input[value="ready"]').check();
+      assert.equal(await reveal.count(), 0, "Changing the answer clears old feedback");
+      await section.locator('button[type="submit"]').focus();
+      await page.keyboard.press("Enter");
+      await section.getByRole("status").getByText(lang === "ar" ? /صحيح/ : /Correct/).waitFor();
       assert.equal(await solution.isVisible(), false);
       await reveal.focus();
       await page.keyboard.press("Enter");
