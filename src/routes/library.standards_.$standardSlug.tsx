@@ -27,6 +27,7 @@ import { IfrsExternalStudySources } from "@/components/library/IfrsExternalStudy
 import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
 import { Ias16InitialCostPractice } from "@/components/library/Ias16InitialCostPractice";
 import { Ias16LifecyclePractice } from "@/components/library/Ias16LifecyclePractice";
+import { IfrsIas23CapitalisationPractice } from "@/components/library/IfrsIas23CapitalisationPractice";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
@@ -199,6 +200,7 @@ function StandardLearningPage() {
           item,
           ...(standard.code === "IAS 16" ? [{ id: "ias16-initial-cost-practice", ar: "تمرين تكلفة الأصل", en: "Initial-cost practice" }] : []),
           ...(standard.code === "IAS 16" ? [{ id: "ias16-lifecycle-practice", ar: "تمرين الإهلاك والاستبعاد", en: "Depreciation and disposal practice" }] : []),
+          ...(standard.code === "IAS 23" ? [{ id: "ias23-capitalisation-practice", ar: "تمرين رسملة الاقتراض", en: "Borrowing cost practice" }] : []),
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : [item],
@@ -459,6 +461,7 @@ function StandardLearningPage() {
             {standard.code === "IAS 16" && <Ias16InitialCostPractice key={standard.code} lang={lang} />}
 
             {standard.code === "IAS 16" && <Ias16LifecyclePractice lang={lang} />}
+            {standard.code === "IAS 23" && <IfrsIas23CapitalisationPractice lang={lang} />}
 
             <IfrsOpenPracticeCases cases={practiceCases} lang={lang} />
 
