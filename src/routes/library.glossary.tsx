@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Search } from "lucide-react";
+import { useRef } from "react";
 import { dipIfrGlossaries } from "@/components/library/DipIfrResources";
 import { useLibLang } from "@/lib/library-language-context";
 import {
@@ -26,6 +27,23 @@ const entries = standards.flatMap(({ code, slug }) =>
     id, code, slug, titleAr, titleEn, paragraph, definitionAr, definitionEn, href: dipIfrGlossaries[code].href,
   })),
 );
+const crossReferences = {
+  "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+  "IAS 36": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
+  "IFRS 9": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/",
+} as const;
+
+function sourceLinks(item: (typeof entries)[number]) {
+  return item.paragraph.split("؛").map((raw, index) => {
+    const text = raw.trim();
+    const cross = (Object.keys(crossReferences) as Array<keyof typeof crossReferences>)
+      .find(code => text.startsWith(code + ":"));
+    return cross
+      ? { label: text, href: crossReferences[cross] }
+      : { label: index === 0 ? item.code + " ¶ " + text : text, href: item.href };
+  });
+}
+
 const inputClass = "min-h-11 min-w-0 w-full rounded-lg border border-[#A88765]/50 bg-[#191715] px-3 text-[#FCFBF9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -34,6 +52,7 @@ function GlossaryPage() {
   const ar = lang === "ar";
   const { q = "", standard } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const searchInput = useRef<HTMLInputElement>(null);
   const matches = entries.filter(item =>
     (!standard || item.slug === standard) &&
     matchesDipIfrGlossaryQuery(q, [item.titleAr, item.titleEn, item.definitionAr, item.definitionEn, item.code, item.code.replace(" ", "")]),
@@ -57,7 +76,7 @@ function GlossaryPage() {
         role="search" className="grid gap-3 sm:grid-cols-[2fr_1fr]">
         <label htmlFor="dipifr-glossary-query" className="block min-w-0">
           <span className="mb-1 flex items-center gap-2"><Search aria-hidden="true" className="size-4" />{ar ? "ابحث عن مصطلح" : "Search for a term"}</span>
-          <input id="dipifr-glossary-query" type="search" dir="auto" value={q} maxLength={160} className={inputClass}
+          <input ref={searchInput} id="dipifr-glossary-query" type="search" dir="auto" value={q} maxLength={160} className={inputClass}
             onChange={event => { const value = event.currentTarget.value; void navigate({ search: { q: value || undefined, standard }, replace: true, resetScroll: false }); }} />
         </label>
         <label htmlFor="dipifr-glossary-standard" className="block min-w-0">
@@ -74,16 +93,25 @@ function GlossaryPage() {
       </form>
       <p role="status" aria-atomic="true" className="font-semibold"
         data-glossary-count={matches.length}>{ar ? `عدد النتائج: ${count}` : `Results: ${count}`}</p>
-      {matches.length === 0 && <p>{ar ? "مفيش مصطلحات مطابقة. جرّب كلمة تانية أو اختَر كل المعايير." : "No terms match. Try a different word or select all standards."}</p>}
+      {matches.length === 0 && (
+        <div className="rounded-2xl border border-[#A88765]/30 p-4">
+          <p>{ar ? "لا توجد مصطلحات مطابقة. جرّب كلمة أخرى أو اختر جميع المعايير المتاحة." : "No terms match. Try a different word or select all available standards."}</p>
+          <button type="button" className={actionClass} onClick={() => {
+            searchInput.current?.focus();
+            void navigate({ search: {}, replace: true, resetScroll: false });
+          }}>{ar ? "إعادة ضبط البحث والتصفية" : "Reset search and filter"}</button>
+        </div>
+      )}
       {matches.length > 0 && <ul aria-label={ar ? "مصطلحات المسرد" : "Glossary entries"} className="grid gap-4 sm:grid-cols-2">
         {matches.map(item => (
           <li key={item.slug + ":" + item.id} id={`glossary-${item.id}`}
             className="min-w-0 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-4 [overflow-wrap:anywhere]">
             <h2 className="font-bold"><bdi lang={lang}>{ar ? item.titleAr : item.titleEn}</bdi>{" · "}
               <bdi lang={ar ? "en" : "ar"}>{ar ? item.titleEn : item.titleAr}</bdi></h2>
-            <p className="mt-2">{ar ? item.definitionAr : item.definitionEn}</p>
+            <p lang={lang} dir={ar ? "rtl" : "ltr"} className="mt-2">{ar ? item.definitionAr : item.definitionEn}</p>
+            <p lang={ar ? "en" : "ar"} dir={ar ? "ltr" : "rtl"} className="mt-2 text-sm text-[#D8D1C8]">{ar ? item.definitionEn : item.definitionAr}</p>
             <div className="mt-2 flex flex-wrap gap-x-4">
-              <a href={item.href} className={actionClass}><bdi>{item.code} ¶ {item.paragraph}</bdi></a>
+              {sourceLinks(item).map(source => <a key={source.label} href={source.href} className={actionClass}><bdi>{source.label}</bdi></a>)}
               <Link to="/library/standards/$standardSlug" params={{ standardSlug: item.slug }}
                 hash={`dipifr-term-${item.id}`} className={actionClass}
                 aria-label={ar ? `افتح المصطلح في الدرس: ${item.titleAr}` : `Open term in lesson: ${item.titleEn}`}>
