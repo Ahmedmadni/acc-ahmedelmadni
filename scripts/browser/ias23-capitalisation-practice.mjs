@@ -17,14 +17,14 @@ try {
       await page.locator(`#ias23-capitalisation-practice[lang="${lang}"]`).waitFor();
       assert.equal(await section.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
       const solution = section.locator("details ol");
-      const reveal = section.locator("summary");
+      const reveal = section.locator(":scope > details > summary");
       assert.equal(await solution.isVisible(), false);
       await reveal.focus();
       await page.keyboard.press("Enter");
       await solution.waitFor();
       const rendered = await solution.innerText();
       const formatter = new Intl.NumberFormat(lang === "ar" ? "ar-SA" : "en");
-      for (const value of [52_000, 17_500, 69_500]) assert.ok(rendered.includes(formatter.format(value)));
+      for (const value of [52_000, 17_500, 69_500, 306_000]) assert.ok(rendered.includes(formatter.format(value)));
       assert.ok(rendered.includes("IAS 23:12–13"));
       assert.ok(rendered.includes("IAS 23:24–26"));
       assert.equal(await section.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
