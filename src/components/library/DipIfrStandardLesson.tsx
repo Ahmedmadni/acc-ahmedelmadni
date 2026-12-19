@@ -1,3 +1,5 @@
+import { dipIfrGlossaries } from "@/components/library/DipIfrResources";
+
 type Localised = { ar: string; en: string };
 const text = (ar: string, en: string): Localised => ({ ar, en });
 const rule = (paragraph: string, title: Localised, body: Localised) => ({ paragraph, title, body });
@@ -94,6 +96,25 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
         </details>
       ))}</div>
       <a href="#dipifr-glossary" className={`mt-4 ${action}`}>{t("راجع المصطلحات بالعربية والإنجليزية", "Review Arabic and English terminology")}</a>
+    </section>
+  );
+}
+
+export function DipIfrStandardGlossaryLink({ code, lang }: { code: DipIfrLessonCode; lang: "ar" | "en" }) {
+  const ar = lang === "ar";
+  const url = `/library/glossary?standard=${code === "IAS 16" ? "ias-16" : "ias-23"}`;
+  const terms = dipIfrGlossaries[code].terms;
+  return (
+    <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
+      <h2 id="dipifr-glossary-title" className="text-xl font-black">{ar ? "مسرد المعيار" : "Standard glossary"}</h2>
+      <a href={url} className="mt-2 inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? "افتح المسرد وابحث في مصطلحات هذا المعيار" : "Open the glossary filtered to this standard"}</a>
+      <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+        {terms.map(([id, titleAr, titleEn]) => (
+          <li key={id} id={`dipifr-term-${id}`} className="min-w-0 scroll-mt-28 [overflow-wrap:anywhere]">
+            <a href={`${url}#glossary-${id}`} className="inline-flex min-h-11 items-center text-sm text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? titleAr : titleEn}</a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
