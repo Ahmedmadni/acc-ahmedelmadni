@@ -74,18 +74,12 @@ export function DipIfrStandardCheatSheet({ code, lang }: { code: DipIfrLessonCod
         <p className="mt-1 text-sm leading-6 text-[#3C3026]">{s.intro[lang]}</p>
       </header>
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
+        <div className="min-w-0 md:col-span-2">
         <Card id="dipifr-cheat-rules" title={l("نظرة سريعة والقواعد الحاكمة", "At a glance: core rules")} icon={BookOpenText}>
-          <ul className="list-disc space-y-2 ps-5">{s.overview.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
+          <ul className="grid list-disc gap-2 ps-5 md:grid-cols-2">{s.overview.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
           <a className="inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2" href="#dipifr-lesson-start">{l("شاهد خريطة القرار وأهداف الدرس", "See the decision map and objectives")}</a>
         </Card>
-        <Card id="dipifr-cheat-example" title={l("مثال سريع: جرّب قبل الحل", "Quick example: try first")} icon={Lightbulb}>
-          <p>{s.ask[lang]}</p>
-          <details className="rounded-xl border border-[#A88765]/40 px-3">
-            <summary className="min-h-11 cursor-pointer py-2 font-bold focus-visible:outline focus-visible:outline-2">{l("اكشف الحل", "Reveal the solution")}</summary>
-            <p className="pb-3">{s.answer[lang]}</p>
-          </details>
-          <a className="inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2" href={s.practice}>{l("انتقل للتمرين مع التغذية الراجعة", "Open the practice with feedback")}</a>
-        </Card>
+        </div>
         <div className="min-w-0 md:col-span-2">
           <Card id="dipifr-cheat-comparison" title={l("مقارنة في لمحة", "Side-by-side comparison")} icon={Scale}>
             <table aria-labelledby="dipifr-cheat-comparison" className="hidden w-full table-fixed border-collapse text-start md:table">
@@ -100,7 +94,15 @@ export function DipIfrStandardCheatSheet({ code, lang }: { code: DipIfrLessonCod
             ))}</div>
           </Card>
         </div>
-        <div className="min-w-0 md:col-span-2">
+        <Card id="dipifr-cheat-example" title={l("مثال سريع: جرّب قبل الحل", "Quick example: try first")} icon={Lightbulb}>
+          <p>{s.ask[lang]}</p>
+          <details className="rounded-xl border border-[#A88765]/40 px-3">
+            <summary className="min-h-11 cursor-pointer py-2 font-bold focus-visible:outline focus-visible:outline-2">{l("اكشف الحل", "Reveal the solution")}</summary>
+            <p className="pb-3">{s.answer[lang]}</p>
+          </details>
+          <a className="inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2" href={s.practice}>{l("انتقل للتمرين مع التغذية الراجعة", "Open the practice with feedback")}</a>
+        </Card>
+        <div className="min-w-0">
           <Card id="dipifr-cheat-takeaways" title={l("أهم ما تتذكره", "Key takeaways")} icon={Target}>
             <ul className="grid gap-3 sm:grid-cols-2">{s.takeaways.map(item => <li key={item.en} className="flex items-start gap-2"><ListChecks aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#7c6045]" /><span>{item[lang]}</span></li>)}</ul>
           </Card>
