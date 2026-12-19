@@ -24,6 +24,7 @@ const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBan
 import { IFRS_LOCAL_QUESTION_COUNTS, IFRS_LOCAL_QUESTION_TOTAL } from "@/data/ifrs-question-metadata";
 import { IFRSQUIZ_EXTERNAL_TOTAL, IFRSQUIZ_EXTERNAL_STANDARDS } from "@/data/ifrsquiz-public-catalogue";
 import { IFRS_COMPANION_MODULES } from "@/data/ifrs-companion-foundations";
+import { DipIfrStart } from "@/components/library/DipIfrResources";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards")({
@@ -244,6 +245,8 @@ function StandardsPage() {
             </div>
           </div>
         </section>
+
+        <DipIfrStart lang={lang} />
 
         <nav
           className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-center gap-2 rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-2"
