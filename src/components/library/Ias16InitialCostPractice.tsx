@@ -44,6 +44,13 @@ export function Ias16InitialCostPractice({ lang }: { lang: Lang }) {
       <h2 id={uid + "-title"} className="text-xl font-bold">{t("تمرين IAS 16: ما تكلفة الأصل؟", "IAS 16 practice: What is the asset’s cost?")}</h2>
       <p className="mt-2">{t("قبل البدء: راجع تعريف الأصل الملموس وشروط الاعتراف في قسم النطاق.", "Before you start: review the definition of tangible assets and recognition criteria in Scope.")}</p>
       <p>{t("الهدف: صنّف البنود السبعة، احسب تكلفة الأصل، ووازن القيود دون خصم متحصلات وحدات الاختبار.", "Goal: classify seven items, calculate asset cost and balance entries without deducting test-unit proceeds.")}</p>
+      <div aria-hidden="true" className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("١. تحقق من الاعتراف", "1. Check recognition")}</span>
+        <span>{ar ? "←" : "→"}</span>
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("٢. كوّن التكلفة", "2. Build up asset cost")}</span>
+        <span>{ar ? "←" : "→"}</span>
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("٣. توقف عند الجاهزية", "3. Stop at readiness")}</span>
+      </div>
       <details className="my-4 rounded-xl border p-3">
         <summary className="cursor-pointer font-semibold">{t("خريطة القرار: بديل نصي خطوة بخطوة", "Decision flow: step-by-step text")}</summary>
         <ol className="mt-2 list-decimal space-y-1 ps-5">
@@ -95,6 +102,10 @@ export function Ias16InitialCostPractice({ lang }: { lang: Lang }) {
         </div>
       )}
       <h3 className="mb-2 mt-5 font-bold">{t("مصطلحات وبطاقات استرجاع", "Glossary and recall cards")}</h3>
+      <dl className="mb-3 space-y-2">
+        <div><dt className="font-semibold">{t("تكلفة تُنسب مباشرةً", "Directly attributable cost")}</dt><dd>{t("تكلفة لازمة للوصول إلى الموقع والحالة التشغيلية المقصودة.", "A cost needed to reach the intended location and operating condition.")}</dd></div>
+        <div><dt className="font-semibold">{t("الجاهزية للتشغيل", "Ready for intended operation")}</dt><dd>{t("القدرة على التشغيل كما تقصده الإدارة، لا تاريخ أول تشغيل فعلي.", "Being able to operate as management intends, not the date of first actual operation.")}</dd></div>
+      </dl>
       {drills.map(card => <details key={card.en[0]} className="mb-2 rounded-lg border p-2">
         <summary className="cursor-pointer">{card[lang][0]}</summary><p>{card[lang][1]}</p>
       </details>)}
