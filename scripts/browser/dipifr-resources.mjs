@@ -37,8 +37,13 @@ try {
         assert.equal(await glossary.locator("dt").count(), 6);
         assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), 6);
         assert.equal(await glossary.locator("dt bdi[lang=en]").count(), 6);
-        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), 6);
+        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), 9);
         await glossary.locator("#dipifr-term-" + expected).waitFor();
+        const recall = glossary.locator("details");
+        assert.equal(await recall.getAttribute("open"), null);
+        await recall.locator("summary").focus();
+        await page.keyboard.press("Enter");
+        await glossary.locator("details[open] p").waitFor();
       }
       await page.goto(new URL("/library/standards/ias-2", origin).href);
       await page.locator("#standard-guide").waitFor();
