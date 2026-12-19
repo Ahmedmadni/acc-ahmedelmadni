@@ -63,10 +63,26 @@ const glossaries = {
   },
 } as const;
 
+const reviewNotes = {
+  "IAS 16": {
+    rule: { ar: "راجع العمر النافع والقيمة المتبقية على الأقل عند نهاية كل سنة مالية. عالج التغيير في التقدير وفق IAS 8.", en: "Review useful life and residual value at least at each financial year-end. Apply IAS 8 to a change in estimate.", paragraph: "51" },
+    trap: { ar: "توقف استخدام الأصل مؤقتًا لا يوقف الإهلاك لمجرد الخمول؛ قد يكون المصروف صفرًا عند عدم الإنتاج إذا كانت الطريقة تعتمد على الاستخدام.", en: "Idleness alone does not stop depreciation. A usage-based method can yield zero depreciation while there is no production.", paragraph: "55" },
+    question: { ar: "هل أُعيد حساب مصروف سنوات سابقة إذا تغيّر تقدير العمر النافع؟", en: "Do I restate past depreciation when the useful life estimate changes?" },
+    answer: { ar: "لا؛ يُعالج تغيير التقدير بأثر مستقبلي وفق IAS 8، لا كتصحيح خطأ سابق ما لم يكن هناك خطأ مستقل.", en: "No. Apply an estimate change prospectively under IAS 8; that is not a prior-period error correction unless there is a separate error.", paragraph: "51" },
+  },
+  "IAS 23": {
+    rule: { ar: "إذا أمكن استخدام كل جزء عند اكتماله بينما يستمر العمل في الأجزاء الأخرى، أوقف الرسملة للجزء الذي اكتملت أنشطة إعداده اللازمة جوهريًا.", en: "If each completed part can be used while work continues on other parts, cease capitalising on the part for which substantially all preparation activities are complete.", paragraph: "24–25" },
+    trap: { ar: "التوقف المطوّل عن التطوير النشط يستلزم التعليق، لكن الأعمال الفنية والإدارية الجوهرية أو التأخير المؤقت الملازم للإعداد ليست سببًا للتعليق.", en: "Suspend during an extended interruption of active development, but not merely during substantial technical or administrative work, or a temporary delay that is a necessary part of preparation.", paragraph: "20–21" },
+    question: { ar: "هل أُبقي رسملة تكاليف التمويل على مبنى مكتمل وقابل للاستخدام وحده لأن بقية المباني لم تكتمل؟", en: "Do I keep capitalising on a finished, independently usable building just because other buildings are unfinished?" },
+    answer: { ar: "لا، إذا اكتملت جوهريًا أنشطة إعداده، يُنظر لكل جزء مستقل على حدة.", en: "No. Once substantially all its preparation activities are complete, assess that independently usable part separately.", paragraph: "24–25" },
+  },
+} as const;
+
 export function DipIfrGlossary({ lang, code }: { lang: Lang; code: string }) {
   if (code !== "IAS 16" && code !== "IAS 23") return null;
   const ar = lang === "ar";
   const { href, terms } = glossaries[code];
+  const notes = reviewNotes[code];
   return (
     <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className={panel}>
       <h2 id="dipifr-glossary-title" className="text-xl font-bold">{ar ? "مسرد المعيار" : "Standard glossary"}</h2>
@@ -80,6 +96,17 @@ export function DipIfrGlossary({ lang, code }: { lang: Lang; code: string }) {
           </div>
         ))}
       </dl>
+      <h3 className="mt-5 font-bold">{ar ? "ورقة ملخص ونقطة التباس" : "Quick sheet and common pitfall"}</h3>
+      <ul className="mt-2 list-disc space-y-2 ps-6">
+        <li>{notes.rule[lang]} <a href={href} className={link}><bdi>{code} ¶ {notes.rule.paragraph}</bdi></a></li>
+        <li>{notes.trap[lang]} <a href={href} className={link}><bdi>{code} ¶ {notes.trap.paragraph}</bdi></a></li>
+      </ul>
+      <details className="mt-4 rounded-xl border border-[#A88765]/40 p-3">
+        <summary className="min-h-11 cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2">
+          {ar ? "بطاقة استذكار: " : "Recall card: "}{notes.question[lang]}
+        </summary>
+        <p className="mt-2">{notes.answer[lang]} <a href={href} className={link}><bdi>{code} ¶ {notes.answer.paragraph}</bdi></a></p>
+      </details>
     </section>
   );
 }
