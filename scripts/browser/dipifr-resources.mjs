@@ -16,6 +16,21 @@ async function verifyLayout(page, section, lang) {
 try {
   for (const width of [360, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
+    await page.goto(url("/library"), { waitUntil: "networkidle" });
+    const libraryEntry = page.locator("#dipifr-library-entry");
+    await libraryEntry.waitFor();
+    assert.ok(await libraryEntry.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "The main library entry does not overflow");
+    const expectedRoutes = {
+      start: "/library/standards#dipifr-start",
+      standards: "/library/standards",
+      glossary: "/library/glossary",
+      progress: "/library/standards#dipifr-progress",
+    };
+    for (const [id, href] of Object.entries(expectedRoutes)) {
+      assert.equal(await libraryEntry.locator(`[data-dipifr-library-link="${id}"]`).getAttribute("href"), href);
+    }
+    await libraryEntry.locator('[data-dipifr-library-link="standards"]').press("Enter");
+    await page.waitForURL("**/library/standards");
     for (const lang of ["en", "ar"]) {
       await page.goto(url("/library/standards"), { waitUntil: "networkidle" });
       const intro = page.locator("#dipifr-start");
@@ -27,6 +42,15 @@ try {
       }
       await page.locator(`#dipifr-start[lang="${lang}"]`).waitFor();
       await verifyLayout(page, intro, lang);
+      const title = page.locator("h1#dipifr-library-title");
+      const board = page.locator("[data-dipifr-entry-board]");
+      await title.waitFor();
+      assert.equal(await page.locator("h1").count(), 1, "The main library title is unambiguous");
+      assert.equal(await board.locator("article > h2").count(), 3);
+      const kickoff = page.getByRole("link", { name: lang === "ar" ? "ابدأ مسار DipIFR" : "Start the DipIFR path", exact: true });
+      const kickoffBox = await kickoff.boundingBox();
+      assert.ok(kickoffBox && kickoffBox.y < 800, "The first path action is in the initial mobile viewport");
+      assert.ok(await board.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "The entry cards do not overflow");
       assert.equal(await intro.locator('a[href*="accaglobal.com"]').count(), 3);
       assert.equal(await intro.locator("ol").nth(1).locator("li").count(), 4);
       for (const [code, total, expected] of [["16", 22, "carrying-amount"], ["23", 19, "qualifying-asset"]]) {

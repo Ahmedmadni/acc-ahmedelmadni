@@ -45,6 +45,7 @@ function sourceLinks(item: (typeof entries)[number]) {
 }
 
 const inputClass = "min-h-11 min-w-0 w-full rounded-lg border border-[#A88765]/50 bg-[#191715] px-3 text-[#FCFBF9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+const cardActionClass = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-semibold text-[#634932] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function GlossaryPage() {
@@ -61,11 +62,11 @@ function GlossaryPage() {
 
   return (
     <section lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="library-glossary-title"
-      className="mx-auto min-w-0 max-w-5xl space-y-6 px-4 py-5 sm:px-6">
-      <header className="rounded-3xl border border-[#A88765]/30 bg-[#1C1B19] p-5 sm:p-7">
+      className="mx-auto min-w-0 max-w-6xl space-y-4 px-4 py-5 sm:px-6">
+      <header className="rounded-[1.75rem] border border-[#A88765]/35 bg-[#1C1B19] p-5 sm:p-7">
         <div className="flex items-center gap-3">
-          <BookOpen aria-hidden="true" className="size-6 shrink-0 text-[#c9a986]" />
-          <h1 id="library-glossary-title" className="text-2xl font-bold">{ar ? "مسرد IFRS وIAS" : "IFRS & IAS glossary"}</h1>
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#A88765]/50 bg-[#A88765]/10"><BookOpen aria-hidden="true" className="size-5 text-[#d6b38f]" /></span>
+          <h1 id="library-glossary-title" className="font-display text-3xl font-black leading-tight sm:text-4xl">{ar ? "مسرد IFRS وIAS" : "IFRS & IAS glossary"}</h1>
         </div>
         <p className="mt-2">{ar ? "ابحث بالعربي أو الإنجليزي. اختر المعيار لتضييق النتائج، أو انتقل إلى المصطلح داخل صفحة شرحه." : "Search in Arabic or English. Select a standard to narrow the results, or open the term in its study page."}</p>
         {standard && <Link to="/library/standards/$standardSlug" params={{ standardSlug: standard }} hash="dipifr-glossary" className={actionClass}>
@@ -73,7 +74,7 @@ function GlossaryPage() {
         </Link>}
       </header>
       <form aria-label={ar ? "البحث في المسرد" : "Search glossary"} onSubmit={event => event.preventDefault()}
-        role="search" className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+        role="search" className="grid min-w-0 gap-3 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-4 sm:grid-cols-[2fr_1fr]">
         <label htmlFor="dipifr-glossary-query" className="block min-w-0">
           <span className="mb-1 flex items-center gap-2"><Search aria-hidden="true" className="size-4" />{ar ? "ابحث عن مصطلح" : "Search for a term"}</span>
           <input ref={searchInput} id="dipifr-glossary-query" type="search" dir="auto" value={q} maxLength={160} className={inputClass}
@@ -102,21 +103,28 @@ function GlossaryPage() {
           }}>{ar ? "إعادة ضبط البحث والتصفية" : "Reset search and filter"}</button>
         </div>
       )}
-      {matches.length > 0 && <ul aria-label={ar ? "مصطلحات المسرد" : "Glossary entries"} className="grid gap-4 sm:grid-cols-2">
+      {matches.length > 0 && <ul aria-label={ar ? "مصطلحات المسرد" : "Glossary entries"} className="grid min-w-0 items-start gap-3 sm:grid-cols-2">
         {matches.map(item => (
           <li key={item.slug + ":" + item.id} id={`glossary-${item.id}`}
-            className="min-w-0 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-4 [overflow-wrap:anywhere]">
-            <h2 className="font-bold"><bdi lang={lang}>{ar ? item.titleAr : item.titleEn}</bdi>{" · "}
-              <bdi lang={ar ? "en" : "ar"}>{ar ? item.titleEn : item.titleAr}</bdi></h2>
-            <p lang={lang} dir={ar ? "rtl" : "ltr"} className="mt-2">{ar ? item.definitionAr : item.definitionEn}</p>
-            <p lang={ar ? "en" : "ar"} dir={ar ? "ltr" : "rtl"} className="mt-2 text-sm text-[#D8D1C8]">{ar ? item.definitionEn : item.definitionAr}</p>
-            <div className="mt-2 flex flex-wrap gap-x-4">
-              {sourceLinks(item).map(source => <a key={source.label} href={source.href} className={actionClass}><bdi>{source.label}</bdi></a>)}
-              <Link to="/library/standards/$standardSlug" params={{ standardSlug: item.slug }}
-                hash={`dipifr-term-${item.id}`} className={actionClass}
-                aria-label={ar ? `افتح المصطلح في الدرس: ${item.titleAr}` : `Open term in lesson: ${item.titleEn}`}>
-                {ar ? "افتح في الدرس" : "Open in lesson"}
-              </Link>
+            className="min-w-0 scroll-mt-20 overflow-hidden rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] text-[#1C1B19] [overflow-wrap:anywhere]">
+            <h2 className="min-w-0 bg-[#1C1B19] px-4 py-3 font-bold text-[#F5F1EB]">
+              <span className="flex min-w-0 items-start gap-2">
+                <BookOpen aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#d6b38f]" />
+                <span className="min-w-0"><bdi lang={lang}>{ar ? item.titleAr : item.titleEn}</bdi>{" · "}
+                  <bdi lang={ar ? "en" : "ar"}>{ar ? item.titleEn : item.titleAr}</bdi></span>
+              </span>
+            </h2>
+            <div className="min-w-0 p-4">
+              <p lang={lang} dir={ar ? "rtl" : "ltr"} className="leading-7">{ar ? item.definitionAr : item.definitionEn}</p>
+              <p lang={ar ? "en" : "ar"} dir={ar ? "ltr" : "rtl"} className="mt-2 border-t border-[#A88765]/30 pt-2 text-sm leading-6 text-[#5e5146]">{ar ? item.definitionEn : item.definitionAr}</p>
+              <div className="mt-2 flex flex-wrap gap-x-4 border-t border-[#A88765]/30 pt-1 text-sm">
+                {sourceLinks(item).map(source => <a key={source.label} href={source.href} className={cardActionClass}><bdi>{source.label}</bdi></a>)}
+                <Link to="/library/standards/$standardSlug" params={{ standardSlug: item.slug }}
+                  hash={`dipifr-term-${item.id}`} className={cardActionClass}
+                  aria-label={ar ? `افتح المصطلح في الدرس: ${item.titleAr}` : `Open term in lesson: ${item.titleEn}`}>
+                  {ar ? "افتح في الدرس" : "Open in lesson"}
+                </Link>
+              </div>
             </div>
           </li>
         ))}
