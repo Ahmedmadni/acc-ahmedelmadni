@@ -37,7 +37,7 @@ export function IfrsIas23CapitalisationPractice({ lang }: { lang: "ar" | "en" })
         <div className="space-y-2 px-4 pb-4">
           <h3 className="font-bold">{t("قيود توضيحية متوازنة", "Balanced illustrative entries")}</h3>
           <p>{t("مدين تكلفة اقتراض 306,000 / دائن فوائد مستحقة 306,000. مدين نقدية 4,000 / دائن دخل استثمار مؤقت 4,000.", "Dr borrowing costs 306,000 / Cr interest payable 306,000. Dr cash 4,000 / Cr temporary investment income 4,000.")}</p>
-          <p>{t("تسوية الرسملة في هذا العرض التوضيحي: مدين أصل تحت الإنشاء 69,500 ومدين دخل استثمار مؤقت 4,000؛ دائن تكلفة اقتراض 73,500. إجمالي الطرفين 73,500، والمتبقي مصروف اقتـراض 232,500. لا تحتسب دخل الاستثمار مرة أخرى بعد تنزيله من التكلفة المرسملة.", "Illustrative capitalisation adjustment: Dr construction in progress 69,500 and Dr temporary investment income 4,000; Cr borrowing costs 73,500. Both sides total 73,500 and borrowing expense remaining is 232,500. Do not count the investment income again after using it to reduce the capitalised cost.")}</p>
+          <p>{t("تسوية الرسملة: مدين أصل تحت الإنشاء 69,500؛ دائن تكلفة اقتراض 69,500. يتبقى مصروف اقتراض 236,500 ودخل استثمار 4,000، أي صافي أثر على الربح أو الخسارة قدره 232,500 قبل الضريبة. صافي الأثر هنا للحساب، وليس توجيهًا لمقاصة العرض.", "Capitalisation adjustment: Dr construction in progress 69,500; Cr borrowing costs 69,500. This leaves borrowing expense of 236,500 and investment income of 4,000, a net pre-tax profit-or-loss effect of 232,500. This net effect is an arithmetic illustration, not an instruction to offset presentation.")}</p>
         </div>
       </details>
       <aside className="space-y-2 rounded-xl bg-stone-100 p-3" aria-label={t("ورقة ملخص IAS 23", "IAS 23 recap sheet")}>
