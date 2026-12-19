@@ -18,6 +18,14 @@ try {
       await section.locator("form select").first().waitFor();
       assert.equal(await section.getAttribute("lang"), lang);
       assert.equal(await section.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
+      const decisionFlow = section.locator("details").first();
+      await decisionFlow.locator("summary").click();
+      const flowText = await decisionFlow.innerText();
+      for (const required of lang === "ar"
+        ? ["تأجيره للغير", "رسوم الاستيراد", "غير القابلة للاسترداد", "IAS 37", "IAS 2", "IFRIC 1"]
+        : ["rent to others", "import duties", "non-refundable purchase taxes", "IAS 37", "IAS 2", "IFRIC 1"]) {
+        assert.ok(flowText.includes(required), "Missing decision rule: " + required);
+      }
       const solve = section.locator('button[type=submit]');
       const result = section.locator("[data-ias16-solution]");
       assert.equal(await result.count(), 0);

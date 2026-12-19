@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const frameBuild = 420_000;
 const controlsBuild = 120_000;
 const training = 12_000;
@@ -15,6 +17,10 @@ const productionDepreciation = depreciation - idleDepreciation;
 
 export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
   const ar = lang === "ar";
+  const [choice, setChoice] = useState<{ lang: "ar" | "en"; value: string }>();
+  const [attempt, setAttempt] = useState<{ lang: "ar" | "en"; correct: boolean }>();
+  const currentChoice = choice?.lang === lang ? choice.value : "";
+  const feedback = attempt?.lang === lang ? attempt : undefined;
   const t = (a: string, e: string) => ar ? a : e;
   const f = new Intl.NumberFormat(ar ? "ar-SA" : "en", { maximumFractionDigits: 2 });
   const m = (value: number) => <bdi>{f.format(value)}</bdi>;
@@ -29,7 +35,23 @@ export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
         <li>{t("يفترض المثال أن نسب الإنفاق المباشر خلال فترة الإنشاء ظلت 7:2، فتستخدم لتوزيع تكلفة الاقتراض المرتبطة بالمكونين بالتناسب. العمر النافع 12 سنة للهيكل و4 سنوات للتحكم؛ القيم المتبقية 14,000 و4,000 على الترتيب. إهلاك خط مستقيم بأشهر كاملة، وكل المدفوعات نقدية. استبعد الضرائب والاضمحلال وقيد أصل مبلغ الاقتراض.", "Assume the directly attributable expenditures remained in a 7:2 ratio throughout construction and use this as the allocation basis for related borrowing costs across the components. Useful lives are 12 years for the frame and 4 for controls; residual values are 14,000 and 4,000 respectively. Use monthly straight-line depreciation; all listed payments are cash. Ignore taxes, impairment and accounting for the loan principal.")}</li>
       </ul>
       <p className="rounded-lg bg-stone-100 p-3 font-medium">{t("قبل الحل: ما التاريخ الحاكم لكل قاعدة؟ احسب تكلفة كل مكوّن، ووزّع الإهلاك بين مصروف الخمول وتكاليف إنتاج المخزون، واحسب القيمة الدفترية في 31 ديسمبر.", "Before revealing: what date governs each rule? Calculate each component’s cost, split depreciation between idle-period expense and inventory production costs, and calculate the 31 December carrying amount.")}</p>
-      <details className="rounded-xl border border-stone-300">
+      <form className="space-y-3" onSubmit={event => {
+        event.preventDefault();
+        if (currentChoice) setAttempt({ lang, correct: currentChoice === "ready" });
+      }}>
+        <fieldset className="space-y-2 rounded-xl border border-stone-300 p-3">
+          <legend className="px-2 font-bold">{t("اختر التوقيت قبل كشف الحل", "Choose the timing before revealing the solution")}</legend>
+          <label className="flex min-h-11 items-center gap-2"><input required type="radio" name="capstone-timing" value="ready" checked={currentChoice === "ready"} onChange={() => { setChoice({ lang, value: "ready" }); setAttempt(undefined); }} />{t("توقّف الرسملة بإقفال يونيو، والإهلاك يُحتسب من يوليو.", "Cease capitalisation at June close; count depreciation from July.")}</label>
+          <label className="flex min-h-11 items-center gap-2"><input required type="radio" name="capstone-timing" value="production" checked={currentChoice === "production"} onChange={() => { setChoice({ lang, value: "production" }); setAttempt(undefined); }} />{t("الرسملة والإهلاك يرتبطان ببدء الإنتاج في سبتمبر.", "Capitalisation and depreciation both depend on production starting in September.")}</label>
+        </fieldset>
+        <button type="submit" className="min-h-11 rounded-lg bg-[#674d36] px-4 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#674d36]">{t("راجع إجابتي", "Check my answer")}</button>
+      </form>
+      <p role="status" aria-live="polite" className="font-medium">
+        {feedback && (feedback.correct
+          ? t("صحيح. اكتمال الإعداد والإتاحة للتشغيل تحققَا عند إقفال يونيو، ولو تأخر الإنتاج.", "Correct. Substantial completion and availability for use both occurred at June close, even though production started later.")
+          : t("راجع الفرق: بدء الإنتاج الفعلي ليس شرطًا. اسأل متى اكتملت أعمال الإعداد ومتى أتيح الخط للتشغيل.", "Recheck the distinction: production start is not required. Identify when preparation finished and when operation became possible."))}
+      </p>
+      {feedback && <details className="rounded-xl border border-stone-300">
         <summary className="min-h-11 cursor-pointer rounded-xl p-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#674d36]">{t("اكشف الحل والقيود", "Reveal solution and entries")}</summary>
         <ol className="list-decimal space-y-3 pb-4 ps-9 pe-4">
           <li>{t("تبدأ الرسملة في يناير لاجتماع شروطها، وتتوقف عند اكتمال أنشطة الإعداد اللازمة جوهريًا في نهاية يونيو. الحدث نفسه يجعل الأصل متاحًا للاستخدام، وهو شرط مستقل؛ لذلك يشمل الإهلاك يوليو وأغسطس رغم عدم الإنتاج، وفق افتراض الأشهر الكاملة.", "Capitalisation begins in January when the three conditions are met and ceases when the necessary activities are substantially complete at the end of June. That same event makes the asset available for use, a separate test. Depreciation therefore includes July and August despite no production, under the full-month convention.")} <bdi>IAS 23:17, 22; IAS 16:55</bdi></li>
@@ -47,7 +69,13 @@ export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
           <li>{t("مدين مصروف خمول ", "Dr idle-period expense ")}{m(idleDepreciation)}{t("؛ مدين مخزون إنتاج تحت التشغيل ", "; Dr work-in-progress inventory ")}{m(productionDepreciation)}{t("؛ دائن مجمع إهلاك الهيكل 17,500 والتحكم 15,000. المجموع 32,500 لكل طرف.", "; Cr accumulated depreciation—frame 17,500 and controls 15,000. Total 32,500 each side.")}</li>
           <li>{t("عند إتمام الإنتاج: مدين مخزون تام ودائن إنتاج تحت التشغيل، كل منهما ", "On completion: Dr finished goods and Cr work in progress, each ")}{m(productionDepreciation)}. {t("عند البيع: مدين تكلفة المبيعات ودائن المخزون التام بالمبلغ نفسه. القيود تعرض مكوّن الإهلاك وحده، لا إجمالي تكلفة المنتج أو قيد الإيراد.", "On sale: Dr cost of sales and Cr finished goods for the same amount. These entries show only the depreciation component, not total product cost or the revenue entry.")}</li>
         </ul>
-      </details>
+      </details>}
+      <aside className="space-y-2 rounded-xl bg-stone-100 p-3" aria-label={t("ملخص الحالة", "Case recap")}>
+        <h3 className="font-bold">{t("ورقة ملخص وأخطاء شائعة", "Recap sheet and common pitfalls")}</h3>
+        <p>{t("اكتمال الإعداد يوقف رسملة الاقتراض؛ الإتاحة للتشغيل تبدأ الإهلاك؛ الطاقة العادية توجه التحميل على المخزون. تجنّب ربط الإهلاك بأول إنتاج أو تحميل المخزون بإهلاك فترة الخمول.", "Substantial completion ceases borrowing-cost capitalisation; availability for use starts depreciation; normal capacity governs inventory allocation. Do not wait for the first production run or allocate idle depreciation to inventory.")}</p>
+        <details><summary className="min-h-11 cursor-pointer font-semibold">{t("بطاقة: هل يتوقف الإهلاك عند خمول الخط؟", "Recall: does depreciation stop when the line is idle?")}</summary><p>{t("لا في مثال القسط الثابت؛ الخط متاح للاستخدام والإهلاك مستمر.", "Not in this straight-line case. The line is available for use, so depreciation continues.")} <bdi>IAS 16:55</bdi></p></details>
+        <details><summary className="min-h-11 cursor-pointer font-semibold">{t("بطاقة: متى ينتقل إهلاك الإنتاج إلى تكلفة المبيعات؟", "Recall: when does production depreciation flow to cost of sales?")}</summary><p>{t("يدخل المخزون أولًا ضمن التحويل بالطاقة العادية، ثم يُحمّل على تكلفة المبيعات عند البيع.", "It first enters inventory as normal-capacity conversion cost, then flows to cost of sales when units are sold.")} <bdi>IAS 2:12–13, 34</bdi></p></details>
+      </aside>
       <nav aria-label={t("مراجع الحالة", "Case references")} className="flex flex-wrap gap-3">
         <a className="inline-flex min-h-11 items-center underline" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/">IAS 16</a>
         <a className="inline-flex min-h-11 items-center underline" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/">IAS 23</a>

@@ -1,12 +1,50 @@
+import { useState, type FormEvent } from "react";
+
+const answerKeys = [10000, 14000, 72000, 6000] as const;
+function parseRiyals(raw: string) {
+  const text = raw.trim().replace(/[٠-٩۰-۹]/g, digit =>
+    String("٠١٢٣٤٥٦٧٨٩".includes(digit) ? "٠١٢٣٤٥٦٧٨٩".indexOf(digit) : "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)),
+  ).replace(/[٬،]/g, ",");
+  return /^[-+]?(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text) ? Number(text.replaceAll(",", "")) : null;
+}
+const study = {
+  ar: {
+    flow: "خريطة الحل: المكونات والأعمار ← إهلاك الفترة ← القيمة الدفترية ← المقارنة بصافي المتحصلات.",
+    goal: "هدف الدرس: احسب إهلاك كل جزء والقيمة الدفترية، وحدد نتيجة البيع وأثبتها في قيد متوازن.",
+    fields: ["إهلاك المكوّن السنوي", "إهلاك الباقي السنوي", "القيمة الدفترية", "مكسب البيع (الخسارة بإشارة سالبة)"],
+    check: "تحقق من الأرقام", incomplete: "أدخل أربعة مبالغ صحيحة بالريال، دون رمز العملة.",
+    ok: "الأرقام الأربعة متطابقة. قارن طريقتك بالحل أدناه.",
+    retry: "راجع البنود المبيّنة قبل كشف الحل. لو اختلفت صياغة طريقتك، قارن الأرقام والافتراضات لا الألفاظ.",
+    pass: "مطابق", revise: "أعد الحساب", sheet: "ورقة ملخص وأخطاء شائعة",
+    formula: "القسط الثابت = (التكلفة − القيمة المتبقية) ÷ العمر النافع؛ نتيجة البيع = صافي المتحصلات − القيمة الدفترية. لا تستخدم التكلفة الأصلية بدل القيمة الدفترية.",
+    recall: "بطاقة استذكار: هل يمر تحويل فائض إعادة التقييم على الربح أو الخسارة؟",
+    recallAnswer: "لا. عند اختيار التحويل، يكون مباشرةً إلى الأرباح المبقاة.",
+  },
+  en: {
+    flow: "Solution map: components and lives → period depreciation → carrying amount → compare with net proceeds.",
+    goal: "Learning goal: calculate each part’s depreciation and carrying amount, and determine and record the disposal result in a balanced entry.",
+    fields: ["Annual component depreciation", "Annual depreciation on the rest", "Carrying amount", "Disposal gain (enter a loss as negative)"],
+    check: "Check the figures", incomplete: "Enter all four whole-riyal amounts, without a currency symbol.",
+    ok: "All four figures match. Compare your approach with the solution below.",
+    retry: "Recheck the marked figures before revealing the solution. If you used a different approach, compare the figures and assumptions rather than the wording.",
+    pass: "Matches", revise: "Recalculate", sheet: "Cheat sheet and common mistakes",
+    formula: "Straight-line charge = (cost − residual value) ÷ useful life; disposal result = net proceeds − carrying amount. Do not substitute original cost for carrying amount.",
+    recall: "Recall card: Does a revaluation surplus transfer run through profit or loss?",
+    recallAnswer: "No. If elected, the transfer goes directly to retained earnings.",
+  },
+} as const;
+
 const followUp = {
   ar: [
     ["إعادة التقييم", "نموذج التكلفة يطرح الإهلاك والاضمحلال المتراكمين. لو أمكن قياس القيمة العادلة بموثوقية واخترت إعادة التقييم، طبّقها على الفئة كلها وبانتظام كافٍ، لا على أصل مختار. الزيادة في الدخل الشامل الآخر عادةً، إلا بقدر عكس انخفاض للأصل نفسه سبق تحميله على الربح أو الخسارة؛ والانخفاض في الربح أو الخسارة عادةً، إلا بقدر الرصيد الدائن لفائض الأصل نفسه.", "29–31, 36, 39–40"],
-    ["الاضمحلال والتعويض", "اختبر انخفاض القيمة وفق IAS 36. التعويض من طرف ثالث عن أصل انخفضت قيمته أو فُقد أو تم التخلي عنه يدخل الربح أو الخسارة عندما يصبح مستحقًا؛ لا تخصمه من تكلفة البديل.", "63, 65–66"],
+    ["تحويل الفائض والضريبة", "يجوز تحويل فائض إعادة التقييم مباشرة إلى الأرباح المبقاة عند إلغاء الاعتراف أو تدريجيًا أثناء الاستخدام؛ لا يمر التحويل بالربح أو الخسارة. افحص الفرق المؤقت بين القيمة الدفترية والأساس الضريبي؛ إذا نشأت ضريبة مؤجلة، يتبع عرضها موضع إثبات البند المرتبط بها.", "41–42; IAS 12: 20, 61A"],
+    ["الاضمحلال والتعويض", "وفق IAS 36، المبلغ القابل للاسترداد هو الأعلى بين القيمة من الاستخدام والقيمة العادلة مطروحًا منها تكاليف الاستبعاد؛ إذا كانت القيمة الدفترية أعلى يُثبت الاضمحلال. التعويض من طرف ثالث عن أصل انخفضت قيمته أو فُقد أو تم التخلي عنه يدخل الربح أو الخسارة عندما يصبح مستحقًا؛ لا تخصمه من تكلفة البديل.", "63, 65–66; IAS 36: 18, 59"],
     ["الإفصاح حسب الفئة", "اذكر أساس القياس وطريقة الإهلاك والعمر أو المعدل، والإجمالي والمجمع عند أول وآخر الفترة، وتسوية القيمة الدفترية بما فيها الإضافات والاستبعادات والإهلاك والاضمحلال.", "73"],
   ],
   en: [
     ["Revaluation", "Under the cost model deduct accumulated depreciation and impairment. If fair value can be measured reliably and the revaluation model is chosen, apply it to the whole class and revalue sufficiently regularly. Increases usually go to other comprehensive income except to reverse a decrease for that asset previously recognised in profit or loss; decreases usually go to profit or loss except to the extent of a credit surplus for that asset.", "29–31, 36, 39–40"],
-    ["Impairment and compensation", "Apply IAS 36 to impairment. Recognise third-party compensation for impaired, lost or surrendered assets in profit or loss when it becomes receivable; do not offset it against the replacement asset’s cost.", "63, 65–66"],
+    ["Surplus transfer and tax", "A revaluation surplus may be transferred directly to retained earnings on derecognition or progressively as the asset is used; the transfer never goes through profit or loss. Assess the temporary difference between carrying amount and tax base; where deferred tax arises, its presentation follows the recognition of the related item.", "41–42; IAS 12: 20, 61A"],
+    ["Impairment and compensation", "Under IAS 36, recoverable amount is the higher of value in use and fair value less costs of disposal; if carrying amount exceeds it, recognise impairment. Recognise third-party compensation for impaired, lost or surrendered assets in profit or loss when it becomes receivable; do not offset it against the replacement asset’s cost.", "63, 65–66; IAS 36: 18, 59"],
     ["Class disclosures", "Show the measurement basis, depreciation method, life or rate, opening and closing gross and accumulated amounts, and a carrying-amount reconciliation including additions, disposals, depreciation and impairment.", "73"],
   ],
 } as const;
@@ -42,19 +80,50 @@ const copy = {
 
 export function Ias16LifecyclePractice({ lang }: { lang: "ar" | "en" }) {
   const t = copy[lang];
+  const s = study[lang];
+  const [entries, setEntries] = useState<string[]>(() => answerKeys.map(() => ""));
+  const [checked, setChecked] = useState(false);
+  const parsed = entries.map(parseRiyals);
+  const complete = parsed.every(value => value !== null);
+  const matches = parsed.map((value, index) => value === answerKeys[index]);
+  const check = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setChecked(true);
+  };
   const references = ["43, 50–55", "67–71", "67–71"];
   return (
-    <section id="ias16-lifecycle-practice" aria-labelledby="ias16-lifecycle-title" dir={lang === "ar" ? "rtl" : "ltr"} className="scroll-mt-28 rounded-2xl border border-[#e9e1d7] bg-white p-4 text-[#1c1b19] sm:p-6">
+    <section id="ias16-lifecycle-practice" aria-labelledby="ias16-lifecycle-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="scroll-mt-28 rounded-2xl border border-[#e9e1d7] bg-white p-4 text-[#1c1b19] sm:p-6">
       <h2 id="ias16-lifecycle-title" className="text-xl font-black">{t.title}</h2>
+      <p className="mt-3 font-semibold">{s.goal}</p>
+      <p className="mt-2 rounded-lg bg-[#f6f1eb] p-3 text-sm">{s.flow}</p>
       <p className="mt-3 leading-relaxed">{t.intro}</p>
       <p className="mt-3 font-semibold">{t.question}</p>
+      <form onSubmit={check} className="mt-4 grid gap-3 sm:grid-cols-2" noValidate>
+        {s.fields.map((field, index) => (
+          <div key={index}>
+            <label htmlFor={`ias16-lifecycle-amount-${index}`} className="block text-sm font-semibold">{field}</label>
+            <input id={`ias16-lifecycle-amount-${index}`} type="text" inputMode="decimal" dir="ltr"
+              className="mt-1 min-h-11 w-full rounded-lg border border-[#7c6045] px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]"
+              value={entries[index]} onChange={event => {
+                const value = event.currentTarget.value;
+                setEntries(prev => prev.map((item, i) => i === index ? value : item));
+                setChecked(false);
+              }} aria-describedby={checked && complete ? `ias16-lifecycle-feedback-${index}` : undefined} />
+            {checked && complete && <p id={`ias16-lifecycle-feedback-${index}`} className="mt-1 text-sm font-semibold">{matches[index] ? s.pass : s.revise}</p>}
+          </div>
+        ))}
+        <button type="submit" className="min-h-11 rounded-lg bg-[#7c6045] px-4 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]">{s.check}</button>
+        <p role="status" className="sm:col-span-2">{checked && (!complete ? s.incomplete : matches.every(Boolean) ? s.ok : s.retry)}</p>
+      </form>
       <details className="mt-4 rounded-xl bg-[#f6f1eb] px-4">
         <summary className="min-h-11 cursor-pointer rounded py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]">{t.reveal}</summary>
         <ol className="list-decimal space-y-3 pb-4 ps-5">
           {t.steps.map((step, index) => <li key={step}>{step} <bdi>(IAS 16: {references[index]})</bdi></li>)}
         </ol>
       </details>
-      <p className="mt-4 text-sm leading-relaxed">{t.traps} <bdi>(IAS 16: 43, 51, 55, 61)</bdi></p>
+      <h3 className="mt-4 font-bold">{s.sheet}</h3>
+      <p className="mt-2 text-sm">{s.formula} <bdi>(IAS 16: 50–53, 62, 71)</bdi></p>
+      <p className="mt-2 text-sm leading-relaxed">{t.traps} <bdi>(IAS 16: 43, 51, 55, 61)</bdi></p>
       <ul className="mt-4 space-y-3">
         {followUp[lang].map(([heading, note, paragraphs]) => (
           <li key={heading} className="rounded-xl border border-[#e9e1d7] p-3">
@@ -63,6 +132,10 @@ export function Ias16LifecyclePractice({ lang }: { lang: "ar" | "en" }) {
           </li>
         ))}
       </ul>
+      <details className="mt-4 rounded-lg bg-[#f6f1eb] px-3">
+        <summary className="min-h-11 cursor-pointer rounded py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]">{s.recall}</summary>
+        <p className="pb-3">{s.recallAnswer} <bdi>(IAS 16: 41)</bdi></p>
+      </details>
       <a className="mt-3 inline-block rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/">{t.reference}</a>
     </section>
   );
