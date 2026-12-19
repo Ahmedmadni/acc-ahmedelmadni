@@ -24,9 +24,11 @@ try {
       await solution.waitFor();
       const rendered = await solution.innerText();
       const formatter = new Intl.NumberFormat(lang === "ar" ? "ar-SA" : "en");
-      for (const value of [558_000, 32_500, 525_500]) assert.ok(rendered.includes(formatter.format(value)));
+      for (const value of [558_000, 32_500, 525_500, 10_833.33, 21_666.67]) assert.ok(rendered.includes(formatter.format(value)));
       assert.ok(rendered.includes("IAS 23:17, 22; IAS 16:55"));
       assert.ok(rendered.includes("IAS 16:43, 50–51, 55"));
+      assert.ok(rendered.includes("IAS 16:48–49; IAS 2:12–13, 34"));
+      assert.ok(rendered.includes(lang === "ar" ? "تكلفة المبيعات" : "cost of sales"));
       assert.equal(await section.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
       await page.keyboard.press("Enter");
