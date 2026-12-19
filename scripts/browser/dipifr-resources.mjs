@@ -34,11 +34,12 @@ try {
         const glossary = page.locator("#dipifr-glossary");
         await page.locator(`#dipifr-glossary[lang="${lang}"]`).waitFor();
         await verifyLayout(page, glossary, lang);
-        assert.equal(await glossary.locator("dt").count(), 6);
-        assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), 6);
-        assert.equal(await glossary.locator("dt bdi[lang=en]").count(), 6);
-        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), 9);
+        assert.equal(await glossary.locator("dt").count(), code === "16" ? 22 : 19);
+        assert.equal(await glossary.locator("dt bdi[lang=ar]").count(), code === "16" ? 22 : 19);
+        assert.equal(await glossary.locator("dt bdi[lang=en]").count(), code === "16" ? 22 : 19);
+        assert.equal(await glossary.locator('a[href^="https://www.ifrs.org/"]').count(), code === "16" ? 25 : 22);
         await glossary.locator("#dipifr-term-" + expected).waitFor();
+        await glossary.locator(code === "16" ? "#dipifr-term-major-inspection" : "#dipifr-term-effective-interest").waitFor();
         const recall = glossary.locator("details");
         assert.equal(await recall.getAttribute("open"), null);
         await recall.locator("summary").focus();
