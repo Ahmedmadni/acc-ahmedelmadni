@@ -14,7 +14,8 @@ try {
       if (await section.getAttribute("lang") !== lang) {
         await page.getByRole("button", { name: lang === "ar" ? "التبديل إلى العربية" : "Switch to English", exact: true }).click();
       }
-      await section.locator('form select').first().waitFor();
+      await page.locator(`#ias16-initial-cost-practice[lang="${lang}"]`).waitFor();
+      await section.locator("form select").first().waitFor();
       assert.equal(await section.getAttribute("lang"), lang);
       assert.equal(await section.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
       const solve = section.locator('button[type=submit]');
