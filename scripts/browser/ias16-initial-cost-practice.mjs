@@ -12,7 +12,7 @@ try {
     await section.waitFor();
     for (const lang of ["ar", "en"]) {
       if (await section.getAttribute("lang") !== lang) {
-        await page.getByRole("button", { name: lang === "ar" ? "تبديل لغة الدراسة إلى العربية" : "Switch study language to English" }).click();
+        await page.getByRole("button", { name: lang === "ar" ? "التبديل إلى العربية" : "Switch to English", exact: true }).click();
       }
       await section.locator('form select').first().waitFor();
       assert.equal(await section.getAttribute("lang"), lang);
