@@ -115,6 +115,8 @@ function LibraryLayout() {
               ? "articles"
               : "courses";
 
+  const ShellHeading = current === "standards" || current === "glossary" ? "div" : "h1";
+
   const tabs: {
     id: "standards" | "glossary" | "cma" | "courses" | "books" | "articles" | "templates";
     ar: string;
@@ -186,9 +188,9 @@ function LibraryLayout() {
                     {lang === "ar" ? "الرئيسية" : "Home"}
                     <Home className="size-3.5" />
                   </Link>
-                  <h1 className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
+                  <ShellHeading className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
                     {lang === "ar" ? "المكتبة المحاسبية" : "Accounting Library"}
-                  </h1>
+                  </ShellHeading>
                   <button
                     onClick={toggleLibraryLanguage}
                     className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#c9a986] transition-all hover:bg-[#A88765]/15"
