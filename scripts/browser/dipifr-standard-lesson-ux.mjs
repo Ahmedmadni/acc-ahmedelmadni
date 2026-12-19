@@ -36,7 +36,13 @@ try {
         assert.equal(await card.locator("p").isVisible(), false);
         await page.locator("#dipifr-lesson-review a[href='#dipifr-glossary']").click();
         await page.waitForURL("**#dipifr-glossary");
-        assert.equal(await page.locator("#dipifr-glossary [id^='dipifr-term-']").count() > 0, true);
+        const legacyTerms = page.locator("#dipifr-glossary [id^='dipifr-term-']");
+        assert.equal(await legacyTerms.count() > 0, true);
+        assert.equal(await page.locator("#dipifr-glossary dd").count(), 0, "Do not duplicate canonical definitions");
+        const legacyId = await legacyTerms.first().getAttribute("id");
+        assert.equal(await legacyTerms.first().locator("a").getAttribute("href"),
+          `/library/glossary?standard=${slug}#glossary-${legacyId.replace("dipifr-term-", "")}`);
+        assert.equal(await page.locator("#dipifr-lesson-review dl > div").count(), 3, "Three usable quick-sheet rules");
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
       }
       await page.close();
