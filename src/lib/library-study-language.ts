@@ -12,7 +12,7 @@ const LANGUAGE_KEYS: Record<StudySection, string> = {
 /** No global website-language preference is consulted: both curricula default to English. */
 export function studySectionForPath(pathname: string): StudySection | null {
   if (/^\/library\/cma(?:\/|$)/.test(pathname)) return "cma";
-  if (/^\/library\/standards(?:\/|$)/.test(pathname)) return "standards";
+  if (/^\/library\/(?:standards|glossary)(?:\/|$)/.test(pathname)) return "standards";
   return null;
 }
 

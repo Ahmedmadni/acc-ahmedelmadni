@@ -6,6 +6,7 @@ import {
   Home,
   Languages,
   BookMarked,
+  BookOpen,
   Video,
   FileText,
   FolderOpen,
@@ -99,8 +100,10 @@ function LibraryLayout() {
       setSiteLang(lang === "en" ? "ar" : "en");
     }
   }
-  const current: "standards" | "cma" | "courses" | "books" | "articles" | "templates" =
-    path.includes("/library/standards")
+  const current: "standards" | "glossary" | "cma" | "courses" | "books" | "articles" | "templates" =
+    path === "/library/glossary"
+      ? "glossary"
+      : path.includes("/library/standards")
       ? "standards"
       : path.includes("/library/cma")
         ? "cma"
@@ -113,12 +116,13 @@ function LibraryLayout() {
               : "courses";
 
   const tabs: {
-    id: "standards" | "cma" | "courses" | "books" | "articles" | "templates";
+    id: "standards" | "glossary" | "cma" | "courses" | "books" | "articles" | "templates";
     ar: string;
     en: string;
     Icon: typeof Video;
     to:
       | "/library/standards"
+      | "/library/glossary"
       | "/library/cma"
       | "/library/courses"
       | "/library/books"
@@ -131,6 +135,13 @@ function LibraryLayout() {
       en: "IFRS / IAS Standards",
       Icon: Scale,
       to: "/library/standards",
+    },
+    {
+      id: "glossary",
+      ar: "مسرد المصطلحات",
+      en: "IFRS Glossary",
+      Icon: BookOpen,
+      to: "/library/glossary",
     },
     {
       id: "cma",
@@ -203,13 +214,14 @@ function LibraryLayout() {
                       <Link
                         key={id}
                         to={to}
+                        aria-current={active ? "page" : undefined}
                         className={`inline-flex min-h-10 max-w-full items-center gap-2 rounded-full px-3 sm:px-5 py-2 text-xs font-bold transition-all ${
                           active
                             ? "bg-gradient-to-br from-[#c2a079] to-[#7c6045] text-[#1C1B19] shadow-lg shadow-[#4A3023]/30"
                             : "text-[#D8D1C8] hover:text-[#c9a986]"
                         }`}
                       >
-                        <Icon className="size-3.5" />
+                        <Icon className="size-3.5" aria-hidden="true" />
                         {lang === "ar" ? ar : en}
                       </Link>
                     );
