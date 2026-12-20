@@ -34,9 +34,7 @@ import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
 import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/library/DipIfrStandardLesson";
 import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
-import { Ias16HtmlCheatSheet } from "@/components/library/Ias16HtmlCheatSheet";
-import { ias16CostModelSheet } from "@/components/library/dipifr-ias16-cost-model";
-import { ias16RevaluationSheet } from "@/components/library/dipifr-ias16-revaluation";
+import { Ias16StudyWorkbook } from "@/components/library/Ias16StudyWorkbook";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -212,7 +210,7 @@ function StandardLearningPage() {
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : lessonCode && item.id === "summary"
-        ? [{ id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, ...(standard.code === "IAS 16" ? [{ id: "ias16-model-sheets", ar: "ملخصا التكلفة وإعادة التقييم", en: "Cost and revaluation cheat sheets" }] : []), { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
+        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : []), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
         : lessonCode && item.id === "checklist"
           ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
           : [item],
@@ -323,29 +321,12 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? ["dipifr-standard-cheat-sheet", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "dipifr-standard-cheat-sheet", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
         <div className="mt-5">
           <div className="space-y-5">
+            {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
-            {standard.code === "IAS 16" && (
-              <section id="ias16-model-sheets" aria-labelledby="ias16-model-sheets-title" className="min-w-0 scroll-mt-28 space-y-4">
-                <div className="rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] p-4 text-[#1C1B19]">
-                  <h2 id="ias16-model-sheets-title" className="font-display text-xl font-bold">
-                    {isArabic ? "القياس اللاحق: ملخصان للتطبيق" : "Subsequent measurement: two applied cheat sheets"}
-                  </h2>
-                  <nav aria-label={isArabic ? "نماذج القياس اللاحق" : "Subsequent measurement models"} className="mt-2 flex min-w-0 flex-wrap gap-2">
-                    {[ias16CostModelSheet, ias16RevaluationSheet].map(sheet => (
-                      <a key={sheet.id} href={"#" + sheet.id} className="inline-flex min-h-11 max-w-full items-center rounded-lg border border-[#A88765]/55 px-3 font-bold text-[#634932] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
-                        {sheet.title[lang]}
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-                <Ias16HtmlCheatSheet sheet={ias16CostModelSheet} lang={lang} />
-                <Ias16HtmlCheatSheet sheet={ias16RevaluationSheet} lang={lang} />
-              </section>
-            )}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection
               id="summary"
