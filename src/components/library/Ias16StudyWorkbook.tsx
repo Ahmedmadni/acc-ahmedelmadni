@@ -1,3 +1,5 @@
+import { DipIfrWrittenPractice } from "./DipIfrWrittenPractice";
+import { ias16WrittenPractice } from "./ias16-written-practice";
 import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
 import { ias16CostModelSheet } from "./dipifr-ias16-cost-model";
 import { ias16RevaluationSheet } from "./dipifr-ias16-revaluation";
@@ -29,6 +31,9 @@ export function Ias16StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
         <a href={"#" + introduction[0].id} className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-[#F5F1EB] px-3 text-sm font-bold text-[#1C1B19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
           {ar ? "ابدأ بالنطاق والاعتراف" : "Start with scope and recognition"}
         </a>
+        <a href="#ias16-written-exam" className="ms-2 mt-2 inline-flex min-h-11 max-w-full items-center rounded-lg border border-[#A88765]/70 px-3 text-sm font-bold text-[#F5F1EB] hover:bg-[#634932] focus-visible:outline focus-visible:outline-2 [overflow-wrap:anywhere]">
+          {ar ? "كيف تجاوب في الامتحان؟" : "How to answer in the exam"}
+        </a>
       </header>
 
       <details data-ias16-workbook-contents className="rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]">
@@ -57,6 +62,7 @@ export function Ias16StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
         {models.map(sheet => <Ias16HtmlCheatSheet key={sheet.id} sheet={sheet} lang={lang} />)}
       </section>
       {ias16FinalSheets.map(sheet => <Ias16HtmlCheatSheet key={sheet.id} sheet={sheet} lang={lang} />)}
+      <DipIfrWrittenPractice id="ias16-written-exam" lang={lang} content={ias16WrittenPractice[lang]} />
     </section>
   );
 }
