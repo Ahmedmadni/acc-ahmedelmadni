@@ -6,11 +6,9 @@ import {
   Home,
   Languages,
   BookMarked,
-  BookOpen,
   Video,
   FileText,
   FolderOpen,
-  Scale,
   GraduationCap,
   Maximize2,
   Minimize2,
@@ -100,57 +98,26 @@ function LibraryLayout() {
       setSiteLang(lang === "en" ? "ar" : "en");
     }
   }
-  const current: "standards" | "glossary" | "cma" | "courses" | "books" | "articles" | "templates" =
-    path === "/library/glossary"
-      ? "glossary"
-      : path.includes("/library/standards")
-      ? "standards"
-      : path.includes("/library/cma")
-        ? "cma"
-        : path.includes("/library/books")
-          ? "books"
-          : path.includes("/library/templates")
-            ? "templates"
-            : path.includes("/library/articles")
-              ? "articles"
-              : "courses";
-
-  const ShellHeading = current === "standards" || current === "glossary" ? "div" : "h1";
+  const inCertifications = /^\/library\/(certifications|standards|glossary|cma)(?:\/|$)/.test(path);
+  const current = inCertifications ? "certifications"
+    : path.includes("/library/books") ? "books"
+    : path.includes("/library/templates") ? "templates"
+    : path.includes("/library/articles") ? "articles" : "courses";
+  const ShellHeading = /^\/library\/(certifications|standards|glossary)(?:\/|$)/.test(path) ? "div" : "h1";
 
   const tabs: {
-    id: "standards" | "glossary" | "cma" | "courses" | "books" | "articles" | "templates";
+    id: "certifications" | "courses" | "books" | "articles" | "templates";
     ar: string;
     en: string;
     Icon: typeof Video;
-    to:
-      | "/library/standards"
-      | "/library/glossary"
-      | "/library/cma"
-      | "/library/courses"
-      | "/library/books"
-      | "/library/articles"
-      | "/library/templates";
+    to: "/library/certifications" | "/library/courses" | "/library/books" | "/library/articles" | "/library/templates";
   }[] = [
     {
-      id: "standards",
-      ar: "معايير IFRS / IAS",
-      en: "IFRS / IAS Standards",
-      Icon: Scale,
-      to: "/library/standards",
-    },
-    {
-      id: "glossary",
-      ar: "مسرد المصطلحات",
-      en: "IFRS Glossary",
-      Icon: BookOpen,
-      to: "/library/glossary",
-    },
-    {
-      id: "cma",
-      ar: "منهج CMA الأمريكي",
-      en: "CMA Curriculum",
+      id: "certifications",
+      ar: "الشهادات المهنية",
+      en: "Professional Certifications",
       Icon: GraduationCap,
-      to: "/library/cma",
+      to: "/library/certifications",
     },
     { id: "articles", ar: "المقالات", en: "Articles", Icon: FileText, to: "/library/articles" },
     { id: "courses", ar: "الكورسات", en: "Courses", Icon: Video, to: "/library/courses" },
@@ -216,7 +183,7 @@ function LibraryLayout() {
                       <Link
                         key={id}
                         to={to}
-                        aria-current={active ? "page" : undefined}
+                        aria-current={active ? (id === "certifications" && path !== to ? "location" : "page") : undefined}
                         className={`inline-flex min-h-10 max-w-full items-center gap-2 rounded-full px-3 sm:px-5 py-2 text-xs font-bold transition-all ${
                           active
                             ? "bg-gradient-to-br from-[#c2a079] to-[#7c6045] text-[#1C1B19] shadow-lg shadow-[#4A3023]/30"
