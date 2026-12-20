@@ -28,6 +28,8 @@ try {
       assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 4);
+      assert.equal(await hub.getByRole("heading", { name: lang === "ar" ? "فهرس المصطلحات" : "Terminology Index", exact: true }).count(), 1);
+      assert.equal(await hub.getByText("مسرد المصطلحات", { exact: true }).count(), 0);
       assert.equal(await hub.locator('[data-dipifr-library-link="start"]').getAttribute("href"), "/library/standards#dipifr-start");
       assert.equal(await hub.locator('[data-dipifr-library-link="progress"]').getAttribute("href"), "/library/standards#dipifr-progress");
       for (const href of ["/library/standards", "/library/glossary", "/library/cma"]) {
