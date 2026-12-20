@@ -32,7 +32,7 @@ export function usePublicLibraryItems(type: "course" | "book" | "service") {
       .select(
         "id,type,title_ar,title_en,description_ar,description_en,category_slug,url,author,provider,level,duration_hours,is_free,price,tags,sort_order",
       )
-      .eq("type", type)
+      .filter("type", "eq", type)
       .eq("is_published", true)
       .order("sort_order", { ascending: true })
       .then(({ data, error }) => {
