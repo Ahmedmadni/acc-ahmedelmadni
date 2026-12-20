@@ -12,7 +12,7 @@ import {
 export const Route = createFileRoute("/library/glossary")({
   validateSearch: parseDipIfrGlossarySearch,
   head: () => ({
-    meta: [{ title: "مسرد IFRS وIAS | IFRS & IAS Glossary" }],
+    meta: [{ title: "فهرس المصطلحات | IFRS & IAS Terminology Index" }],
     links: [{ rel: "canonical", href: "https://ahmedelmadni.com/library/glossary" }],
   }),
   component: GlossaryPage,
@@ -66,14 +66,14 @@ function GlossaryPage() {
       <header className="rounded-[1.75rem] border border-[#A88765]/35 bg-[#1C1B19] p-5 sm:p-7">
         <div className="flex items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#A88765]/50 bg-[#A88765]/10"><BookOpen aria-hidden="true" className="size-5 text-[#d6b38f]" /></span>
-          <h1 id="library-glossary-title" className="font-display text-3xl font-black leading-tight sm:text-4xl">{ar ? "مسرد IFRS وIAS" : "IFRS & IAS glossary"}</h1>
+          <h1 id="library-glossary-title" className="font-display text-3xl font-black leading-tight sm:text-4xl">{ar ? "فهرس المصطلحات" : "IFRS & IAS Terminology Index"}</h1>
         </div>
         <p className="mt-2">{ar ? "ابحث بالعربي أو الإنجليزي. اختر المعيار لتضييق النتائج، أو انتقل إلى المصطلح داخل صفحة شرحه." : "Search in Arabic or English. Select a standard to narrow the results, or open the term in its study page."}</p>
         {standard && <Link to="/library/standards/$standardSlug" params={{ standardSlug: standard }} hash="dipifr-glossary" className={actionClass}>
-          {ar ? "اذهب لمسرد صفحة المعيار" : "Open glossary on the standard page"}
+          {ar ? "ارجع لفهرس المصطلحات في صفحة المعيار" : "Open terminology links on the standard page"}
         </Link>}
       </header>
-      <form aria-label={ar ? "البحث في المسرد" : "Search glossary"} onSubmit={event => event.preventDefault()}
+      <form aria-label={ar ? "البحث في فهرس المصطلحات" : "Search the terminology index"} onSubmit={event => event.preventDefault()}
         role="search" className="grid min-w-0 gap-3 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-4 sm:grid-cols-[2fr_1fr]">
         <label htmlFor="dipifr-glossary-query" className="block min-w-0">
           <span className="mb-1 flex items-center gap-2"><Search aria-hidden="true" className="size-4" />{ar ? "ابحث عن مصطلح" : "Search for a term"}</span>
@@ -103,7 +103,7 @@ function GlossaryPage() {
           }}>{ar ? "إعادة ضبط البحث والتصفية" : "Reset search and filter"}</button>
         </div>
       )}
-      {matches.length > 0 && <ul aria-label={ar ? "مصطلحات المسرد" : "Glossary entries"} className="grid min-w-0 items-start gap-3 sm:grid-cols-2">
+      {matches.length > 0 && <ul aria-label={ar ? "مدخلات فهرس المصطلحات" : "Terminology index entries"} className="grid min-w-0 items-start gap-3 sm:grid-cols-2">
         {matches.map(item => (
           <li key={item.slug + ":" + item.id} id={`glossary-${item.id}`}
             className="min-w-0 scroll-mt-20 overflow-hidden rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] text-[#1C1B19] [overflow-wrap:anywhere]">

@@ -214,7 +214,7 @@ function StandardsPage() {
               </a>
               <Link to="/library/glossary" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-[#A88765]/55 px-4 font-bold text-[#F5F1EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                 <BookMarked aria-hidden="true" className="size-4 shrink-0 text-[#d6b38f]" />
-                {lang === "ar" ? "مسرد المصطلحات" : "Glossary"}
+                {lang === "ar" ? "فهرس المصطلحات" : "Terminology Index"}
               </Link>
             </div>
           </header>
@@ -233,8 +233,8 @@ function StandardsPage() {
               },
               {
                 id: "key-takeaways", Icon: Lightbulb, ar: "نقاط أساسية", en: "Key takeaways",
-                textAr: "استخدم المسرد للمصطلحات، وارجع لنص المعيار للتحقق. جرّب الأسئلة بعد قراءة الأمثلة.",
-                textEn: "Use the glossary for terms and the standards for verification. Try the questions after reading the examples.",
+                textAr: "استخدم فهرس المصطلحات، وارجع لنص المعيار للتحقق. جرّب الأسئلة بعد قراءة الأمثلة.",
+                textEn: "Use the terminology index and the standards for verification. Try the questions after reading the examples.",
               },
             ].map(({ id, Icon, ar, en, textAr, textEn }) => (
               <article key={id} id={`dipifr-entry-${id}`} className="min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] text-[#1C1B19]">
@@ -250,7 +250,7 @@ function StandardsPage() {
                     ) : id === "compare" ? (
                       <><Link to="/library/standards/$standardSlug" params={{ standardSlug: "ias-16" }}>IAS 16</Link><Link to="/library/standards/$standardSlug" params={{ standardSlug: "ias-23" }}>IAS 23</Link></>
                     ) : (
-                      <><Link to="/library/glossary">{lang === "ar" ? "المسرد" : "Glossary"}</Link><a href={IFRS_NAVIGATOR_URL}>{lang === "ar" ? "المراجع الرسمية" : "Official references"}</a></>
+                      <><Link to="/library/glossary">{lang === "ar" ? "فهرس المصطلحات" : "Terminology Index"}</Link><a href={IFRS_NAVIGATOR_URL}>{lang === "ar" ? "المراجع الرسمية" : "Official references"}</a></>
                     )}
                   </div>
                 </div>
@@ -307,7 +307,7 @@ function StandardsPage() {
           </button>
           <Link to="/library/glossary" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-[#e5c39c] hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2">
             <BookMarked aria-hidden="true" className="size-4" />
-            {lang === "ar" ? "مسرد المصطلحات" : "IFRS Glossary"}
+            {lang === "ar" ? "فهرس المصطلحات" : "IFRS Terminology Index"}
           </Link>
         </nav>
 

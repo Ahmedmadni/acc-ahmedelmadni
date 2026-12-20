@@ -189,7 +189,9 @@ try {
       await page.goto(new URL("/library/cma", base).href, {waitUntil:"domcontentloaded"});
       await page.getByText("Autosaved", {exact:true}).waitFor({state:"attached",timeout:60000});
       await page.evaluate(()=>{window.__ifrsNavigationProbe = true;});
-      await page.locator('a[href="/library/standards"]').first().click();
+      await page.locator('[data-library-tabs] a[href="/library/certifications"]').click();
+      await page.waitForURL("**/library/certifications");
+      await page.locator('#library-certifications [data-dipifr-library-link="standards"]').click();
       await page.waitForURL("**/library/standards");
       await page.getByRole("heading",{name:"Leases",exact:true}).waitFor({timeout:60000});
       const ifrsCatalog=await snapshot(page);

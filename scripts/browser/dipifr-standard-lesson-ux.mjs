@@ -24,8 +24,8 @@ try {
           const at = document.getElementById(id);
           return at && (!index || (document.getElementById(ids[index - 1])?.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0);
         }), ids), true, "Study, attempt, then review and glossary");
-        assert.equal(await start.locator("ol > li").count(), 4);
-        await start.locator(`a[href="#${practice}"]`).click();
+        assert.equal(await start.locator("#dipifr-decision-map + ol > li").count(), 4);
+        await start.getByRole("navigation", { name: lang === "ar" ? "خطوات الدرس" : "Lesson steps", exact: true }).locator(`a[href="#${practice}"]`).click();
         await page.waitForURL(`**#${practice}`);
         const card = page.locator("#dipifr-lesson-review details").first();
         assert.equal(await card.locator("p").isVisible(), false);
