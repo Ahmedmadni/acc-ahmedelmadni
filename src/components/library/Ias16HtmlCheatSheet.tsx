@@ -1,0 +1,119 @@
+import { BookOpen, Calculator, GitBranch, Lightbulb, ListChecks, Table2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import type { Ias16StudySheet } from "./dipifr-ias16-sheet-schema";
+
+type Lang = "ar" | "en";
+const sources = {
+  "IAS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+  "IAS 36": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
+  "IAS 8": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
+  "IAS 12": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
+  "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+} as const;
+const frame = "min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
+const similar = "flex min-w-0 items-center gap-2 bg-[#1C1B19] px-4 py-3 font-bold text-[#F5F1EB]";
+const action = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-semibold text-[#634932] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+function Refer({ value }: { value: string }) {
+  return <span className="inline-flex max-w-full flex-wrap items-center gap-x-2 text-xs">
+    {value.split(/[؛;](?=\s*(?:IAS|IFRS))/).map(raw => {
+      const label = raw.trim();
+      const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label.startsWith(name + ":"));
+      return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
+    })}
+  </span>;
+}
+
+function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; children: ReactNode }) {
+  return <section className={frame}>
+    <h3 className={similar}><Icon aria-hidden="true" className="size-5 shrink-0 text-[#d6b38f]" />{title}</h3>
+    <div className="min-w-0 p-4 text-sm leading-7 [overflow-wrap:anywhere]">{children}</div>
+  </section>;
+}
+
+export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; lang: Lang }) {
+  const ar = lang === "ar";
+  const numbers = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB");
+  const num = (value: number) => value ? numbers.format(value) : "—";
+
+  return (
+    <section id={sheet.id} data-ias16-html-sheet lang={lang} dir={ar ? "rtl" : "ltr"}
+      aria-labelledby={sheet.id + "-title"} tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-4">
+      <header className="rounded-2xl border border-[#A88765]/40 bg-[#1C1B19] p-4 text-[#F5F1EB] sm:p-5">
+        <p className="text-sm font-bold text-[#d6b38f]"><bdi>IAS 16</bdi>{" · "}{ar ? "ورقة ملخص تفاعلية" : "Interactive cheat sheet"}</p>
+        <h2 id={sheet.id + "-title"} className="mt-1 flex min-w-0 items-center gap-2 font-display text-2xl font-bold">
+          <BookOpen aria-hidden="true" className="size-5 shrink-0 text-[#d6b38f]" />{sheet.title[lang]}
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-7 text-[#D8D1C8]">{sheet.summary[lang]}</p>
+      </header>
+
+      <div className="grid min-w-0 items-start gap-3 lg:grid-cols-2">
+        <Panel title={ar ? "القواعد خطوة بخطوة" : "Rules, step by step"} Icon={ListChecks}>
+          <ol className="list-decimal space-y-2 ps-5">
+            {sheet.rules.map(rule => <li key={rule.title.en}>
+              <strong>{rule.title[lang]}.</strong>{" "}{rule.detail[lang]}{" "}<Refer value={rule.ref} />
+            </li>)}
+          </ol>
+        </Panel>
+        <div className="min-w-0 space-y-3">
+          <Panel title={ar ? "خريطة القرار" : "Decision flow"} Icon={GitBranch}>
+            <ol className="list-decimal space-y-2 ps-5">{sheet.flow.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
+          </Panel>
+          <Panel title={ar ? "في لمحة" : "At a glance"} Icon={Table2}>
+            <table className="w-full table-fixed border-collapse text-start text-sm [overflow-wrap:anywhere]">
+              <thead className="bg-[#F5F1EB]"><tr>
+                <th scope="col" className="w-[31%] p-2 text-start">{ar ? "البند" : "Item"}</th>
+                <th scope="col" className="p-2 text-start">{ar ? "المعالجة والمرجع" : "Treatment and reference"}</th>
+              </tr></thead>
+              <tbody>{sheet.compare.map(row => <tr key={row.item.en} className="border-t border-[#A88765]/35 align-top">
+                <th scope="row" className="p-2 text-start font-semibold">{row.item[lang]}</th>
+                <td className="p-2">{row.treatment[lang]} <Refer value={row.ref} /></td>
+              </tr>)}</tbody>
+            </table>
+          </Panel>
+        </div>
+      </div>
+
+      <Panel title={ar ? "جرّب قبل كشف الحل" : "Try before revealing the answer"} Icon={Calculator}>
+        <div className="space-y-4">{sheet.cases.map((item, index) => {
+          const debit = item.journals.reduce((sum, row) => sum + row.debit, 0);
+          const credit = item.journals.reduce((sum, row) => sum + row.credit, 0);
+          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case>
+            <h4 className="font-bold">{index + 1}. {item.title[lang]}</h4>
+            <p className="mt-1">{item.prompt[lang]}</p>
+            <details className="mt-2 rounded-lg border border-[#A88765]/35 bg-white p-2">
+              <summary className="min-h-11 cursor-pointer rounded px-1 py-2 font-bold text-[#634932] focus-visible:outline focus-visible:outline-2">
+                {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
+              </summary>
+              <p className="mt-2" data-ias16-sheet-calculation>{item.calculation[lang]}</p>
+              <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
+                <caption className="py-2 text-start font-semibold">{ar ? "القيود — ريال سعودي" : "Journal — SAR"}</caption>
+                <thead className="bg-[#F5F1EB]"><tr>
+                  <th scope="col" className="w-[48%] p-2 text-start">{ar ? "الحساب" : "Account"}</th>
+                  <th scope="col" className="p-2 text-end">{ar ? "مدين" : "Debit"}</th>
+                  <th scope="col" className="p-2 text-end">{ar ? "دائن" : "Credit"}</th>
+                </tr></thead>
+                <tbody>{item.journals.map((row, i) => <tr key={row.account.en + ":" + i} className="border-t border-[#A88765]/30 align-top">
+                  <th scope="row" className="p-2 text-start font-medium">{row.account[lang]}</th>
+                  <td className="p-2 text-end"><bdi>{num(row.debit)}</bdi></td>
+                  <td className="p-2 text-end"><bdi>{num(row.credit)}</bdi></td>
+                </tr>)}</tbody>
+                <tfoot className="border-t border-[#A88765]/60 bg-[#F5F1EB] font-bold"><tr>
+                  <th scope="row" className="p-2 text-start">{ar ? "الإجمالي" : "Total"}</th>
+                  <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
+                  <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
+                </tr></tfoot>
+              </table>
+              <Refer value={item.ref} />
+            </details>
+          </article>;
+        })}</div>
+      </Panel>
+
+      <Panel title={ar ? "نقاط تستحق التذكّر" : "Key takeaways"} Icon={Lightbulb}>
+        <ul className="list-disc space-y-1 ps-5">{sheet.takeaways.map(value => <li key={value.en}>{value[lang]}</li>)}</ul>
+      </Panel>
+    </section>
+  );
+}
