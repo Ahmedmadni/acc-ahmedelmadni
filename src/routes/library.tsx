@@ -141,7 +141,7 @@ function LibraryLayout() {
   return (
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
-        <div dir={isRTL ? "rtl" : "ltr"} className={`min-h-screen bg-[#151412] text-[#FCFBF9]${studySection === "cma" ? "" : " accounting-library-no-underlines"}`}>
+        <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9] accounting-library-no-underlines">
             {!focus && (
               <header
                 data-library-header

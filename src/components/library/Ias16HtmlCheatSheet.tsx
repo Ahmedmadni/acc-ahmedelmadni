@@ -11,6 +11,8 @@ const sources = {
   "IAS 12": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
   "IAS 2": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
   "IAS 7": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/",
+  "IAS 21": "https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/",
+  "IAS 32": "https://www.ifrs.org/issued-standards/list-of-standards/ias-32-financial-instruments-presentation/",
   "IAS 23": "https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/",
   "IAS 20": "https://www.ifrs.org/issued-standards/list-of-standards/ias-20-accounting-for-government-grants-and-disclosure-of-government-assistance/",
   "IAS 40": "https://www.ifrs.org/issued-standards/list-of-standards/ias-40-investment-property/",
@@ -34,6 +36,9 @@ function Refer({ value }: { value: string }) {
       const label = raw.trim();
       if (label.startsWith("IFRIC agenda decisions, September 2018:")) {
         return <a key={label} className={action} href="https://www.ifrs.org/news-and-events/updates/ifric/2018/ifric-update-september-2018/"><bdi>{label}</bdi></a>;
+      }
+      if (label === "IFRIC agenda decision, Jan 2008") {
+        return <a key={label} className={action} href="https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2008/ias-23-foreign-exchange-and-capitalisable-borrowing-costs-january-2008.pdf"><bdi>{label}</bdi></a>;
       }
       const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label === name || label.startsWith(name + ":") || label.startsWith(name + " ¶"));
       return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;

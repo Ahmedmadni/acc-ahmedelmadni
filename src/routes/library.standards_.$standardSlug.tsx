@@ -211,7 +211,7 @@ function StandardLearningPage() {
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : lessonCode && item.id === "summary"
-        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : [{ id: "ias23-workbook", ar: "أوراق المراجعة السبع", en: "Seven review worksheets" }]), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
+        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : [{ id: "ias23-workbook", ar: "أوراق المراجعة", en: "Review worksheets" }, { id: "ias23-exam-review", ar: "تدريب الامتحان", en: "Exam practice" }]), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
         : lessonCode && item.id === "checklist"
           ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
           : [item],

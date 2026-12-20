@@ -4,8 +4,9 @@ import { chromium } from "playwright";
 const origin = new URL(process.env.IFRS_SMOKE_URL ?? "http://127.0.0.1:4173");
 assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use a local preview");
 const url = path => new URL(path, origin).href;
-const ids = ["ias23-scope-qualifying-asset", "ias23-specific-borrowing", "ias23-general-borrowing",
-  "ias23-timing-sheet", "ias23-special-cases-sheet", "ias23-disclosure-sheet", "ias23-capstone-sheet"];
+const ids = ["ias23-scope-qualifying-asset", "ias23-excluded-costs", "ias23-timing-sheet",
+  "ias23-specific-borrowing", "ias23-effective-interest", "ias23-foreign-exchange", "ias23-general-borrowing",
+  "ias23-special-cases-sheet", "ias23-post-capitalisation", "ias23-disclosure-sheet", "ias23-capstone-sheet"];
 const toNumber = text => Number(text.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
   .replace(/[٫]/g, ".").replace(/[^\d.]/g, ""));
 const browser = await chromium.launch({ headless: true });
@@ -24,7 +25,24 @@ try {
       const toc = workbook.locator("[data-ias23-workbook-nav]");
       if (!await toc.isVisible()) await workbook.locator("[data-ias23-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
-      assert.deepEqual(await toc.locator("a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
+      assert.deepEqual(await toc.locator("ol a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
+      const lifecycle = workbook.locator("[data-ias23-lifecycle]");
+      assert.equal(await lifecycle.locator("a").count(), 5);
+      assert.ok(await lifecycle.evaluate(el => !!(el.compareDocumentPosition(document.querySelector("[data-ias23-html-sheet]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      await lifecycle.locator("a").first().press("Enter");
+      await page.waitForURL(address => address.hash === "#" + ids[0]);
+      const pagination = workbook.locator("[data-ias23-sheet-pagination]");
+      assert.equal(await pagination.count(), ids.length);
+      for (let i = 0; i < ids.length; i++) {
+        const prev = pagination.nth(i).locator("[data-ias23-prev]");
+        const next = pagination.nth(i).locator("[data-ias23-next]");
+        assert.equal(await prev.getAttribute("href"), "#" + (ids[i - 1] ?? "ias23-lifecycle"));
+        assert.equal(await next.getAttribute("href"), "#" + (ids[i + 1] ?? "ias23-exam-review"));
+      }
+      await pagination.first().locator("[data-ias23-next]").press("Enter");
+      await page.waitForURL(address => address.hash === "#" + ids[1]);
+      await pagination.nth(1).locator("[data-ias23-prev]").press("Enter");
+      await page.waitForURL(address => address.hash === "#" + ids[0]);
       let journals = 0;
       let formulas = 0;
       for (const id of ids) {
@@ -67,11 +85,31 @@ try {
         assert.ok(await sheet.locator('a[href^="https://www.ifrs.org/"]').count() > 0);
         assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       }
-      assert.equal(journals, 8);
+      assert.equal(journals, 12);
+      const exam = workbook.locator("[data-ias23-exam-review]");
+      const questions = exam.locator("[data-ias23-mcq]");
+      assert.equal(await questions.count(), 10);
+      assert.equal(await exam.locator("table").count(), 2);
+      for (const question of await questions.all()) {
+        const options = question.getByRole("radio");
+        const feedback = question.locator("[data-ias23-mcq-feedback]");
+        const check = question.getByRole("button");
+        assert.equal(await options.count(), 4);
+        assert.equal(await feedback.textContent(), "");
+        assert.ok(await check.isDisabled());
+        await options.first().check();
+        assert.ok(await check.isEnabled());
+        await check.press("Enter");
+        assert.ok((await feedback.textContent()).includes(lang === "ar" ? "الإجابة:" : "Answer:"));
+        assert.ok(await feedback.locator("bdi").textContent());
+        await options.nth(1).check();
+        assert.equal(await feedback.textContent(), "", "Changing a choice requires rechecking");
+      }
       assert.ok(formulas >= 7);
       await page.locator("#ias23-capitalisation-practice").waitFor();
       await page.locator("#ias16-ias23-capstone").waitFor();
-      await workbook.locator('a[href="/library/glossary?standard=ias-23"]').first().waitFor();
+      const indexLink = workbook.locator('a[href="/library/glossary?standard=ias-23"]');
+      assert.equal((await indexLink.textContent()).trim(), lang === "ar" ? "فهرس المصطلحات" : "Terminology Index");
       assert.ok(await workbook.locator('a[href="#ias16-ias23-capstone"]').count());
       assert.equal(await page.locator("[data-ias16-html-sheet]").count(), 0, "IAS16 test selectors remain scoped");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

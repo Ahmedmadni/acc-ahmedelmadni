@@ -1,11 +1,20 @@
-/* Only eligible accounting-library pages opt into this class. */
+/* Scoped to the accounting library, including its CMA routes. */
 .accounting-library-no-underlines,
 .accounting-library-no-underlines :is(a, u, ins, [class*="underline"]) {
   text-decoration-line: none !important;
 }
 
-.accounting-library-no-underlines a:focus-visible,
-.accounting-library-no-underlines button:focus-visible {
+/* Inline links previously signalled by an underline retain a non-colour cue.
+   Controls and existing icon/card links already have their own visual affordance. */
+.accounting-library-no-underlines a[class~="underline"],
+.accounting-library-no-underlines a[class~="hover:underline"],
+.accounting-library-no-underlines :is(p, li, td) > a {
+  font-weight: 700;
+}
+
+.accounting-library-no-underlines :is(a, button, summary, input):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+  /* Do not interpolate the outline from zero on transition-all controls. */
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
 }
