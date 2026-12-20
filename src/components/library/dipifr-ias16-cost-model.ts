@@ -27,16 +27,16 @@ export const ias16CostModelSheet = {
   ],
   cases: [
     {
-      title: { ar: "آلة إنتاج: إهلاك لسنتين ثم اختبار اضمحلال", en: "Production machine: two years of depreciation, then impairment" },
-      prompt: { ar: "التكلفة 120,000 ريال؛ القيمة المتبقية 12,000؛ العمر 6 سنوات؛ القسط الثابت؛ الآلة متاحة من أول السنة الأولى. بنهاية السنة الثانية وبعد إهلاكها، المبلغ القابل للاسترداد 74,000. احسب الإهلاك السنوي والخسارة والقيمة الدفترية الختامية، ثم سجّل قيدي السنة الثانية. افترض عدم وجود مكونات مهمة منفصلة أو ضرائب.", en: "Cost SAR 120,000; residual value 12,000; useful life six years; straight-line. The machine is available from the start of year one. At the end of year two, after depreciation, recoverable amount is 74,000. Calculate annual depreciation, impairment and closing carrying amount, then post year-two entries. Assume no separately significant components or taxes." },
+      title: { ar: "معدات إدارية: إهلاك لسنتين ثم اختبار اضمحلال", en: "Administrative equipment: two years of depreciation, then impairment" },
+      prompt: { ar: "التكلفة 120,000 ريال؛ القيمة المتبقية 12,000؛ العمر 6 سنوات؛ القسط الثابت؛ المعدات متاحة من أول السنة الأولى. بنهاية السنة الثانية وبعد إهلاكها، المبلغ القابل للاسترداد 74,000. احسب الإهلاك السنوي والخسارة والقيمة الدفترية الختامية، ثم سجّل قيدي السنة الثانية. افترض أن الإهلاك لا يدخل في تكلفة أصل آخر، ولا توجد مكونات مهمة منفصلة أو ضرائب.", en: "Cost SAR 120,000; residual value 12,000; useful life six years; straight-line. The equipment is available from the start of year one. At the end of year two, after depreciation, recoverable amount is 74,000. Calculate annual depreciation, impairment and closing carrying amount, then post year-two entries. Assume depreciation is not absorbed into the cost of another asset, and there are no separately significant components or taxes." },
       calculation: { ar: "الإهلاك السنوي = (120,000 − 12,000) ÷ 6 = 18,000. رصيد ما قبل الاضمحلال = 120,000 − 2 × 18,000 = 84,000. الخسارة = 84,000 − 74,000 = 10,000؛ القيمة الدفترية الختامية = 74,000 ريال.", en: "Annual depreciation = (120,000 − 12,000) ÷ 6 = 18,000. Before impairment = 120,000 − 2 × 18,000 = 84,000. Impairment = 84,000 − 74,000 = 10,000; closing carrying amount = SAR 74,000." },
       journals: [
         { account: { ar: "مصروف إهلاك السنة الثانية", en: "Year-two depreciation expense" }, debit: 18000, credit: 0 },
         { account: { ar: "مجمع الإهلاك", en: "Accumulated depreciation" }, debit: 0, credit: 18000 },
         { account: { ar: "خسارة اضمحلال في الربح أو الخسارة", en: "Impairment loss in profit or loss" }, debit: 10000, credit: 0 },
-        { account: { ar: "مجمع خسائر اضمحلال الآلة", en: "Accumulated impairment losses — machine" }, debit: 0, credit: 10000 },
+        { account: { ar: "مجمع خسائر اضمحلال المعدات", en: "Accumulated impairment losses — equipment" }, debit: 0, credit: 10000 },
       ],
-      ref: "IAS 16:30، 50–55؛ IAS 36:59–63",
+      ref: "IAS 16:30، 48، 50–55؛ IAS 36:59–63",
     },
   ],
   takeaways: [
