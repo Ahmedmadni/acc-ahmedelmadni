@@ -32,6 +32,7 @@ import { Route as KnowledgeBookmarksRouteImport } from './routes/knowledge.bookm
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
 import { Route as LibraryArticlesRouteImport } from './routes/library.articles'
 import { Route as LibraryBooksRouteImport } from './routes/library.books'
+import { Route as LibraryCertificationsRouteImport } from './routes/library.certifications'
 import { Route as LibraryCmaRouteImport } from './routes/library.cma'
 import { Route as LibraryCoursesRouteImport } from './routes/library.courses'
 import { Route as LibraryGlossaryRouteImport } from './routes/library.glossary'
@@ -168,6 +169,11 @@ const LibraryBooksRoute = LibraryBooksRouteImport.update({
   path: '/books',
   getParentRoute: () => LibraryRoute,
 } as any)
+const LibraryCertificationsRoute = LibraryCertificationsRouteImport.update({
+  id: '/certifications',
+  path: '/certifications',
+  getParentRoute: () => LibraryRoute,
+} as any)
 const LibraryCmaRoute = LibraryCmaRouteImport.update({
   id: '/cma',
   path: '/cma',
@@ -289,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
   '/library/glossary': typeof LibraryGlossaryRoute
@@ -330,6 +337,7 @@ export interface FileRoutesByTo {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
   '/library/glossary': typeof LibraryGlossaryRoute
@@ -374,6 +382,7 @@ export interface FileRoutesById {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
   '/library/glossary': typeof LibraryGlossaryRoute
@@ -418,6 +427,7 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
     | '/library/glossary'
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
     | '/library/glossary'
@@ -502,6 +513,7 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
     | '/library/glossary'
@@ -715,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryBooksRouteImport
       parentRoute: typeof LibraryRoute
     }
+    '/library/certifications': {
+      id: '/library/certifications'
+      path: '/certifications'
+      fullPath: '/library/certifications'
+      preLoaderRoute: typeof LibraryCertificationsRouteImport
+      parentRoute: typeof LibraryRoute
+    }
     '/library/cma': {
       id: '/library/cma'
       path: '/cma'
@@ -870,6 +889,7 @@ const AuthenticatedRouteRouteWithChildren =
 interface LibraryRouteChildren {
   LibraryArticlesRoute: typeof LibraryArticlesRoute
   LibraryBooksRoute: typeof LibraryBooksRoute
+  LibraryCertificationsRoute: typeof LibraryCertificationsRoute
   LibraryCmaRoute: typeof LibraryCmaRoute
   LibraryCoursesRoute: typeof LibraryCoursesRoute
   LibraryGlossaryRoute: typeof LibraryGlossaryRoute
@@ -882,6 +902,7 @@ interface LibraryRouteChildren {
 const LibraryRouteChildren: LibraryRouteChildren = {
   LibraryArticlesRoute: LibraryArticlesRoute,
   LibraryBooksRoute: LibraryBooksRoute,
+  LibraryCertificationsRoute: LibraryCertificationsRoute,
   LibraryCmaRoute: LibraryCmaRoute,
   LibraryCoursesRoute: LibraryCoursesRoute,
   LibraryGlossaryRoute: LibraryGlossaryRoute,

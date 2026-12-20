@@ -51,6 +51,29 @@ const lessons = {
   },
 } as const;
 
+const studySequence = {
+  "IAS 16": [
+    ["scope", "النطاق والتعريف", "Scope and definition", "2–6"],
+    ["accounting", "شروط الاعتراف", "Recognition criteria", "7–10"],
+    ["ias16-initial-cost-practice", "التكلفة والقياس الأولي", "Cost and initial measurement", "15–28"],
+    ["expanded-study", "القياس اللاحق: التكلفة وإعادة التقييم", "Subsequent measurement: cost and revaluation", "29–42"],
+    ["ias16-lifecycle-practice", "الإهلاك والمكونات", "Depreciation and components", "43–62"],
+    ["accounting", "التكاليف اللاحقة وقطع الغيار", "Subsequent costs and spare parts", "8, 12–14"],
+    ["ias16-lifecycle-practice", "الاضمحلال والتعويض والاستبعاد", "Impairment, compensation and derecognition", "63–72"],
+    ["presentation", "العرض والإفصاح", "Presentation and disclosure", "73–79"],
+    ["dipifr-lesson-review", "مراجعة واستذكار", "Review and recall", ""],
+  ],
+  "IAS 23": [
+    ["scope", "النطاق وتحديد الأصل المؤهل", "Scope and qualifying assets", "1–8"],
+    ["expanded-study", "القياس: الاقتراض المخصص والعام", "Calculation: specific and general borrowing", "10–16"],
+    ["ias23-capitalisation-practice", "بدء الرسملة وتعليقها وإيقافها", "Commencement, suspension and cessation", "17–25"],
+    ["presentation", "ما بعد الرسملة والإفصاح", "After capitalisation and disclosure", "16, 22–26"],
+    ["ias16-ias23-capstone", "الحالة المشتركة مع IAS 16", "Integrated case with IAS 16", ""],
+    ["questions", "تدريب واستعداد للامتحان", "Exam-style practice", ""],
+    ["dipifr-glossary", "فهرس المصطلحات", "Terminology Index", ""],
+  ],
+} as const;
+
 export type DipIfrLessonCode = keyof typeof lessons;
 
 export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLessonCode; lang: "ar" | "en"; stage: "start" | "review" }) {
@@ -62,6 +85,18 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
       <p className="text-sm font-bold text-[#62482e]">{t("مسار مذاكرة المعيار", "Standard study path")} · <bdi>{code}</bdi></p>
       <h2 id="dipifr-lesson-start-title" className="mt-1 text-xl font-black">{t("ابدأ بالأهداف وخريطة القرار", "Start with objectives and the decision map")}</h2>
       <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-6">{lesson.objectives.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
+      <nav aria-label={t("تسلسل مذاكرة المعيار", "Standard study sequence")} className="mt-4">
+        <h3 className="font-black">{t("ذاكر بالترتيب", "Study in sequence")}</h3>
+        <ol className="mt-2 grid list-decimal gap-2 ps-5 text-sm sm:grid-cols-2">
+          {studySequence[code].map(([id, ar, en, reference]) => (
+            <li key={en} className="min-w-0">
+              <a className="inline-flex min-h-11 items-center gap-2 py-1 font-semibold underline focus-visible:outline focus-visible:outline-2" href={`#${id}`}>
+                <span>{t(ar, en)}</span>{reference && <bdi className="shrink-0 text-xs text-[#62482e]">{code}:{reference}</bdi>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
       <h3 id="dipifr-decision-map" className="mt-6 scroll-mt-28 font-black">{t("خريطة القرار بحسب الفقرات", "Decision map by paragraph")}</h3>
       <ol className="mt-2 grid gap-2 md:grid-cols-2">
         {lesson.map.map((item, index) => (
@@ -76,7 +111,7 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
         <a className={action} href="#expanded-study">{t("افهم الفقرات", "Study the explanation")}</a>
         <a className={action} href={`#${lesson.practice}`}>{t("جرّب قبل الحل", "Try before the answer")}</a>
         <a className={action} href="#dipifr-lesson-review">{t("راجع واستذكر", "Review and recall")}</a>
-        <a className={action} href="#dipifr-glossary">{t("مسرد المعيار", "Standard glossary")}</a>
+        <a className={action} href="#dipifr-glossary">{t("فهرس المصطلحات", "Terminology Index")}</a>
       </nav>
     </section>
   ) : (
@@ -106,8 +141,8 @@ export function DipIfrStandardGlossaryLink({ code, lang }: { code: DipIfrLessonC
   const terms = dipIfrGlossaries[code].terms;
   return (
     <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
-      <h2 id="dipifr-glossary-title" className="text-xl font-black">{ar ? "مسرد المعيار" : "Standard glossary"}</h2>
-      <a href={url} className="mt-2 inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? "افتح المسرد وابحث في مصطلحات هذا المعيار" : "Open the glossary filtered to this standard"}</a>
+      <h2 id="dipifr-glossary-title" className="text-xl font-black">{ar ? "فهرس المصطلحات" : "Terminology Index"}</h2>
+      <a href={url} className="mt-2 inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? "افتح فهرس المصطلحات وابحث في مصطلحات هذا المعيار" : "Open the terminology index filtered to this standard"}</a>
       <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2">
         {terms.map(([id, titleAr, titleEn]) => (
           <li key={id} id={`dipifr-term-${id}`} className="min-w-0 scroll-mt-28 [overflow-wrap:anywhere]">
