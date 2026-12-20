@@ -12,6 +12,8 @@ const sources = {
   "IAS 2": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
   "IAS 7": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/",
   "IAS 23": "https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/",
+  "IAS 20": "https://www.ifrs.org/issued-standards/list-of-standards/ias-20-accounting-for-government-grants-and-disclosure-of-government-assistance/",
+  "IAS 40": "https://www.ifrs.org/issued-standards/list-of-standards/ias-40-investment-property/",
   "IAS 37": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
   "IAS 1": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
   "IFRS 5": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-5-non-current-assets-held-for-sale-and-discontinued-operations/",
@@ -100,7 +102,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
                     className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
                 ) : <span key={partIndex}>{part[lang]}</span>)}
               </p>
-              <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
+              {item.journals.length ? <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
                 <caption className="py-2 text-start font-semibold">{ar ? "القيود — ريال سعودي" : "Journal — SAR"}</caption>
                 <thead className="bg-[#F5F1EB]"><tr>
                   <th scope="col" className="w-[48%] p-2 text-start">{ar ? "الحساب" : "Account"}</th>
@@ -117,7 +119,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table>
+              </table> : <p data-ias16-no-journal className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
               <Refer value={item.ref} />
             </details>
           </article>;

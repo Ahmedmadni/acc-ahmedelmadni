@@ -9,7 +9,7 @@ const ids = [
   "ias16-subsequent-costs-sheet",
   "ias16-initial-measurement-sheet",
   "ias16-cost-model",
-  "ias16-revaluation-model",
+  "ias16-revaluation-sheet",
   "ias16-depreciation",
   "ias16-impairment-compensation",
   "ias16-derecognition",
@@ -35,7 +35,7 @@ try {
       const worksheets = workbook.locator("[data-ias16-html-sheet]");
       assert.deepEqual(await worksheets.evaluateAll(els => els.map(el => el.id)), ids, "All nine worksheets in learning order");
       const toc = workbook.locator("[data-ias16-workbook-nav]");
-      if (!await toc.isVisible()) await workbook.locator("details").filter({ has: toc }).locator(":scope > summary").press("Enter");
+      if (!await toc.isVisible()) await workbook.locator("[data-ias16-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
       assert.deepEqual(await toc.locator("a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
       let journals = 0;

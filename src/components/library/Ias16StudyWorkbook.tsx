@@ -31,7 +31,7 @@ export function Ias16StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
         </a>
       </header>
 
-      <details className="rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]">
+      <details data-ias16-workbook-contents className="rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]">
         <summary className="min-h-11 cursor-pointer rounded-2xl px-4 py-3 font-bold focus-visible:outline focus-visible:outline-2">
           {ar ? "فهرس الموضوعات التسعة" : "All nine worksheet topics"}
         </summary>
