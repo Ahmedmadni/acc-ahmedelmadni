@@ -32,6 +32,9 @@ function Refer({ value }: { value: string }) {
   return <span className="inline-flex max-w-full flex-wrap items-center gap-x-2 text-xs">
     {value.split(/[؛;](?=\s*(?:IAS|IFRS|IFRIC))/).map(raw => {
       const label = raw.trim();
+      if (label.startsWith("IFRIC agenda decisions, September 2018:")) {
+        return <a key={label} className={action} href="https://www.ifrs.org/news-and-events/updates/ifric/2018/ifric-update-september-2018/"><bdi>{label}</bdi></a>;
+      }
       const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label === name || label.startsWith(name + ":") || label.startsWith(name + " ¶"));
       return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
     })}
