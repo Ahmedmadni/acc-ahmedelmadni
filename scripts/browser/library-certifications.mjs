@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const origin = new URL(process.env.IFRS_SMOKE_URL ?? "http://127.0.0.1:4173");
+assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use local preview");
+const url = path => new URL(path, origin).href;
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const width of [360, 390]) {
+    for (const lang of ["ar", "en"]) {
+      const page = await browser.newPage({ viewport: { width, height: 800 } });
+      await page.addInitScript(lang => { localStorage.setItem("global-lang", lang); }, lang);
+      await page.goto(url("/library"), { waitUntil: "networkidle" });
+      const tiles = page.locator("[data-library-tabs]");
+      const newTab = tiles.locator('a[href="/library/certifications"]');
+      assert.equal(await newTab.count(), 1);
+      assert.equal(await tiles.locator('a[href="/library/cma"],a[href="/library/glossary"],a[href="/library/standards"]').count(), 0);
+      for (const section of ["articles", "courses", "books", "templates"]) {
+        assert.equal(await tiles.locator(`a[href="/library/${section}"]`).count(), 1);
+      }
+
+      await page.locator("[data-library-certifications-link]").press("Enter");
+      await page.waitForURL("**/library/certifications");
+      const hub = page.locator(`#library-certifications[lang="${lang}"][dir="${lang === "ar" ? "rtl" : "ltr"}"]`);
+      await hub.waitFor();
+      assert.equal(await hub.locator("h1").count(), 1);
+      assert.equal(await newTab.getAttribute("aria-current"), "page");
+      assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 4);
+      assert.equal(await hub.locator('[data-dipifr-library-link="start"]').getAttribute("href"), "/library/standards#dipifr-start");
+      assert.equal(await hub.locator('[data-dipifr-library-link="progress"]').getAttribute("href"), "/library/standards#dipifr-progress");
+      for (const href of ["/library/standards", "/library/glossary", "/library/cma"]) {
+        await page.goto(url(href), { waitUntil: "networkidle" });
+        assert.equal(await newTab.getAttribute("aria-current"), "location");
+        assert.equal(new URL(page.url()).pathname, href);
+      }
+      await page.close();
+    }
+  }
+} finally { await browser.close(); }
