@@ -3,6 +3,8 @@ import { ClipboardList, GitBranch, ListChecks, TriangleAlert } from "lucide-reac
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { ias23ExamContent } from "./ias23-exam-content";
+import { DipIfrWrittenPractice } from "./DipIfrWrittenPractice";
+import { ias23WrittenPractice } from "./ias23-written-practice";
 
 type Lang = "ar" | "en";
 const panel = "min-w-0 rounded-xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
@@ -72,6 +74,7 @@ export function Ias23ExamReview({ lang }: { lang: Lang }) {
       <h2 id="ias23-exam-review-title" className="mt-1 font-display text-2xl font-bold">{content.title}</h2>
       <p className="mt-2 text-sm leading-7 text-[#D8D1C8]">{content.intro}</p>
     </header>
+    <DipIfrWrittenPractice id="ias23-written-exam" lang={lang} content={ias23WrittenPractice[lang]} />
     <StudyPanel title={ar ? "خطوات كتابة الإجابة" : "Steps for writing your answer"} Icon={ListChecks}>
       <ol className="list-decimal space-y-2 ps-5">
         {content.answerSteps.map(step => <li key={step}>{step}</li>)}
