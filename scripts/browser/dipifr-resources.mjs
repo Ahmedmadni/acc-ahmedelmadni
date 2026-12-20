@@ -17,6 +17,9 @@ try {
   for (const width of [360, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     await page.goto(url("/library"), { waitUntil: "networkidle" });
+    const certifications = page.locator("[data-library-certifications-link]");
+    await certifications.press("Enter");
+    await page.waitForURL("**/library/certifications");
     const libraryEntry = page.locator("#dipifr-library-entry");
     await libraryEntry.waitFor();
     assert.ok(await libraryEntry.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "The main library entry does not overflow");
