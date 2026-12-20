@@ -12,8 +12,8 @@ export const Route = createFileRoute("/library/certifications")({
 
 const cards = [
   { id: "start", Icon: Compass, to: "/library/standards", hash: "dipifr-start", ar: "ابدأ هنا", en: "Start here", descAr: "راجع خريطة المنهج وحدّد نقطة البداية.", descEn: "Review the syllabus map and choose where to begin." },
-  { id: "standards", Icon: Scale, to: "/library/standards", hash: undefined, ar: "المعايير والتطبيق", en: "Standards and practice", descAr: "افتح شرح المعايير والأمثلة والأسئلة التطبيقية.", descEn: "Open standards, worked examples, and practice questions." },
-  { id: "glossary", Icon: List, to: "/library/glossary", hash: undefined, ar: "مسرد المصطلحات", en: "Glossary", descAr: "ابحث عن تعريفات عربية وإنجليزية بمراجعها.", descEn: "Find referenced definitions in Arabic and English." },
+  { id: "standards", Icon: Scale, to: "/library/standards", hash: undefined, ar: "معايير IFRS / IAS والتطبيق", en: "IFRS / IAS standards and practice", descAr: "افتح شرح المعايير والأمثلة والأسئلة التطبيقية.", descEn: "Open standards, worked examples, and practice questions." },
+  { id: "glossary", Icon: List, to: "/library/glossary", hash: undefined, ar: "فهرس المصطلحات", en: "Terminology Index", descAr: "ابحث عن تعريفات عربية وإنجليزية بمراجعها.", descEn: "Find referenced definitions in Arabic and English." },
   { id: "progress", Icon: ClipboardList, to: "/library/standards", hash: "dipifr-progress", ar: "خطة المذاكرة والمراجعة", en: "Study and review plan", descAr: "خطّط للتدريب والمراجعة وتابع تقدمك في هذا المتصفح.", descEn: "Plan practice and review, and track your progress in this browser." },
 ] as const;
 
@@ -65,7 +65,7 @@ function CertificationsLanding() {
       <section id="cma-certification-entry" aria-labelledby="cma-certification-title" className={panel}>
         <h2 id="cma-certification-title" className={bar}>
           <GraduationCap aria-hidden="true" className={icon} />
-          {ar ? "المحاسب الإداري المعتمد (CMA)" : "Certified Management Accountant (CMA)"}
+          {ar ? "منهج CMA الأمريكي" : "Certified Management Accountant (CMA)"}
         </h2>
         <div className="p-4">
           <p className="text-sm leading-6">{ar ? "المنهج الحالي للجزأين الأول والثاني مع الدروس والتدريبات." : "The existing Parts 1 and 2 curriculum, with lessons and practice."}</p>

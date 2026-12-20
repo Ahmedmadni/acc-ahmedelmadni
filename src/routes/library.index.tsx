@@ -33,7 +33,7 @@ function LibraryLanding() {
             {isAR ? "الشهادات المهنية" : "Professional Certifications"}
           </h2>
           <div className="p-4">
-            <p className="text-sm leading-6">{isAR ? "مسار DipIFR ودليل المعايير والمسرد، ومنهج CMA في مكان واحد." : "Find DipIFR, the standards and glossary, and the CMA curriculum in one place."}</p>
+            <p className="text-sm leading-6">{isAR ? "مسار DipIFR ودليل المعايير وفهرس المصطلحات، ومنهج CMA في مكان واحد." : "Find DipIFR, the standards and Terminology Index, and the CMA curriculum in one place."}</p>
             <Link to="/library/certifications" data-library-certifications-link
               className="mt-2 inline-flex min-h-11 max-w-full items-center rounded-lg border border-[#A88765]/45 px-3 text-sm font-bold text-[#634932] underline underline-offset-4 hover:bg-[#F5F1EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
               {isAR ? "افتح الشهادات المهنية" : "Open professional certifications"}
