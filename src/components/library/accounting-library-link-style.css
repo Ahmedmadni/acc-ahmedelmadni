@@ -1,0 +1,11 @@
+/* Only eligible accounting-library pages opt into this class. */
+.accounting-library-no-underlines,
+.accounting-library-no-underlines :is(a, u, ins, [class*="underline"]) {
+  text-decoration-line: none !important;
+}
+
+.accounting-library-no-underlines a:focus-visible,
+.accounting-library-no-underlines button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
