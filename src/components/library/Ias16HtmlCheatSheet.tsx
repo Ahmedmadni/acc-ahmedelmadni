@@ -7,7 +7,7 @@ type Lang = "ar" | "en";
 const sources = {
   "IAS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
   "IAS 36": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
-  "IAS 8": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
+  "IAS 8": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/",
   "IAS 12": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
   "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
 } as const;
