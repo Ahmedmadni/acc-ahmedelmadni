@@ -41,6 +41,7 @@ import { Route as LibraryTemplatesRouteImport } from './routes/library.templates
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsToolIdRouteImport } from './routes/tools.$toolId'
 import { Route as ToolsStudyCompanionRouteImport } from './routes/tools.study-companion'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminDebugRouteImport } from './routes/_authenticated/admin.debug'
 import { Route as AuthenticatedAdminKnowledgeRouteImport } from './routes/_authenticated/admin.knowledge'
 import { Route as AuthenticatedAdminLibraryRouteImport } from './routes/_authenticated/admin.library'
@@ -214,6 +215,11 @@ const ToolsStudyCompanionRoute = ToolsStudyCompanionRouteImport.update({
   path: '/tools/study-companion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminDebugRoute = AuthenticatedAdminDebugRouteImport.update({
   id: '/admin/debug',
   path: '/admin/debug',
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
   '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
@@ -355,6 +362,7 @@ export interface FileRoutesByTo {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
   '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
@@ -400,6 +408,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards_/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
   '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
@@ -445,6 +454,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards/$standardSlug'
+    | '/admin/'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
     | '/api/public/templates/$id/download'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards/$standardSlug'
+    | '/admin'
     | '/knowledge/$categorySlug'
     | '/api/public/hooks/generate-articles'
     | '/api/public/templates/$id/download'
@@ -531,6 +542,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards_/$standardSlug'
+    | '/_authenticated/admin/'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
     | '/api/public/templates/$id/download'
@@ -790,6 +802,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsStudyCompanionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/debug': {
       id: '/_authenticated/admin/debug'
       path: '/admin/debug'
@@ -871,6 +890,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminLibraryRoute: typeof AuthenticatedAdminLibraryRoute
   AuthenticatedAdminProfileRoute: typeof AuthenticatedAdminProfileRoute
   AuthenticatedAdminTemplatesRoute: typeof AuthenticatedAdminTemplatesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -881,6 +901,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminLibraryRoute: AuthenticatedAdminLibraryRoute,
   AuthenticatedAdminProfileRoute: AuthenticatedAdminProfileRoute,
   AuthenticatedAdminTemplatesRoute: AuthenticatedAdminTemplatesRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
