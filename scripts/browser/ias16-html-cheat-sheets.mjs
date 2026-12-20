@@ -24,11 +24,40 @@ try {
         await page.waitForURL(location => location.hash === "#" + id);
         const cases = model.locator("[data-ias16-sheet-case]");
         assert.ok(await cases.count() >= (id === "ias16-cost-model" ? 1 : 2));
-        for (const item of await cases.all()) {
+        for (const [caseIndex, item] of (await cases.all()).entries()) {
           const solution = item.locator("[data-ias16-sheet-calculation]");
           assert.equal(await solution.isVisible(), false);
           await item.locator("summary").press("Enter");
           await solution.waitFor();
+          assert.equal(await solution.evaluate(el => getComputedStyle(el).direction), lang === "ar" ? "rtl" : "ltr");
+          const expectedFormulas = id === "ias16-cost-model"
+            ? ["(120,000 − 12,000) ÷ 6 = 18,000", "120,000 − 2 × 18,000 = 84,000", "84,000 − 74,000 = 10,000"]
+            : caseIndex === 0
+              ? ["100,000 ÷ 10 = 10,000", "108,000 ÷ 9 = 12,000", "68,000 ÷ 8 = 8,500"]
+              : ["72,000 ÷ 9 = 8,000", "90,000 ÷ 8 = 11,250"];
+          const formulas = solution.locator("bdi[data-ias16-formula]");
+          assert.deepEqual(await formulas.allTextContents(), expectedFormulas, "Exact mathematical reading order");
+          for (const formula of await formulas.all()) {
+            assert.equal(await formula.getAttribute("dir"), "ltr");
+            assert.equal(await formula.evaluate(el => getComputedStyle(el).unicodeBidi), "isolate");
+            assert.ok(await formula.evaluate(el => {
+              const text = el.firstChild;
+              if (!(text instanceof Text)) return false;
+              const value = text.textContent ?? "";
+              const firstDigit = value.search(/\d/);
+              const lastDigit = value.search(/\d\D*$/);
+              if (firstDigit < 0 || lastDigit <= firstDigit) return false;
+              function point(offset) {
+                const range = document.createRange();
+                range.setStart(text, offset);
+                range.setEnd(text, offset + 1);
+                return range.getBoundingClientRect();
+              }
+              const first = point(firstDigit), last = point(lastDigit);
+              return getComputedStyle(el).direction === "ltr" &&
+                (last.top > first.top + 1 || (Math.abs(last.top - first.top) <= 1 && first.left < last.left));
+            }), "Formula must read left-to-right visually, including across wrapped lines");
+          }
           const debit = await item.locator("[data-journal-debit]").getAttribute("data-journal-debit");
           const credit = await item.locator("[data-journal-credit]").getAttribute("data-journal-credit");
           assert.ok(Number(debit) > 0);

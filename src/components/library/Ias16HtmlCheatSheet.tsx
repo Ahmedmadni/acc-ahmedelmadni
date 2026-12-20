@@ -86,7 +86,12 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
               <summary className="min-h-11 cursor-pointer rounded px-1 py-2 font-bold text-[#634932] focus-visible:outline focus-visible:outline-2">
                 {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
               </summary>
-              <p className="mt-2" data-ias16-sheet-calculation>{item.calculation[lang]}</p>
+              <p className="mt-2 [overflow-wrap:anywhere]" data-ias16-sheet-calculation>
+                {item.calculation.map((part, partIndex) => "math" in part ? (
+                  <bdi key={partIndex} dir="ltr" data-ias16-formula
+                    className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
+                ) : <span key={partIndex}>{part[lang]}</span>)}
+              </p>
               <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
                 <caption className="py-2 text-start font-semibold">{ar ? "القيود — ريال سعودي" : "Journal — SAR"}</caption>
                 <thead className="bg-[#F5F1EB]"><tr>

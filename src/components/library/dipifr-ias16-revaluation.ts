@@ -85,7 +85,15 @@ export const ias16RevaluationSheet = {
     {
       title: b("الحالة أ: زيادة ثم انخفاض يتجاوز الفائض", "Case A: increase followed by a decrease beyond the surplus"),
       prompt: b(`${assumptions.ar} القيمة العادلة 108,000 في نهاية السنة الأولى و68,000 في نهاية الثانية. احسب الإهلاك والفرق وتوزيعه ورصيد الفائض.`, `${assumptions.en} Fair values are 108,000 at end of Year 1 and 68,000 at end of Year 2. Calculate depreciation, the movement and its allocation, and closing surplus.`),
-      calculation: b("السنة 1: الإهلاك 100,000 ÷ 10 = 10,000؛ القيمة الدفترية 90,000؛ الزيادة 18,000 كلها في الدخل الشامل الآخر، ورصيد الفائض 18,000. السنة 2: الإهلاك 108,000 ÷ 9 = 12,000؛ القيمة الدفترية 96,000؛ الانخفاض 28,000: 18,000 في الدخل الشامل الآخر تخفيضًا للفائض و10,000 في الربح أو الخسارة. الرصيد الختامي للفائض صفر، والقيمة بعد التقييم 68,000. إهلاك السنة 3 = 68,000 ÷ 8 = 8,500.", "Year 1: depreciation 100,000 ÷ 10 = 10,000; carrying amount 90,000; increase of 18,000 wholly in OCI, closing surplus 18,000. Year 2: depreciation 108,000 ÷ 9 = 12,000; carrying amount 96,000; decrease of 28,000: 18,000 in OCI against the surplus and 10,000 in profit or loss. Closing surplus nil, post-revaluation carrying amount 68,000. Year 3 depreciation = 68,000 ÷ 8 = 8,500."),
+      calculation: [
+        b("السنة الأولى، الإهلاك: ", "Year one, depreciation: "),
+        { math: "100,000 ÷ 10 = 10,000" },
+        b("؛ القيمة الدفترية 90,000؛ الزيادة 18,000 كلها في الدخل الشامل الآخر، ورصيد الفائض 18,000. السنة الثانية، الإهلاك: ", "; carrying amount 90,000; increase of 18,000 wholly in OCI, closing surplus 18,000. Year two, depreciation: "),
+        { math: "108,000 ÷ 9 = 12,000" },
+        b("؛ القيمة الدفترية 96,000؛ الانخفاض 28,000: 18,000 في الدخل الشامل الآخر تخفيضًا للفائض و10,000 في الربح أو الخسارة. الرصيد الختامي للفائض صفر، والقيمة بعد التقييم 68,000. إهلاك السنة الثالثة: ", "; carrying amount 96,000; decrease of 28,000: 18,000 in OCI against the surplus and 10,000 in profit or loss. Closing surplus nil, post-revaluation carrying amount 68,000. Year-three depreciation: "),
+        { math: "68,000 ÷ 8 = 8,500" },
+        b(".", "."),
+      ],
       journals: [
         ...annual(1, 10000),
         journal(1, revaluation, ppe, 18000),
@@ -100,7 +108,13 @@ export const ias16RevaluationSheet = {
     {
       title: b("الحالة ب: انخفاض ثم زيادة تتجاوز الخسارة السابقة", "Case B: decrease followed by an increase beyond the prior loss"),
       prompt: b(`${assumptions.ar} القيمة العادلة 72,000 في نهاية السنة الأولى و90,000 في نهاية الثانية. احسب الإهلاك والفرق وتوزيعه ورصيد الفائض.`, `${assumptions.en} Fair values are 72,000 at end of Year 1 and 90,000 at end of Year 2. Calculate depreciation, the movement and its allocation, and closing surplus.`),
-      calculation: b("السنة 1: الإهلاك 10,000؛ القيمة الدفترية 90,000؛ الانخفاض 18,000 كله في الربح أو الخسارة لعدم وجود فائض. السنة 2: الإهلاك 72,000 ÷ 9 = 8,000؛ القيمة الدفترية 64,000؛ الزيادة 26,000: 18,000 في الربح أو الخسارة عكسًا للانخفاض السابق و8,000 في الدخل الشامل الآخر. فائض نهاية السنة 8,000 والقيمة بعد التقييم 90,000. إهلاك السنة 3 = 90,000 ÷ 8 = 11,250.", "Year 1: depreciation 10,000; carrying amount 90,000; decrease of 18,000 wholly in profit or loss because no surplus exists. Year 2: depreciation 72,000 ÷ 9 = 8,000; carrying amount 64,000; increase of 26,000: 18,000 reverses the prior decrease in profit or loss and 8,000 goes to OCI. Closing surplus 8,000 and post-revaluation amount 90,000. Year 3 depreciation = 90,000 ÷ 8 = 11,250."),
+      calculation: [
+        b("السنة الأولى: الإهلاك 10,000؛ القيمة الدفترية 90,000؛ الانخفاض 18,000 كله في الربح أو الخسارة لعدم وجود فائض. السنة الثانية، الإهلاك: ", "Year one: depreciation 10,000; carrying amount 90,000; decrease of 18,000 wholly in profit or loss because no surplus exists. Year two, depreciation: "),
+        { math: "72,000 ÷ 9 = 8,000" },
+        b("؛ القيمة الدفترية 64,000؛ الزيادة 26,000: 18,000 في الربح أو الخسارة عكسًا للانخفاض السابق و8,000 في الدخل الشامل الآخر. فائض نهاية السنة 8,000 والقيمة بعد التقييم 90,000. إهلاك السنة الثالثة: ", "; carrying amount 64,000; increase of 26,000: 18,000 reverses the prior decrease in profit or loss and 8,000 goes to OCI. Closing surplus 8,000 and post-revaluation amount 90,000. Year-three depreciation: "),
+        { math: "90,000 ÷ 8 = 11,250" },
+        b(".", "."),
+      ],
       journals: [
         ...annual(1, 10000),
         journal(1, revaluation, loss, 18000),
