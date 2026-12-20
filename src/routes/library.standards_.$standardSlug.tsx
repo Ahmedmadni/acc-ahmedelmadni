@@ -211,7 +211,7 @@ function StandardLearningPage() {
       : lessonCode && item.id === "summary"
         ? [{ id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
         : lessonCode && item.id === "checklist"
-          ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "مسرد المعيار", en: "Standard glossary" }, item]
+          ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
           : [item],
   );
   const [practiceCode, setPracticeCode] = useState<string | null>(null);

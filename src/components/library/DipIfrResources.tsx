@@ -114,7 +114,7 @@ export function DipIfrGlossary({ lang, code }: { lang: Lang; code: string }) {
   const notes = reviewNotes[code];
   return (
     <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className={panel}>
-      <h2 id="dipifr-glossary-title" className="text-xl font-bold">{ar ? "مسرد المعيار" : "Standard glossary"}</h2>
+      <h2 id="dipifr-glossary-title" className="text-xl font-bold">{ar ? "فهرس المصطلحات" : "Terminology Index"}</h2>
       <p className="mt-1">{ar ? "تعريفات دراسية موجزة؛ يُرجع إلى المعايير للنص المعتمد." : "Concise study definitions; consult the standards for authoritative wording."}</p>
       <dl className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
         {terms.map(([id, arabic, english, paragraph, arText, enText]) => (
