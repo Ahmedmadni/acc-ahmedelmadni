@@ -79,10 +79,10 @@ export type DipIfrLessonCode = keyof typeof lessons;
 export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLessonCode; lang: "ar" | "en"; stage: "start" | "review" }) {
   const lesson = lessons[code];
   const t = (ar: string, en: string) => lang === "ar" ? ar : en;
-  const action = "inline-flex min-h-11 items-center rounded-xl border border-[#A88765]/30 px-3 font-semibold text-[#62482e] underline decoration-[#A88765] underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  const action = "inline-flex min-h-11 items-center rounded-xl border border-brand/30 px-3 font-semibold text-brand-strong underline decoration-brand underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
   return stage === "start" ? (
-    <section id="dipifr-lesson-start" aria-labelledby="dipifr-lesson-start-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
-      <p className="text-sm font-bold text-[#62482e]">{t("مسار مذاكرة المعيار", "Standard study path")} · <bdi>{code}</bdi></p>
+    <section id="dipifr-lesson-start" aria-labelledby="dipifr-lesson-start-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-brand/25 bg-surface-raised text-ink p-4 sm:p-7">
+      <p className="text-sm font-bold text-brand-strong">{t("مسار مذاكرة المعيار", "Standard study path")} · <bdi>{code}</bdi></p>
       <h2 id="dipifr-lesson-start-title" className="mt-1 text-xl font-black">{t("ابدأ بالأهداف وخريطة القرار", "Start with objectives and the decision map")}</h2>
       <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-6">{lesson.objectives.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
       <nav aria-label={t("تسلسل مذاكرة المعيار", "Standard study sequence")} className="mt-4">
@@ -91,7 +91,7 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
           {studySequence[code].map(([id, ar, en, reference]) => (
             <li key={en} className="min-w-0">
               <a className="inline-flex min-h-11 items-center gap-2 py-1 font-semibold underline focus-visible:outline focus-visible:outline-2" href={`#${id}`}>
-                <span>{t(ar, en)}</span>{reference && <bdi className="shrink-0 text-xs text-[#62482e]">{code}:{reference}</bdi>}
+                <span>{t(ar, en)}</span>{reference && <bdi className="shrink-0 text-xs text-brand-strong">{code}:{reference}</bdi>}
               </a>
             </li>
           ))}
@@ -100,10 +100,10 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
       <h3 id="dipifr-decision-map" className="mt-6 scroll-mt-28 font-black">{t("خريطة القرار بحسب الفقرات", "Decision map by paragraph")}</h3>
       <ol className="mt-2 grid gap-2 md:grid-cols-2">
         {lesson.map.map((item, index) => (
-          <li key={item.paragraph} className="min-w-0 rounded-xl border border-[#A88765]/20 bg-white p-3 text-sm leading-6">
+          <li key={item.paragraph} className="min-w-0 rounded-xl border border-brand/20 bg-surface-raised p-3 text-sm leading-6">
             <p className="font-bold">{index + 1}. {item.title[lang]}</p>
             <p>{item.body[lang]}</p>
-            <bdi className="font-semibold text-[#62482e]">{code}:{item.paragraph}</bdi>
+            <bdi className="font-semibold text-brand-strong">{code}:{item.paragraph}</bdi>
           </li>
         ))}
       </ol>
@@ -115,19 +115,19 @@ export function DipIfrStandardLesson({ code, lang, stage }: { code: DipIfrLesson
       </nav>
     </section>
   ) : (
-    <section id="dipifr-lesson-review" aria-labelledby="dipifr-lesson-review-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
+    <section id="dipifr-lesson-review" aria-labelledby="dipifr-lesson-review-title" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-w-0 scroll-mt-28 rounded-3xl border border-brand/25 bg-surface-raised text-ink p-4 sm:p-7">
       <h2 id="dipifr-lesson-review-title" className="text-xl font-black">{t("ورقة ملخص وبطاقات استذكار", "Quick sheet and recall cards")}</h2>
       <p className="mt-2 text-sm leading-6">{t("للمراجعة السريعة، أعد خريطة القرار من الذاكرة ثم جرّب البطاقات قبل كشف الحل.", "For a quick review, reconstruct the decision map from memory and try the flashcards before revealing each answer.")}</p>
       <dl className="my-4 grid gap-2">{lesson.sheet.map(item => (
-        <div key={item.paragraph} className="min-w-0 rounded-xl bg-[#F3ECE3] p-3 text-sm leading-6">
+        <div key={item.paragraph} className="min-w-0 rounded-xl bg-surface p-3 text-sm leading-6">
           <dt className="font-bold">{item.title[lang]} · <bdi>{code}:{item.paragraph}</bdi></dt>
           <dd className="mt-1">{item.body[lang]}</dd>
         </div>
       ))}</dl>
       <div className="grid gap-2 sm:grid-cols-2">{lesson.recall.map(card => (
-        <details key={card.paragraph} className="min-w-0 rounded-xl border border-[#A88765]/25 bg-white px-3">
+        <details key={card.paragraph} className="min-w-0 rounded-xl border border-brand/25 bg-surface-raised px-3">
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{card.title[lang]}</summary>
-          <p className="pb-3 text-sm leading-6">{card.body[lang]} <bdi className="font-semibold text-[#62482e]">{code}:{card.paragraph}</bdi></p>
+          <p className="pb-3 text-sm leading-6">{card.body[lang]} <bdi className="font-semibold text-brand-strong">{code}:{card.paragraph}</bdi></p>
         </details>
       ))}</div>
       <a href="#dipifr-glossary" className={`mt-4 ${action}`}>{t("راجع المصطلحات بالعربية والإنجليزية", "Review Arabic and English terminology")}</a>
@@ -140,13 +140,13 @@ export function DipIfrStandardGlossaryLink({ code, lang }: { code: DipIfrLessonC
   const url = `/library/glossary?standard=${code === "IAS 16" ? "ias-16" : "ias-23"}`;
   const terms = dipIfrGlossaries[code].terms;
   return (
-    <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className="min-w-0 scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-4 sm:p-7">
+    <section id="dipifr-glossary" lang={lang} dir={ar ? "rtl" : "ltr"} aria-labelledby="dipifr-glossary-title" className="min-w-0 scroll-mt-28 rounded-3xl border border-brand/25 bg-surface-raised text-ink p-4 sm:p-7">
       <h2 id="dipifr-glossary-title" className="text-xl font-black">{ar ? "فهرس المصطلحات" : "Terminology Index"}</h2>
-      <a href={url} className="mt-2 inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? "افتح فهرس المصطلحات وابحث في مصطلحات هذا المعيار" : "Open the terminology index filtered to this standard"}</a>
+      <a href={url} className="mt-2 inline-flex min-h-11 items-center font-bold text-brand-strong underline focus-visible:outline focus-visible:outline-2">{ar ? "افتح فهرس المصطلحات وابحث في مصطلحات هذا المعيار" : "Open the terminology index filtered to this standard"}</a>
       <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2">
         {terms.map(([id, titleAr, titleEn]) => (
           <li key={id} id={`dipifr-term-${id}`} className="min-w-0 scroll-mt-28 [overflow-wrap:anywhere]">
-            <a href={`${url}#glossary-${id}`} className="inline-flex min-h-11 items-center text-sm text-[#62482e] underline focus-visible:outline focus-visible:outline-2">{ar ? titleAr : titleEn}</a>
+            <a href={`${url}#glossary-${id}`} className="inline-flex min-h-11 items-center text-sm text-brand-strong underline focus-visible:outline focus-visible:outline-2">{ar ? titleAr : titleEn}</a>
           </li>
         ))}
       </ul>
