@@ -35,6 +35,7 @@ import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
 import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/library/DipIfrStandardLesson";
 import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
 import { Ias16StudyWorkbook } from "@/components/library/Ias16StudyWorkbook";
+import { Ias23StudyWorkbook } from "@/components/library/Ias23StudyWorkbook";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -210,7 +211,7 @@ function StandardLearningPage() {
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : lessonCode && item.id === "summary"
-        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : []), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
+        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : [{ id: "ias23-workbook", ar: "أوراق المراجعة السبع", en: "Seven review worksheets" }]), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
         : lessonCode && item.id === "checklist"
           ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
           : [item],
@@ -321,11 +322,12 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "dipifr-standard-cheat-sheet", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
         <div className="mt-5">
           <div className="space-y-5">
             {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
+            {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection

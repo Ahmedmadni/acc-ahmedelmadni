@@ -1,4 +1,5 @@
 import { useSiteLang } from "@/lib/use-site-lang";
+import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
@@ -140,7 +141,7 @@ function LibraryLayout() {
   return (
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
-        <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9]">
+        <div dir={isRTL ? "rtl" : "ltr"} className={`min-h-screen bg-[#151412] text-[#FCFBF9]${studySection === "cma" ? "" : " accounting-library-no-underlines"}`}>
             {!focus && (
               <header
                 data-library-header

@@ -21,6 +21,7 @@ const sources = {
   "IFRS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
   "IFRS 18": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
   "IFRIC 1": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-1-changes-in-existing-decommissioning-restoration-and-similar-liabilities/",
+  "IFRS 9": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/",
   "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
 } as const;
 const frame = "min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
