@@ -21,6 +21,7 @@ const sources = {
   "IFRS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
   "IFRS 18": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
   "IFRIC 1": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-1-changes-in-existing-decommissioning-restoration-and-similar-liabilities/",
+  "IFRS 9": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/",
   "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
 } as const;
 const frame = "min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
@@ -31,6 +32,9 @@ function Refer({ value }: { value: string }) {
   return <span className="inline-flex max-w-full flex-wrap items-center gap-x-2 text-xs">
     {value.split(/[؛;](?=\s*(?:IAS|IFRS|IFRIC))/).map(raw => {
       const label = raw.trim();
+      if (label.startsWith("IFRIC agenda decisions, September 2018:")) {
+        return <a key={label} className={action} href="https://www.ifrs.org/news-and-events/updates/ifric/2018/ifric-update-september-2018/"><bdi>{label}</bdi></a>;
+      }
       const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label === name || label.startsWith(name + ":") || label.startsWith(name + " ¶"));
       return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
     })}
@@ -44,16 +48,17 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
   </section>;
 }
 
-export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; lang: Lang }) {
+export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" }) {
+  const ias16 = standard === "IAS 16";
   const ar = lang === "ar";
   const numbers = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB");
   const num = (value: number) => value ? numbers.format(value) : "—";
 
   return (
-    <section id={sheet.id} data-ias16-html-sheet lang={lang} dir={ar ? "rtl" : "ltr"}
+    <section id={sheet.id} data-ias16-html-sheet={ias16 ? true : undefined} data-ias23-html-sheet={!ias16 ? true : undefined} lang={lang} dir={ar ? "rtl" : "ltr"}
       aria-labelledby={sheet.id + "-title"} tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-4">
       <header className="rounded-2xl border border-[#A88765]/40 bg-[#1C1B19] p-4 text-[#F5F1EB] sm:p-5">
-        <p className="text-sm font-bold text-[#d6b38f]"><bdi>IAS 16</bdi>{" · "}{ar ? "ورقة ملخص تفاعلية" : "Interactive cheat sheet"}</p>
+        <p className="text-sm font-bold text-[#d6b38f]"><bdi>{standard}</bdi>{" · "}{ar ? "ورقة ملخص تفاعلية" : "Interactive cheat sheet"}</p>
         <h2 id={sheet.id + "-title"} className="mt-1 flex min-w-0 items-center gap-2 font-display text-2xl font-bold">
           <BookOpen aria-hidden="true" className="size-5 shrink-0 text-[#d6b38f]" />{sheet.title[lang]}
         </h2>
@@ -91,16 +96,16 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
         <div className="space-y-4">{sheet.cases.map((item, index) => {
           const debit = item.journals.reduce((sum, row) => sum + row.debit, 0);
           const credit = item.journals.reduce((sum, row) => sum + row.credit, 0);
-          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case>
+          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case={ias16 ? true : undefined} data-ias23-sheet-case={!ias16 ? true : undefined}>
             <h4 className="font-bold">{index + 1}. {item.title[lang]}</h4>
             <p className="mt-1">{item.prompt[lang]}</p>
             <details className="mt-2 rounded-lg border border-[#A88765]/35 bg-white p-2">
               <summary className="min-h-11 cursor-pointer rounded px-1 py-2 font-bold text-[#634932] focus-visible:outline focus-visible:outline-2">
                 {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
               </summary>
-              <p className="mt-2 [overflow-wrap:anywhere]" data-ias16-sheet-calculation>
+              <p className="mt-2 [overflow-wrap:anywhere]" data-ias16-sheet-calculation={ias16 ? true : undefined} data-ias23-sheet-calculation={!ias16 ? true : undefined}>
                 {item.calculation.map((part, partIndex) => "math" in part ? (
-                  <bdi key={partIndex} dir="ltr" data-ias16-formula
+                  <bdi key={partIndex} dir="ltr" data-ias16-formula={ias16 ? true : undefined} data-ias23-formula={!ias16 ? true : undefined}
                     className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
                 ) : <span key={partIndex}>{part[lang]}</span>)}
               </p>
@@ -121,7 +126,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table> : <p data-ias16-no-journal className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
+              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={!ias16 ? true : undefined} className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
               <Refer value={item.ref} />
             </details>
           </article>;
