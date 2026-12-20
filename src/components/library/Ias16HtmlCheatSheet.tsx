@@ -9,6 +9,18 @@ const sources = {
   "IAS 36": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
   "IAS 8": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/",
   "IAS 12": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
+  "IAS 2": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+  "IAS 7": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/",
+  "IAS 23": "https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/",
+  "IAS 20": "https://www.ifrs.org/issued-standards/list-of-standards/ias-20-accounting-for-government-grants-and-disclosure-of-government-assistance/",
+  "IAS 40": "https://www.ifrs.org/issued-standards/list-of-standards/ias-40-investment-property/",
+  "IAS 37": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
+  "IAS 1": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
+  "IFRS 5": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-5-non-current-assets-held-for-sale-and-discontinued-operations/",
+  "IFRS 15": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+  "IFRS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
+  "IFRS 18": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+  "IFRIC 1": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-1-changes-in-existing-decommissioning-restoration-and-similar-liabilities/",
   "IFRS 13": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
 } as const;
 const frame = "min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
@@ -17,9 +29,9 @@ const action = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-s
 
 function Refer({ value }: { value: string }) {
   return <span className="inline-flex max-w-full flex-wrap items-center gap-x-2 text-xs">
-    {value.split(/[؛;](?=\s*(?:IAS|IFRS))/).map(raw => {
+    {value.split(/[؛;](?=\s*(?:IAS|IFRS|IFRIC))/).map(raw => {
       const label = raw.trim();
-      const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label.startsWith(name + ":"));
+      const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label === name || label.startsWith(name + ":") || label.startsWith(name + " ¶"));
       return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
     })}
   </span>;
@@ -92,7 +104,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
                     className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
                 ) : <span key={partIndex}>{part[lang]}</span>)}
               </p>
-              <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
+              {item.journals.length ? <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
                 <caption className="py-2 text-start font-semibold">{ar ? "القيود — ريال سعودي" : "Journal — SAR"}</caption>
                 <thead className="bg-[#F5F1EB]"><tr>
                   <th scope="col" className="w-[48%] p-2 text-start">{ar ? "الحساب" : "Account"}</th>
@@ -109,7 +121,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang }: { sheet: Ias16StudySheet; l
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table>
+              </table> : <p data-ias16-no-journal className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
               <Refer value={item.ref} />
             </details>
           </article>;
