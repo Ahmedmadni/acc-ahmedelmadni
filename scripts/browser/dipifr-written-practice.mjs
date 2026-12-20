@@ -6,7 +6,7 @@ assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use a 
 const only = process.env.DIPIFR_WRITTEN_STANDARD;
 const cases = {
   "ias-23": { id: "ias23-written-exam", expected: ["48,000", "26,000", "20,000"], marks: "8", minutes: "15" },
-  "ias-16": { id: "ias16-written-exam", expected: ["280,000", "13,000", "267,000"], marks: "8", minutes: "15" },
+  "ias-16": { id: "ias16-written-exam", expected: ["280,000", "13,000", "267,000"], marks: "8", minutes: "14:24" },
 };
 assert.ok(only && only in cases, "Set DIPIFR_WRITTEN_STANDARD to ias-16 or ias-23");
 const spec = cases[only];

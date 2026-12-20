@@ -245,7 +245,7 @@ function StandardLearningPage() {
   }, [standard.code, guideHash]);
 
   return (
-    <main className="relative overflow-clip py-8 sm:py-12">
+    <main data-ias16-study-page={standard.code === "IAS 16" ? true : undefined} className="relative overflow-clip py-8 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.17),transparent_64%)]" />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
         <nav
@@ -295,7 +295,7 @@ function StandardLearningPage() {
                 {isArabic ? "تنزيل مذكرة شرح IAS 16 (PDF)" : "Download IAS 16 study notes (PDF)"}
               </a>
             )}
-            <a href="#summary" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" />{isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide"}</a>
+            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{standard.code === "IAS 16" ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
               onClick={() => setPracticeCode(standard.code)}

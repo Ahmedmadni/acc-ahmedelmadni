@@ -89,7 +89,8 @@ try {
       const exam = workbook.locator("[data-ias23-exam-review]");
       const questions = exam.locator("[data-ias23-mcq]");
       assert.equal(await questions.count(), 10);
-      assert.equal(await exam.locator("table").count(), 2);
+      assert.equal(await exam.locator("table").count(), 3, "Two diagnostics and one written-case journal");
+      assert.equal(await exam.locator("[data-written-model] table").count(), 1);
       for (const question of await questions.all()) {
         const options = question.getByRole("radio");
         const feedback = question.locator("[data-ias23-mcq-feedback]");

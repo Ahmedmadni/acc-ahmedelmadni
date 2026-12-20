@@ -1,7 +1,8 @@
-import { BookOpen, Calculator, GitBranch, Lightbulb, ListChecks, Table2 } from "lucide-react";
+import { BookOpen, Calculator, GitBranch, Lightbulb, ListChecks, Table2, TriangleAlert, ExternalLink } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Ias16StudySheet } from "./dipifr-ias16-sheet-schema";
+import { ias16ExamLens } from "./dipifr-ias16-exam-lens";
 
 type Lang = "ar" | "en";
 const sources = {
@@ -30,18 +31,20 @@ const frame = "min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/40 bg
 const similar = "flex min-w-0 items-center gap-2 bg-[#1C1B19] px-4 py-3 font-bold text-[#F5F1EB]";
 const action = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-semibold text-[#634932] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
-function Refer({ value }: { value: string }) {
+function Refer({ value, noUnderline = false }: { value: string; noUnderline?: boolean }) {
+  const style = noUnderline ? action.replace("underline underline-offset-4", "no-underline hover:bg-[#EADAC9]") : action;
+  const icon = noUnderline ? <ExternalLink aria-hidden="true" className="me-1 size-3 shrink-0" /> : null;
   return <span className="inline-flex max-w-full flex-wrap items-center gap-x-2 text-xs">
     {value.split(/[؛;](?=\s*(?:IAS|IFRS|IFRIC))/).map(raw => {
       const label = raw.trim();
       if (label.startsWith("IFRIC agenda decisions, September 2018:")) {
-        return <a key={label} className={action} href="https://www.ifrs.org/news-and-events/updates/ifric/2018/ifric-update-september-2018/"><bdi>{label}</bdi></a>;
+        return <a key={label} className={style} href="https://www.ifrs.org/news-and-events/updates/ifric/2018/ifric-update-september-2018/">{icon}<bdi>{label}</bdi></a>;
       }
       if (label === "IFRIC agenda decision, Jan 2008") {
-        return <a key={label} className={action} href="https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2008/ias-23-foreign-exchange-and-capitalisable-borrowing-costs-january-2008.pdf"><bdi>{label}</bdi></a>;
+        return <a key={label} className={style} href="https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2008/ias-23-foreign-exchange-and-capitalisable-borrowing-costs-january-2008.pdf">{icon}<bdi>{label}</bdi></a>;
       }
       const code = (Object.keys(sources) as Array<keyof typeof sources>).find(name => label === name || label.startsWith(name + ":") || label.startsWith(name + " ¶"));
-      return code ? <a key={label} className={action} href={sources[code]}><bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
+      return code ? <a key={label} className={style} href={sources[code]}>{icon}<bdi>{label}</bdi></a> : <bdi key={label}>{label}</bdi>;
     })}
   </span>;
 }
@@ -56,6 +59,7 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
 export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" }) {
   const ias16 = standard === "IAS 16";
   const ar = lang === "ar";
+  const lens = ias16 ? ias16ExamLens[sheet.id] : undefined;
   const numbers = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB");
   const num = (value: number) => value ? numbers.format(value) : "—";
 
@@ -71,15 +75,17 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
       </header>
 
       <div className="grid min-w-0 items-start gap-3 lg:grid-cols-2">
-        <Panel title={ar ? "القواعد خطوة بخطوة" : "Rules, step by step"} Icon={ListChecks}>
+        <Panel title={ias16 ? (ar ? "القاعدة — خطوة بخطوة" : "Rule — step by step") : (ar ? "القواعد خطوة بخطوة" : "Rules, step by step")} Icon={ListChecks}>
           <ol className="list-decimal space-y-2 ps-5">
             {sheet.rules.map(rule => <li key={rule.title.en}>
-              <strong>{rule.title[lang]}.</strong>{" "}{rule.detail[lang]}{" "}<Refer value={rule.ref} />
+              <strong>{rule.title[lang]}.</strong>{" "}{rule.detail[lang]}{" "}<Refer value={rule.ref} noUnderline={ias16} />
             </li>)}
           </ol>
         </Panel>
         <div className="min-w-0 space-y-3">
-          <Panel title={ar ? "خريطة القرار" : "Decision flow"} Icon={GitBranch}>
+          {lens && <Panel title={ar ? "لماذا؟" : "Why?"} Icon={Lightbulb}><p>{lens.why[lang]}</p></Panel>
+          }
+          <Panel title={ias16 ? (ar ? "التطبيق — خريطة القرار" : "Apply — decision flow") : (ar ? "خريطة القرار" : "Decision flow")} Icon={GitBranch}>
             <ol className="list-decimal space-y-2 ps-5">{sheet.flow.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
           </Panel>
           <Panel title={ar ? "في لمحة" : "At a glance"} Icon={Table2}>
@@ -90,14 +96,14 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
               </tr></thead>
               <tbody>{sheet.compare.map(row => <tr key={row.item.en} className="border-t border-[#A88765]/35 align-top">
                 <th scope="row" className="p-2 text-start font-semibold">{row.item[lang]}</th>
-                <td className="p-2">{row.treatment[lang]} <Refer value={row.ref} /></td>
+                <td className="p-2">{row.treatment[lang]} <Refer value={row.ref} noUnderline={ias16} /></td>
               </tr>)}</tbody>
             </table>
           </Panel>
         </div>
       </div>
 
-      <Panel title={ar ? "جرّب قبل كشف الحل" : "Try before revealing the answer"} Icon={Calculator}>
+      <Panel title={ias16 ? (ar ? "مثال — جرّب قبل كشف الحل" : "Example — try before revealing the answer") : (ar ? "جرّب قبل كشف الحل" : "Try before revealing the answer")} Icon={Calculator}>
         <div className="space-y-4">{sheet.cases.map((item, index) => {
           const debit = item.journals.reduce((sum, row) => sum + row.debit, 0);
           const credit = item.journals.reduce((sum, row) => sum + row.credit, 0);
@@ -132,12 +138,18 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
               </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={!ias16 ? true : undefined} className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
-              <Refer value={item.ref} />
+              <Refer value={item.ref} noUnderline={ias16} />
             </details>
           </article>;
         })}</div>
       </Panel>
 
+      {lens && <aside data-ias16-exam-trap className="rounded-xl border border-[#A88765]/55 bg-[#F5F1EB] p-3 text-sm leading-6 text-[#463222]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#634932] px-2 py-0.5 font-bold text-white">
+          <TriangleAlert aria-hidden="true" className="size-4" /> {ar ? "فخ امتحاني" : "Exam trap"}
+        </span>
+        <p className="mt-1">{lens.trap[lang]}</p>
+      </aside>}
       <Panel title={ar ? "نقاط تستحق التذكّر" : "Key takeaways"} Icon={Lightbulb}>
         <ul className="list-disc space-y-1 ps-5">{sheet.takeaways.map(value => <li key={value.en}>{value[lang]}</li>)}</ul>
       </Panel>
