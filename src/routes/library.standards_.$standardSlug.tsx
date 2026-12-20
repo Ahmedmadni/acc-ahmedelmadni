@@ -7,6 +7,7 @@ import {
   CircleHelp,
   ClipboardCheck,
   Database,
+  Download,
   ExternalLink,
   FileText,
   GitBranch,
@@ -283,6 +284,16 @@ function StandardLearningPage() {
           )}
 
           <div className="mt-5 flex flex-wrap gap-3">
+            {standard.code === "IAS 16" && (
+              <a
+                data-ias16-study-notes-download
+                href="https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
+              >
+                <Download className="size-4" />
+                {isArabic ? "تنزيل مذكرة شرح IAS 16 (PDF)" : "Download IAS 16 study notes (PDF)"}
+              </a>
+            )}
             <a href="#summary" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" />{isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide"}</a>
             <a
               href="#questions"
