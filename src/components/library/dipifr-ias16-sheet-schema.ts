@@ -1,5 +1,6 @@
 export type BilingualSheetText = Readonly<{ ar: string; en: string }>;
 type Bi = BilingualSheetText;
+export type Ias16CalculationPart = Bi | Readonly<{ math: string }>;
 
 export interface Ias16StudySheet {
   readonly id: string;
@@ -11,7 +12,7 @@ export interface Ias16StudySheet {
   readonly cases: readonly {
     readonly title: Bi;
     readonly prompt: Bi;
-    readonly calculation: Bi;
+    readonly calculation: readonly Ias16CalculationPart[];
     readonly journals: readonly { readonly account: Bi; readonly debit: number; readonly credit: number }[];
     readonly ref: string;
   }[];
