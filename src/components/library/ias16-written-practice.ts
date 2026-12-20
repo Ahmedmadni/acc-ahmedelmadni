@@ -174,4 +174,3 @@ export const ias16WrittenPractice = {
       { title: "IAS 2: inventory cost on sale", href: references.ias2 }, { title: "ACCA: DipIFR study guide and examination format", href: references.acca }],
   },
 } satisfies Record<"ar" | "en", DipIfrWrittenPracticeContent>;
-
