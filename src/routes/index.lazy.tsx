@@ -364,7 +364,10 @@ function Index() {
         )}
       </AnimatePresence>
       <motion.div
-        style={{ scaleX, transformOrigin: isRTL ? "right" : "left" }}
+        style={{
+          scaleX: reduce ? scrollYProgress : scaleX,
+          transformOrigin: isRTL ? "right" : "left",
+        }}
         className="fixed top-0 left-0 right-0 z-[100] h-[2px] bg-gradient-to-r from-[#c2a079] via-[#A88765] to-[#76543F]"
       />
 
@@ -443,7 +446,7 @@ const HEADER_H = "calc(5rem + 1px)";
 
 /** Bronze light bloom anchored behind the text column — the Hero's one
  *  decorative layer. Echoes the warm key light already in the photograph and
- *  lifts the headline off the image; static (no loop), desktop only. */
+ *  lifts the headline off the image; desktop only, with no loop. */
 const HERO_BLOOM =
   "radial-gradient(closest-side, rgba(168,135,101,0.20), rgba(168,135,101,0.07) 52%, transparent 78%)";
 
@@ -481,10 +484,10 @@ function Hero({ lang }: { lang: Lang }) {
   const bgY = useSpring(useTransform(rawY, [-1, 1], [-8, 8]), springOpts);
   const fgX = useSpring(useTransform(rawX, [-1, 1], [5, -5]), springOpts);
   const fgY = useSpring(useTransform(rawY, [-1, 1], [5, -5]), springOpts);
-  // The bloom sits between the photo and the text, so it drifts with the
-  // foreground but a little further — three depths instead of two.
-  const bloomX = useSpring(useTransform(rawX, [-1, 1], [6, -6]), springOpts);
-  const bloomY = useSpring(useTransform(rawY, [-1, 1], [6, -6]), springOpts);
+  // Only the decorative light follows vertical scroll. The photograph and
+  // interactive foreground keep their existing fine-pointer treatment.
+  const { scrollY } = useScroll();
+  const bloomY = useTransform(scrollY, [0, 300], [0, -18]);
 
   const onHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -577,15 +580,12 @@ function Hero({ lang }: { lang: Lang }) {
 
         {/* Bronze bloom behind the text column — the single decorative layer.
             Sits above the photo but under the scrims so it warms rather than
-            washes out. Desktop only; static, no loop. */}
+            washes out. It settles after the first 300px of scrolling. */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute top-[6%] hidden h-[86%] w-[56%] lg:block"
-          style={
-            parallaxActive
-              ? { left: "-9%", background: HERO_BLOOM, x: bloomX, y: bloomY }
-              : { left: "-9%", background: HERO_BLOOM }
-          }
+          data-hero-scroll-bloom
+          className="pointer-events-none absolute top-[6%] hidden h-[86%] w-[56%] motion-reduce:transform-none! lg:block"
+          style={{ left: "-9%", background: HERO_BLOOM, y: bloomY }}
         />
 
         {/* Readability scrims — warm, restrained, only where the text sits */}
