@@ -19,7 +19,6 @@ export interface ToolMeta {
   id: string;
   category: ToolCategory;
   icon: string; // lucide icon name
-  official?: boolean;
   title: { ar: string; en: string };
   short: { ar: string; en: string };
   standard?: { ar: string; en: string };
@@ -425,11 +424,10 @@ export const TOOLS: ToolMeta[] = [
     id: "vat-return",
     category: "tax",
     icon: "ClipboardList",
-    official: true,
     requestServiceId: "vat-filing",
     title: {
-      ar: "إقرار ضريبة القيمة المضافة (نموذج ZATCA الرسمي)",
-      en: "VAT Return (Official ZATCA Form)",
+      ar: "محاكي إقرار ضريبة القيمة المضافة",
+      en: "VAT Return Simulator",
     },
     short: {
       ar: "محاكي إقرار ضريبة القيمة المضافة الشهري/الربعي مع تصدير PDF/Excel.",
@@ -441,8 +439,8 @@ export const TOOLS: ToolMeta[] = [
     },
     formula: "Net VAT = Output VAT − Deductible Input VAT",
     about: {
-      ar: "نموذج كامل لإقرار ضريبة القيمة المضافة يشمل المبيعات الخاضعة والصفرية والمعفاة والمشتريات وضريبة المدخلات، مع شرح ذكي لكل حقل وأرشيف للإقرارات السابقة.",
-      en: "Full Saudi VAT return form covering taxable / zero-rated / exempt sales, purchases and input VAT, with AI explanations and saved declaration archive.",
+      ar: "محاكي مستقل لإعداد مسودة إقرار ضريبة القيمة المضافة ومراجعة المبيعات والمشتريات وضريبة المدخلات. يمكن حفظ المسودة أو تصديرها. لا يقدّم الإقرار إلى الهيئة.",
+      en: "Independent simulator for drafting a VAT return and reviewing sales, purchases, and input VAT. Drafts can be saved or exported. The tool does not file with ZATCA.",
     },
     whenToUse: {
       ar: ["إعداد الإقرار الشهري أو الربعي قبل الرفع لـ ZATCA", "مراجعة دقة الإقرار قبل التقديم"],
@@ -473,22 +471,21 @@ export const TOOLS: ToolMeta[] = [
     id: "zakat-declaration",
     category: "tax",
     icon: "FileSpreadsheet",
-    official: true,
     requestServiceId: "zakat-declaration",
     title: {
-      ar: "الإقرار الزكوي والضريبي (نموذج ZATCA الرسمي)",
-      en: "Zakat & Tax Declaration (Official ZATCA Form)",
+      ar: "محاكي الإقرار الزكوي والضريبي",
+      en: "Zakat & Tax Declaration Simulator",
     },
     short: {
-      ar: "محاكي شامل لإعداد الإقرار الزكوي السنوي مع التسويات وتقارير قابلة للطباعة.",
-      en: "Complete annual Zakat declaration simulator with adjustments and printable reports.",
+      ar: "محاكي مستقل لإعداد مسودة الإقرار الزكوي والضريبي مع التسويات وتقارير قابلة للطباعة.",
+      en: "Independent simulator for drafting Zakat and tax declarations, with adjustments and printable reports.",
     },
     standard: { ar: "ZATCA — لائحة جباية الزكاة", en: "ZATCA — Zakat Collection Regulations" },
     formula:
       "Zakat Base = Capital + Retained + Reserves − Investments − Fixed Assets ± Adjustments",
     about: {
-      ar: "أداة احترافية تساعدك على بناء الوعاء الزكوي بالكامل وحساب الزكاة المستحقة بنسبة 2.5%، مع تصدير PDF و Excel وأرشفة الإقرارات.",
-      en: "Professional tool to build the full Zakat base and compute the 2.5% Zakat due, with PDF & Excel export and archive support.",
+      ar: "محاكي مستقل لإعداد مسودة الإقرار وتقدير الوعاء الزكوي مع التسويات. يمكن حفظ المسودة أو تصديرها بصيغة PDF أو Excel. لا يقدّم الإقرار إلى الهيئة.",
+      en: "Independent simulator for drafting a return and estimating the Zakat base with adjustments. Drafts can be saved or exported to PDF or Excel. The tool does not file with ZATCA.",
     },
     whenToUse: {
       ar: ["تحضير الإقرار الزكوي السنوي", "تقدير الزكاة قبل إقفال السنة المالية"],
@@ -901,18 +898,17 @@ export const TOOLS: ToolMeta[] = [
     id: "financial-statements",
     category: "ifrs",
     icon: "FileBarChart",
-    official: true,
     requestServiceId: "financial-reports",
     title: { ar: "معدّ القوائم المالية الكاملة", en: "Full Financial Statements Builder" },
     short: {
-      ar: "استورد ميزان المراجعة وأنشئ القوائم المالية الخمس كاملة وفق IFRS مع احتساب الزكاة تلقائياً.",
-      en: "Import a trial balance and generate all five IFRS financial statements, with Zakat computed automatically.",
+      ar: "استورد ميزان المراجعة لإعداد مسودات القوائم المالية وتقدير الوعاء الزكوي.",
+      en: "Import a trial balance to draft financial statements and estimate the Zakat base.",
     },
     standard: { ar: "IAS 1 · IAS 7 · ZATCA", en: "IAS 1 · IAS 7 · ZATCA" },
     formula: "Assets = Liabilities + Equity",
     about: {
-      ar: "أداة احترافية تستورد ميزان المراجعة (Excel/CSV)، تصنّف الحسابات تلقائياً مع إمكانية المراجعة والتعديل، وتنشئ الميزانية وقائمة الدخل والدخل الشامل والتغيرات في حقوق الملكية والتدفقات النقدية، مع احتساب الوعاء الزكوي وفق لائحة هيئة الزكاة والضريبة والجمارك. تتضمن خطوة معاينة إلزامية قبل الطباعة أو التصدير لتفادي الأخطاء.",
-      en: "Professional tool that imports a trial balance (Excel/CSV), auto-classifies accounts with a review/override step, and produces the Balance Sheet, Income Statement, Statement of Comprehensive Income, Statement of Changes in Equity, and Statement of Cash Flows — plus the ZATCA Zakat base. Includes a mandatory preview step before printing or exporting.",
+      ar: "استورد ميزان المراجعة (Excel أو CSV)، وراجع تصنيف الحسابات لإعداد مسودات القوائم المالية وتقدير الوعاء الزكوي. عاين النتائج قبل الطباعة أو التصدير.",
+      en: "Import a trial balance (Excel or CSV) and review account classifications to draft financial statements and estimate the Zakat base. Preview the results before printing or exporting.",
     },
     whenToUse: {
       ar: [
