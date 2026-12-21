@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import {
   DEFAULT_ENTITY,
   EntityHeaderForm,
   MoneyRow,
-  OfficialFormBanner,
+  DECLARATION_DRAFT_NOTICE,
+  DraftToolBanner,
   SectionCard,
   TotalRow,
   type EntityHeader,
@@ -79,10 +80,7 @@ const ALL_FIELD_DEFS: FieldDef[] = ALL_KEYS.map((k) => ({
   helpEn: "",
 }));
 
-function makeSadadInvoice() {
-  const n = Math.floor(100000000 + Math.random() * 899999999);
-  return `V-${n}`;
-}
+const DRAFT_TITLE = { ar: "مسودة إقرار ضريبة القيمة المضافة", en: "Draft VAT Return" };
 
 export function VatOfficialForm({ lang }: { lang: Lang }) {
   const [entity, setEntity] = useState<EntityHeader>(DEFAULT_ENTITY);
@@ -105,14 +103,6 @@ export function VatOfficialForm({ lang }: { lang: Lang }) {
     return { outputVat, totalSales, deductibleInput, reverseChargeOutput, adjustments, netVat };
   }, [v]);
 
-  // Generated client-side only (Math.random) — computing this in useMemo would run
-  // during SSR too and produce a different number than the client's first render,
-  // causing a hydration mismatch. Start blank, fill in after mount.
-  const [sadad, setSadad] = useState("");
-  useEffect(() => {
-    setSadad(makeSadadInvoice());
-  }, []);
-
   const resultsForArchive: Record<string, number> = {
     output_vat: totals.outputVat,
     reverse_charge_vat: totals.reverseChargeOutput,
@@ -124,9 +114,9 @@ export function VatOfficialForm({ lang }: { lang: Lang }) {
   const a = useDeclarationActions({
     type: "vat",
     lang,
-    titleAr: "إقرار ضريبة القيمة المضافة (نموذج ZATCA)",
-    titleEn: "VAT Return (ZATCA Form)",
-    pdfTitle: { ar: "إقرار ضريبة القيمة المضافة - ZATCA", en: "VAT Return - ZATCA" },
+    titleAr: DRAFT_TITLE.ar,
+    titleEn: DRAFT_TITLE.en,
+    notice: DECLARATION_DRAFT_NOTICE,
     inputs: v,
     results: resultsForArchive,
     fields: ALL_FIELD_DEFS,
@@ -143,10 +133,12 @@ export function VatOfficialForm({ lang }: { lang: Lang }) {
 
   return (
     <div>
-      <OfficialFormBanner
+      <DraftToolBanner
         lang={lang}
-        titleAr="إقرار ضريبة القيمة المضافة - الفترة الضريبية"
-        titleEn="VAT Return - Tax Period"
+        titleAr={DRAFT_TITLE.ar}
+        titleEn={DRAFT_TITLE.en}
+        notice={DECLARATION_DRAFT_NOTICE}
+        authorityLink
       />
 
       <EntityHeaderForm value={entity} onChange={setEntity} lang={lang} />
@@ -200,15 +192,6 @@ export function VatOfficialForm({ lang }: { lang: Lang }) {
           value={totals.netVat}
           highlight
         />
-
-        <div className="mt-4 rounded-md border border-emerald-400/40 bg-emerald-400/10 p-3">
-          <div className="text-[11px] font-bold text-emerald-200">
-            {t("سداد - رقم فاتورة ضريبة القيمة المضافة", "SADAD VAT invoice number")}
-          </div>
-          <div dir="ltr" className="mt-1 font-mono text-base font-extrabold text-emerald-100">
-            {sadad}
-          </div>
-        </div>
       </SectionCard>
 
       <div className="mt-4">

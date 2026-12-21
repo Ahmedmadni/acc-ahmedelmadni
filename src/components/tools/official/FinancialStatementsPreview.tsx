@@ -461,8 +461,8 @@ export function FinancialStatementsPreview({
         <StatementHeader
           entity={entity}
           lang={lang}
-          titleAr="الوعاء الزكوي (وفق لائحة هيئة الزكاة والضريبة والجمارك)"
-          titleEn="Zakat Base (per ZATCA Zakat Collection Regulations)"
+          titleAr="تقدير الوعاء الزكوي"
+          titleEn="Estimated Zakat Base"
         />
         <h3 className="mb-1 text-xs font-bold uppercase tracking-wider text-[#d7aa52]">
           {T("الإضافات", "Additions")}
