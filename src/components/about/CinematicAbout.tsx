@@ -199,10 +199,10 @@ export default function CinematicAbout({ lang }: { lang: Lang }) {
                     <Briefcase className="size-3.5 text-[#A88765]" />
                     {lang === "ar" ? "متاح للعمل" : "Available for work"}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
+                  <a href="#certifications" className="inline-flex items-center gap-1.5 underline underline-offset-4">
                     <Award className="size-3.5 text-[#A88765]" />
-                    {lang === "ar" ? "شهادات معتمدة" : "Certified"}
-                  </span>
+                    {lang === "ar" ? "الشهادات والدورات" : "Courses & certifications"}
+                  </a>
                 </div>
               </motion.div>
 
@@ -447,9 +447,9 @@ const EXPERTISE = [
   { ar: "التحليل المالي", en: "Financial Analysis", service: "financial-analysis" },
   { ar: "الرقابة الداخلية", en: "Internal Controls", service: "internal-controls" },
   { ar: "الميزانيات التقديرية", en: "Budgeting", service: "budgeting" },
-  { ar: "ضريبة القيمة المضافة", en: "VAT", service: "bank-reconciliation" },
-  { ar: "الزكاة", en: "Zakat", service: "bank-reconciliation" },
-  { ar: "الفوترة الإلكترونية", en: "E-Invoicing", service: "bank-reconciliation" },
+  { ar: "ضريبة القيمة المضافة", en: "VAT", service: "vat-filing" },
+  { ar: "الزكاة", en: "Zakat", service: "zakat-declaration" },
+  { ar: "الفوترة الإلكترونية", en: "E-Invoicing", service: "e-invoicing" },
   { ar: "IFRS", en: "IFRS", service: "financial-reports" },
   { ar: "قوائم مالية", en: "Financial Statements", service: "financial-reports" },
   { ar: "Power BI", en: "Power BI", service: "power-bi" },
