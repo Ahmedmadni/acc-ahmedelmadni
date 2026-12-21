@@ -158,3 +158,19 @@ test("VAT campaign links resolve the catalog ID and preserve the legacy alias", 
   }
   assert.match(source("src/routes/index.lazy.tsx"), /request-service\?service=vat-filing/);
 });
+
+test("Homepage motion keeps the full software catalog and makes project browsing manual", () => {
+  const software = source("src/components/home/SoftwareEcosystem.tsx");
+  const gallery = source("src/components/home/FeaturedProjects.tsx");
+  const styles = source("src/styles.css");
+  assert.match(software, /new Set\(\["oracle", "odoo", "al-shamel", "power-bi"\]\)/);
+  assert.match(software, /min-h-\[280svh\]/);
+  assert.match(software, /opacity: isActive \? 1 : backingOpacity/);
+  assert.match(software, /<details[\s\S]*?<summary[\s\S]*?<SoftwareList lang=\{lang\} \/>/);
+  assert.match(software, /SOFTWARE_ECOSYSTEM\.map/);
+  assert.match(styles, /\(prefers-reduced-motion: no-preference\)[^{]*\{\s*\.software-motion-only/);
+  assert.match(gallery, /viewport=\{\{ once: true, amount: 0\.2 \}\}/);
+  assert.match(gallery, /direction \* \(ar \? -1 : 1\)/);
+  assert.match(gallery, /aria-controls=\{id\}/);
+  assert.doesNotMatch(`${gallery}\n${styles}`, /works-marquee|works-dup/);
+});
