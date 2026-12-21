@@ -13,12 +13,18 @@ import {
 import {
   ActionsBar,
   ExplanationPanel,
-  PeriodField,
   useDeclarationActions,
   type FieldDef,
 } from "@/components/tools/TaxFormShared";
 
-const ZAKAT_RATE = 0.025;
+import { ZAKAT_REGULATION_URL, zakatForPeriod, type ZakatPeriodInput } from "@/lib/tax/zakat-period";
+import { ZAKAT_ESTIMATE_NOTICE, ZAKAT_PERIOD_LABELS, ZakatPeriodFields } from "@/components/tools/ZakatPeriodFields";
+import { zakat } from "@/lib/finance";
+
+const DRAFT_ESTIMATE_NOTICE = {
+  ar: `${DECLARATION_DRAFT_NOTICE.ar} ${ZAKAT_ESTIMATE_NOTICE.ar}`,
+  en: `${DECLARATION_DRAFT_NOTICE.en} ${ZAKAT_ESTIMATE_NOTICE.en}`,
+};
 const TAX_RATE = 0.2;
 
 // ============ Income ============
@@ -349,6 +355,12 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
   const [entity, setEntity] = useState<EntityHeader>(DEFAULT_ENTITY);
   const [v, setV] = useState<State>({});
   const [applies, setApplies] = useState<AppliesState>({});
+  const [kind, setKind] = useState<ZakatPeriodInput["kind"]>("");
+  const period = { start: entity.fyFrom, end: entity.fyTo, kind };
+  const assessment = zakatForPeriod(period);
+  const ratePct = assessment.ok ? assessment.ratePct : null;
+  const periodDates = `${period.start} / ${period.end}`;
+  const periodLabel = assessment.ok && kind ? `${period.start} to ${period.end}` : "";
 
   const get = (k: string) => v[k] ?? 0;
   const set = (k: string) => (n: number) => setV((s) => ({ ...s, [k]: n }));
@@ -387,7 +399,7 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
     const totalZAdd = ZBASE_ADD.reduce((a, f) => a + eff(f.k), 0);
     const totalZDed = ZBASE_DED.reduce((a, f) => a + eff(f.k), 0);
     const zakatBase = Math.max(0, totalZAdd - totalZDed);
-    const zakatDue = zakatBase * ZAKAT_RATE;
+    const zakatDue = zakat(zakatBase, ratePct ?? 0);
     const zakatSaudiShare = zakatDue * (entity.saudiOwnership / 100);
 
     // Tax base
@@ -436,7 +448,7 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
       totalZakatDue,
       taxDifference,
     };
-  }, [v, applies, entity.saudiOwnership, entity.nonSaudiOwnership]);
+  }, [v, applies, entity.saudiOwnership, entity.nonSaudiOwnership, ratePct]);
 
   const inputsForArchive: Record<string, number> = {
     ...v,
@@ -451,6 +463,7 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
     adjusted_profit: totals.adjustedProfit,
     total_assets: totals.totalAssets,
     total_liab_equity: totals.totalLiabEquity,
+    ...(assessment.ok ? { zakat_period_days: assessment.days, zakat_rate_pct: assessment.ratePct } : {}),
     zakat_base: totals.zakatBase,
     zakat_due: totals.zakatDue,
     zakat_due_saudi_share: totals.zakatSaudiShare,
@@ -465,6 +478,18 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
     titleAr: DRAFT_TITLE.ar,
     titleEn: DRAFT_TITLE.en,
     notice: DECLARATION_DRAFT_NOTICE,
+    exportNotes: assessment.ok && kind ? [
+      {
+        ar: "النتائج تقديرية وتخضع للمراجعة المهنية.",
+        en: "Estimates are subject to professional review.",
+      },
+      {
+        ar: `${ZAKAT_PERIOD_LABELS[kind].ar} (${periodDates})، المادة ${assessment.rule}.`,
+        en: `${ZAKAT_PERIOD_LABELS[kind].en} (${periodDates}), Article ${assessment.rule}.`,
+      },
+    ] : undefined,
+    fixedPeriod: periodLabel,
+    resultsReady: assessment.ok,
     inputs: inputsForArchive,
     results: resultsForArchive,
     fields: ALL_FIELD_DEFS,
@@ -485,11 +510,17 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
         lang={lang}
         titleAr={DRAFT_TITLE.ar}
         titleEn={DRAFT_TITLE.en}
-        notice={DECLARATION_DRAFT_NOTICE}
+        notice={DRAFT_ESTIMATE_NOTICE}
         authorityLink
       />
 
-      <EntityHeaderForm value={entity} onChange={setEntity} lang={lang} />
+      <EntityHeaderForm value={entity} onChange={setEntity} lang={lang} showFinancialDates={false} />
+      <div className="mt-4">
+        <ZakatPeriodFields lang={lang} value={period} onChange={(next) => {
+          setEntity((prev) => ({ ...prev, fyFrom: next.start, fyTo: next.end }));
+          setKind(next.kind);
+        }} />
+      </div>
 
       <SectionCard title={t("(أ) الدخل", "(A) Income")}>
         <p className="mb-2 text-[11px] font-bold text-[#f3d28a]/80">
@@ -685,15 +716,17 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
         <TotalRow label={t("إجمالي الحسميات", "Total deductions")} value={totals.totalZDed} />
 
         <TotalRow label={t("الوعاء الزكوي", "Zakat base")} value={totals.zakatBase} highlight />
-        <TotalRow label={t("الزكاة المستحقة (2.5%)", "Zakat due (2.5%)")} value={totals.zakatDue} />
-        <TotalRow
-          label={t(
-            `الزكاة المستحقة على الشريك السعودي (${entity.saudiOwnership}%)`,
-            `Zakat on Saudi share (${entity.saudiOwnership}%)`,
-          )}
-          value={totals.zakatSaudiShare}
-          highlight
-        />
+        {assessment.ok && <>
+          <TotalRow label={t("الزكاة التقديرية", "Estimated Zakat")} value={totals.zakatDue} />
+          <TotalRow
+            label={t(
+              `الزكاة التقديرية على حصة الشريك السعودي (${entity.saudiOwnership}%)`,
+              `Estimated Zakat on Saudi share (${entity.saudiOwnership}%)`,
+            )}
+            value={totals.zakatSaudiShare}
+            highlight
+          />
+        </>}
       </SectionCard>
 
       <SectionCard
@@ -773,16 +806,20 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
         <p className="mt-4 mb-2 text-[11px] font-bold text-[#f3d28a]/80">
           {t("الفرق الزكوي", "Zakat difference")}
         </p>
-        <TotalRow label={t("صافي الزكاة المستحقة", "Net zakat due")} value={totals.netZakat} />
-        <TotalRow
-          label={t("الإجمالي الزكوي المستحق (مع الغرامات)", "Total zakat owed (incl. fines)")}
-          value={totals.totalZakatDue}
-          highlight
-        />
+        {assessment.ok ? <>
+          <TotalRow label={t("صافي الزكاة التقديرية", "Estimated net Zakat")} value={totals.netZakat} />
+          <TotalRow
+            label={t("إجمالي الزكاة التقديرية مع الغرامات المدخلة", "Estimated Zakat total with entered fines")}
+            value={totals.totalZakatDue}
+            highlight
+          />
+        </> : <p className="text-xs text-[var(--fg-soft)]">{t("أكمل بيانات الفترة لعرض تقدير الزكاة.", "Complete the period fields to see estimated Zakat.")}</p>}
       </SectionCard>
 
       <div className="mt-4">
-        <PeriodField value={a.period} onChange={a.setPeriod} lang={lang} />
+        {!assessment.ok && <p className="text-xs text-[var(--fg-soft)]">
+          {t("أكمل بيانات الفترة قبل التصدير أو حفظ المسودة.", "Complete the period fields before exporting or saving the draft.")}
+        </p>}
         <div className="mt-3">
           <ActionsBar
             lang={lang}
@@ -794,11 +831,12 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
             exportingPdf={a.exportingPdf}
             explaining={a.explaining}
             isAuthed={a.isAuthed}
+            resultsReady={assessment.ok}
             refLinks={[
               {
                 ar: "اللائحة التنفيذية لجباية الزكاة (1445هـ)",
                 en: "Zakat Collection Implementing Regulations (1445 AH)",
-                url: "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ZakatRegulation_1445.pdf",
+                url: ZAKAT_REGULATION_URL,
               },
               {
                 ar: "دليل الإقرار الزكوي والضريبي",
