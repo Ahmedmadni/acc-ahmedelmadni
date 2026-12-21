@@ -58,6 +58,8 @@ import { TypingTest } from "@/components/tools/TypingTest";
 import { VatOfficialForm } from "@/components/tools/official/VatOfficialForm";
 import { ZakatOfficialForm } from "@/components/tools/official/ZakatOfficialForm";
 import type { Lang } from "@/lib/i18n";
+import { EMPTY_ZAKAT_PERIOD, zakatForPeriod, type ZakatPeriodInput } from "@/lib/tax/zakat-period";
+import { ZakatPeriodFields, formatZakatRate } from "@/components/tools/ZakatPeriodFields";
 import { useShareState } from "@/lib/use-share";
 import {
   calculateGosi,
@@ -1244,42 +1246,43 @@ export function LeaseCalculator({ lang }: { lang: Lang }) {
 export function ZakatCalculator({ lang }: { lang: Lang }) {
   const locale = lang === "ar" ? "ar-SA" : "en-US";
   const [base, setBase] = useShareState("ZakatCalculator_v0", 1000000);
-  const [rate, setRate] = useShareState("ZakatCalculator_v1", 2.5775);
-  const z = zakat(base, rate);
+  const [sharedPeriod, setPeriod] = useShareState<ZakatPeriodInput>("ZakatCalculator_period", EMPTY_ZAKAT_PERIOD);
+  // Old links can still carry the base, but no saved/manual rate overrides Article 15.
+  const period = {
+    start: typeof sharedPeriod?.start === "string" ? sharedPeriod.start : "",
+    end: typeof sharedPeriod?.end === "string" ? sharedPeriod.end : "",
+    kind: sharedPeriod?.kind ?? "",
+  };
+  const assessment = zakatForPeriod(period);
+  const z = assessment.ok ? zakat(base, assessment.ratePct) : null;
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <div className="space-y-4">
-        <div>
-          <label className={lbl}>{lang === "ar" ? "الوعاء الزكوي" : "Zakat base"}</label>
+      <div className="min-w-0 space-y-4">
+        <label className={lbl}>
+          {lang === "ar" ? "الوعاء الزكوي" : "Zakat base"}
           <input
             type="number"
-            className={fieldCls}
+            className={`mt-1 ${fieldCls}`}
             value={base}
+            min={0}
             onChange={(e) => setBase(+e.target.value)}
           />
-        </div>
-        <div>
-          <label className={lbl}>{lang === "ar" ? "النسبة %" : "Rate %"}</label>
-          <input
-            type="number"
-            step="0.0001"
-            className={fieldCls}
-            value={rate}
-            onChange={(e) => setRate(+e.target.value)}
+        </label>
+        <ZakatPeriodFields lang={lang} value={period} onChange={setPeriod} />
+      </div>
+      {assessment.ok && z !== null && Number.isFinite(z) && (
+        <div className="space-y-3">
+          <StatCard
+            title={lang === "ar" ? "الزكاة التقديرية" : "Estimated Zakat"}
+            value={fmtMoney(z, "SAR", locale)}
+            sub={formatZakatRate(assessment.ratePct, lang)}
+          />
+          <StatCard
+            title={lang === "ar" ? "الوعاء بعد الزكاة التقديرية" : "Base after estimated Zakat"}
+            value={fmtMoney(base - z, "SAR", locale)}
           />
         </div>
-      </div>
-      <div className="space-y-3">
-        <StatCard
-          title={lang === "ar" ? "الزكاة المستحقة" : "Zakat payable"}
-          value={fmtMoney(z, "SAR", locale)}
-          sub={`${rate}%`}
-        />
-        <StatCard
-          title={lang === "ar" ? "الوعاء بعد الزكاة" : "Base after Zakat"}
-          value={fmtMoney(base - z, "SAR", locale)}
-        />
-      </div>
+      )}
     </div>
   );
 }
