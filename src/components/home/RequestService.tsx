@@ -158,10 +158,13 @@ export function RequestService({
     }
   };
 
+  const privacyNotice = lang === "ar"
+    ? "للخصوصية، لا تُرسل ملفات مالية أو كشوف حساب أو مستندات سرية عبر واتساب. اذكر نوع الخدمة والمهلة فقط، واطلب وسيلة آمنة لتبادل الملفات عند الحاجة."
+    : "For privacy, do not send financial files, bank statements, or confidential documents over WhatsApp. Share your service needs and timeline, and ask for a secure way to exchange files if needed.";
+
   const trustBadges = [
     { icon: <Shield className="w-3.5 h-3.5" />, ar: "إرسال عبر واتساب", en: "WhatsApp handoff" },
     { icon: <Clock className="w-3.5 h-3.5" />, ar: "رد خلال 24 ساعة", en: "24h Response" },
-    { icon: <CheckCircle className="w-3.5 h-3.5" />, ar: "متوافق مع ZATCA", en: "ZATCA Compliant" },
     { icon: <Star className="w-3.5 h-3.5" />, ar: "خبرة +5 سنوات", en: "5+ Years Exp." },
   ];
 
@@ -301,6 +304,7 @@ export function RequestService({
                 ? "راجع الرسالة في واتساب واضغط إرسال بنفسك. إذا لم يفتح واتساب تلقائيًا، استخدم الزر أدناه."
                 : "Review the message in WhatsApp and press Send yourself. If WhatsApp didn't open automatically, use the button below."}
             </p>
+            <p className="mt-3 text-sm leading-6 text-[var(--fg-soft)]">{privacyNotice}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href={whatsappUrl}
@@ -544,6 +548,13 @@ export function RequestService({
                 style={{ color: "var(--fg)" }}
               />
             </div>
+
+            <aside className="rounded-xl border border-[#A88765]/40 p-3 text-sm leading-6 text-[var(--fg)]">
+              <div className="flex items-start gap-2">
+                <Shield aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#A88765]" />
+                <p>{privacyNotice}</p>
+              </div>
+            </aside>
 
             {/* Submit row */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">

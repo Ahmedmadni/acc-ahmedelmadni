@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Facebook, FileText, Ghost, Instagram, Languages, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, Share2, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
 import mascotWhatsapp from "@/assets/mascot-whatsapp.webp";
@@ -670,12 +670,27 @@ export function Footer({ lang }: { lang: Lang }) {
   );
 }
 
-/* ============= FLOATING SOCIAL ============= */
-export function FloatingSocial({ isRTL: _isRTL }: { isRTL: boolean }) {
+/* Phone controls stay in document flow; larger screens retain the launchers. */
+const AIAssistant = lazy(() =>
+  import("@/components/AIAssistant").then((m) => ({ default: m.AIAssistant })),
+);
+
+export function BottomActions({ lang }: { lang: Lang }) {
+  return (
+    <div dir={lang === "ar" ? "rtl" : "ltr"} className="flex flex-wrap items-center gap-3 border-t border-[#A88765]/25 bg-[#1C1B19] px-4 py-4 sm:contents">
+      <FloatingSocial lang={lang} />
+      <Suspense fallback={null}>
+        <AIAssistant lang={lang} />
+      </Suspense>
+    </div>
+  );
+}
+
+export function FloatingSocial({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   return (
-    <div dir="ltr" className="fixed z-40" style={{ left: 18, bottom: 18 }}>
-      <div className="flex flex-row items-center gap-3">
+    <div className="min-w-0 max-w-full sm:fixed sm:bottom-[18px] sm:left-[18px] sm:z-40" dir="ltr">
+      <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
         <motion.button
           type="button"
           onClick={() => {
@@ -683,12 +698,12 @@ export function FloatingSocial({ isRTL: _isRTL }: { isRTL: boolean }) {
             setOpen((v) => !v);
           }}
           onMouseEnter={playHover}
-          aria-label={open ? "Close social menu" : "Open social menu"}
+          aria-label={lang === "ar" ? (open ? "أغلق روابط التواصل" : "روابط التواصل") : (open ? "Close social menu" : "Open social menu")}
           aria-expanded={open}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
           transition={{ type: "spring", stiffness: 260, damping: 18 }}
-          className="relative flex size-14 shrink-0 items-center justify-center rounded-full border border-[#A88765]/40 bg-gradient-to-br from-[#4A3023] to-[#1C1B19] text-[#e9d9c3] shadow-2xl shadow-black/50"
+          className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-[#A88765]/40 sm:size-14 bg-gradient-to-br from-[#4A3023] to-[#1C1B19] text-[#e9d9c3] shadow-2xl shadow-black/50"
         >
           <span
             className="absolute inset-0 rounded-full bg-[#A88765]/25 animate-ping opacity-60 motion-reduce:animate-none"
@@ -705,7 +720,7 @@ export function FloatingSocial({ isRTL: _isRTL }: { isRTL: boolean }) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -14, scale: 0.85 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className="flex flex-row items-center gap-2 rounded-full border border-[#A88765]/30 bg-[#1C1B19]/90 p-2 backdrop-blur-xl shadow-2xl shadow-black/50"
+              className="flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-[#A88765]/30 sm:flex-nowrap sm:rounded-full bg-[#1C1B19]/90 p-2 backdrop-blur-xl shadow-2xl shadow-black/50"
             >
               {SOCIALS.map((s, i) => (
                 <motion.a
