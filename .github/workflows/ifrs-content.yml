@@ -41,7 +41,7 @@ jobs:
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
       - name: Financial calculation regression
-        run: node --test scripts/tests/financial-regression.test.mjs
+        run: node --test scripts/tests/financial-regression.test.mjs scripts/tests/zakat-period.test.mjs
       - name: IFRS content integrity
         run: npm run ifrs:check-content
       - name: IFRS source catalogue, permission-aware importer and examples
