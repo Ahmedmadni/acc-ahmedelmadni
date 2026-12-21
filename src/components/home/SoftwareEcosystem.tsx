@@ -259,7 +259,7 @@ function StackedSoftwareCard({
                   {category}
                 </span>
 
-                <span className="font-mono text-[12px] text-[#8A8078]">
+                <span dir="ltr" className="font-mono text-[12px] text-[#8A8078]">
                   {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                 </span>
               </div>
@@ -363,7 +363,10 @@ function FeatureCard({
           </h2>
 
           <p className="mt-3 font-mono text-[12px] text-[#D8BD9C]/70">
-            {String(activeCard + 1).padStart(2, "0")} / {String(highlights.length).padStart(2, "0")}
+            <bdi dir="ltr">
+              {String(activeCard + 1).padStart(2, "0")} /{" "}
+              {String(highlights.length).padStart(2, "0")}
+            </bdi>
           </p>
 
           <div className="my-6">
