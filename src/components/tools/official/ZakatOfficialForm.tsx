@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import {
   DEFAULT_ENTITY,
   EntityHeaderForm,
   MoneyRow,
-  OfficialFormBanner,
+  DECLARATION_DRAFT_NOTICE,
+  DraftToolBanner,
   SectionCard,
   TotalRow,
   type EntityHeader,
@@ -316,11 +317,6 @@ const SUMMARY_FIELDS: { k: SumKeys; ar: string; en: string }[] = [
 type State = Record<string, number>;
 type AppliesState = Record<string, boolean>;
 
-function makeSadadInvoice(prefix: string) {
-  const n = Math.floor(100000000 + Math.random() * 899999999);
-  return `${prefix}${n}`;
-}
-
 const ALL_KEYS = [
   ...INCOME_FIELDS.map((f) => f.k),
   ...COGS_FIELDS.map((f) => f.k),
@@ -346,6 +342,8 @@ const ALL_FIELD_DEFS: FieldDef[] = ALL_KEYS.map((k) => ({
   helpAr: "",
   helpEn: "",
 }));
+
+const DRAFT_TITLE = { ar: "مسودة الإقرار الزكوي والضريبي", en: "Draft Zakat & Tax Declaration" };
 
 export function ZakatOfficialForm({ lang }: { lang: Lang }) {
   const [entity, setEntity] = useState<EntityHeader>(DEFAULT_ENTITY);
@@ -440,16 +438,6 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
     };
   }, [v, applies, entity.saudiOwnership, entity.nonSaudiOwnership]);
 
-  // Generated client-side only (Math.random) — computing this in useMemo would run
-  // during SSR too and produce a different number than the client's first render,
-  // causing a hydration mismatch. Start blank, fill in after mount.
-  const [sadadZakat, setSadadZakat] = useState("");
-  const [sadadTax, setSadadTax] = useState("");
-  useEffect(() => {
-    setSadadZakat(makeSadadInvoice("Z-"));
-    setSadadTax(makeSadadInvoice("T-"));
-  }, []);
-
   const inputsForArchive: Record<string, number> = {
     ...v,
     _saudi: entity.saudiOwnership,
@@ -474,9 +462,9 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
   const a = useDeclarationActions({
     type: "zakat",
     lang,
-    titleAr: "الإقرار الزكوي والضريبي (نموذج ZATCA)",
-    titleEn: "Zakat & Tax Declaration (ZATCA Form)",
-    pdfTitle: { ar: "الإقرار الزكوي والضريبي - ZATCA", en: "Zakat & Tax Declaration - ZATCA" },
+    titleAr: DRAFT_TITLE.ar,
+    titleEn: DRAFT_TITLE.en,
+    notice: DECLARATION_DRAFT_NOTICE,
     inputs: inputsForArchive,
     results: resultsForArchive,
     fields: ALL_FIELD_DEFS,
@@ -493,10 +481,12 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
 
   return (
     <div>
-      <OfficialFormBanner
+      <DraftToolBanner
         lang={lang}
-        titleAr="الإقرار (الزكوي / الضريبي) لكافة المكلفين ممن يحاسبون بموجب حسابات نظامية"
-        titleEn="Zakat / Tax Declaration for taxpayers under statutory accounts"
+        titleAr={DRAFT_TITLE.ar}
+        titleEn={DRAFT_TITLE.en}
+        notice={DECLARATION_DRAFT_NOTICE}
+        authorityLink
       />
 
       <EntityHeaderForm value={entity} onChange={setEntity} lang={lang} />
@@ -789,25 +779,6 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
           value={totals.totalZakatDue}
           highlight
         />
-
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <div className="rounded-md border border-emerald-400/40 bg-emerald-400/10 p-3">
-            <div className="text-[11px] font-bold text-emerald-200">
-              {t("سداد - رقم الفاتورة للزكاة", "SADAD invoice (Zakat)")}
-            </div>
-            <div dir="ltr" className="mt-1 font-mono text-base font-extrabold text-emerald-100">
-              {sadadZakat}
-            </div>
-          </div>
-          <div className="rounded-md border border-sky-400/40 bg-sky-400/10 p-3">
-            <div className="text-[11px] font-bold text-sky-200">
-              {t("سداد - رقم الفاتورة للضريبة", "SADAD invoice (Tax)")}
-            </div>
-            <div dir="ltr" className="mt-1 font-mono text-base font-extrabold text-sky-100">
-              {sadadTax}
-            </div>
-          </div>
-        </div>
       </SectionCard>
 
       <div className="mt-4">
@@ -825,9 +796,9 @@ export function ZakatOfficialForm({ lang }: { lang: Lang }) {
             isAuthed={a.isAuthed}
             refLinks={[
               {
-                ar: "لائحة جباية الزكاة - ZATCA",
-                en: "Zakat Collection Regulations - ZATCA",
-                url: "https://zatca.gov.sa/ar/RulesRegulations/Zakat/Pages/default.aspx",
+                ar: "اللائحة التنفيذية لجباية الزكاة (1445هـ)",
+                en: "Zakat Collection Implementing Regulations (1445 AH)",
+                url: "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ZakatRegulation_1445.pdf",
               },
               {
                 ar: "دليل الإقرار الزكوي والضريبي",

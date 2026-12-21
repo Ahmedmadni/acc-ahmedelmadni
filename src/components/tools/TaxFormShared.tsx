@@ -178,7 +178,7 @@ export function useDeclarationActions(opts: {
   lang: Lang;
   titleAr: string;
   titleEn: string;
-  pdfTitle: { ar: string; en: string };
+  notice: { ar: string; en: string };
   inputs: Record<string, number>;
   results: Record<string, number>;
   fields: FieldDef[];
@@ -203,7 +203,7 @@ export function useDeclarationActions(opts: {
     try {
       await exportToolReportPdf({
         elementId: "tool-report-capture",
-        title: opts.pdfTitle,
+        title: { ar: opts.titleAr, en: opts.titleEn },
         lang: opts.lang,
       });
     } catch (e) {
@@ -218,6 +218,7 @@ export function useDeclarationActions(opts: {
       fileName: `${opts.type}-${period || new Date().toISOString().slice(0, 10)}`,
       titleAr: opts.titleAr,
       titleEn: opts.titleEn,
+      notice: opts.notice,
       periodLabel: period || "—",
       inputs: opts.fields.map((f) => ({
         labelAr: f.ar,

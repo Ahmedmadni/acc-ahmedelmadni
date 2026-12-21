@@ -21,7 +21,7 @@ import {
   DEFAULT_ENTITY,
   EntityHeaderForm,
   MoneyRow,
-  OfficialFormBanner,
+  DraftToolBanner,
   SectionCard,
   type EntityHeader,
 } from "./OfficialFormShell";
@@ -161,10 +161,14 @@ export function FinancialStatementsBuilder({ lang }: { lang: Lang }) {
 
   return (
     <div>
-      <OfficialFormBanner
+      <DraftToolBanner
         lang={lang}
-        titleAr="معدّ القوائم المالية الكاملة من ميزان المراجعة"
-        titleEn="Full Financial Statements Builder from a Trial Balance"
+        titleAr="إعداد مسودات القوائم المالية من ميزان المراجعة"
+        titleEn="Draft Financial Statements from a Trial Balance"
+        notice={{
+          ar: "أداة مستقلة لإعداد مسودات القوائم المالية وتقدير الوعاء الزكوي. راجع النتائج قبل الاعتماد أو التقديم.",
+          en: "Independent tool for drafting financial statements and estimating the Zakat base. Review results before approval or filing.",
+        }}
       />
 
       {/* Step indicator */}

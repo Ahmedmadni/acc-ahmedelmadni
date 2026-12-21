@@ -1,4 +1,3 @@
-import { ShieldCheck } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 
 const inputCls =
@@ -32,42 +31,42 @@ export const DEFAULT_ENTITY: EntityHeader = {
   fyTo: "",
 };
 
-export function OfficialBadge({ lang }: { lang: Lang }) {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
-      <ShieldCheck className="size-3" />
-      {lang === "ar" ? "نموذج ZATCA الرسمي" : "Official ZATCA Form"}
-    </span>
-  );
-}
+export const ZATCA_URL = "https://zatca.gov.sa";
 
-export function OfficialFormBanner({
+export const DECLARATION_DRAFT_NOTICE = {
+  ar: "محاكي مستقل لإعداد مسودة الإقرار. لا يرسل الإقرار للهيئة ولا يصدر فاتورة سداد.",
+  en: "Independent simulator for preparing a draft return. It does not file with ZATCA or issue a SADAD invoice.",
+};
+
+export function DraftToolBanner({
   lang,
   titleAr,
   titleEn,
+  notice,
+  authorityLink = false,
 }: {
   lang: Lang;
   titleAr: string;
   titleEn: string;
+  notice: Record<Lang, string>;
+  authorityLink?: boolean;
 }) {
   return (
-    <div className="mb-5 overflow-hidden rounded-xl border-2 border-emerald-400/40 bg-gradient-to-l from-emerald-500/10 via-[#04101f] to-[#0a2540] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <OfficialBadge lang={lang} />
-          <div className="mt-2 text-lg font-extrabold text-[#f3d28a] md:text-xl">
-            {lang === "ar" ? titleAr : titleEn}
-          </div>
-          <div className="text-[11px] text-emerald-200/80">
-            {lang === "ar"
-              ? "مطابق لنموذج هيئة الزكاة والضريبة والجمارك (ZATCA)"
-              : "Matches the official ZATCA declaration template"}
-          </div>
-        </div>
-        <div className="rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold text-emerald-200">
-          ZATCA · KSA
-        </div>
-      </div>
+    <div className="mb-5 rounded-xl border border-[#d7aa52]/40 bg-[#0a2540] p-4">
+      <h2 className="text-lg font-extrabold text-[#f3d28a] md:text-xl">
+        {lang === "ar" ? titleAr : titleEn}
+      </h2>
+      <p className="mt-1 text-sm text-[var(--fg)]">{notice[lang]}</p>
+      {authorityLink && (
+        <a
+          href={ZATCA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-sm font-semibold text-[#f3d28a] underline underline-offset-4 print:text-[#8a5a13]"
+        >
+          {lang === "ar" ? "موقع هيئة الزكاة والضريبة والجمارك" : "Visit the ZATCA website"}
+        </a>
+      )}
     </div>
   );
 }

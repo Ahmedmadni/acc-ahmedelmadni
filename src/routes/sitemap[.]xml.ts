@@ -35,7 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           entries.push({
             path: `/tools/${tool.id}`,
             changefreq: "monthly",
-            priority: tool.official ? "0.9" : "0.7",
+            priority: "0.7",
           });
         }
 
