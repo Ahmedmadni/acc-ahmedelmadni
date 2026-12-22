@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 const origin = new URL(process.env.IFRS_SMOKE_URL ?? "http://127.0.0.1:4173");
 assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use local preview");
 const url = path => new URL(path, origin).href;
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}) });
 try {
   for (const width of [360, 390]) {
     for (const lang of ["ar", "en"]) {
@@ -27,11 +27,16 @@ try {
       assert.equal(await newTab.getAttribute("aria-current"), "page");
       assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 4);
+      assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 5);
       assert.equal(await hub.getByRole("heading", { name: lang === "ar" ? "فهرس المصطلحات" : "Terminology Index", exact: true }).count(), 1);
       assert.equal(await hub.getByText("مسرد المصطلحات", { exact: true }).count(), 0);
       assert.equal(await hub.locator('[data-dipifr-library-link="start"]').getAttribute("href"), "/library/standards#dipifr-start");
       assert.equal(await hub.locator('[data-dipifr-library-link="progress"]').getAttribute("href"), "/library/standards#dipifr-progress");
+      assert.equal(await hub.locator('[data-dipifr-library-link="mock-exams"]').getAttribute("href"), "/library/dipifr-exams");
+      await hub.locator('[data-dipifr-library-link="mock-exams"]').click();
+      await page.waitForURL("**/library/dipifr-exams");
+      await page.locator('[data-dipifr-catalog]').waitFor();
+      assert.equal(await page.locator('[data-dipifr-model-card]').count(), 15);
       for (const href of ["/library/standards", "/library/glossary", "/library/cma"]) {
         await page.goto(url(href), { waitUntil: "networkidle" });
         assert.equal(await newTab.getAttribute("aria-current"), "location");

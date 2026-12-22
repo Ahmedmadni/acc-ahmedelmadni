@@ -85,7 +85,8 @@ function LibraryLayout() {
     setNotebook({ path, open });
   }, [path]);
   const studySection = studySectionForPath(path);
-  const lang = studySection ? studyLanguages[studySection] : siteLang;
+  const examWorkspace = /^\/library\/dipifr-exams(?:\/|$)/.test(path);
+  const lang = examWorkspace ? "ar" : studySection ? studyLanguages[studySection] : siteLang;
   const isRTL = lang === "ar";
 
   // Scoped study-language changes also update accessibility metadata, without
@@ -106,7 +107,7 @@ function LibraryLayout() {
       setSiteLang(lang === "en" ? "ar" : "en");
     }
   }
-  const inCertifications = /^\/library\/(certifications|standards|glossary|cma)(?:\/|$)/.test(path);
+  const inCertifications = /^\/library\/(certifications|standards|glossary|cma|dipifr-exams)(?:\/|$)/.test(path);
   const current = inCertifications ? "certifications"
     : path.includes("/library/books") ? "books"
     : path.includes("/library/templates") ? "templates"
@@ -149,7 +150,7 @@ function LibraryLayout() {
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
         <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9] accounting-library-no-underlines">
-            {!focus && (
+            {!focus && !examWorkspace && (
               <header
                 data-library-header
                 className="sticky top-0 z-40 border-b border-[#A88765]/20 bg-[#151412]/85 backdrop-blur-xl"
@@ -179,7 +180,7 @@ function LibraryLayout() {
               </header>
             )}
 
-            {!focus && (
+            {!focus && !examWorkspace && (
               <div
                 data-library-tabs
                 className="w-full px-4 sm:px-8 lg:px-16 mt-6 "
@@ -246,7 +247,7 @@ function LibraryLayout() {
             </button>
           )}
 
-          <button
+          {!examWorkspace && <button
             type="button"
             onClick={() => setFocus((f) => !f)}
             aria-pressed={focus}
@@ -271,7 +272,7 @@ function LibraryLayout() {
                   ? "Exit Focus"
                   : "Focus Mode"}
             </span>
-          </button>
+          </button>}
         </div>
       </FocusCtx.Provider>
     </LibLangCtx.Provider>
