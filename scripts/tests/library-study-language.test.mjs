@@ -17,7 +17,7 @@ vm.runInNewContext(transformed, {
     throw Error("Unexpected import " + name);
   },
 });
-const { studySectionForPath, studyLanguageStorageKey, readStudyLanguage } = module.exports;
+const { studySectionForPath, studyLanguageStorageKey, readStudyLanguage, isDipIfrExamWorkspace, resolveLibraryLanguage } = module.exports;
 
 test("CMA and IFRS both resolve within their nested study routes; other pages retain site language", () => {
   assert.equal(studySectionForPath("/library/cma"), "cma");
@@ -29,6 +29,7 @@ test("CMA and IFRS both resolve within their nested study routes; other pages re
   assert.equal(studySectionForPath("/library/standards/ifrs-17"), "standards");
   assert.equal(studySectionForPath("/library/standards/ias-2"), "standards");
   assert.equal(studySectionForPath("/library/books"), null);
+  assert.equal(studySectionForPath("/library/dipifr-exams"), null, "Exam remains independent of study notebooks and language preference");
   assert.equal(studySectionForPath("/library/standards-old"), null);
   assert.equal(studySectionForPath("/"), null);
 });
@@ -54,6 +55,31 @@ test("Arabic is selected only for the section explicitly saved; other study sect
   assert.equal(readStudyLanguage("standards", read), "ar");
 });
 
+test("Only the exact mock-exam workspace is Arabic-first; legacy language preferences remain unchanged", () => {
+  const examPaths = ["/library/dipifr-exams", "/library/dipifr-exams/", "/library/dipifr-exams/model-01"];
+  const nonExamPaths = ["/library/dipifr-exams-old", "/library/cma", "/library/standards", "/library/glossary", "/library/certifications", "/library/books", "/"];
+  for (const path of examPaths) assert.equal(isDipIfrExamWorkspace(path), true);
+  for (const path of nonExamPaths) assert.equal(isDipIfrExamWorkspace(path), false);
+
+  for (const siteLang of ["ar", "en"]) {
+    for (const cma of ["ar", "en"]) {
+      for (const standards of ["ar", "en"]) {
+        const studyLanguages = Object.freeze({ cma, standards });
+        for (const path of examPaths) assert.equal(resolveLibraryLanguage(path, siteLang, studyLanguages), "ar");
+        assert.equal(resolveLibraryLanguage("/library/cma", siteLang, studyLanguages), cma);
+        assert.equal(resolveLibraryLanguage("/library/cma/", siteLang, studyLanguages), cma);
+        for (const path of ["/library/standards", "/library/standards/ias-16", "/library/glossary"]) {
+          assert.equal(resolveLibraryLanguage(path, siteLang, studyLanguages), standards);
+        }
+        for (const path of ["/library/dipifr-exams-old", "/library/certifications", "/library/books", "/"]) {
+          assert.equal(resolveLibraryLanguage(path, siteLang, studyLanguages), siteLang);
+        }
+        assert.deepEqual(studyLanguages, { cma, standards }, "Displaying an exam never mutates saved preferences");
+      }
+    }
+  }
+});
+
 test("Study routes consume library language context rather than global language directly", async () => {
   const [layout,cma,standards,standard,quiz] = await Promise.all([
     readFile("src/routes/library.tsx", "utf8"),
@@ -66,7 +92,12 @@ test("Study routes consume library language context rather than global language 
     assert.match(content,/const lang = useLibLang\(\);/,name);
     assert.doesNotMatch(content,/useSiteLang/,"Global site language must not override "+name);
   }
-  assert.match(layout,/const lang = studySection \? studyLanguages\[studySection\] : siteLang;/);
+  assert.match(layout,/const examWorkspace = isDipIfrExamWorkspace\(path\);/);
+  assert.match(layout,/const lang = resolveLibraryLanguage\(path, siteLang, studyLanguages\);/);
+  assert.match(layout,/function toggleLibraryLanguage\(\) \{[\s\S]*?if \(examWorkspace\) return;/,
+    "Exam language must not overwrite the global or curriculum choice");
+  assert.match(layout,/\{!focus && !examWorkspace && \(\s*<header/,
+    "Global language toggle remains absent from the exam workspace");
   assert.match(layout,/setStudyLanguage\(studySection, lang === "en" \? "ar" : "en"\)/);
   assert.match(layout,/LibLangCtx\.Provider value=\{lang\}/);
   assert.match(layout,/document\.documentElement\.dir = isRTL \? "rtl" : "ltr"/);

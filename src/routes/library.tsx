@@ -15,7 +15,7 @@ import {
   Minimize2,
 } from "lucide-react";
 import { type Lang } from "@/lib/i18n";
-import { studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
+import { isDipIfrExamWorkspace, resolveLibraryLanguage, studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
 import { StudyNotebook } from "@/components/library/StudyNotebook";
 import { LibLangCtx } from "@/lib/library-language-context";
 
@@ -85,8 +85,8 @@ function LibraryLayout() {
     setNotebook({ path, open });
   }, [path]);
   const studySection = studySectionForPath(path);
-  const examWorkspace = /^\/library\/dipifr-exams(?:\/|$)/.test(path);
-  const lang = examWorkspace ? "ar" : studySection ? studyLanguages[studySection] : siteLang;
+  const examWorkspace = isDipIfrExamWorkspace(path);
+  const lang = resolveLibraryLanguage(path, siteLang, studyLanguages);
   const isRTL = lang === "ar";
 
   // Scoped study-language changes also update accessibility metadata, without
@@ -101,6 +101,8 @@ function LibraryLayout() {
   }, [lang, isRTL, siteLang]);
 
   function toggleLibraryLanguage() {
+    // The exam workspace is independently Arabic-first; it has no language toggle.
+    if (examWorkspace) return;
     if (studySection) {
       setStudyLanguage(studySection, lang === "en" ? "ar" : "en");
     } else {
