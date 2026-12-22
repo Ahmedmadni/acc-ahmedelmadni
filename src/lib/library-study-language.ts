@@ -16,6 +16,25 @@ export function studySectionForPath(pathname: string): StudySection | null {
   return null;
 }
 
+/** The original mock-exam workspace has its own Arabic-first interface. */
+export function isDipIfrExamWorkspace(pathname: string): boolean {
+  return /^\/library\/dipifr-exams(?:\/|$)/.test(pathname);
+}
+
+/**
+ * Exam display language is scoped to its route, without changing saved preferences.
+ * Every other library route retains the existing per-curriculum or site fallback.
+ */
+export function resolveLibraryLanguage(
+  pathname: string,
+  siteLang: Lang,
+  studyLanguages: StudyLanguagePreferences,
+): Lang {
+  if (isDipIfrExamWorkspace(pathname)) return "ar";
+  const studySection = studySectionForPath(pathname);
+  return studySection ? studyLanguages[studySection] : siteLang;
+}
+
 export function studyLanguageStorageKey(section: StudySection): string {
   return LANGUAGE_KEYS[section];
 }

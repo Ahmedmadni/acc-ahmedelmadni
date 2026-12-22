@@ -35,6 +35,7 @@ import { Route as LibraryBooksRouteImport } from './routes/library.books'
 import { Route as LibraryCertificationsRouteImport } from './routes/library.certifications'
 import { Route as LibraryCmaRouteImport } from './routes/library.cma'
 import { Route as LibraryCoursesRouteImport } from './routes/library.courses'
+import { Route as LibraryDipifrExamsRouteImport } from './routes/library.dipifr-exams'
 import { Route as LibraryGlossaryRouteImport } from './routes/library.glossary'
 import { Route as LibraryStandardsRouteImport } from './routes/library.standards'
 import { Route as LibraryTemplatesRouteImport } from './routes/library.templates'
@@ -185,6 +186,11 @@ const LibraryCoursesRoute = LibraryCoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => LibraryRoute,
 } as any)
+const LibraryDipifrExamsRoute = LibraryDipifrExamsRouteImport.update({
+  id: '/dipifr-exams',
+  path: '/dipifr-exams',
+  getParentRoute: () => LibraryRoute,
+} as any)
 const LibraryGlossaryRoute = LibraryGlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
@@ -304,6 +310,7 @@ export interface FileRoutesByFullPath {
   '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
   '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
   '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
   '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
@@ -393,6 +401,7 @@ export interface FileRoutesById {
   '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
   '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
@@ -439,6 +448,7 @@ export interface FileRouteTypes {
     | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
     | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
@@ -482,6 +492,7 @@ export interface FileRouteTypes {
     | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
     | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
@@ -527,6 +538,7 @@ export interface FileRouteTypes {
     | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
     | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
@@ -760,6 +772,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryCoursesRouteImport
       parentRoute: typeof LibraryRoute
     }
+    '/library/dipifr-exams': {
+      id: '/library/dipifr-exams'
+      path: '/dipifr-exams'
+      fullPath: '/library/dipifr-exams'
+      preLoaderRoute: typeof LibraryDipifrExamsRouteImport
+      parentRoute: typeof LibraryRoute
+    }
     '/library/glossary': {
       id: '/library/glossary'
       path: '/glossary'
@@ -913,6 +932,7 @@ interface LibraryRouteChildren {
   LibraryCertificationsRoute: typeof LibraryCertificationsRoute
   LibraryCmaRoute: typeof LibraryCmaRoute
   LibraryCoursesRoute: typeof LibraryCoursesRoute
+  LibraryDipifrExamsRoute: typeof LibraryDipifrExamsRoute
   LibraryGlossaryRoute: typeof LibraryGlossaryRoute
   LibraryStandardsRoute: typeof LibraryStandardsRoute
   LibraryTemplatesRoute: typeof LibraryTemplatesRoute
@@ -926,6 +946,7 @@ const LibraryRouteChildren: LibraryRouteChildren = {
   LibraryCertificationsRoute: LibraryCertificationsRoute,
   LibraryCmaRoute: LibraryCmaRoute,
   LibraryCoursesRoute: LibraryCoursesRoute,
+  LibraryDipifrExamsRoute: LibraryDipifrExamsRoute,
   LibraryGlossaryRoute: LibraryGlossaryRoute,
   LibraryStandardsRoute: LibraryStandardsRoute,
   LibraryTemplatesRoute: LibraryTemplatesRoute,

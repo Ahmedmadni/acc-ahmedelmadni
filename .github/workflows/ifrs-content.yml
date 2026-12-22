@@ -40,6 +40,8 @@ jobs:
           cache: npm
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
+      - name: DipIFR mock exam engine and original model verification
+        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs
       - name: Financial calculation regression
         run: node --test scripts/tests/financial-regression.test.mjs
       - name: IFRS content integrity

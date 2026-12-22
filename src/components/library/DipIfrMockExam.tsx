@@ -1,0 +1,412 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  AlarmClock, ArrowLeft, BookOpen, Calculator, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList,
+  Clock3, Download, FileText, Flag, GraduationCap, LockKeyhole, NotebookPen, Play, Printer, ShieldCheck, TriangleAlert,
+} from "lucide-react";
+import { paper01 } from "@/data/dipifr-mock-paper-01";
+import type { DipIfrMockPaper, MockQuestion, MockQuestionSolution } from "@/lib/dipifr-mock-types";
+import {
+  createAttempt, reconcileAttempt, selectQuestion, updateAnswer, toggleFlag, submitAttempt,
+  remainingMs, loadAttempt, saveAttempt, storageKey, toggleReviewItem, attemptStatus, MAX_WRITING_LENGTH, type Attempt, type AttemptMode,
+} from "@/lib/dipifr-mock-engine";
+import { MockWritingEditor, MockSpreadsheet, MockCalculator, decodeWriting, encodeWriting } from "./DipIfrMockAnswer";
+import { MockReview, MockPrintReport, exportMockAnswers } from "./DipIfrMockReview";
+import "./dipifr-mock-exam.css";
+
+type ModelSlot = { number: number; paper?: DipIfrMockPaper; loadSolutions?: () => Promise<MockQuestionSolution[]> };
+// Each release adds its original paper and its deferred solution loader here.
+// Unavailable cards contain no unpublished questions or placeholder answer key.
+const modelSlots: ModelSlot[] = Array.from({ length: 15 }, (_, index) => index === 0
+  ? { number: 1, paper: paper01, loadSolutions: () => import("@/data/dipifr-mock-solution-01").then(m => m.paper01Solutions) }
+  : { number: index + 1 });
+const modes: { id: AttemptMode; title: string; description: string; icon: typeof Clock3 }[] = [
+  { id: "timed", title: "امتحان موقوت", description: "195 دقيقة · جميع الأسئلة الأربعة · محاكاة كاملة", icon: Clock3 },
+  { id: "practice", title: "تدريب بلا وقت", description: "ورقة كاملة دون عد تنازلي، للتدريب على المنهجية", icon: BookOpen },
+  { id: "single", title: "سؤال منفرد", description: "اختر سؤالًا واحدًا من 25 درجة دون مؤقت إلزامي", icon: FileText },
+];
+type MobileTab = "question" | "answer" | "calculations" | "notes";
+const tabs: { id: MobileTab; title: string; Icon: typeof FileText }[] = [
+  { id: "question", title: "السؤال", Icon: FileText },
+  { id: "answer", title: "الإجابة", Icon: NotebookPen },
+  { id: "calculations", title: "الحسابات", Icon: Calculator },
+  { id: "notes", title: "الملاحظات", Icon: ClipboardList },
+];
+
+function durationLabel(ms: number | null): string {
+  if (ms === null) return "بلا مؤقت";
+  const seconds = Math.ceil(Math.max(0, ms) / 1000);
+  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(value => String(value).padStart(2, "0")).join(":");
+}
+
+function warningText(ms: number | null): string {
+  if (ms === null) return "";
+  if (ms <= 0) return "انتهى الوقت. سُلّمت المحاولة تلقائيًا.";
+  if (ms <= 60_000) return "متبقي دقيقة واحدة. أكمل النقاط الأخيرة.";
+  if (ms <= 5 * 60_000) return "متبقي 5 دقائق. راجع إجاباتك.";
+  if (ms <= 15 * 60_000) return "متبقي 15 دقيقة. خصصها للمراجعة.";
+  return "";
+}
+
+function QuestionPaper({
+  question, partId, onPart,
+}: { question: MockQuestion; partId: string; onPart: (id: string) => void }) {
+  return <section className="dm-question-document" dir="ltr" lang="en" aria-label={`Question ${question.number} paper`}>
+    <header className="dm-document-head">
+      <div><span>QUESTION {question.number} / 4</span><h2>{question.title}</h2></div>
+      <span className="dm-document-marks">25 marks</span>
+    </header>
+    {question.exhibits.map((exhibit, index) => <section className="dm-exhibit" key={index}>
+      <h3><span className="dm-exhibit-index">{String(index + 1).padStart(2, "0")}</span>{exhibit.title}</h3>
+      {exhibit.paragraphs?.map((paragraph, n) => <p key={n}>{paragraph}</p>)}
+      {exhibit.table && <div className="dm-exhibit-scroll" tabIndex={0} aria-label={exhibit.title + " table"}><table className="dm-data-table">
+        <thead><tr>{exhibit.table.headers.map((header, n) => <th scope="col" key={n}>{header}</th>)}</tr></thead>
+        <tbody>{exhibit.table.rows.map((row, n) => <tr key={n}>{row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell}</th> : <td key={k}>{cell}</td>)}</tr>)}</tbody>
+      </table></div>}
+    </section>)}
+    <section className="dm-requirements">
+      <h3>Requirements</h3>
+      {question.parts.map((part) => <div className="dm-requirement" key={part.id} data-current={partId === part.id || undefined}>
+        <div><strong>{part.label}</strong><span>{part.marks} marks</span></div><p>{part.requirement}</p>
+        <button className="dm-inline" type="button" onClick={() => onPart(part.id)}>Answer {part.label} <ChevronRight size={14}/></button>
+      </div>)}
+    </section>
+  </section>;
+}
+
+function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onChoose: (paper: DipIfrMockPaper) => void; onResume: () => void }) {
+  return <main className="dm-catalog" data-dipifr-catalog>
+    <nav className="dm-breadcrumb" aria-label="مسار الصفحة"><a href="/library/certifications"><GraduationCap size={17} /> الشهادات المهنية</a><ChevronLeft size={14} aria-hidden/><span>DipIFR</span></nav>
+    <header className="dm-catalog-hero">
+      <div>
+        <span className="dm-eyebrow"><ShieldCheck size={17} /> محاكاة تعليمية أصلية · ديسمبر 2026 / يونيو 2027</span>
+        <h1>مختبر امتحانات <bdi>DipIFR</bdi></h1>
+        <p>ادخل تجربة منظّمة تحاكي بيئة الامتحان: أربع مسائل تطبيقية، مساحة كتابة وحسابات، وتصحيح ذاتي بعد التسليم.</p>
+        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA.</span>
+      </div>
+      <div className="dm-hero-stats" aria-label="مواصفات الامتحان">
+        <div><Clock3 size={23} /><strong dir="ltr">3:15</strong><span>ساعات : دقائق</span></div>
+        <div><ClipboardList size={23} /><strong>4</strong><span>أسئلة إلزامية</span></div>
+        <div><CheckCircle2 size={23} /><strong>100</strong><span>درجة إجمالية</span></div>
+      </div>
+    </header>
+    {saved && <div className="dm-resume" role="status"><div><strong>{saved.status === "submitted" ? "محاولة محفوظة للمراجعة" : "لديك محاولة محفوظة"}</strong>
+      <p>{saved.mode === "timed" ? "الوقت الموقوت يستمر أثناء إغلاق الصفحة." : "إجاباتك محفوظة في هذا المتصفح."}</p></div>
+      <button type="button" className="dm-primary" onClick={onResume} data-mock-resume>{saved.status === "submitted" ? "راجع المحاولة" : "استئناف المحاولة"}<ChevronLeft size={17} /></button></div>}
+    <section aria-labelledby="dm-models-heading">
+      <div className="dm-section-heading"><div><h2 id="dm-models-heading">نماذج المحاكاة</h2><p>يتاح كل نموذج بعد مراجعة المحتوى والاختبار.</p></div><span className="dm-status-pill"><bdi>{modelSlots.filter(slot => slot.paper).length} / {modelSlots.length}</bdi> متاح</span></div>
+      <div className="dm-model-grid">
+        {modelSlots.map(({ number, paper }) => (
+          <article className={`dm-model-card ${paper ? "dm-model-live" : ""}`} data-dipifr-model-card={number} key={number}>
+            <div className="dm-model-top"><span className="dm-model-number" dir="ltr">{String(number).padStart(2, "0")}</span>
+              <span className={`dm-status-pill ${paper ? "dm-available" : "dm-locked"}`}>{paper ? <><CheckCircle2 size={15} /> متاح</> : <><LockKeyhole size={14} /> قيد الإعداد</>}</span></div>
+            <h3>{paper ? paper.title.ar : `النموذج ${number}`}</h3>
+            {paper ? <><p dir="ltr" lang="en">{paper.title.en}</p><div className="dm-model-details"><span>{paper.questions.length} أسئلة</span><span>{paper.questions.reduce((total,q) => total+q.parts.reduce((subtotal,p) => subtotal+p.marks,0),0)} درجة</span><span>{paper.durationMinutes} دقيقة</span></div>
+              <button className="dm-primary" type="button" data-mock-choose={number} onClick={() => onChoose(paper)}>اختيار النموذج <ChevronLeft size={18} /></button></>
+              : <><p>سيضاف المحتوى الأصلي بعد التحقق والمراجعة.</p><span className="dm-model-disabled">غير متاح للتقديم الآن</span></>}
+          </article>
+        ))}
+      </div>
+    </section>
+    <footer className="dm-catalog-foot">بيانات المحاولة محفوظة محليًا؛ لا ترسل إجاباتك لأي خدمة خارجية. راجع <a href="/library/standards">دروس المعايير</a> و<a href="/library/glossary">فهرس المصطلحات</a>.</footer>
+  </main>;
+}
+
+export function DipIfrMockExam() {
+  const [stage, setStage] = useState<"catalog" | "start" | "exam">("catalog");
+  const [paper, setPaper] = useState<DipIfrMockPaper>(paper01);
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const attemptRef = useRef<Attempt | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  const [saveOk, setSaveOk] = useState(true);
+  const [unreadableSaved, setUnreadableSaved] = useState(false);
+  const [contentWarning, setContentWarning] = useState(false);
+  const [now, setNow] = useState(Date.now);
+  const [mode, setMode] = useState<AttemptMode>("timed");
+  const [singleId, setSingleId] = useState(paper01.questions[0].id);
+  const [partByQuestion, setPartByQuestion] = useState<Record<string, string>>({});
+  const [tab, setTab] = useState<MobileTab>("question");
+  const [solutions, setSolutions] = useState<MockQuestionSolution[] | null>(null);
+  const [solutionError, setSolutionError] = useState(false);
+  const [confirm, setConfirm] = useState<"submit" | "restart" | null>(null);
+  const confirmRef = useRef<HTMLDialogElement>(null);
+
+  // Library navigation and the site's global smooth-scroll must not leave
+  // the catalog or newly opened exam half off-screen. Reset after the DOM
+  // commits, and let the timer header remain flush with the viewport.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [stage]);
+  useLayoutEffect(() => {
+    if (stage !== "exam") return;
+    document.querySelectorAll<HTMLElement>(".dm-question-pane,.dm-answer-pane").forEach(pane => { pane.scrollTop = 0; });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [stage, attempt?.currentQuestionId]);
+  useLayoutEffect(() => {
+    if (stage === "exam" && window.matchMedia("(max-width: 899px)").matches) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [stage, tab]);
+
+  const persist = useCallback((next: Attempt, replaceExisting = false) => {
+    attemptRef.current = next;
+    setAttempt(next);
+    if (next.status === "submitted") setConfirm(current => current === "submit" ? null : current);
+    try { setSaveOk(saveAttempt(window.localStorage, next, { replaceExisting })); }
+    catch { setSaveOk(false); }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(storageKey(paper.id));
+      const saved = loadAttempt(window.localStorage, paper.id, paper.questions.map(q => q.id));
+      setUnreadableSaved(raw !== null && saved === null);
+      attemptRef.current = saved;
+      setAttempt(saved);
+      if (saved) setSaveOk(saveAttempt(window.localStorage, saved));
+    } catch { setSaveOk(false); }
+    setNow(Date.now());
+    setHydrated(true);
+  }, [paper]);
+
+  useEffect(() => {
+    const active = attemptRef.current;
+    if (!active || active.status !== "in-progress" || active.mode !== "timed") return;
+    const tick = () => {
+      const current = attemptRef.current;
+      if (!current || current.status !== "in-progress") return;
+      const time = Date.now();
+      setNow(time);
+      const next = reconcileAttempt(current, time);
+      if (next.status !== current.status) persist(next);
+    };
+    tick();
+    const interval = window.setInterval(tick, 1000);
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => { window.clearInterval(interval); window.removeEventListener("focus", tick); document.removeEventListener("visibilitychange", tick); };
+  }, [attempt?.attemptId, attempt?.status, attempt?.mode, persist]);
+
+  useEffect(() => {
+    const active = attemptRef.current;
+    if (stage !== "exam" || active?.status !== "submitted") return;
+    const loader = modelSlots.find(slot => slot.paper?.id === paper.id)?.loadSolutions;
+    if (!loader) return;
+    let current = true;
+    setSolutionError(false);
+    setSolutions(null);
+    loader().then(value => { if (current) setSolutions(value.filter(item => active.questionIds.includes(item.questionId))); }).catch(() => { if (current) setSolutionError(true); });
+    return () => { current = false; };
+  }, [stage, paper.id, attempt?.attemptId, attempt?.status]);
+
+  useEffect(() => {
+    const dialog = confirmRef.current;
+    if (!dialog) return;
+    if (confirm && !dialog.open) dialog.showModal();
+    else if (!confirm && dialog.open) dialog.close();
+  }, [confirm]);
+
+  function choose(nextPaper: DipIfrMockPaper) {
+    if (nextPaper.id !== paper.id) setHydrated(false);
+    setPaper(nextPaper);
+    setMode("timed");
+    setSingleId(nextPaper.questions[0].id);
+    setStage("start");
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  function enterSaved() {
+    if (!attemptRef.current) return;
+    const current = reconcileAttempt(attemptRef.current, Date.now());
+    persist(current);
+    setStage("exam");
+    setTab("question");
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  function start() {
+    const next = createAttempt(paper.id, paper.questions.map(q => q.id), mode, Date.now(), mode === "single" ? singleId : undefined);
+    persist(next, true);
+    setUnreadableSaved(false);
+    setContentWarning(false);
+    setPartByQuestion({});
+    setSolutions(null);
+    setTab("question");
+    setNow(Date.now());
+    setStage("exam");
+    setConfirm(null);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  function begin() {
+    if (attemptRef.current || unreadableSaved) setConfirm("restart"); else start();
+  }
+  function transition(transform: (current: Attempt) => Attempt) {
+    const current = attemptRef.current;
+    if (current) persist(transform(current));
+  }
+  function update(patch: Parameters<typeof updateAnswer>[2]) {
+    transition(current => updateAnswer(current, current.currentQuestionId, patch, Date.now()));
+  }
+  function switchQuestion(questionId: string) {
+    const isReview = attemptRef.current?.status === "submitted";
+    transition(current => selectQuestion(current, questionId, Date.now()));
+    if (!isReview) setTab("question");
+  }
+  function confirmAction() {
+    if (confirm === "submit") {
+      transition(current => submitAttempt(current, Date.now(), "manual"));
+      setConfirm(null);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } else if (confirm === "restart") start();
+  }
+  const question = attempt ? paper.questions.find(q => q.id === attempt.currentQuestionId) : undefined;
+  const answer = attempt && question ? attempt.answers[question.id] : undefined;
+  const part = question?.parts.find(item => item.id === partByQuestion[question.id]) ?? question?.parts[0];
+  function selectPart(id: string) {
+    if (!question) return;
+    setPartByQuestion(old => ({ ...old, [question.id]: id }));
+    setTab("answer");
+  }
+  const time = attempt ? remainingMs(attempt, now) : null;
+  const currentIndex = attempt ? attempt.questionIds.indexOf(attempt.currentQuestionId) : -1;
+  const started = attempt?.questionIds.filter(id => {
+    const item = attempt.answers[id];
+    return !!(item.writing || item.notes || Object.keys(item.cells).length);
+  }).length ?? 0;
+  const marks = attempt?.questionIds.length === 1 ? 25 : 100;
+
+  return <div dir="rtl" lang="ar" className="dipifr-mock-root" data-dipifr-mock>
+    {unreadableSaved && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> توجد محاولة محفوظة تعذر قراءتها. لم تُحذف؛ ستُستبدل فقط إذا أكدت بدء محاولة جديدة.</div>}
+    {contentWarning && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> تجاوزت سعة الإجابة. لم تُستبدل الإجابة المحفوظة. اختصر النص الجديد أو صدّر إجاباتك.</div>}
+    {stage === "catalog" && <MockCatalog saved={attempt} onChoose={choose} onResume={enterSaved}/>}
+    {stage === "start" && <main className="dm-start">
+      <button className="dm-back" type="button" onClick={() => setStage("catalog")}><ChevronRight size={19}/> العودة إلى النماذج</button>
+      <div className="dm-start-hero"><span className="dm-eyebrow">النموذج {String(paper.number).padStart(2, "0")} · {paper.session}</span>
+        <h1>قبل بدء الامتحان</h1><p>اختر طريقة التدريب الملائمة لك. يمكنك التنقل بين الأسئلة دون قيود.</p></div>
+      <div className="dm-start-grid">
+        <section className="dm-panel"><h2>تعليمات الامتحان</h2>
+          <ul className="dm-instruction-list">
+            <li><Clock3 size={21}/><span><b>3 ساعات و15 دقيقة</b><br/>اقترح 45 دقيقة لكل سؤال و15 دقيقة للقراءة النهائية والمراجعة.</span></li>
+            <li><ClipboardList size={21}/><span><b>4 أسئلة × 25 درجة</b><br/>أجب عن كل المطلوب، موضحًا الحسابات والقيود والأسباب.</span></li>
+            <li><Flag size={21}/><span><b>التنقل والمراجعة</b><br/>يمكنك تعليم سؤال والعودة إليه في أي وقت قبل التسليم.</span></li>
+            <li><ShieldCheck size={21}/><span><b>حفظ واستئناف محلي</b><br/>الوقت يستمر في الوضع الموقوت وإن غادرت؛ الحلول متاحة بعد التسليم فقط.</span></li>
+          </ul>
+          <p className="dm-hint">ورقة الأسئلة باللغة الإنجليزية لمحاكاة الاختبار. واجهة التدريب عربية، مع الحل والتصحيح بالعربية والإنجليزية.</p>
+        </section>
+        <section className="dm-panel"><h2>وضع المحاولة</h2>
+          <div className="dm-mode-list" role="radiogroup" aria-label="وضع المحاولة">{modes.map(({ id, title, description, icon: Icon }) => <label className="dm-mode" key={id} data-selected={mode === id || undefined}>
+            <input type="radio" name="dipifr-mode" value={id} checked={mode === id} onChange={() => setMode(id)} />
+            <Icon size={22}/><span><strong>{title}</strong><small>{description}</small></span>
+          </label>)}</div>
+          {mode === "single" && <label className="dm-select-label">السؤال المطلوب
+            <select value={singleId} onChange={event => setSingleId(event.target.value)} aria-label="اختر السؤال المنفرد">
+              {paper.questions.map(item => <option value={item.id} key={item.id}>Q{item.number} · {item.title}</option>)}
+            </select></label>}
+          <button className="dm-primary dm-start-button" type="button" disabled={!hydrated} onClick={begin} data-mock-start><Play size={20} /> ابدأ المحاولة</button>
+          {attempt && <button className="dm-secondary dm-start-button" type="button" onClick={enterSaved}>استئناف / مراجعة المحاولة المحفوظة</button>}
+        </section>
+      </div>
+    </main>}
+    {!saveOk && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> تعذر الحفظ المحلي (قد تكون السعة ممتلئة أو توجد محاولة أحدث). صدّر إجاباتك قبل المغادرة.</div>}
+    {stage === "exam" && attempt && attempt.status === "in-progress" && question && answer && part && (
+      <main className="dm-exam" data-mock-attempt data-mode={attempt.mode}>
+        <header className="dm-exam-bar">
+          <div className="dm-exam-topline">
+            <button type="button" className="dm-icon-button" aria-label="العودة إلى النماذج مع حفظ المحاولة" title="العودة إلى النماذج" onClick={() => setStage("catalog")}><ArrowLeft size={19}/></button>
+            <span className="dm-exam-brand"><GraduationCap size={20}/> <bdi>DipIFR · {String(paper.number).padStart(2, "0")}</bdi></span>
+            <span className={`dm-timer ${time !== null && time <= 5 * 60_000 ? "dm-timer-alert" : ""}`} aria-label="الوقت المتبقي" data-mock-timer><AlarmClock size={20}/><bdi>{durationLabel(time)}</bdi></span>
+            <div className="dm-top-actions">
+              <button type="button" className="dm-icon-button dm-desktop-only" title="تنزيل الإجابات" aria-label="تنزيل الإجابات" onClick={() => exportMockAnswers(paper, attempt)}><Download size={18}/></button>
+              <button type="button" className="dm-icon-button dm-desktop-only" title="طباعة الإجابات" aria-label="طباعة الإجابات" onClick={() => window.print()}><Printer size={18}/></button>
+              <button type="button" className="dm-submit-button" onClick={() => setConfirm("submit")} data-mock-submit>تسليم</button>
+            </div>
+          </div>
+          <div className="dm-exam-progress"><span>بدأت {started} من {attempt.questionIds.length} سؤال</span>
+            <progress max={attempt.questionIds.length} value={started} aria-label="تقدم الإجابات"/><span className="dm-save-status" data-mock-save>{saveOk ? "تم الحفظ محليًا" : "الحفظ غير متاح"}</span></div>
+          <div className="dm-time-warning" role="status" aria-live="polite">{warningText(time)}</div>
+          <nav className="dm-question-nav" aria-label="التنقل بين الأسئلة">
+            {attempt.questionIds.map(id => {
+              const item = paper.questions.find(q => q.id === id)!;
+              const status = attemptStatus(attempt, id);
+              return <button type="button" key={id} data-mock-question={item.number} data-status={status} aria-current={question.id === id ? "page" : undefined} onClick={() => switchQuestion(id)}>
+                <b>س{item.number}</b><span>{status === "flagged" ? "معلّم" : status === "in-progress" ? "قيد الإجابة" : "لم يبدأ"}</span>
+                {status === "flagged" && <Flag size={13}/>}
+              </button>;
+            })}
+            <button type="button" className="dm-flag-button" onClick={() => transition(current => toggleFlag(current, question.id, Date.now()))} aria-pressed={answer.flagged} data-mock-flag>
+              <Flag size={17} fill={answer.flagged ? "currentColor" : "none"}/><span>علّم للمراجعة</span>
+            </button>
+          </nav>
+        </header>
+        <div className="dm-workspace">
+          <div className="dm-question-pane" data-mobile-active={tab === "question"}>
+            <div className="dm-pane-label"><span>ورقة الأسئلة · English</span><span>إرشاد: 45 دقيقة للسؤال</span></div>
+            <QuestionPaper question={question} partId={part.id} onPart={selectPart}/>
+          </div>
+          <aside className="dm-answer-pane" data-mobile-active={tab !== "question"}>
+            <div className="dm-pane-label"><span>مساحة إجابة الطالب</span><span>{part.label} · {part.marks} درجة</span></div>
+            <div className="dm-desktop-tabs" role="group" aria-label="أدوات الإجابة">
+              {tabs.filter(item => item.id !== "question").map(({ id, title, Icon }) => <button type="button" key={id}
+                className={tab === id || (tab === "question" && id === "answer") ? "dm-tab-active" : ""} onClick={() => setTab(id)} data-mock-desktop-tab={id}><Icon size={17}/>{title}</button>)}
+            </div>
+            <section className="dm-answer-tab" data-tab-visible={tab === "answer" || tab === "question"} data-tab="answer">
+              <div className="dm-part-tabs" role="group" aria-label="أجزاء إجابة السؤال">
+                {question.parts.map(item => <button type="button" key={item.id} aria-pressed={item.id === part.id} data-mock-part={item.id} onClick={() => setPartByQuestion(old => ({ ...old, [question.id]: item.id }))}>
+                  <bdi>{item.label}</bdi><span>{item.marks}</span>
+                </button>)}
+              </div>
+              <p className="dm-answer-requirement" dir="ltr" lang="en">{part.requirement}</p>
+              <MockWritingEditor key={question.id + ":" + part.id} value={decodeWriting(answer.writing)[part.id] ?? ""}
+                label={`إجابة السؤال ${question.number} الجزء ${part.label}`} onChange={value => {
+                  const live = attemptRef.current?.answers[question.id];
+                  if (live) {
+                    const writing = encodeWriting({ ...decodeWriting(live.writing), [part.id]: value });
+                    if (writing.length > MAX_WRITING_LENGTH) { setContentWarning(true); return false; }
+                    setContentWarning(false);
+                    update({ writing });
+                    return true;
+                  }
+                }}/>
+            </section>
+            <section className="dm-answer-tab" data-tab-visible={tab === "calculations"} data-tab="calculations">
+              <MockSpreadsheet key={question.id} cells={answer.cells} onChange={cells => update({ cells })}/>
+              <MockCalculator/>
+            </section>
+            <section className="dm-answer-tab" data-tab-visible={tab === "notes"} data-tab="notes">
+              <div className="dm-notes"><label htmlFor="dm-notes">مسودة الملاحظات للسؤال {question.number}</label>
+                <p>استخدمها لتنظيم الوقائع أو خطوات الحل قبل كتابة الإجابة.</p>
+                <textarea id="dm-notes" value={answer.notes} maxLength={20_000} dir="auto" placeholder="Key dates, assumptions, workings…" onChange={event => update({ notes: event.target.value })} data-mock-notes />
+              </div>
+            </section>
+            <nav className="dm-next-previous" aria-label="السؤال السابق والتالي">
+              <button type="button" className="dm-secondary" disabled={currentIndex <= 0} onClick={() => switchQuestion(attempt.questionIds[currentIndex - 1])}><ChevronRight size={19}/> السابق</button>
+              <button type="button" className="dm-secondary" disabled={currentIndex >= attempt.questionIds.length - 1} onClick={() => switchQuestion(attempt.questionIds[currentIndex + 1])}>التالي <ChevronLeft size={19}/></button>
+            </nav>
+            <div className="dm-mobile-export"><button type="button" className="dm-secondary" onClick={() => exportMockAnswers(paper, attempt)}><Download size={16}/> تنزيل الإجابات</button>
+              <button type="button" className="dm-secondary" onClick={() => window.print()}><Printer size={16}/> طباعة</button></div>
+          </aside>
+        </div>
+        <nav className="dm-mobile-tabs" aria-label="مساحات الامتحان">
+          {tabs.map(({ id, title, Icon }) => <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)} data-mock-mobile-tab={id}><Icon size={22}/><span>{title}</span></button>)}
+        </nav>
+      </main>
+    )}
+    {stage === "exam" && attempt?.status === "submitted" && <main className="dm-submitted">
+      <button className="dm-back" type="button" onClick={() => setStage("catalog")}><ChevronRight size={19}/> العودة إلى النماذج</button>
+      {attempt.submitReason === "expired" && <p className="dm-expired" role="status">انتهى الوقت وسُلّمت المحاولة تلقائيًا. إجاباتك محفوظة للمراجعة.</p>}
+      {solutions ? <MockReview paper={paper} attempt={attempt} solutions={solutions}
+        onToggle={(id, mark) => transition(current => toggleReviewItem(current, id, mark, Date.now()))}
+        onSelect={switchQuestion} onRetry={() => choose(paper)}
+        onExport={() => exportMockAnswers(paper, attempt)} onPrint={() => window.print()} />
+        : <div className="dm-panel" role={solutionError ? "alert" : "status"}><h2>{solutionError ? "تعذر تحميل الحل. أعد تحميل الصفحة ثم راجع المحاولة المحفوظة." : "جاري تحميل الحلول بعد التسليم…"}</h2></div>}
+    </main>}
+    {attempt && <MockPrintReport paper={paper} attempt={attempt}/>}
+    <dialog ref={confirmRef} className="dm-dialog" aria-labelledby="dm-confirm-heading"
+      onCancel={event => { event.preventDefault(); setConfirm(null); }}
+      onClose={() => setConfirm(null)}>
+      <h2 id="dm-confirm-heading">{confirm === "submit" ? "تأكيد تسليم الإجابات" : "بدء محاولة جديدة؟"}</h2>
+      <p>{confirm === "submit" ? `بدأت ${started} من ${attempt?.questionIds.length ?? 0} أسئلة (إجمالي ${marks} درجة). بعد التسليم لن يمكنك تعديل الإجابة، وسيظهر الحل النموذجي.` : "سيحل السجل الجديد محل المحاولة المحفوظة لهذا النموذج. لن تبقى محفوظة بعد التأكيد."}</p>
+      {confirm === "restart" && attempt && <button type="button" className="dm-secondary" onClick={() => exportMockAnswers(paper, attempt)}><Download size={18}/> تنزيل المحاولة السابقة</button>}
+      <div className="dm-dialog-buttons"><button type="button" className="dm-secondary" onClick={() => setConfirm(null)}>إلغاء</button><button data-mock-confirm className="dm-primary" type="button" onClick={confirmAction}>{confirm === "submit" ? "أؤكد التسليم" : "ابدأ محاولة جديدة"}</button></div>
+    </dialog>
+  </div>;
+}
