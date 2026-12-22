@@ -179,9 +179,8 @@ try {
       assert.equal(await page.locator("[data-cma-central-progress]").count(),1,"Visited tools retain state when collapsed");
       await progressGroup.locator(":scope > summary").click();
       const dock = page.locator('aside[aria-label="Study Notebook"]');
-      if (width < 900) {
-        await page.getByRole("button", { name: "Open notebook", exact: true }).click();
-      }
+      assert.equal(await dock.isVisible(), false, "Notebook stays closed until explicitly opened");
+      await page.getByRole("button", { name: "Open notebook", exact: true }).click();
       const editor = dock.getByRole("textbox", { name: "Notebook typing area", exact: true });
       await editor.waitFor({ state: "visible" });
       const note = "CMA browser smoke " + width;
@@ -466,7 +465,8 @@ try {
       await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
       assert.equal(await page.locator("[data-cma-tool-group][open]").count(),0);
       await expandTools();
-      if (width < 900) await page.getByRole("button", { name: "Open notebook", exact: true }).click();
+      assert.equal(await dock.isVisible(), false, "Reload must not reopen saved notes");
+      await page.getByRole("button", { name: "Open notebook", exact: true }).click();
       await editor.waitFor({ state: "visible" });
       assert.equal(await editor.inputValue(), note, "Notebook must restore the saved text");
       await page.screenshot({ path: output + "/notebook-" + width + ".png" });

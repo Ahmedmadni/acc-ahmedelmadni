@@ -23,9 +23,10 @@ try {
     [...new Set(performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname).filter(path => paths.includes(path)))],
   pdfChunks);
   await page.goto(new URL("/library/cma", base).href, { waitUntil: "domcontentloaded" });
-  await page.getByText("Autosaved", { exact: true }).waitFor({ timeout: 60000 });
+  await page.getByText("Autosaved", { exact: true }).waitFor({ state: "attached", timeout: 60000 });
   const dock = page.locator('aside[aria-label="Study Notebook"]');
-  if (!(await dock.isVisible())) await page.getByRole("button", { name: "Open notebook", exact: true }).click();
+  assert.equal(await dock.isVisible(), false, "Production must start with the notebook closed");
+  await page.getByRole("button", { name: "Open notebook", exact: true }).click();
   await dock.getByRole("textbox", { name: "Notebook typing area", exact: true }).fill("CMA notebook export smoke test");
   await dock.getByRole("button", { name: "Export", exact: true }).click();
   const beforeExport = await fetched();
