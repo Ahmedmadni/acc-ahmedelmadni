@@ -1,7 +1,7 @@
 import { useSiteLang } from "@/lib/use-site-lang";
 import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useCallback, useEffect, useState } from "react";
 import {
   ArrowLeft,
   Home,
@@ -73,10 +73,17 @@ function LibraryLayout() {
   const [siteLang, setSiteLang] = useSiteLang();
   const [studyLanguages, setStudyLanguage] = useLibraryStudyLanguage();
   const [focus, setFocus] = useState(false);
-  const [notebookOpen, setNotebookOpen] = useState(true);
   const [notebookWidth, setNotebookWidth] = useState(370);
   const matches = useChildMatches();
   const path = matches[matches.length - 1]?.pathname ?? "/library";
+  // Visibility is intentionally transient, never restored from saved notes.
+  // A new study page starts closed, including client-side navigation.
+  const [notebook, setNotebook] = useState({ path, open: false });
+  if (notebook.path !== path) setNotebook({ path, open: false });
+  const notebookOpen = notebook.path === path && notebook.open;
+  const setNotebookOpen = useCallback((open: boolean) => {
+    setNotebook({ path, open });
+  }, [path]);
   const studySection = studySectionForPath(path);
   const lang = studySection ? studyLanguages[studySection] : siteLang;
   const isRTL = lang === "ar";
@@ -218,8 +225,8 @@ function LibraryLayout() {
               <StudyNotebook
                 section={studySection}
                 lang={lang}
-                desktopOpen={notebookOpen}
-                onDesktopOpenChange={setNotebookOpen}
+                open={notebookOpen}
+                onOpenChange={setNotebookOpen}
                 dockWidth={notebookWidth}
                 onDockWidthChange={setNotebookWidth}
                 focus={focus}

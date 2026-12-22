@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/browser/cma-acceptance.mjs'
+      - 'scripts/browser/study-notebook-visibility.mjs'
       - 'scripts/browser/cma-backup-acceptance.mjs'
       - 'src/lib/cma-progress-backup*'
       - '.github/workflows/cma-browser-acceptance.yml'
@@ -61,6 +62,7 @@ jobs:
             sleep 2
           done
           curl -fsS --max-time 20 "$CMA_SMOKE_URL/library/cma" -o /dev/null
+          node scripts/browser/study-notebook-visibility.mjs
           node scripts/browser/cma-acceptance.mjs
           node scripts/browser/cma-backup-acceptance.mjs
       - uses: actions/upload-artifact@v4

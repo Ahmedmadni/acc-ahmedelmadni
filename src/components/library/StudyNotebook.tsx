@@ -968,11 +968,11 @@ function NotebookPaper({
   );
 }
 
-export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange, dockWidth, onDockWidthChange, focus }: {
+export function StudyNotebook({ section, lang, open, onOpenChange, dockWidth, onDockWidthChange, focus }: {
   section: StudySection;
   lang: Lang;
-  desktopOpen: boolean;
-  onDesktopOpenChange: (open: boolean) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   dockWidth: number;
   onDockWidthChange: (width: number) => void;
   focus: boolean;
@@ -982,7 +982,8 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
   const [storageWritable, setStorageWritable] = useState(true);
   const latest = useRef(store);
   const [saveError, setSaveError] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const mobileOpen = open && isMobile;
   const [tool, setTool] = useState<NotebookTool>("type");
   const [activeSection, setActiveSection] = useState<NotebookSection>("write");
   const [inkColor, setInkColor] = useState("#24334a");
@@ -1062,7 +1063,6 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
   }, [hydrated, storageWritable]);
 
   useEffect(() => {
-    setMobileOpen(false);
     setTool("type");
   }, [section]);
 
@@ -1070,13 +1070,13 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
     if (!mobileOpen) return;
     const priorOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const listener = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
+    const listener = (e: KeyboardEvent) => { if (e.key === "Escape") onOpenChange(false); };
     window.addEventListener("keydown", listener);
     return () => {
       window.removeEventListener("keydown", listener);
       document.body.style.overflow = priorOverflow;
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, onOpenChange]);
 
   function updatePage(change: Partial<NotebookPage>) {
     if (change.strokes !== undefined) {
@@ -1400,28 +1400,22 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
     setStorageWritable(true);
     setRestoreMessage(lang === "ar" ? "استُعيدت الصفحات بنجاح." : "Notebook backup restored.");
     setSaveError(false);
-    setMobileOpen(false);
+    if (isMobile) onOpenChange(false);
   }
 
   function openNotebook() {
-    if (window.matchMedia("(min-width: 900px)").matches) {
-      onDesktopOpenChange(true);
-    } else {
-      setMobileOpen(true);
-    }
+    setIsMobile(!window.matchMedia("(min-width: 900px)").matches);
+    onOpenChange(true);
   }
 
   function closeNotebook() {
-    if (window.matchMedia("(min-width: 900px)").matches) {
-      onDesktopOpenChange(false);
-    } else {
-      setMobileOpen(false);
-    }
+    onOpenChange(false);
   }
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 900px)");
-    const onChange = () => { if (media.matches) setMobileOpen(false); };
+    const onChange = () => setIsMobile(!media.matches);
+    onChange();
     media.addEventListener("change", onChange);
     return () => media.removeEventListener("change", onChange);
   }, []);
@@ -1432,24 +1426,26 @@ export function StudyNotebook({ section, lang, desktopOpen, onDesktopOpenChange,
   return (
     <>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Caveat:wght@400;600;700&display=swap" precedence="default" />
-      {!mobileOpen && (
+      {!open && (
         <button
           type="button"
           onClick={openNotebook}
-          className={`fixed bottom-5 right-5 z-[65] inline-flex items-center gap-2 rounded-full bg-[#c9a986] px-4 py-3 text-sm font-bold text-[#211c18] shadow-2xl ${desktopOpen ? "min-[900px]:hidden" : "min-[900px]:inline-flex"}`}
+          className="fixed bottom-5 right-5 z-[65] inline-flex items-center gap-2 rounded-full bg-[#c9a986] px-4 py-3 text-sm font-bold text-[#211c18] shadow-2xl"
+          aria-expanded={open}
           aria-label={LABELS.open[lang]}
           title={LABELS.open[lang]}
         >
           <NotebookPen className="size-5" /> {LABELS.open[lang]}
         </button>
       )}
-      {mobileOpen && <button type="button" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-[69] bg-black/60 min-[900px]:hidden" aria-label={LABELS.close[lang]} />}
+      {mobileOpen && <button type="button" onClick={closeNotebook} className="fixed inset-0 z-[69] bg-black/60 min-[900px]:hidden" aria-label={LABELS.close[lang]} />}
       <aside
+        data-notebook-hydrated={hydrated}
         aria-label={LABELS.name[lang]}
         role={mobileOpen ? "dialog" : "complementary"}
         aria-modal={mobileOpen ? true : undefined}
         dir={lang === "ar" ? "rtl" : "ltr"}
-        className={`fixed inset-y-0 end-0 z-[70] w-[min(95vw,430px)] flex-col overflow-hidden border-s border-[#b6a58e] bg-[#f8f5ee] text-[#302e2b] shadow-2xl min-[900px]:sticky min-[900px]:end-auto min-[900px]:bottom-auto min-[900px]:z-30 min-[900px]:w-full min-[900px]:shadow-none ${focus ? "min-[900px]:top-0 min-[900px]:h-dvh" : "min-[900px]:top-16 min-[900px]:h-[calc(100dvh-4rem)]"} ${mobileOpen ? "flex" : "hidden"} ${desktopOpen ? "min-[900px]:flex" : "min-[900px]:hidden"}`}
+        className={`fixed inset-y-0 end-0 z-[70] w-[min(95vw,430px)] flex-col overflow-hidden border-s border-[#b6a58e] bg-[#f8f5ee] text-[#302e2b] shadow-2xl min-[900px]:sticky min-[900px]:end-auto min-[900px]:bottom-auto min-[900px]:z-30 min-[900px]:w-full min-[900px]:shadow-none ${focus ? "min-[900px]:top-0 min-[900px]:h-dvh" : "min-[900px]:top-16 min-[900px]:h-[calc(100dvh-4rem)]"} ${open ? "flex" : "hidden"}`}
       >
         <header className="flex shrink-0 items-center justify-between border-b border-[#cdbfae] bg-[#f1eae0] p-3">
           <div className="min-w-0">
