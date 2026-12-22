@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { ArrowUpLeft, MapPin } from "lucide-react";
 import { Link as RouterLink } from "@tanstack/react-router";
 import { t, type Lang } from "@/lib/i18n";
@@ -74,6 +81,8 @@ function statVariants(reduce: boolean, delay: number) {
 export function AboutMe({ lang }: { lang: Lang }) {
   const ar = lang === "ar";
   const m = useMotionSafe();
+  const labelRef = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: labelRef, offset: ["start 94%", "start 75%"] });
   const [pointerCapable, setPointerCapable] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine)");
@@ -102,11 +111,20 @@ export function AboutMe({ lang }: { lang: Lang }) {
             className="min-w-0 lg:col-span-8"
           >
             <motion.p
+              ref={labelRef}
               variants={fadeUp(m.reduce, 0, 8, 0.4)}
-              className="flex items-center gap-2 text-[13px] font-bold text-[#76543F]"
+              className="inline-flex flex-col items-start gap-1.5 text-[13px] font-bold text-[#76543F]"
             >
-              <span aria-hidden className="h-px w-7 shrink-0 bg-[#A88765]" />
               {t.about.title[lang]}
+              <motion.span
+                aria-hidden="true"
+                data-about-scroll-rule
+                className="h-0.5 w-9 rounded-full bg-[#A88765] motion-reduce:transform-none! max-lg:transform-none!"
+                style={{
+                  scaleX: scrollYProgress,
+                  transformOrigin: ar ? "right" : "left",
+                }}
+              />
             </motion.p>
             <motion.h2
               id="about-me-title"
@@ -138,10 +156,7 @@ export function AboutMe({ lang }: { lang: Lang }) {
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#A88765]/50 bg-white px-5 py-2 text-[14px] font-semibold text-[#1C1B19] transition-colors hover:border-[#76543F] hover:bg-[#A88765]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76543F]"
               >
                 {ar ? "تعرّف عليّ أكثر" : "More about me"}
-                <ArrowUpLeft
-                  aria-hidden
-                  className="size-4 shrink-0 text-[#76543F] ltr:rotate-90"
-                />
+                <ArrowUpLeft aria-hidden className="size-4 shrink-0 text-[#76543F] ltr:rotate-90" />
               </RouterLink>
             </motion.div>
 
