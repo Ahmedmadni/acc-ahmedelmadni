@@ -368,8 +368,8 @@ function ToolDetailPage() {
                 </h2>
                 <p className="mb-3 text-sm leading-relaxed text-[var(--fg-soft)]">
                   {lang === "ar"
-                    ? "أعدّها لك بدقة واحترافية كمحاسب معتمد — أرسل بياناتك وسنتواصل خلال 24 ساعة."
-                    : "I'll prepare it accurately as a certified accountant — send your details and I'll be in touch within 24 hours."}
+                    ? "أرسل تفاصيل الخدمة المطلوبة للتواصل بشأن إعدادها ومراجعتها."
+                    : "Share what you need so we can discuss preparing and reviewing it."}
                 </p>
                 <Link
                   to="/request-service"

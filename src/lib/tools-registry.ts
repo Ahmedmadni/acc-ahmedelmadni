@@ -496,8 +496,8 @@ export const TOOLS: ToolMeta[] = [
       en: ["Failing to deduct already-zakated investments", "Forgetting provision adjustments"],
     },
     tips: {
-      ar: ["استخدم الفترة بصيغة سنة-Y مثل 2026-Y", "اربط كل تسوية بمرفق داعم في ملفك"],
-      en: ["Use a period label like 2026-Y", "Tie every adjustment to a supporting workpaper"],
+      ar: ["أدخل تاريخي بداية ونهاية الفترة بالميلادي واختر نوعها", "اربط كل تسوية بمرفق داعم في ملفك"],
+      en: ["Enter the start and end dates in Gregorian format and select the period type", "Tie every adjustment to a supporting workpaper"],
     },
   },
   {
@@ -506,14 +506,14 @@ export const TOOLS: ToolMeta[] = [
     icon: "Coins",
     title: { ar: "حاسبة الزكاة", en: "Zakat Calculator" },
     short: {
-      ar: "احسب الزكاة على الوعاء الزكوي وفق نسبة ZATCA.",
-      en: "Compute Zakat on the Zakat base per ZATCA rate.",
+      ar: "قدّر زكاة المنشأة حسب نوع الفترة المالية وعدد أيامها.",
+      en: "Estimate business Zakat by fiscal period type and actual days.",
     },
-    standard: { ar: "ZATCA — لائحة الزكاة", en: "ZATCA — Zakat Regulations" },
-    formula: "Zakat = Base × 2.5775%",
+    standard: { ar: "المادة 15 من لائحة جباية الزكاة", en: "Zakat Collection Regulations, Article 15" },
+    formula: "Estimated Zakat = Base × period rate",
     about: {
-      ar: "تطبق الهيئة 2.5775% (تعويضاً لفرق السنة الهجرية/الميلادية) على الوعاء بعد التسويات.",
-      en: "ZATCA applies 2.5775% (lunar/solar adjustment) on the adjusted Zakat base.",
+      ar: "أداة تقدير مستقلة: 2.5% لسنة هجرية كاملة، واحتساب بالأيام الفعلية للفترات الأخرى مع مراعاة قواعد بداية النشاط ونهايته. النتائج تقديرية وتخضع للمراجعة المهنية.",
+      en: "Independent estimate: 2.5% for a full Hijri year, actual-day calculation for other periods, and separate opening and closing rules. Results are estimates subject to professional review.",
     },
     whenToUse: {
       ar: ["إعداد إقرار الزكاة السنوي", "تقدير الالتزام الزكوي"],

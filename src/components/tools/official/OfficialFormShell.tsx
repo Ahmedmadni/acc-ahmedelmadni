@@ -75,10 +75,12 @@ export function EntityHeaderForm({
   value,
   onChange,
   lang,
+  showFinancialDates = true,
 }: {
   value: EntityHeader;
   onChange: (v: EntityHeader) => void;
   lang: Lang;
+  showFinancialDates?: boolean;
 }) {
   const t = (ar: string, en: string) => (lang === "ar" ? ar : en);
   const set = <K extends keyof EntityHeader>(k: K, v: EntityHeader[K]) =>
@@ -161,22 +163,26 @@ export function EntityHeaderForm({
             onChange={(e) => set("address", e.target.value)}
           />
         </Field>
-        <Field label={t("السنة المالية من", "FY From")}>
-          <input
-            type="date"
-            className={inputCls}
-            value={value.fyFrom}
-            onChange={(e) => set("fyFrom", e.target.value)}
-          />
-        </Field>
-        <Field label={t("السنة المالية إلى", "FY To")}>
-          <input
-            type="date"
-            className={inputCls}
-            value={value.fyTo}
-            onChange={(e) => set("fyTo", e.target.value)}
-          />
-        </Field>
+        {showFinancialDates && (
+          <>
+            <Field label={t("السنة المالية من", "FY From")}>
+              <input
+                type="date"
+                className={inputCls}
+                value={value.fyFrom}
+                onChange={(e) => set("fyFrom", e.target.value)}
+              />
+            </Field>
+            <Field label={t("السنة المالية إلى", "FY To")}>
+              <input
+                type="date"
+                className={inputCls}
+                value={value.fyTo}
+                onChange={(e) => set("fyTo", e.target.value)}
+              />
+            </Field>
+          </>
+        )}
       </div>
     </SectionCard>
   );

@@ -42,7 +42,7 @@ function AboutPage() {
           <div id="experience">
             <Experience lang={lang} />
           </div>
-          <div id="certifications">
+          <div id="certifications" className="scroll-mt-24">
             <Suspense fallback={null}>
               <CertsShowcase lang={lang} />
             </Suspense>

@@ -1,5 +1,5 @@
 import { useSiteLang } from "@/lib/use-site-lang";
-import { Navbar, Footer, FloatingSocial } from "@/components/home/SiteChrome";
+import { Navbar, Footer, BottomActions } from "@/components/home/SiteChrome";
 import { Experience, Skills, Contact } from "@/components/home/ProfileSections";
 import "../styles.css";
 import { createLazyFileRoute } from "@tanstack/react-router";
@@ -75,9 +75,6 @@ import { EASE, useMotionSafe } from "@/lib/motion";
 
 import { t, type Lang } from "@/lib/i18n";
 import { playClick, playHover, playIntro } from "@/lib/sound";
-const AIAssistant = lazy(() =>
-  import("@/components/AIAssistant").then((m) => ({ default: m.AIAssistant })),
-);
 const ServiceModal = lazy(() => import("@/components/home/ServiceModal"));
 const SkillModal = lazy(() => import("@/components/home/SkillModal"));
 const EidBanner = lazy(() => import("@/components/home/EidBanner"));
@@ -356,7 +353,7 @@ function Index() {
                 </div>
                 {/* Trust line */}
                 <p className="mt-4 text-[10px] text-[var(--fg-soft)]/50">
-                  أحمد المدني · محاسب أول معتمد · الرياض
+                  أحمد المدني · محاسب أول · الرياض
                 </p>
               </div>
             </motion.div>
@@ -379,6 +376,9 @@ function Index() {
           <NewsTicker lang={lang} />
         </Suspense>
         <Suspense fallback={null}>
+          <ServicesEditorial lang={lang} onOpen={setServiceModal} />
+        </Suspense>
+        <Suspense fallback={null}>
           <AboutMe lang={lang} />
         </Suspense>
         <Suspense fallback={null}>
@@ -389,9 +389,6 @@ function Index() {
         </Suspense>
         <Suspense fallback={null}>
           <DigitalServiceDetails lang={lang} />
-        </Suspense>
-        <Suspense fallback={null}>
-          <ServicesEditorial lang={lang} onOpen={setServiceModal} />
         </Suspense>
         <Suspense fallback={null}>
           <SoftwareEcosystem lang={lang} />
@@ -406,12 +403,8 @@ function Index() {
         <Contact lang={lang} />
       </main>
 
+      <BottomActions lang={lang} />
       <Footer lang={lang} />
-
-      <FloatingSocial isRTL={isRTL} />
-      <Suspense fallback={null}>
-        <AIAssistant lang={lang} />
-      </Suspense>
 
       <Suspense fallback={null}>
         <AnimatePresence>
@@ -650,16 +643,46 @@ function Hero({ lang }: { lang: Lang }) {
             className="order-2 font-display text-[clamp(1.85rem,1.3rem_+_2.45vw,3.5rem)] font-bold leading-[1.22] text-[#FCFBF9] [text-wrap:balance]"
           />
 
-          <motion.p
+          <motion.div
             {...fade(0.75)}
-            className="order-4 mt-4 max-w-[33rem] text-[15px] leading-[1.85] text-[#FCFBF9]/80 [text-wrap:pretty] sm:order-3 sm:mt-5 sm:text-[16.5px]"
+            className="order-3 mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4"
+          >
+            <RouterLink
+              to="/request-service"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="group inline-flex h-[54px] items-center gap-3 rounded-full bg-gradient-to-br from-[#c2a079] to-[#7c6045] px-8 text-[15px] font-bold text-[#1C1B19] shadow-[0_18px_40px_-16px_rgba(74,48,35,0.7)] transition-transform hover:scale-[1.03]"
+            >
+              <Briefcase className="size-4" />
+              <span>{lang === "ar" ? "اطلب خدمة" : "Request a service"}</span>
+            </RouterLink>
+            <a
+              href="/#contact"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="group hidden h-[54px] items-center gap-2 rounded-full border border-[#FCFBF9]/25 bg-white/[0.04] px-6 text-[14px] font-semibold text-[#FCFBF9]/90 backdrop-blur-sm transition-colors hover:border-[#A88765] hover:text-[#e9d9c3] sm:inline-flex"
+            >
+              <span>{t.hero.cta1[lang]}</span>
+              <Arrow className="size-4 transition-transform group-hover:-translate-x-1 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
+            </a>
+            <CvDownloadLink
+              lang={lang}
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="hidden h-[54px] items-center gap-2 rounded-full border border-[#D8BD9C]/50 bg-[#D8BD9C]/10 px-6 text-[14px] font-semibold text-[#FCFBF9] transition-colors hover:border-[#D8BD9C] hover:bg-[#D8BD9C]/20 sm:inline-flex"
+              iconClassName="size-4 text-[#D8BD9C]"
+            />
+          </motion.div>
+
+          <motion.p
+            {...fade(0.85)}
+            className="order-4 mt-4 max-w-[33rem] text-[15px] leading-[1.85] text-[#FCFBF9]/80 [text-wrap:pretty] sm:mt-5 sm:text-[16.5px]"
           >
             {t.hero.tagline[lang]}
           </motion.p>
 
-          {/* Search axis — the site's own entry point, placed inside the hero
-              so it is on screen with the headline instead of below the fold. */}
-          <motion.div {...fade(0.85)} className="order-3 mt-4 max-w-[34rem] sm:order-4 sm:mt-5">
+          {/* Site search remains in the hero, below the service request. */}
+          <motion.div {...fade(0.95)} className="order-5 mt-4 max-w-[34rem] sm:mt-5">
             <Suspense
               fallback={
                 <div className="h-14 w-full rounded-full border border-[#c9a986]/20 bg-[#171512]/70" />
@@ -667,37 +690,6 @@ function Hero({ lang }: { lang: Lang }) {
             >
               <SiteSearch lang={lang} />
             </Suspense>
-          </motion.div>
-
-          <motion.div
-            {...fade(0.95)}
-            className="order-5 mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4"
-          >
-            <a
-              href="/#contact"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="group inline-flex h-[54px] items-center gap-3 rounded-full bg-gradient-to-br from-[#c2a079] to-[#7c6045] px-8 text-[15px] font-bold text-[#1C1B19] shadow-[0_18px_40px_-16px_rgba(74,48,35,0.7)] transition-transform hover:scale-[1.03]"
-            >
-              <span>{t.hero.cta1[lang]}</span>
-              <Arrow className="size-4 transition-transform group-hover:-translate-x-1 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
-            </a>
-            <RouterLink
-              to="/request-service"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="inline-flex h-[54px] items-center gap-2 rounded-full border border-[#FCFBF9]/25 bg-white/[0.04] px-6 text-[14px] font-semibold text-[#FCFBF9]/90 backdrop-blur-sm transition-colors hover:border-[#A88765] hover:text-[#e9d9c3]"
-            >
-              <Briefcase className="size-4" />
-              <span>{lang === "ar" ? "اطلب خدمة" : "Request a service"}</span>
-            </RouterLink>
-            <CvDownloadLink
-              lang={lang}
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="inline-flex h-[54px] items-center gap-2 rounded-full border border-[#D8BD9C]/50 bg-[#D8BD9C]/10 px-6 text-[14px] font-semibold text-[#FCFBF9] transition-colors hover:border-[#D8BD9C] hover:bg-[#D8BD9C]/20"
-              iconClassName="size-4 text-[#D8BD9C]"
-            />
           </motion.div>
 
           <motion.div

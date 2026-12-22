@@ -81,6 +81,7 @@ export function ActionsBar({
   explaining,
   isAuthed,
   refLinks,
+  resultsReady = true,
 }: {
   lang: Lang;
   onPdf: () => void;
@@ -92,14 +93,15 @@ export function ActionsBar({
   explaining: boolean;
   isAuthed: boolean;
   refLinks: { ar: string; en: string; url: string }[];
+  resultsReady?: boolean;
 }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         <button
           onClick={onPdf}
-          disabled={!!exportingPdf}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#d7aa52] bg-gradient-to-br from-[#f3d28a] to-[#b8862e] px-3 py-1.5 text-xs font-bold text-[#04101f] hover:opacity-95"
+          disabled={!!exportingPdf || !resultsReady}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#d7aa52] bg-gradient-to-br from-[#f3d28a] to-[#b8862e] px-3 py-1.5 text-xs font-bold text-[#04101f] hover:opacity-95 disabled:opacity-50"
         >
           {exportingPdf ? (
             <Loader2 className="size-3.5 animate-spin" />
@@ -110,14 +112,15 @@ export function ActionsBar({
         </button>
         <button
           onClick={onExcel}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#d7aa52]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#f3d28a] hover:bg-[#d7aa52]/10"
+          disabled={!resultsReady}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#d7aa52]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#f3d28a] hover:bg-[#d7aa52]/10 disabled:opacity-50"
         >
           <FileSpreadsheet className="size-3.5" />
           {lang === "ar" ? "تصدير Excel" : "Export Excel"}
         </button>
         <button
           onClick={onExplain}
-          disabled={explaining}
+          disabled={explaining || !resultsReady}
           className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-400/20 disabled:opacity-60"
         >
           {explaining ? (
@@ -130,7 +133,7 @@ export function ActionsBar({
         {isAuthed && (
           <button
             onClick={onSave}
-            disabled={saving}
+            disabled={saving || !resultsReady}
             className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-400/20 disabled:opacity-60"
           >
             {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
@@ -183,8 +186,12 @@ export function useDeclarationActions(opts: {
   results: Record<string, number>;
   fields: FieldDef[];
   resultFields: FieldDef[];
+  fixedPeriod?: string;
+  exportNotes?: { ar: string; en: string }[];
+  resultsReady?: boolean;
 }) {
-  const [period, setPeriod] = useState("");
+  const [enteredPeriod, setPeriod] = useState("");
+  const period = opts.fixedPeriod ?? enteredPeriod;
   const [explanation, setExplanation] = useState<string | null>(null);
   const [explaining, setExplaining] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -199,6 +206,7 @@ export function useDeclarationActions(opts: {
   const saveFn = useServerFn(saveDeclarationFn);
 
   const onPdf = async () => {
+    if (opts.resultsReady === false) return;
     setExportingPdf(true);
     try {
       await exportToolReportPdf({
@@ -214,12 +222,14 @@ export function useDeclarationActions(opts: {
   };
 
   const onExcel = () => {
+    if (opts.resultsReady === false) return;
     exportDeclarationExcel({
       fileName: `${opts.type}-${period || new Date().toISOString().slice(0, 10)}`,
       titleAr: opts.titleAr,
       titleEn: opts.titleEn,
       notice: opts.notice,
       periodLabel: period || "—",
+      notes: opts.exportNotes,
       inputs: opts.fields.map((f) => ({
         labelAr: f.ar,
         labelEn: f.en,
@@ -234,6 +244,7 @@ export function useDeclarationActions(opts: {
   };
 
   const onExplain = async () => {
+    if (opts.resultsReady === false) return;
     setExplaining(true);
     setExplanation(null);
     try {
@@ -254,6 +265,7 @@ export function useDeclarationActions(opts: {
   };
 
   const onSave = async () => {
+    if (opts.resultsReady === false) return;
     if (!period.trim()) {
       toast.error(opts.lang === "ar" ? "أدخل اسم الفترة أولاً" : "Enter a period label first");
       return;
