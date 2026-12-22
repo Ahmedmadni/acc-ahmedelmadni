@@ -31,7 +31,7 @@ async function assertNoOverflow(page) {
 }
 async function assertHidden(page, requests) {
   assert.equal(await page.locator("[data-mock-solutions]").count(), 0, "No answer key in ordinary exam view");
-  assert.ok(!requests.some(request => request.includes("dipifr-mock-solution-01")), "No solution import before submission");
+  assert.ok(!requests.some(request => /dipifr-mock-solution-0[1-5]/.test(request)), "No solution import before submission");
 }
 async function selectTab(page, width, tab) {
   await page.locator(width < 900 ? `[data-mock-mobile-tab="${tab}"]` : `[data-mock-desktop-tab="${tab}"]`).click();
@@ -56,7 +56,7 @@ try {
       await page.locator("[data-dipifr-catalog]").waitFor();
       await waitHydrated(page);
       assert.equal(await page.locator("[data-dipifr-model-card]").count(), 15);
-      assert.equal(await page.locator("[data-mock-choose]").count(), 1);
+      assert.equal(await page.locator("[data-mock-choose]").count(), 5);
       assert.equal(await page.locator("[data-dipifr-mock]").getAttribute("dir"), "rtl");
       assert.equal(await page.locator("body").getByRole("button", {name:"Open notebook"}).count(), 0);
       await assertNoOverflow(page);
@@ -200,6 +200,68 @@ try {
     } finally { await context.close(); }
   }
 
+
+  // Every new original paper uses the unchanged environment, isolated local
+  // attempt key, deferred answer key and its own complete marking scheme.
+  for (const number of [2, 3, 4, 5]) {
+    for (const width of [360, 390, 1440]) {
+      const { context, page, requests, errors } = await fixture(width);
+      const paperKey = "dipifr-mock-attempt-v1:dipifr-mock-" + String(number).padStart(2, "0");
+      const saved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k) || "null"), paperKey);
+      try {
+        await page.goto(url("/library/dipifr-exams"), { waitUntil: "networkidle" });
+        assert.equal(await page.locator("[data-mock-choose]").count(), 5);
+        assert.equal(await page.locator(".dm-model-disabled").count(), 10);
+        await page.locator(`[data-mock-choose="${number}"]`).click();
+        await page.locator("[data-mock-start]").click();
+        await page.locator("[data-mock-attempt]").waitFor();
+        const initial = await saved();
+        assert.equal(initial.paperId, "dipifr-mock-" + String(number).padStart(2, "0"));
+        assert.equal(initial.deadlineAt - initial.startedAt, 195 * 60_000);
+        assert.ok([4, 5].includes(await page.locator(".dm-exhibit").count()));
+        assert.equal(await page.locator(".dm-requirement").count(), 1);
+        await assertHidden(page, requests);
+        await assertNoOverflow(page);
+        await page.screenshot({path:path.join(out,`paper-${number}-${width}-question.png`)});
+        for (const question of [1,2,3,4]) {
+          await page.locator(`[data-mock-question="${question}"]`).click();
+          assert.equal(await page.locator(".dm-question-document").getAttribute("lang"), "en");
+          assert.match(await page.locator(".dm-document-marks").innerText(), /25 marks/);
+          await assertNoOverflow(page);
+        }
+        await page.locator('[data-mock-question="1"]').click();
+        if (width < 900) await selectTab(page, width, "answer");
+        await page.locator(".dm-editor:visible").fill("Original attempt for paper " + number);
+        await page.locator("[data-mock-flag]").click();
+        await page.reload({ waitUntil: "networkidle" });
+        await page.locator("[data-mock-resume]").click();
+        await page.locator("[data-mock-attempt]").waitFor();
+        assert.equal((await saved()).attemptId, initial.attemptId);
+        assert.equal((await saved()).deadlineAt, initial.deadlineAt);
+        assert.match(JSON.stringify((await saved()).answers), new RegExp("Original attempt for paper " + number));
+        assert.equal(await page.evaluate(k => localStorage.getItem(k),key),null,"paper 01 attempt unaffected");
+        await assertHidden(page, requests);
+        await page.locator("[data-mock-submit]").click();
+        await page.locator("[data-mock-confirm]").click();
+        await page.locator("[data-mock-solutions]").waitFor();
+        assert.ok(requests.some(r=>r.includes("dipifr-mock-solution-"+String(number).padStart(2,"0"))));
+        assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 100");
+        assert.equal(await page.locator("[data-mock-review-question]").count(),4);
+        for (const question of [1,2,3,4]) {
+          await page.locator(`[data-mock-review-question="${question}"]`).click();
+          assert.match(await page.locator(".dm-review-sheet-heading").innerText(),new RegExp("السؤال " + question));
+          assert.ok(await page.locator(".dm-solution-block").count()>=2);
+          for (const mark of await page.locator("[data-mock-mark]").all()) await mark.check();
+          assert.match(await page.locator(`[data-mock-review-question="${question}"]`).innerText(),/25\/25/);
+          await assertNoOverflow(page);
+        }
+        assert.equal(await page.locator("[data-mock-score]").innerText(),"100 / 100");
+        await page.screenshot({path:path.join(out,`paper-${number}-${width}-review.png`)});
+        assert.deepEqual(errors,[]);
+        evidence.push({paper:number,width,available5:true,allQuestions:true,originalAttemptSaved:true,submissionGate:true,allRubrics25:true,total100:true});
+      } finally { await context.close(); }
+    }
+  }
   {
     const { context, page, requests, errors } = await fixture(390);
     try {
@@ -267,3 +329,4 @@ try {
 }
 await fs.writeFile(path.join(out,"results.json"), JSON.stringify(evidence,null,2));
 console.log("DIPIFR_MOCK_EXAM_OK=" + JSON.stringify(evidence));
+
