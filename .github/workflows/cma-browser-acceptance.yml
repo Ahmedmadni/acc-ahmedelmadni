@@ -34,7 +34,7 @@ jobs:
   chromium-smoke:
     # Keep the runner compatible with the pinned Playwright release.
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 60 complete paper-width journeys plus the inherited CMA suite now\n    # need more runner time; keep every assertion and artifact unchanged.\n    timeout-minutes: 25
     env:
       CI: "true"
       VITE_SUPABASE_URL: http://127.0.0.1:54321
