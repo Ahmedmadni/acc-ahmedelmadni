@@ -36,7 +36,7 @@ try {
       await hub.locator('[data-dipifr-library-link="mock-exams"]').click();
       await page.waitForURL("**/library/dipifr-exams");
       await page.locator('[data-dipifr-catalog]').waitFor();
-      assert.equal(await page.locator('[data-dipifr-model-card]').count(), 15);
+      assert.equal(await page.locator('[data-dipifr-model-card]').count(), 30);
       for (const href of ["/library/standards", "/library/glossary", "/library/cma"]) {
         await page.goto(url(href), { waitUntil: "networkidle" });
         assert.equal(await newTab.getAttribute("aria-current"), "location");

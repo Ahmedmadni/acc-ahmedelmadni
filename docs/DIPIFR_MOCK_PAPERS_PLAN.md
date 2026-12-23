@@ -1,10 +1,10 @@
 # DipIFR mock examination programme — implementation and quality gates
 
-**Scope:** independent practice inside the accounting library, professional certifications → DipIFR. Batch 01 established the reusable examination environment. Batch 02–05 adds four complete original papers in the same environment after Ahmed approved it; papers 06–15 remain pending. Muse reviews as a learner and manager; no merge or deployment by the implementer. No CMA curriculum/article changes. No private course files or copied ACCA questions, answers or examiner text.
+**Scope:** independent practice inside the accounting library, professional certifications → DipIFR. Batch 01 established the reusable examination environment. Batch 02–05 adds four complete original papers in the same environment after Ahmed approved it; papers 06–10 now form this authorised batch; papers 11–30 remain pending. Muse reviews as a learner and manager; no merge or deployment by the implementer. No CMA curriculum/article changes. No private course files or copied ACCA questions, answers or examiner text.
 
 ## Exam specification and sources
 
-Aligned to the December 2026/June 2027 examination session, verified 22 December 2026:
+Aligned to the December 2026/June 2027 examination session, verified 23 December 2026:
 
 - [ACCA syllabus and study guide](https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf), particularly exam approach and detailed learning outcomes.
 - [ACCA examinable documents](https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_examinable_docs.pdf).
@@ -17,7 +17,7 @@ Original simulations use four required questions worth 25 marks each (100 total)
 
 - Stable IDs for paper, question, part and individual mark point; version changes never silently reinterpret previously saved attempts.
 - Bilingual interface titles; exam requirements and exhibit facts written in original English. Marking and worked solutions separate from the exam data and loaded only after submission within the app (including timed expiry). The static public repository is not a secure examination service; there is no claim of protecting solutions from source-code/devtool inspection. No solution rendered, prefetched or exposed in ordinary learner workflow before submission.
-- Papers 01–05 are playable in this draft; cards 06–15 are clearly labelled in preparation. A later paper must have four independent questions, 25 marks each, unique IDs, a complete marking grid scored against each part, independently recomputed numbers, and verified lesson links before becoming available.
+- Papers 01–10 are playable in this draft; cards 11–30 are clearly labelled in preparation. A later paper must have four independent questions, 25 marks each, unique IDs, a complete marking grid scored against each part, independently recomputed numbers, and verified lesson links before becoming available.
 - Local attempt stores writings, notes, grid inputs/formulas, flags, active selection, deadline and submission status. No cloud writes or exam-text uploads. Submission freezes answers; self-marking is distinct and not an official result. Practice/single-question modes do not misrepresent scores as a complete 100-mark mock.
 - Searchable navigation must not reveal answers. No copying from past exams, including by renaming entities or replacing amounts.
 
@@ -30,14 +30,14 @@ This is an independently described pattern, not copied past-paper content. Apply
 - Q3: a deeper single-standard or advisory case, higher narrative/application demand, with working calculations that fit the scenario.
 - Q4: three independent advisory issues, typically 7–11 marks each. Other scenario subdivisions usually carry 4–13 marks; keep the question total at 25.
 
-For papers 02–15 use this structure and record topic/adjustment/requirement/mark/time diversity in the authoring matrix. Do not reproduce an historical combination of facts or questions, even with changed names or figures. Review workload against a 45-minute-per-question target; empirical difficulty remains a learner-review gate.
+For papers 02–30 use this structure and record topic/adjustment/requirement/mark/time diversity in the authoring matrix. Do not reproduce an historical combination of facts or questions, even with changed names or figures. Review workload against a 45-minute-per-question target; empirical difficulty remains a learner-review gate.
 
 ## Content batches
 
 1. **01**: group CSOFP (control, NCI, fair-value depreciation, inventory profit elimination and goodwill impairment); IFRS 15/IAS 37 and five-mark ethics; IFRS 16 lessee; IAS 12/IFRS 5/IAS 10 advisory queries.
 2. **02–05**, only after review: rotate group statements or permitted extracts and permitted intra-group/FV/associate issues; mix revenue, PPE/borrowing costs, impairment, financial instruments, employee benefits, foreign exchange, disclosures and ethics. No repeated set of adjustment steps or cloned factual structures.
 3. **06–10**, only after review: extend to other examinable standards and question formats, including IFRS 18 statement presentation (not MPMs), financial instruments, associates/joint arrangements and specialist topics within the guide's depth.
-4. **11–15**, only after review: mixed unfamiliar cases, balanced cross-topic coverage including gaps identified in prior batches, distinct consolidation scenarios, independent checks and calibrated timing.
+4. **11–30**, in reviewed batches: mixed unfamiliar cases, balanced cross-topic coverage including gaps identified in prior batches, distinct consolidation scenarios, independent checks and calibrated timing.
 
 Maintain an internal authoring matrix for standard, subtopic, question role, computation/narrative mix, mark allocation, ethics coverage and originality before each batch. An untouched paper slot is never treated as completed.
 
@@ -46,12 +46,12 @@ Maintain an internal authoring matrix for standard, subtopic, question role, com
 - Read stems independently of the key; reconstruct totals, journals, cash flows, recognition and measurement. Q1 SFP assets = equity + liabilities, P&L profit = parent and NCI allocations; all workings reconcile to answer, dates/time proportions/rates/taxes stated. Mark points within each part sum to its requirement; each question 25, full paper 100. No unintended solution clues between parts, arbitrary assumptions, or unsupported paragraph references.
 - Model answer Arabic-first with matching English, numbered SHOW calculations, concise EXPLAIN rule/why/application/conclusion, exam traps and related standards/terminology index. No invented official marking or score; self-checkable original rubric with individually observable mark points.
 - Desktop 900px+ split reading and composing panes; mobiles 360/390px have question/answer/calculations/notes navigation with RTL UI, LTR English/math, no horizontal page overflow, visible focus and no underlines. Only deliberate start/submit (with confirmation) or deadline expiry alters attempt state. Clear warning before retry; no hidden saved progress loss.
-- Real browser tests: list of fifteen cards and ten unavailable; all three modes; visible 195-minute countdown and time warning; reload/resume and auto-submit on real persisted deadline reconciliation; question/part navigation, flags, rich writing and undo/redo, calculations with SUM/ranges/precedence/error cases, calculator, notes, export/print, local store isolation, hidden solutions until submitted, read-only submitted answers, self-marking and retry. Test keyboard and AR/EN layouts on 360/390px and desktop; isolate network and use synthetic responses.
+- Real browser tests: list of thirty cards and twenty unavailable; all three modes; visible 195-minute countdown and time warning; reload/resume and auto-submit on real persisted deadline reconciliation; question/part navigation, flags, rich writing and undo/redo, calculations with SUM/ranges/precedence/error cases, calculator, notes, export/print, local store isolation, hidden solutions until submitted, read-only submitted answers, self-marking and retry. Test keyboard and AR/EN layouts on 360/390px and desktop; isolate network and use synthetic responses.
 - Run the repository's financial/content, language, browser, production build/transfer gates and dedicated paper/engine/UI regression; do not weaken existing checks. Report exact PR head and all checks, preview screenshots/test steps, all balance and mark verification, and explicit limitations. Publish only after Muse's decision and separate deployment confirmation.
 
 ## Handoff
 
-Current draft batch: papers 02–05, no redesign of approved workspace. Papers 06–10 only after Muse reviews this draft; papers 11–15 after subsequent review. No automatic merge or deployment.
+Current draft batch: papers 06–10, no redesign of approved workspace. The programme target is 30 original papers (120 questions), 11–30 only in future reviewed batches. No automatic merge or deployment.
 
 
 ### Batch 02–05 authoring matrix
@@ -64,3 +64,13 @@ Current draft batch: papers 02–05, no redesign of approved workspace. Papers 0
 | 05 | Consolidated SFP: foreign subsidiary, translation, FV adjustments, intragroup loan | IFRS 16 sale and leaseback; IAS 23; ethics | IAS 32/IFRS 9 compound instrument and cash-flow hedge | IAS 36, IAS 38, IAS 41 |
 
 All scenarios, exhibits, answers and marking points are independently authored. A genuine timed learner review remains necessary to establish difficulty empirically. IFRS 18 is included; MPMs are not examined. 
+
+## Batch 06–10: syllabus reconciliation (23 December 2026)
+
+The [official D26/J27 detailed study guide](https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf), pp. 5–6 and 7–13, and [examinable documents](https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_examinable_docs.pdf) control the new questions. In particular:
+- No preparation of cash-flow or interim statements, no hyperinflation (IAS 29), no foreign subsidiaries, step acquisitions or partial disposals, and no complex group structures. The examinable list does not include IFRS 7, IAS 7, IAS 29 or IAS 34 as standalone standards. IFRS 18 is included but MPMs are not examined.
+- The requested candidate gaps IFRS 6, IAS 8, IAS 2, components of IAS 16, IFRS 19, IFRS S1/S2, IFRS for SMEs and IAS 27/IFRS 12 are addressed at the stated syllabus depth, not advanced non-examinable topics.
+- Prior accepted paper content remains unchanged to avoid invalidating saved attempts: paper 02 Q3 includes foreign-operation translation, paper 03 Q1 step acquisition, paper 04 Q1 partial disposal and Q4 IAS 7 preparation, paper 05 Q1 foreign subsidiary and Q3 a limited IFRS 7 disclosure criterion. These are enrichment rather than strict syllabus mocks. The catalogue transparently notes the enrichment. Separate review of replacement questions for those prior papers is recommended before relying on all 30 as strict ACCA simulations; do not silently change already-saved attempts or overwrite the previously approved keys. New 06–10 do not repeat these excluded topics.
+- Q1 may be consolidated SFP, P&L/OCI or SCE according to guide D1; the appropriate reconciliation is always zero (assets minus liabilities/equity, profit minus attribution, or opening equity plus movements minus closing; no group cash-flow preparation). Use one 25-mark requirement with four/five exhibits.
+- Results remain self-assessment, not an official ACCA mark. A 50/100 threshold applies to a complete paper; solitary questions report percentage without labeling a diploma pass/fail. Explicitly reveal only after timed submission (or expiry); practice/single-question reveal confirms submission first without a deadline. Saved attempt and rubric IDs stay unchanged, and answer keys are lazy-loaded only at the deliberate reveal. No secure-exam claim for a public static website.
+- See [uniqueness ledger](DIPIFR_MOCK_06_10_UNIQUENESS.md) for forty question fingerprints and comparison.

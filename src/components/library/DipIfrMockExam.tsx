@@ -8,6 +8,11 @@ import { paper02 } from "@/data/dipifr-mock-paper-02";
 import { paper03 } from "@/data/dipifr-mock-paper-03";
 import { paper04 } from "@/data/dipifr-mock-paper-04";
 import { paper05 } from "@/data/dipifr-mock-paper-05";
+import { paper06 } from "@/data/dipifr-mock-paper-06";
+import { paper07 } from "@/data/dipifr-mock-paper-07";
+import { paper08 } from "@/data/dipifr-mock-paper-08";
+import { paper09 } from "@/data/dipifr-mock-paper-09";
+import { paper10 } from "@/data/dipifr-mock-paper-10";
 import type { DipIfrMockPaper, MockQuestion, MockQuestionSolution } from "@/lib/dipifr-mock-types";
 import {
   createAttempt, reconcileAttempt, selectQuestion, updateAnswer, toggleFlag, submitAttempt,
@@ -26,8 +31,13 @@ const availableModels: ModelSlot[] = [
   { number: 3, paper: paper03, loadSolutions: () => import("@/data/dipifr-mock-solution-03").then(m => m.paper03Solutions) },
   { number: 4, paper: paper04, loadSolutions: () => import("@/data/dipifr-mock-solution-04").then(m => m.paper04Solutions) },
   { number: 5, paper: paper05, loadSolutions: () => import("@/data/dipifr-mock-solution-05").then(m => m.paper05Solutions) },
+  { number: 6, paper: paper06, loadSolutions: () => import("@/data/dipifr-mock-solution-06").then(m => m.paper06Solutions) },
+  { number: 7, paper: paper07, loadSolutions: () => import("@/data/dipifr-mock-solution-07").then(m => m.paper07Solutions) },
+  { number: 8, paper: paper08, loadSolutions: () => import("@/data/dipifr-mock-solution-08").then(m => m.paper08Solutions) },
+  { number: 9, paper: paper09, loadSolutions: () => import("@/data/dipifr-mock-solution-09").then(m => m.paper09Solutions) },
+  { number: 10, paper: paper10, loadSolutions: () => import("@/data/dipifr-mock-solution-10").then(m => m.paper10Solutions) },
 ];
-const modelSlots: ModelSlot[] = Array.from({ length: 15 }, (_, index) =>
+const modelSlots: ModelSlot[] = Array.from({ length: 30 }, (_, index) =>
   availableModels.find(slot => slot.number === index + 1) ?? { number: index + 1 });
 const LAST_PAPER_KEY = "dipifr-mock-last-paper-v1";
 const modes: { id: AttemptMode; title: string; description: string; icon: typeof Clock3 }[] = [
@@ -92,7 +102,7 @@ function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onC
         <span className="dm-eyebrow"><ShieldCheck size={17} /> محاكاة تعليمية أصلية · ديسمبر 2026 / يونيو 2027</span>
         <h1>مختبر امتحانات <bdi>DipIFR</bdi></h1>
         <p>ادخل تجربة منظّمة تحاكي بيئة الامتحان: أربع مسائل تطبيقية، مساحة كتابة وحسابات، وتصحيح ذاتي بعد التسليم.</p>
-        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA.</span>
+        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA. النماذج 02–05 تتضمن بعض تدريبات إثرائية خارج قائمة المقرر؛ النماذج 06–10 تضبط النطاق وفق دليل ديسمبر 2026 / يونيو 2027.</span>
       </div>
       <div className="dm-hero-stats" aria-label="مواصفات الامتحان">
         <div><Clock3 size={23} /><strong dir="ltr">3:15</strong><span>ساعات : دقائق</span></div>
@@ -138,7 +148,9 @@ export function DipIfrMockExam() {
   const [tab, setTab] = useState<MobileTab>("question");
   const [solutions, setSolutions] = useState<MockQuestionSolution[] | null>(null);
   const [solutionError, setSolutionError] = useState(false);
-  const [confirm, setConfirm] = useState<"submit" | "restart" | null>(null);
+  const [revealRequested, setRevealRequested] = useState(false);
+  const [retrySolution, setRetrySolution] = useState(0);
+  const [confirm, setConfirm] = useState<"submit" | "reveal" | "restart" | null>(null);
   const confirmRef = useRef<HTMLDialogElement>(null);
 
   // Library navigation and the site's global smooth-scroll must not leave
@@ -163,7 +175,7 @@ export function DipIfrMockExam() {
   const persist = useCallback((next: Attempt, replaceExisting = false) => {
     attemptRef.current = next;
     setAttempt(next);
-    if (next.status === "submitted") setConfirm(current => current === "submit" ? null : current);
+    if (next.status === "submitted") setConfirm(current => current === "submit" || current === "reveal" ? null : current);
     try { setSaveOk(saveAttempt(window.localStorage, next, { replaceExisting })); }
     catch { setSaveOk(false); }
   }, []);
@@ -213,7 +225,7 @@ export function DipIfrMockExam() {
 
   useEffect(() => {
     const active = attemptRef.current;
-    if (stage !== "exam" || active?.status !== "submitted") return;
+    if (stage !== "exam" || active?.status !== "submitted" || active.paperId !== paper.id || !revealRequested) return;
     const loader = modelSlots.find(slot => slot.paper?.id === paper.id)?.loadSolutions;
     if (!loader) return;
     let current = true;
@@ -221,7 +233,7 @@ export function DipIfrMockExam() {
     setSolutions(null);
     loader().then(value => { if (current) setSolutions(value.filter(item => active.questionIds.includes(item.questionId))); }).catch(() => { if (current) setSolutionError(true); });
     return () => { current = false; };
-  }, [stage, paper.id, attempt?.attemptId, attempt?.status]);
+  }, [stage, paper.id, attempt?.attemptId, attempt?.status, revealRequested, retrySolution]);
 
   useEffect(() => {
     const dialog = confirmRef.current;
@@ -231,6 +243,9 @@ export function DipIfrMockExam() {
   }, [confirm]);
 
   function choose(nextPaper: DipIfrMockPaper) {
+    setRevealRequested(false);
+    setSolutions(null);
+    setSolutionError(false);
     if (nextPaper.id !== paper.id) {
       setHydrated(false);
       attemptRef.current = null;
@@ -248,6 +263,8 @@ export function DipIfrMockExam() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
   function enterSaved() {
+    setRevealRequested(false);
+    setSolutions(null);
     if (!attemptRef.current || attemptRef.current.paperId !== paper.id) return;
     const current = reconcileAttempt(attemptRef.current, Date.now());
     persist(current);
@@ -256,6 +273,8 @@ export function DipIfrMockExam() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
   function start() {
+    setRevealRequested(false);
+    setSolutionError(false);
     const next = createAttempt(paper.id, paper.questions.map(q => q.id), mode, Date.now(), mode === "single" ? singleId : undefined);
     persist(next, true);
     setUnreadableSaved(false);
@@ -284,8 +303,11 @@ export function DipIfrMockExam() {
     if (!isReview) setTab("question");
   }
   function confirmAction() {
-    if (confirm === "submit") {
+    if (confirm === "submit" || confirm === "reveal") {
+      const showNow = confirm === "reveal" && attemptRef.current?.mode !== "timed";
+      if (confirm === "reveal" && !showNow) return;
       transition(current => submitAttempt(current, Date.now(), "manual"));
+      setRevealRequested(showNow);
       setConfirm(null);
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     } else if (confirm === "restart") start();
@@ -354,6 +376,7 @@ export function DipIfrMockExam() {
           </div>
           <div className="dm-exam-progress"><span>بدأت {started} من {attempt.questionIds.length} سؤال</span>
             <progress max={attempt.questionIds.length} value={started} aria-label="تقدم الإجابات"/><span className="dm-save-status" data-mock-save>{saveOk ? "تم الحفظ محليًا" : "الحفظ غير متاح"}</span></div>
+          {attempt.mode !== "timed" && <div className="dm-practice-reveal"><button type="button" className="dm-secondary" data-mock-practice-reveal onClick={() => setConfirm("reveal")}>إظهار الإجابات</button><span>ينهي المحاولة ويفتح التصحيح الذاتي.</span></div>}
           <div className="dm-time-warning" role="status" aria-live="polite">{warningText(time)}</div>
           <nav className="dm-question-nav" aria-label="التنقل بين الأسئلة">
             {attempt.questionIds.map(id => {
@@ -428,17 +451,18 @@ export function DipIfrMockExam() {
       {solutions ? <MockReview paper={paper} attempt={attempt} solutions={solutions}
         onToggle={(id, mark) => transition(current => toggleReviewItem(current, id, mark, Date.now()))}
         onSelect={switchQuestion} onRetry={() => choose(paper)}
-        onExport={() => exportMockAnswers(paper, attempt)} onPrint={() => window.print()} />
-        : <div className="dm-panel" role={solutionError ? "alert" : "status"}><h2>{solutionError ? "تعذر تحميل الحل. أعد تحميل الصفحة ثم راجع المحاولة المحفوظة." : "جاري تحميل الحلول بعد التسليم…"}</h2></div>}
+        onExport={() => exportMockAnswers(paper, attempt, solutions)} onPrint={() => window.print()} />
+        : !revealRequested ? <section className="dm-panel dm-reveal-panel"><h2>تم تسليم إجاباتك</h2><p>المحاولة محفوظة وغير قابلة للتعديل. اعرض الإجابات النموذجية عند استعدادك للتصحيح الذاتي.</p><button type="button" className="dm-primary" data-mock-reveal onClick={() => setRevealRequested(true)}>إظهار الإجابات</button><button type="button" className="dm-secondary" onClick={() => exportMockAnswers(paper,attempt)}><Download size={17}/> تنزيل الإجابات</button></section>
+        : <div className="dm-panel" role={solutionError ? "alert" : "status"}><h2>{solutionError ? "تعذر تحميل الحل. أعد المحاولة مع بقاء إجاباتك محفوظة." : "جاري تحميل الحلول بعد التسليم…"}</h2>{solutionError && <button type="button" className="dm-secondary" onClick={() => setRetrySolution(n=>n+1)}>إعادة محاولة التحميل</button>}</div>}
     </main>}
-    {attempt && <MockPrintReport paper={paper} attempt={attempt}/>}
+    {attempt && <MockPrintReport paper={paper} attempt={attempt} solutions={attempt.status === "submitted" && revealRequested ? solutions ?? undefined : undefined}/>}
     <dialog ref={confirmRef} className="dm-dialog" aria-labelledby="dm-confirm-heading"
       onCancel={event => { event.preventDefault(); setConfirm(null); }}
       onClose={() => setConfirm(null)}>
-      <h2 id="dm-confirm-heading">{confirm === "submit" ? "تأكيد تسليم الإجابات" : "بدء محاولة جديدة؟"}</h2>
-      <p>{confirm === "submit" ? `بدأت ${started} من ${attempt?.questionIds.length ?? 0} أسئلة (إجمالي ${marks} درجة). بعد التسليم لن يمكنك تعديل الإجابة، وسيظهر الحل النموذجي.` : "سيحل السجل الجديد محل المحاولة المحفوظة لهذا النموذج. لن تبقى محفوظة بعد التأكيد."}</p>
+      <h2 id="dm-confirm-heading">{confirm === "reveal" ? "إظهار الإجابات وإنهاء التدريب؟" : confirm === "submit" ? "تأكيد تسليم الإجابات" : "بدء محاولة جديدة؟"}</h2>
+      <p>{confirm === "reveal" ? "سيتم تسليم إجابتك وحفظها للمقارنة مع الحل النموذجي. لن تعدّل إجابتك في المحاولة نفسها؛ يمكنك بدء محاولة جديدة لاحقًا." : confirm === "submit" ? `بدأت ${started} من ${attempt?.questionIds.length ?? 0} أسئلة (إجمالي ${marks} درجة). بعد التسليم لن يمكنك تعديل الإجابة، ويمكنك طلب إظهار الحل النموذجي.` : "سيحل السجل الجديد محل المحاولة المحفوظة لهذا النموذج. لن تبقى محفوظة بعد التأكيد."}</p>
       {confirm === "restart" && attempt && <button type="button" className="dm-secondary" onClick={() => exportMockAnswers(paper, attempt)}><Download size={18}/> تنزيل المحاولة السابقة</button>}
-      <div className="dm-dialog-buttons"><button type="button" className="dm-secondary" onClick={() => setConfirm(null)}>إلغاء</button><button data-mock-confirm className="dm-primary" type="button" onClick={confirmAction}>{confirm === "submit" ? "أؤكد التسليم" : "ابدأ محاولة جديدة"}</button></div>
+      <div className="dm-dialog-buttons"><button type="button" className="dm-secondary" onClick={() => setConfirm(null)}>إلغاء</button><button data-mock-confirm className="dm-primary" type="button" onClick={confirmAction}>{confirm === "reveal" ? "تسليم وإظهار الإجابات" : confirm === "submit" ? "أؤكد التسليم" : "ابدأ محاولة جديدة"}</button></div>
     </dialog>
   </div>;
 }
