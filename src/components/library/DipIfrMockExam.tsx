@@ -4,6 +4,10 @@ import {
   Clock3, Download, FileText, Flag, GraduationCap, LockKeyhole, NotebookPen, Play, Printer, ShieldCheck, TriangleAlert,
 } from "lucide-react";
 import { paper01 } from "@/data/dipifr-mock-paper-01";
+import { paper02 } from "@/data/dipifr-mock-paper-02";
+import { paper03 } from "@/data/dipifr-mock-paper-03";
+import { paper04 } from "@/data/dipifr-mock-paper-04";
+import { paper05 } from "@/data/dipifr-mock-paper-05";
 import type { DipIfrMockPaper, MockQuestion, MockQuestionSolution } from "@/lib/dipifr-mock-types";
 import {
   createAttempt, reconcileAttempt, selectQuestion, updateAnswer, toggleFlag, submitAttempt,
@@ -16,9 +20,16 @@ import "./dipifr-mock-exam.css";
 type ModelSlot = { number: number; paper?: DipIfrMockPaper; loadSolutions?: () => Promise<MockQuestionSolution[]> };
 // Each release adds its original paper and its deferred solution loader here.
 // Unavailable cards contain no unpublished questions or placeholder answer key.
-const modelSlots: ModelSlot[] = Array.from({ length: 15 }, (_, index) => index === 0
-  ? { number: 1, paper: paper01, loadSolutions: () => import("@/data/dipifr-mock-solution-01").then(m => m.paper01Solutions) }
-  : { number: index + 1 });
+const availableModels: ModelSlot[] = [
+  { number: 1, paper: paper01, loadSolutions: () => import("@/data/dipifr-mock-solution-01").then(m => m.paper01Solutions) },
+  { number: 2, paper: paper02, loadSolutions: () => import("@/data/dipifr-mock-solution-02").then(m => m.paper02Solutions) },
+  { number: 3, paper: paper03, loadSolutions: () => import("@/data/dipifr-mock-solution-03").then(m => m.paper03Solutions) },
+  { number: 4, paper: paper04, loadSolutions: () => import("@/data/dipifr-mock-solution-04").then(m => m.paper04Solutions) },
+  { number: 5, paper: paper05, loadSolutions: () => import("@/data/dipifr-mock-solution-05").then(m => m.paper05Solutions) },
+];
+const modelSlots: ModelSlot[] = Array.from({ length: 15 }, (_, index) =>
+  availableModels.find(slot => slot.number === index + 1) ?? { number: index + 1 });
+const LAST_PAPER_KEY = "dipifr-mock-last-paper-v1";
 const modes: { id: AttemptMode; title: string; description: string; icon: typeof Clock3 }[] = [
   { id: "timed", title: "امتحان موقوت", description: "195 دقيقة · جميع الأسئلة الأربعة · محاكاة كاملة", icon: Clock3 },
   { id: "practice", title: "تدريب بلا وقت", description: "ورقة كاملة دون عد تنازلي، للتدريب على المنهجية", icon: BookOpen },
@@ -89,7 +100,7 @@ function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onC
         <div><CheckCircle2 size={23} /><strong>100</strong><span>درجة إجمالية</span></div>
       </div>
     </header>
-    {saved && <div className="dm-resume" role="status"><div><strong>{saved.status === "submitted" ? "محاولة محفوظة للمراجعة" : "لديك محاولة محفوظة"}</strong>
+    {saved && <div className="dm-resume" role="status"><div><strong>{saved.status === "submitted" ? "محاولة محفوظة للمراجعة" : "لديك محاولة محفوظة"} · النموذج {modelSlots.find(slot => slot.paper?.id === saved.paperId)?.number}</strong>
       <p>{saved.mode === "timed" ? "الوقت الموقوت يستمر أثناء إغلاق الصفحة." : "إجاباتك محفوظة في هذا المتصفح."}</p></div>
       <button type="button" className="dm-primary" onClick={onResume} data-mock-resume>{saved.status === "submitted" ? "راجع المحاولة" : "استئناف المحاولة"}<ChevronLeft size={17} /></button></div>}
     <section aria-labelledby="dm-models-heading">
@@ -159,12 +170,24 @@ export function DipIfrMockExam() {
 
   useEffect(() => {
     try {
+      const lastId = window.localStorage.getItem(LAST_PAPER_KEY);
+      const last = modelSlots.find(slot => slot.paper?.id === lastId)?.paper;
+      if (last && last.id !== paper01.id) {
+        setHydrated(false);
+        setPaper(last);
+        setSingleId(last.questions[0].id);
+      }
+    } catch { /* Existing local-storage warning handles unavailable storage. */ }
+  }, []);
+
+  useEffect(() => {
+    try {
       const raw = window.localStorage.getItem(storageKey(paper.id));
       const saved = loadAttempt(window.localStorage, paper.id, paper.questions.map(q => q.id));
       setUnreadableSaved(raw !== null && saved === null);
       attemptRef.current = saved;
       setAttempt(saved);
-      if (saved) setSaveOk(saveAttempt(window.localStorage, saved));
+      setSaveOk(saved ? saveAttempt(window.localStorage, saved) : true);
     } catch { setSaveOk(false); }
     setNow(Date.now());
     setHydrated(true);
@@ -208,7 +231,16 @@ export function DipIfrMockExam() {
   }, [confirm]);
 
   function choose(nextPaper: DipIfrMockPaper) {
-    if (nextPaper.id !== paper.id) setHydrated(false);
+    if (nextPaper.id !== paper.id) {
+      setHydrated(false);
+      attemptRef.current = null;
+      setAttempt(null);
+      setUnreadableSaved(false);
+      setSolutions(null);
+      setContentWarning(false);
+    }
+    try { window.localStorage.setItem(LAST_PAPER_KEY, nextPaper.id); }
+    catch { /* Choosing remains possible without local storage. */ }
     setPaper(nextPaper);
     setMode("timed");
     setSingleId(nextPaper.questions[0].id);
@@ -216,7 +248,7 @@ export function DipIfrMockExam() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
   function enterSaved() {
-    if (!attemptRef.current) return;
+    if (!attemptRef.current || attemptRef.current.paperId !== paper.id) return;
     const current = reconcileAttempt(attemptRef.current, Date.now());
     persist(current);
     setStage("exam");
@@ -410,3 +442,4 @@ export function DipIfrMockExam() {
     </dialog>
   </div>;
 }
+

@@ -1,6 +1,6 @@
 # DipIFR mock examination programme — implementation and quality gates
 
-**Scope:** independent practice inside the accounting library, professional certifications → DipIFR. Initial delivery: reusable examination environment and one complete original paper. Papers 02–15 are explicitly pending, not playable until authored and reviewed. Muse reviews as a learner and manager; no merge or deployment by the implementer. No CMA curriculum/article changes. No private course files or copied ACCA questions, answers or examiner text.
+**Scope:** independent practice inside the accounting library, professional certifications → DipIFR. Batch 01 established the reusable examination environment. Batch 02–05 adds four complete original papers in the same environment after Ahmed approved it; papers 06–15 remain pending. Muse reviews as a learner and manager; no merge or deployment by the implementer. No CMA curriculum/article changes. No private course files or copied ACCA questions, answers or examiner text.
 
 ## Exam specification and sources
 
@@ -17,7 +17,7 @@ Original simulations use four required questions worth 25 marks each (100 total)
 
 - Stable IDs for paper, question, part and individual mark point; version changes never silently reinterpret previously saved attempts.
 - Bilingual interface titles; exam requirements and exhibit facts written in original English. Marking and worked solutions separate from the exam data and loaded only after submission within the app (including timed expiry). The static public repository is not a secure examination service; there is no claim of protecting solutions from source-code/devtool inspection. No solution rendered, prefetched or exposed in ordinary learner workflow before submission.
-- Paper 01 is playable; cards 02–15 clearly labelled in preparation. A later paper must have four independent questions, 25 marks each, unique IDs, a complete marking grid scored against each part, independently recomputed numbers, and verified lesson links before becoming available.
+- Papers 01–05 are playable in this draft; cards 06–15 are clearly labelled in preparation. A later paper must have four independent questions, 25 marks each, unique IDs, a complete marking grid scored against each part, independently recomputed numbers, and verified lesson links before becoming available.
 - Local attempt stores writings, notes, grid inputs/formulas, flags, active selection, deadline and submission status. No cloud writes or exam-text uploads. Submission freezes answers; self-marking is distinct and not an official result. Practice/single-question modes do not misrepresent scores as a complete 100-mark mock.
 - Searchable navigation must not reveal answers. No copying from past exams, including by renaming entities or replacing amounts.
 
@@ -43,12 +43,24 @@ Maintain an internal authoring matrix for standard, subtopic, question role, com
 
 ## Acceptance for every paper
 
-- Read stems independently of the key; reconstruct totals, journals, cash flows, recognition and measurement. Q1 assets = equity + liabilities; all workings reconcile to answer, dates/time proportions/rates/taxes stated. Mark points within each part sum to its requirement; each question 25, full paper 100. No unintended solution clues between parts, arbitrary assumptions, or unsupported paragraph references.
+- Read stems independently of the key; reconstruct totals, journals, cash flows, recognition and measurement. Q1 SFP assets = equity + liabilities, P&L profit = parent and NCI allocations; all workings reconcile to answer, dates/time proportions/rates/taxes stated. Mark points within each part sum to its requirement; each question 25, full paper 100. No unintended solution clues between parts, arbitrary assumptions, or unsupported paragraph references.
 - Model answer Arabic-first with matching English, numbered SHOW calculations, concise EXPLAIN rule/why/application/conclusion, exam traps and related standards/terminology index. No invented official marking or score; self-checkable original rubric with individually observable mark points.
 - Desktop 900px+ split reading and composing panes; mobiles 360/390px have question/answer/calculations/notes navigation with RTL UI, LTR English/math, no horizontal page overflow, visible focus and no underlines. Only deliberate start/submit (with confirmation) or deadline expiry alters attempt state. Clear warning before retry; no hidden saved progress loss.
-- Real browser tests: list of fifteen cards and fourteen unavailable; all three modes; visible 195-minute countdown and time warning; reload/resume and auto-submit on real persisted deadline reconciliation; question/part navigation, flags, rich writing and undo/redo, calculations with SUM/ranges/precedence/error cases, calculator, notes, export/print, local store isolation, hidden solutions until submitted, read-only submitted answers, self-marking and retry. Test keyboard and AR/EN layouts on 360/390px and desktop; isolate network and use synthetic responses.
+- Real browser tests: list of fifteen cards and ten unavailable; all three modes; visible 195-minute countdown and time warning; reload/resume and auto-submit on real persisted deadline reconciliation; question/part navigation, flags, rich writing and undo/redo, calculations with SUM/ranges/precedence/error cases, calculator, notes, export/print, local store isolation, hidden solutions until submitted, read-only submitted answers, self-marking and retry. Test keyboard and AR/EN layouts on 360/390px and desktop; isolate network and use synthetic responses.
 - Run the repository's financial/content, language, browser, production build/transfer gates and dedicated paper/engine/UI regression; do not weaken existing checks. Report exact PR head and all checks, preview screenshots/test steps, all balance and mark verification, and explicit limitations. Publish only after Muse's decision and separate deployment confirmation.
 
 ## Handoff
 
-Current batch: paper 01 + exam environment only. Later batches require Muse's acceptance and Ahmed's evaluation of the study environment; do not automatically create more paper content or change existing course materials.
+Current draft batch: papers 02–05, no redesign of approved workspace. Papers 06–10 only after Muse reviews this draft; papers 11–15 after subsequent review. No automatic merge or deployment.
+
+
+### Batch 02–05 authoring matrix
+
+| Paper | Q1 (25) | Q2 (20 technical + 5 ethics) | Q3 (25) | Q4 (25) |
+|---|---|---|---|---|
+| 02 | Consolidated P&L: mid-year acquisition, FV depreciation, intragroup inventory and PPE transfer, equity-method associate | IFRS 2 equity/cash-settled; IAS 38 R&D; ethics | IAS 21 transactions, operations and translation | IFRS 8, IFRS 13, IAS 40 |
+| 03 | Consolidated SFP: step acquisition, contingent consideration, deferred tax, NCI at FV | IAS 19 defined benefit; IFRS 15 returns/financing; ethics | IAS 37 provisions and contingencies | IFRS 11, IAS 33, IFRS 18 |
+| 04 | Consolidated P&L: loss of control, goodwill impairment, intragroup adjustments | IFRS 9 classification/ECL; IAS 16 revaluation; ethics | IAS 12 deferred tax and loss recognition | IAS 7 (including IFRS 18 consequential requirements), IAS 24, IAS 20 |
+| 05 | Consolidated SFP: foreign subsidiary, translation, FV adjustments, intragroup loan | IFRS 16 sale and leaseback; IAS 23; ethics | IAS 32/IFRS 9 compound instrument and cash-flow hedge | IAS 36, IAS 38, IAS 41 |
+
+All scenarios, exhibits, answers and marking points are independently authored. A genuine timed learner review remains necessary to establish difficulty empirically. IFRS 18 is included; MPMs are not examined. 
