@@ -41,7 +41,7 @@ jobs:
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
       - name: DipIFR mock exam engine and original model verification
-        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs scripts/tests/dipifr-mock-batch-02-05.test.mjs scripts/tests/dipifr-mock-paper-0[2-5].test.mjs
+        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs scripts/tests/dipifr-mock-batch-02-05.test.mjs scripts/tests/dipifr-mock-paper-0[2-5].test.mjs scripts/tests/dipifr-mock-batch-06-10.test.mjs scripts/tests/dipifr-mock-paper-0[6-9].test.mjs scripts/tests/dipifr-mock-paper-10.test.mjs scripts/tests/dipifr-mock-batch-11-15.test.mjs scripts/tests/dipifr-mock-paper-1[1-5].test.mjs scripts/tests/dipifr-mock-polish-06-10.test.mjs
       - name: Original editorial article batch validation
         run: node --test scripts/tests/article-editorial-batch.test.mjs
       - name: Financial calculation regression

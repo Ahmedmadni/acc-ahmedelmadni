@@ -31,7 +31,7 @@ async function assertNoOverflow(page) {
 }
 async function assertHidden(page, requests) {
   assert.equal(await page.locator("[data-mock-solutions]").count(), 0, "No answer key in ordinary exam view");
-  assert.ok(!requests.some(request => /dipifr-mock-solution-0[1-5]/.test(request)), "No solution import before submission");
+  assert.ok(!requests.some(request => /dipifr-mock-solution-(?:0[1-9]|1[0-5])/.test(request)), "No solution import before submission");
 }
 async function selectTab(page, width, tab) {
   await page.locator(width < 900 ? `[data-mock-mobile-tab="${tab}"]` : `[data-mock-desktop-tab="${tab}"]`).click();
@@ -55,8 +55,8 @@ try {
       await page.waitForURL("**/library/dipifr-exams");
       await page.locator("[data-dipifr-catalog]").waitFor();
       await waitHydrated(page);
-      assert.equal(await page.locator("[data-dipifr-model-card]").count(), 15);
-      assert.equal(await page.locator("[data-mock-choose]").count(), 5);
+      assert.equal(await page.locator("[data-dipifr-model-card]").count(), 30);
+      assert.equal(await page.locator("[data-mock-choose]").count(), 15);
       assert.equal(await page.locator("[data-dipifr-mock]").getAttribute("dir"), "rtl");
       assert.equal(await page.locator("body").getByRole("button", {name:"Open notebook"}).count(), 0);
       await assertNoOverflow(page);
@@ -77,6 +77,7 @@ try {
       assert.equal(await page.locator(".dm-exhibit").count(), 5, "Q1 has five original exhibits");
       assert.equal(await page.locator(".dm-question-document").getAttribute("lang"), "en");
       await assertHidden(page, requests);
+      assert.equal(await page.locator("[data-mock-reveal],[data-mock-practice-reveal]").count(),0);
       await assertNoOverflow(page);
       await page.screenshot({ path: path.join(out, `question-${width}.png`), fullPage: false });
       if (width < 900) {
@@ -184,6 +185,9 @@ try {
       await assertHidden(page, requests);
       await page.locator("[data-mock-submit]").click();
       await page.locator("[data-mock-confirm]").click();
+      await page.locator("[data-mock-reveal]").waitFor();
+      await assertHidden(page, requests);
+      await page.locator("[data-mock-reveal]").click();
       await page.locator("[data-mock-solutions]").waitFor();
       assert.ok(requests.some(request => request.includes("dipifr-mock-solution-01")), "Solution fetched on submission");
       assert.equal((await getSaved(page)).status, "submitted");
@@ -196,22 +200,22 @@ try {
       await assertNoOverflow(page);
       await page.screenshot({ path: path.join(out, `review-${width}.png`), fullPage: false });
       assert.deepEqual(errors, []);
-      evidence.push({ width, catalog15:true, timed:true, rtl:true, englishPaper:true, formatting:true, undoRedo:true, formulas:true, calculator:true, flags:true, persistence:true, submissionGate:true, selfMarking:true, printExport:width===1440 });
+      evidence.push({ width, catalog30:true, timed:true, rtl:true, englishPaper:true, formatting:true, undoRedo:true, formulas:true, calculator:true, flags:true, persistence:true, submissionGate:true, selfMarking:true, printExport:width===1440 });
     } finally { await context.close(); }
   }
 
 
   // Every new original paper uses the unchanged environment, isolated local
   // attempt key, deferred answer key and its own complete marking scheme.
-  for (const number of [2, 3, 4, 5]) {
+  for (const number of [2,3,4,5,6,7,8,9,10,11,12,13,14,15]) {
     for (const width of [360, 390, 1440]) {
       const { context, page, requests, errors } = await fixture(width);
       const paperKey = "dipifr-mock-attempt-v1:dipifr-mock-" + String(number).padStart(2, "0");
       const saved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k) || "null"), paperKey);
       try {
         await page.goto(url("/library/dipifr-exams"), { waitUntil: "networkidle" });
-        assert.equal(await page.locator("[data-mock-choose]").count(), 5);
-        assert.equal(await page.locator(".dm-model-disabled").count(), 10);
+        assert.equal(await page.locator("[data-mock-choose]").count(), 15);
+        assert.equal(await page.locator(".dm-model-disabled").count(), 15);
         await page.locator(`[data-mock-choose="${number}"]`).click();
         await page.locator("[data-mock-start]").click();
         await page.locator("[data-mock-attempt]").waitFor();
@@ -243,9 +247,20 @@ try {
         await assertHidden(page, requests);
         await page.locator("[data-mock-submit]").click();
         await page.locator("[data-mock-confirm]").click();
+        await page.locator("[data-mock-reveal]").waitFor();
+        await assertHidden(page,requests);
+        await page.locator("[data-mock-reveal]").click();
         await page.locator("[data-mock-solutions]").waitFor();
         assert.ok(requests.some(r=>r.includes("dipifr-mock-solution-"+String(number).padStart(2,"0"))));
         assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 100");
+        assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"fail");
+        assert.equal(await page.locator("[data-mock-missed-total]").innerText(),"100 / 100");
+        assert.equal(await page.locator("[data-mock-percentage]").innerText(),"0%");
+        assert.ok(await page.locator("[data-mock-missed-standard]").count()>1);
+        assert.match(await page.locator("[data-mock-student-answer]").first().innerText(),new RegExp("Original attempt for paper "+number));
+        assert.ok(await page.locator("[data-mock-model-answer]").first().isVisible());
+        if(width>=900)assert.ok(await page.locator(".dm-review-compare").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length===2));
+
         assert.equal(await page.locator("[data-mock-review-question]").count(),4);
         for (const question of [1,2,3,4]) {
           await page.locator(`[data-mock-review-question="${question}"]`).click();
@@ -253,12 +268,37 @@ try {
           assert.ok(await page.locator(".dm-solution-block").count()>=2);
           for (const mark of await page.locator("[data-mock-mark]").all()) await mark.check();
           assert.match(await page.locator(`[data-mock-review-question="${question}"]`).innerText(),/25\/25/);
+          assert.equal(await page.locator("[data-mock-missed-total]").innerText(),`${100-question*25} / 100`);
+          if(question===2) {
+            assert.equal(await page.locator("[data-mock-score]").innerText(),"50 / 100");
+            assert.equal(await page.locator("[data-mock-percentage]").innerText(),"50%");
+            assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"pass");
+          }
           await assertNoOverflow(page);
         }
         assert.equal(await page.locator("[data-mock-score]").innerText(),"100 / 100");
+        assert.equal(await page.locator("[data-mock-percentage]").innerText(),"100%");
+        assert.equal(await page.locator("[data-mock-no-missed]").count(),1);
+        if (number===10 && width===1440) {
+          const pending=page.waitForEvent("download");
+          await page.getByRole("button",{name:"تنزيل الإجابات",exact:true}).click();
+          const file=await pending;
+          const exported=await fs.readFile(await file.path(),"utf8");
+          assert.match(exported,/100\/100 · 100% · Pass \(self-assessed\)/);
+        }
+        // A saved submitted attempt does not fetch solutions on reload until asked.
+        await page.reload({waitUntil:"networkidle"});
+        await page.locator("[data-mock-resume]").click();
+        await page.locator("[data-mock-reveal]").waitFor();
+        assert.equal(await page.locator("[data-mock-solutions]").count(),0);
+        await page.locator("[data-mock-reveal]").click();
+        await page.locator("[data-mock-solutions]").waitFor();
+        assert.equal(await page.locator("[data-mock-score]").innerText(),"100 / 100");
+        await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
+        await page.waitForFunction(()=>scrollY<=1);
         await page.screenshot({path:path.join(out,`paper-${number}-${width}-review.png`)});
         assert.deepEqual(errors,[]);
-        evidence.push({paper:number,width,available5:true,allQuestions:true,originalAttemptSaved:true,submissionGate:true,allRubrics25:true,total100:true});
+        evidence.push({paper:number,width,available15:true,allQuestions:true,originalAttemptSaved:true,submissionGate:true,allRubrics25:true,total100:true,threshold50:true,missedByStandard:true,persistentMarks:true,comparison:true});
       } finally { await context.close(); }
     }
   }
@@ -270,9 +310,14 @@ try {
       assert.equal(await page.locator("[data-mock-question='3']").getAttribute("aria-current"), "page");
       assert.equal((await getSaved(page)).deadlineAt, null);
       await assertHidden(page, requests);
-      await page.locator("[data-mock-submit]").click();
+      await page.locator("[data-mock-practice-reveal]").click();
+      await page.getByRole("button",{name:"إلغاء",exact:true}).click();
+      await assertHidden(page,requests);
+      assert.equal((await getSaved(page)).status,"in-progress");
+      await page.locator("[data-mock-practice-reveal]").click();
       await page.locator("[data-mock-confirm]").click();
       await page.locator("[data-mock-solutions]").waitFor();
+      assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"practice");
       assert.equal(await page.locator("[data-mock-review-question]").count(), 1);
       assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 25");
       assert.deepEqual(errors, []);
@@ -289,7 +334,12 @@ try {
       assert.equal(replacement.deadlineAt,null);
       assert.equal(await page.locator("[data-mock-question]").count(),4);
       assert.equal(await page.locator("[data-mock-solutions]").count(),0);
-      evidence.push({single:true, practice:true, retryConfirmation:true, questionOnlyReview:true});
+      await page.locator("[data-mock-practice-reveal]").click();
+      await page.locator("[data-mock-confirm]").click();
+      await page.locator("[data-mock-solutions]").waitFor();
+      assert.equal((await getSaved(page)).status,"submitted");
+      assert.equal(await page.locator("[data-mock-score]").innerText(),"0 / 100");
+      evidence.push({single:true, practice:true, retryConfirmation:true, questionOnlyReview:true, explicitPracticeReveal:true});
     } finally { await context.close(); }
   }
 
@@ -304,6 +354,9 @@ try {
       await page.waitForFunction(() => document.querySelector(".dm-time-warning")?.textContent?.includes("15 دقيقة"));
       assert.equal((await getSaved(page)).status,"in-progress");
       await page.clock.fastForward(15 * 60 * 1000 + 1_000);
+      await page.locator("[data-mock-reveal]").waitFor();
+      await assertHidden(page,requests);
+      await page.locator("[data-mock-reveal]").click();
       await page.locator("[data-mock-solutions]").waitFor();
       const expired = await getSaved(page);
       assert.equal(expired.status,"submitted");
@@ -311,6 +364,7 @@ try {
       assert.equal(expired.submittedAt,expired.deadlineAt);
       await page.reload({waitUntil:"networkidle"});
       await page.locator("[data-mock-resume]").click();
+      await page.locator("[data-mock-reveal]").click();
       await page.locator("[data-mock-solutions]").waitFor();
       assert.equal(await page.locator("[data-mock-attempt]").count(),0);
       // Corrupted prior bytes must remain until explicit restart confirmation.

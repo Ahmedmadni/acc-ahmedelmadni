@@ -16,9 +16,39 @@
 
 The four new original bilingual articles have individually verified numerical examples, FAQs, sources first and existing related-page URLs. All facts are educational and include dates/scope limitations. Official guidance is linked, not copied. Titles and excerpts use current SEO conventions; the existing renderer, cards, navigation and UI are untouched. Source verification date: 23 December 2026.
 
-## Review / release gate
+## Refresh on current main (23 December 2026, 14:00 Riyadh)
 
-The reviewed migration creates only four **pending_review** records; no category/schema/policy changes or changes to old articles. No production migration is run from this PR. After Muse's review and merge, an authorized database operator can apply the migration to the site database. Existing admin article-review action publishes each record only on explicit approval (it sets published_at); merge alone is not publishing. Public RLS already exposes only published records. Internal links use existing public article URL references (official sources first); the existing internal-link registry is only used for same-category targets to avoid incorrect route/category joins. No permissions changed. Preview/test simulates publication exclusively against a local synthetic fixture.
+The approved article text and its data migration are byte-for-byte unchanged. Refreshed the draft against main `acce9790ffd0c6b61bd427fcef6afa527b74017d` (merged mock papers 01–15). GitHub comparison from the original audit base to this main shows 44 changed files but no article content, route, knowledge source or migration changes; only the existing content workflow overlaps. Its latest DipIFR checks are retained intact and the editorial validation step is inserted separately. The earlier failed isolated-review run [51258154697](https://github.com/Ahmedmadni/acc-ahmedelmadni/actions/runs/51258154697) passed fixture SQL checks, then failed waiting for catalogue search; the old psql export used multi-line JSON aggregation followed by grep of the first line. Fix: quiet unaligned tuples-only psql plus compact JSONB aggregation, parse and verify counts/statuses immediately, and verify fixture HTTP API before browser navigation. Same browser and SQL assertions, no test bypass.
+
+## Review / release gate (two separately authorised stages)
+
+**Do not execute these production steps as part of this PR or its CI.** The branch, tests and screenshots are local/disposable only. A green PR and GitHub merge are neither production database migration nor publication.
+
+1. **Muse/Ahmed approve the exact PR head and merge.** The code is a seed-only addition. The existing public articles UI, administrator routes, article data schema and RLS are unchanged. The authorized production database operator (Ahmed, or Muse acting with his explicit approval and existing database access) applies only the reviewed migration `supabase/migrations/20261223083000_editorial_accounting_practice_articles.sql` using the site's existing Lovable/Supabase migration mechanism. Repository config names Supabase project `fzbjisnppgihwiqffbdt`; verify that the linked production project actually serves ahmedelmadni.com and is the intended database before any operation. Do not blindly push all pending migrations or apply to another project. Check migration history and obtain a production backup/restore point through the approved operator procedure. If the existing migration runner has already applied this migration, verify its results rather than apply again. If any target slug already exists unexpectedly, stop for conflict review; do not overwrite or delete existing content.
+2. **Verify pending state with an authorised read-only query.** Check that the three existing categories (`ifrs`, `vat`, `financial-accounting`) exist before applying the migration. The four exact target slugs must appear once each with `status = 'pending_review'`, generation source `editorial` and no review decision. The insert is idempotent (`ON CONFLICT (slug) DO NOTHING`) and never updates an existing article; same-category links are created only for inserted records. A timestamp supplied to satisfy the existing schema is not publication: public RLS requires `status = 'published'`. Confirm all four are absent for an anonymous visitor, not just hidden by the UI. If any assertion fails, stop before approval and reconcile; no disable-RLS, delete, forced update or global status change.
+
+```sql
+-- Read-only verification; run only with the approved administrator role.
+SELECT slug, status, generation_source, reviewed_at, published_at
+FROM public.kb_articles
+WHERE slug IN (
+  'ifrs18-ias7-cash-flow-transition-bridge',
+  'zatca-electronic-credit-note-vat-reconciliation',
+  'ifrs15-construction-change-orders-claims',
+  'ias16-equipment-major-inspection-component-replacement'
+)
+ORDER BY slug;
+```
+
+3. **Separately publish only after Muse's explicit decision.** Use the authenticated existing [knowledge admin view](https://ahmedelmadni.com/admin/knowledge) (or [library administration](https://ahmedelmadni.com/admin/library) → المقالات) as an existing user with the admin role. Locate these four newest entries by exact title/slug, verify their content and status «بانتظار المراجعة», then press «موافقة» for each approved article individually. Do not press «توليد مقال», edit status in SQL, bulk approve, or approve unrelated entries. The existing `reviewArticleFn` in `src/lib/knowledge/generate.functions.ts` is protected by `requireAdmin`; on approval it writes `status='published'`, authenticated `reviewer_id`, `reviewed_at` and a fresh `published_at`, and invokes best-effort internal linking. The existing RLS policies allow public reads only of published articles. No new privileges or policy changes are required.
+4. **Verify actual publication** after each approved entry: signed-out browser opens the exact four URLs below and finds the card in `/library/articles`, Arabic/English text, SEO canonical reference, and expected links. Verify status and review timestamp in admin. If still pending or absent, distinguish database migration from content review and frontend publication; report failure and do not retry generation or reapply all migrations. Muse can leave any article pending if not accepted.
+
+- `/knowledge/ifrs/ifrs18-ias7-cash-flow-transition-bridge`
+- `/knowledge/vat/zatca-electronic-credit-note-vat-reconciliation`
+- `/knowledge/financial-accounting/ifrs15-construction-change-orders-claims`
+- `/knowledge/ifrs/ias16-equipment-major-inspection-component-replacement`
+
+The actual production project, application and publication are not asserted by the draft; only Muse/Ahmed's authorised operator may perform them. No course material, production records, RLS weakening or automatic publication.
 
 ## Published catalogue — 62 reviewed URLs
 - https://ahmedelmadni.com/knowledge/financial-accounting/supplier-payables-payment-scheduling-liquidity
