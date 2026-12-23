@@ -64,6 +64,31 @@ const maps: Record<number, PaperMapping> = {
     q2a:"IFRS 9",q2b:"IAS 41 / IAS 16 / IAS 2 / IAS 20",q2c:"IESBA Code",q3a:"IFRS 15",q3b:"IFRS 15",q3c:"IFRS 15",
     q4a:"IFRS 18 / IAS 16 / IFRS 9",q4b:"IAS 23",q4c:"IAS 21",
   },
+  11: {
+    q1a:["IFRS 3","IFRS 3","IFRS 3","IFRS 10 / IAS 2","IFRS 10 / IAS 2","IFRS 10","IFRS 10","IFRS 10","IFRS 10","IAS 16 / IAS 37","IFRS 10 / IAS 2","IAS 37","IFRS 10","IFRS 10","IFRS 10 / IFRS 18"],
+    q2a:"IFRS 15",q2b:"IAS 16",q2c:"IESBA Code",q3a:"IFRS 9",q3b:"IFRS 9",q3c:"IFRS 9",
+    q4a:"IAS 20",q4b:"IFRS 8",q4c:"IAS 10 / IAS 2",
+  },
+  12: {
+    q1a:["IFRS 10","IFRS 10","IFRS 3 / IAS 38","IFRS 10","IFRS 10","IAS 28","IFRS 10 / IFRS 18","IFRS 10 / IFRS 18","IFRS 18","IFRS 18","IFRS 10"],
+    q2a:"IAS 12",q2b:"IFRS 2",q2c:"IESBA Code",q3a:"IFRS 3 / IFRS 10 / IAS 38",q3b:"IFRS 3 / IAS 38",q3c:"IFRS 3 / IAS 16",
+    q4a:"IFRS 13",q4b:"IAS 24",q4c:"IAS 8 / IAS 37",
+  },
+  13: {
+    q1a:["IFRS 3", "IFRS 3", "IAS 16", "IFRS 10", "IAS 36", "IAS 36", "IAS 36", "IAS 28", "IAS 28", "IAS 28", "IAS 28 / IAS 36", "IFRS 10", "IFRS 10", "IFRS 10 / IAS 28 / IAS 36", "IFRS 10", "IFRS 10 / IAS 36", "IFRS 18", "IFRS 18", "IFRS 18", "IFRS 10 / IFRS 18"],
+    q2a:"IFRS 16",q2b:"IAS 37 / IAS 36",q2c:"IESBA Code",q3a:"IAS 38 / IAS 36",q3b:"IAS 38 / IFRS 3 / IAS 36",
+    q4a:"IFRS 11 / IAS 28",q4b:"IAS 33",q4c:"IAS 36",
+  },
+  14: {
+    q1a:["IFRS 3", "IFRS 3", "IFRS 3", "IFRS 10", "IFRS 10", "IAS 12 / IAS 16", "IFRS 10 / IAS 16", "IFRS 9", "IAS 32", "IAS 32", "IAS 32", "IAS 32", "IFRS 10", "IFRS 10", "IFRS 10", "IFRS 18 / IFRS 10", "IFRS 18", "IFRS 18", "IFRS 10", "IFRS 18"],
+    q2a:"IFRS 15",q2b:"IAS 23",q2c:"IESBA Code",q3a:"IAS 40 / IAS 16",q3b:"IAS 40 / IAS 16",q3c:"IAS 40 / IFRS 16",q3d:"IAS 40",
+    q4a:"IAS 2",q4b:"IFRS 5 / IAS 2",q4c:"IAS 21",
+  },
+  15: {
+    q1a:["IFRS 3", "IFRS 3", "IFRS 3", "IFRS 3", "IFRS 3", "IFRS 3", "IAS 16", "IFRS 10", "IFRS 10", "IFRS 10", "IFRS 10 / IFRS 3", "IFRS 11", "IFRS 11", "IFRS 11", "IFRS 11", "IFRS 10", "IFRS 10", "IFRS 18", "IFRS 18", "IFRS 18", "IFRS 10 / IFRS 18"],
+    q2a:"IAS 19",q2b:"IFRS 9",q2c:"IESBA Code",q3a:"IFRS 18",q3b:"IFRS 18",q3c:"IFRS 18",
+    q4a:"IFRS 6 / IAS 8 / IAS 36",q4b:"IAS 27 / IAS 36",q4c:"IFRS S1 / IFRS S2",
+  },
 };
 
 export function criterionStandard(paper: DipIfrMockPaper, questionId: string, partId: string, index: number): string {
