@@ -31,7 +31,7 @@ async function assertNoOverflow(page) {
 }
 async function assertHidden(page, requests) {
   assert.equal(await page.locator("[data-mock-solutions]").count(), 0, "No answer key in ordinary exam view");
-  assert.ok(!requests.some(request => /dipifr-mock-solution-(?:0[1-9]|10)/.test(request)), "No solution import before submission");
+  assert.ok(!requests.some(request => /dipifr-mock-solution-(?:0[1-9]|1[0-5])/.test(request)), "No solution import before submission");
 }
 async function selectTab(page, width, tab) {
   await page.locator(width < 900 ? `[data-mock-mobile-tab="${tab}"]` : `[data-mock-desktop-tab="${tab}"]`).click();
@@ -56,7 +56,7 @@ try {
       await page.locator("[data-dipifr-catalog]").waitFor();
       await waitHydrated(page);
       assert.equal(await page.locator("[data-dipifr-model-card]").count(), 30);
-      assert.equal(await page.locator("[data-mock-choose]").count(), 10);
+      assert.equal(await page.locator("[data-mock-choose]").count(), 15);
       assert.equal(await page.locator("[data-dipifr-mock]").getAttribute("dir"), "rtl");
       assert.equal(await page.locator("body").getByRole("button", {name:"Open notebook"}).count(), 0);
       await assertNoOverflow(page);
@@ -207,15 +207,15 @@ try {
 
   // Every new original paper uses the unchanged environment, isolated local
   // attempt key, deferred answer key and its own complete marking scheme.
-  for (const number of [2,3,4,5,6,7,8,9,10]) {
+  for (const number of [2,3,4,5,6,7,8,9,10,11,12,13,14,15]) {
     for (const width of [360, 390, 1440]) {
       const { context, page, requests, errors } = await fixture(width);
       const paperKey = "dipifr-mock-attempt-v1:dipifr-mock-" + String(number).padStart(2, "0");
       const saved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k) || "null"), paperKey);
       try {
         await page.goto(url("/library/dipifr-exams"), { waitUntil: "networkidle" });
-        assert.equal(await page.locator("[data-mock-choose]").count(), 10);
-        assert.equal(await page.locator(".dm-model-disabled").count(), 20);
+        assert.equal(await page.locator("[data-mock-choose]").count(), 15);
+        assert.equal(await page.locator(".dm-model-disabled").count(), 15);
         await page.locator(`[data-mock-choose="${number}"]`).click();
         await page.locator("[data-mock-start]").click();
         await page.locator("[data-mock-attempt]").waitFor();
@@ -298,7 +298,7 @@ try {
         await page.waitForFunction(()=>scrollY<=1);
         await page.screenshot({path:path.join(out,`paper-${number}-${width}-review.png`)});
         assert.deepEqual(errors,[]);
-        evidence.push({paper:number,width,available10:true,allQuestions:true,originalAttemptSaved:true,submissionGate:true,allRubrics25:true,total100:true,threshold50:true,missedByStandard:true,persistentMarks:true,comparison:true});
+        evidence.push({paper:number,width,available15:true,allQuestions:true,originalAttemptSaved:true,submissionGate:true,allRubrics25:true,total100:true,threshold50:true,missedByStandard:true,persistentMarks:true,comparison:true});
       } finally { await context.close(); }
     }
   }
