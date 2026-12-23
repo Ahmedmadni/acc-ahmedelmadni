@@ -14,7 +14,7 @@ const cards = [
   { id: "start", Icon: Compass, to: "/library/standards", hash: "dipifr-start", ar: "ابدأ هنا", en: "Start here", descAr: "راجع خريطة المنهج وحدّد نقطة البداية.", descEn: "Review the syllabus map and choose where to begin." },
   { id: "standards", Icon: Scale, to: "/library/standards", hash: undefined, ar: "معايير IFRS / IAS والتطبيق", en: "IFRS / IAS standards and practice", descAr: "افتح شرح المعايير والأمثلة والأسئلة التطبيقية.", descEn: "Open standards, worked examples, and practice questions." },
   { id: "glossary", Icon: List, to: "/library/glossary", hash: undefined, ar: "فهرس المصطلحات", en: "Terminology Index", descAr: "ابحث عن تعريفات عربية وإنجليزية بمراجعها.", descEn: "Find referenced definitions in Arabic and English." },
-  { id: "mock-exams", Icon: FileCheck2, to: "/library/dipifr-exams", hash: undefined, ar: "محاكاة امتحان DipIFR", en: "DipIFR mock exams", descAr: "30 نموذجًا أصليًا مخططًا لها؛ تدرب الآن على أول 20 نموذجًا.", descEn: "30 original planned mock papers; practise in the full exam workspace with papers 01–20." },
+  { id: "mock-exams", Icon: FileCheck2, to: "/library/dipifr-exams", hash: undefined, ar: "محاكاة امتحان DipIFR", en: "DipIFR mock exams", descAr: "30 نموذجًا أصليًا مخططًا لها؛ تدرب الآن على أول 25 نموذجًا.", descEn: "30 original planned mock papers; practise in the full exam workspace with papers 01–25." },
   { id: "progress", Icon: ClipboardList, to: "/library/standards", hash: "dipifr-progress", ar: "خطة المذاكرة والمراجعة", en: "Study and review plan", descAr: "خطّط للتدريب والمراجعة وتابع تقدمك في هذا المتصفح.", descEn: "Plan practice and review, and track your progress in this browser." },
 ] as const;
 
