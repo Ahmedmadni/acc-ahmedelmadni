@@ -43,7 +43,10 @@ try {
       let journals = 0;
       let formulas = 0;
       for (const id of ids) {
-        await toc.locator(`a[href="#${id}"]`).press("Enter");
+        const link = toc.locator(`a[href="#${id}"]`);
+        // Center the real control below the sticky toolbar before invoking it.
+        await link.evaluate(el => el.scrollIntoView({block:"center", behavior:"instant"}));
+        await link.click();
         await page.waitForURL(address => address.hash === "#" + id);
         const sheet = workbook.locator("#" + id);
         assert.equal(await sheet.getAttribute("dir"), direction);
@@ -89,6 +92,7 @@ try {
       }
       assert.ok(await page.locator('a[href="/library/standards/ias-23#ias16-ias23-capstone"]').count());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      console.log("IAS16_REGRESSION_OK",width,lang);
     }
     await page.goto(url("/library/standards/ias-23"), { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-ias16-workbook]").count(), 0);
