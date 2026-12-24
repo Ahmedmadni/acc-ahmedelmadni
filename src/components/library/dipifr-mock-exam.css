@@ -524,3 +524,62 @@
 /* Equations retain the original characters; isolate LTR numeric expressions
    from surrounding RTL words without forcing unbreakable long lines. */
 .dm-review .dm-inline-math { unicode-bidi:isolate; font-variant-numeric:tabular-nums; color:#2b4036; font-weight:650; }
+
+/* Muse review corrections: same site identity, scope badges, responsive panels. */
+.dm-enrichment-badge { display:inline-flex; align-items:flex-start; gap:6px; width:fit-content; max-width:100%; border:1px solid #c4a978; border-radius:8px; background:#faf0d9; color:#6b4a20; padding:6px 9px; margin:6px 0; font-size:12px; font-weight:750; overflow-wrap:anywhere; }
+.dm-enrichment-badge svg { flex-shrink:0; margin-top:2px; }
+.dm-enrichment-badge small { display:block; margin-top:3px; font-weight:600; }
+.dm-review-part-nav .dm-enrichment-mini { background:#f7edd5; color:#694a24; padding:2px 5px; border-radius:5px; }
+.dm-review .dm-score-card strong[data-assessed="false"] { font-size:18px; line-height:1.55; }
+.dm-review .dm-score-card [data-mock-result="unmarked"] { color:#e5d6c3; font-weight:700; }
+.dm-review-question-paper { margin:12px 0 18px; min-width:0; border:1px solid #ddcdb9; background:#fcfbf9; padding:0 12px; border-radius:14px; }
+.dm-review-question-paper > summary { cursor:pointer; display:flex; align-items:center; gap:8px; min-height:48px; color:#523c27; font-weight:850; list-style:none; }
+.dm-review-question-paper > summary::-webkit-details-marker,.dm-your-answer > summary::-webkit-details-marker { display:none; }
+.dm-review-question-paper > summary span { color:#796959; font-size:12px; font-weight:600; }
+.dm-review-question-paper > summary svg:last-child,.dm-your-answer > summary svg:last-child { margin-inline-start:auto; transition:transform .2s; }
+.dm-review-question-paper[open] > summary svg:last-child,.dm-your-answer[open] > summary svg:last-child { transform:rotate(180deg); }
+.dm-review-question-paper > .dm-question-document { padding:12px 0 17px; }
+.dm-review .dm-mark-row[data-mock-mark-highlighted] { outline:3px solid #b68a4b; outline-offset:2px; background:#fff3d6; position:relative; z-index:1; }
+.dm-review .dm-mark-row[data-mock-mark-highlighted][data-mark-checked] { background:#edf5ed; }
+.dm-review .dm-your-answer > summary { display:flex; align-items:center; gap:8px; cursor:pointer; min-height:36px; list-style:none; font-size:15px; }
+.dm-student-body { margin-top:10px; min-width:0; overflow-wrap:anywhere; }
+@media(min-width:900px) {
+  .dm-review-sheet { overflow:clip; }
+  .dm-review .dm-review-compare[data-review-view="compare"] .dm-your-answer { position:sticky; top:20px; max-height:calc(100dvh - 40px); overflow-y:auto; overscroll-behavior:contain; }
+}
+@media(max-width:899px) {
+  .dm-review .dm-your-answer { order:1; }
+  .dm-review .dm-your-answer:not([open]) { padding:9px 12px; }
+}
+/* ACCA official archive: no copied exam files, only verified links and original topic tags. */
+.dm-acca-entry { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:10px 13px; min-height:44px; min-width:0; border:1px solid #d4b595; border-radius:11px; background:#3e3328; color:#f8e4ce!important; font-weight:750; text-decoration:none!important; }
+.dm-acca-entry svg { flex-shrink:0; }
+.dm-acca-entry:hover { background:#594536; }
+.dm-acca-index { margin-block:20px; background:#fcfbf9; border:1px solid #ded6cc; border-radius:20px; padding:clamp(14px,3vw,24px); color:#302a24; scroll-margin-top:24px; min-width:0; }
+.dm-acca-head { display:flex; flex-wrap:wrap; gap:15px; align-items:center; justify-content:space-between; }
+.dm-acca-head h2 { font-size:clamp(22px,3vw,28px); font-weight:850; margin:5px 0; }
+.dm-acca-head p { font-size:14px; color:#5f5448; margin:0 0 5px; }
+.dm-acca-notice { display:flex; gap:9px; align-items:flex-start; margin:15px 0; background:#f4ede3; color:#514133; border:1px solid #d7c3aa; border-radius:11px; padding:12px; line-height:1.65; font-size:13px; }
+.dm-acca-notice svg { flex-shrink:0; margin-top:3px; color:#785938; }
+.dm-acca-notice p { margin:2px 0 0; }
+.dm-acca-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.dm-acca-card { display:flex; flex-direction:column; gap:12px; padding:15px; border:1px solid #e1d7c9; border-radius:13px; min-width:0; background:white; }
+.dm-acca-card > header { display:flex; align-items:flex-start; gap:6px; justify-content:space-between; flex-wrap:wrap; }
+.dm-acca-card h3 { font-size:18px; font-weight:850; }
+.dm-acca-card header small,.dm-acca-topics small { color:#716456; font-size:12px; display:block; overflow-wrap:anywhere; }
+.dm-acca-topics { display:grid; gap:8px; padding:0; margin:0; list-style:none; }
+.dm-acca-topics li { display:flex; align-items:flex-start; gap:7px; padding:8px; border-radius:8px; background:#f8f4ed; min-width:0; }
+.dm-acca-topics li > div { min-width:0; }
+.dm-acca-topics p { margin:0 0 2px; font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+.dm-acca-q { border-radius:6px; padding:3px 7px; color:#67482d; background:#eadbc8; font-weight:850; flex-shrink:0; font-size:12px; }
+.dm-acca-actions { display:flex; gap:7px; flex-wrap:wrap; margin-top:auto; }
+.dm-acca-actions a { min-height:44px; font-size:13px; flex:auto; justify-content:center; max-width:100%; }
+.dm-acca-index a,.dm-acca-entry { text-decoration:none!important; }
+.dm-acca-index a:focus-visible,.dm-acca-entry:focus-visible,.dm-review-question-paper summary:focus-visible,.dm-your-answer summary:focus-visible { outline:2px solid #9b7045; outline-offset:3px; }
+@media(max-width:700px){ .dm-acca-grid { grid-template-columns:1fr; } .dm-acca-actions a { flex-basis:100%; } }
+
+.dm-model-topic small { display:block; margin-top:5px; font-size:12px; color:#76685a; line-height:1.45; }
+
+.dm-unmarked-track { height:6px; border-radius:999px; background:#4c433a; grid-column:1/-1; }
+
+.dm-acca-return { margin-top:14px; }

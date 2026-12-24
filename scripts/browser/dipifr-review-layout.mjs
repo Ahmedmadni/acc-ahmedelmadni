@@ -87,7 +87,10 @@ try{
     const part=page.locator(".dm-review-part").first();
     const model=solutions[0].parts[0];
     assert.equal(await page.locator("[data-mock-solutions]").getAttribute("data-review-language"),"ar");
-    assert.equal(await page.locator("[data-mock-student-answer]").first().innerText().then(x=>x.includes("Exact saved learner answer")),true);
+    const student=page.locator("[data-mock-student-answer]").first();
+    if(width<900){assert.equal(await student.getAttribute("open"),null);await student.locator("summary").click();}
+    else {await page.waitForFunction(()=>document.querySelector("[data-mock-student-answer]")?.open===true);}
+    assert.equal(await student.innerText().then(x=>x.includes("Exact saved learner answer")),true);
     assert.equal(await page.locator(".dm-missed-panel").getAttribute("open"),null,"Missed-standard list collapsed by default, not in reading path");
     await page.locator(".dm-missed-summary").click();
     assert.notEqual(await page.locator(".dm-missed-panel").getAttribute("open"),null);
@@ -118,6 +121,8 @@ try{
     await page.locator('[data-mock-review-lang="ar"]').click();
     await verifyAnswer(part,model,"ar");
     await page.locator('[data-mock-review-view="compare"]').click();
+    if(width<900)await page.locator("[data-mock-student-answer]").first().locator("summary").click();
+    else await page.waitForFunction(()=>document.querySelector("[data-mock-student-answer]")?.open===true);
     assert.match(await page.locator("[data-mock-student-answer]").first().innerText(),/Exact saved learner answer/);
     // Score changes only through the existing criterion ID, including after language changes.
     await part.locator('[aria-controls="review-q1a-marks"]').click();

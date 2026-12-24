@@ -1,6 +1,6 @@
 import type { Attempt } from "./dipifr-mock-engine";
 import type { Bilingual, DipIfrMockPaper, MockQuestionSolution } from "./dipifr-mock-types";
-import { getStandardBySlug, standardSlug, standardPath } from "../data/ifrs-standards.ts";
+import { canonicalStandard, questionReviewLinks } from "./dipifr-mock-links.ts";
 
 type Mark = MockQuestionSolution["parts"][number]["marking"][number];
 type Lesson = MockQuestionSolution["links"][number];
@@ -257,21 +257,12 @@ export function hasCompleteCriterionMapping(paper: DipIfrMockPaper, solutions: M
   return !!mapping && solutions.every(q=>q.parts.every(p=>typeof mapping[p.partId]==="string" || (Array.isArray(mapping[p.partId]) && mapping[p.partId].length===p.marking.length)));
 }
 
-function lessonsFor(standard: string, solution: MockQuestionSolution): Lesson[] {
-  const tokens=standard.split(" / ");
-  const matching:Lesson[]=[];
-  for(const token of tokens){
-    const provided=solution.links.filter(link=>link.standard===token || (token==="IESBA Code" && link.standard==="Ethics"));
-    if(provided.length){matching.push(...provided);continue;}
-    if(token==="IESBA Code"){
-      matching.push({standard:token,href:"https://www.ethicsboard.org/iesba-code",title:{ar:"مدونة الأخلاقيات المهنية",en:"International Code of Ethics"}});
-      continue;
-    }
-    const topic=getStandardBySlug(standardSlug(token));
-    if(topic){matching.push({standard:token,href:standardPath(topic.code),title:{ar:topic.titleAr,en:topic.titleEn}});continue;}
-    matching.push({standard:token,href:"/library/standards",title:{ar:"دروس المعايير",en:"Standards library"}});
-  }
-  return matching.filter((item,i)=>matching.findIndex(l=>l.href===item.href)===i);
+function lessonsFor(standard: string, allowed: Lesson[]): Lesson[] {
+  const tokens = standard.split(" / ").map(canonicalStandard);
+  const matching = allowed.filter(link => tokens.includes(link.standard));
+  // Rubrics sometimes combine an applicable rule and another background rule.
+  // Link only declared question standards, not an off-syllabus side reference.
+  return matching.length ? matching : allowed;
 }
 
 export function isMarkEarned(attempt: Attempt, questionId: string, mark: Mark): boolean {
@@ -280,25 +271,27 @@ export function isMarkEarned(attempt: Attempt, questionId: string, mark: Mark): 
 
 export function makeReviewReport(paper: DipIfrMockPaper, attempt: Attempt, solutions: MockQuestionSolution[]) {
   const groups=new Map<string, StandardGroup>();
-  const questions: {questionId:string; number:number; earned:number; possible:number}[]=[];
-  if(attempt.status!=="submitted")return {questions,earned:0,possible:0,percentage:0,passed:null,missed:[] as StandardGroup[]};
+  const questions: {questionId:string; number:number; earned:number; possible:number; markedCount:number}[]=[];
+  if(attempt.status!=="submitted")return {questions,earned:0,possible:0,percentage:0,passed:null,markedCount:0,missed:[] as StandardGroup[]};
   for(const q of paper.questions.filter(q=>attempt.questionIds.includes(q.id))){
     const solution=solutions.find(s=>s.questionId===q.id);
     if(!solution)continue;
-    let possible=0, earned=0;
+    const allowedLessons=questionReviewLinks(q,solution).filter(link=>link.standard!=="Glossary");
+    let possible=0, earned=0, markedCount=0;
     for(const part of solution.parts){
       for(const [index,mark] of part.marking.entries()){
         possible+=mark.marks;
-        if(isMarkEarned(attempt,q.id,mark)){earned+=mark.marks;continue;}
+        if(isMarkEarned(attempt,q.id,mark)){earned+=mark.marks;markedCount++;continue;}
         const standard=criterionStandard(paper,q.id,part.partId,index);
         let group=groups.get(standard);
         if(!group){group={standard,missed:0,points:[],links:[]};groups.set(standard,group);}
         group.missed+=mark.marks;group.points.push({questionId:q.id,questionNumber:q.number,partId:part.partId,markId:mark.id,marks:mark.marks,text:mark.text});
-        for(const lesson of lessonsFor(standard,solution))if(!group.links.some(l=>l.href===lesson.href))group.links.push(lesson);
+        for(const lesson of lessonsFor(standard,allowedLessons))if(!group.links.some(l=>l.href===lesson.href))group.links.push(lesson);
       }
     }
-    questions.push({questionId:q.id,number:q.number,earned,possible});
+    questions.push({questionId:q.id,number:q.number,earned,possible,markedCount});
   }
   const earned=questions.reduce((n,q)=>n+q.earned,0),possible=questions.reduce((n,q)=>n+q.possible,0);
-  return {questions,earned,possible,percentage:possible?Math.round(earned/possible*1000)/10:0,passed:possible===100?earned>=50:null,missed:[...groups.values()].sort((a,b)=>b.missed-a.missed)};
+  const markedCount=questions.reduce((n,q)=>n+q.markedCount,0);
+  return {questions,earned,possible,markedCount,percentage:possible?Math.round(earned/possible*1000)/10:0,passed:markedCount>0&&possible===100?earned>=50:null,missed:[...groups.values()].sort((a,b)=>b.missed-a.missed)};
 }

@@ -191,7 +191,7 @@ try {
       await page.locator("[data-mock-solutions]").waitFor();
       assert.ok(requests.some(request => request.includes("dipifr-mock-solution-01")), "Solution fetched on submission");
       assert.equal((await getSaved(page)).status, "submitted");
-      assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 100");
+      assert.equal(await page.locator("[data-mock-score]").innerText(), "لسه ما علّمتش نقاط");
       await page.locator("[data-mock-mark]").first().check();
       assert.doesNotMatch(await page.locator("[data-mock-score]").innerText(), /^0\s/);
       assert.ok(await page.locator(".dm-solution-table").count(), "Q1 classified SOFP solution table visible");
@@ -252,12 +252,14 @@ try {
         await page.locator("[data-mock-reveal]").click();
         await page.locator("[data-mock-solutions]").waitFor();
         assert.ok(requests.some(r=>r.includes("dipifr-mock-solution-"+String(number).padStart(2,"0"))));
-        assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 100");
-        assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"fail");
+        assert.equal(await page.locator("[data-mock-score]").innerText(), "لسه ما علّمتش نقاط");
+        assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"unmarked");
         assert.equal(await page.locator("[data-mock-missed-total]").innerText(),"100 / 100");
-        assert.equal(await page.locator("[data-mock-percentage]").innerText(),"0%");
+        assert.equal(await page.locator("[data-mock-percentage]").innerText(),"—");
         assert.ok(await page.locator("[data-mock-missed-standard]").count()>1);
-        assert.match(await page.locator("[data-mock-student-answer]").first().innerText(),new RegExp("Original attempt for paper "+number));
+        const answerPanel=page.locator("[data-mock-student-answer]").first();
+        if(width<900)await answerPanel.locator("summary").click();
+        assert.match(await answerPanel.innerText(),new RegExp("Original attempt for paper "+number));
         assert.ok(await page.locator("[data-mock-model-answer]").first().isVisible());
         if(width>=900)assert.ok(await page.locator(".dm-review-compare").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length===2));
 
@@ -265,6 +267,7 @@ try {
         for (const question of [1,2,3,4]) {
           await page.locator(`[data-mock-review-question="${question}"]`).click();
           assert.match(await page.locator(".dm-review-sheet-heading").innerText(),new RegExp("السؤال " + question));
+          assert.equal(await page.locator("[data-mock-review-paper]").getAttribute("open"),null,"Every new question has its original stem folded");
           assert.ok(await page.locator(".dm-solution-block").count()>=2);
           for (const mark of await page.locator("[data-mock-mark]").all()) await mark.check();
           assert.match(await page.locator(`[data-mock-review-question="${question}"]`).innerText(),/25\/25/);
@@ -317,9 +320,11 @@ try {
       await page.locator("[data-mock-practice-reveal]").click();
       await page.locator("[data-mock-confirm]").click();
       await page.locator("[data-mock-solutions]").waitFor();
-      assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"practice");
+      assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"unmarked");
       assert.equal(await page.locator("[data-mock-review-question]").count(), 1);
-      assert.equal(await page.locator("[data-mock-score]").innerText(), "0 / 25");
+      assert.equal(await page.locator("[data-mock-score]").innerText(), "لسه ما علّمتش نقاط");
+      await page.locator("[data-mock-mark]").first().check();
+      assert.equal(await page.locator("[data-mock-result]").getAttribute("data-mock-result"),"practice");
       assert.deepEqual(errors, []);
       const oldId=(await getSaved(page)).attemptId;
       await page.getByRole("button",{name:"إعادة المحاولة",exact:true}).click();
@@ -338,7 +343,7 @@ try {
       await page.locator("[data-mock-confirm]").click();
       await page.locator("[data-mock-solutions]").waitFor();
       assert.equal((await getSaved(page)).status,"submitted");
-      assert.equal(await page.locator("[data-mock-score]").innerText(),"0 / 100");
+      assert.equal(await page.locator("[data-mock-score]").innerText(),"لسه ما علّمتش نقاط");
       evidence.push({single:true, practice:true, retryConfirmation:true, questionOnlyReview:true, explicitPracticeReveal:true});
     } finally { await context.close(); }
   }

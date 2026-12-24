@@ -123,6 +123,7 @@ export const paper03: DipIfrMockPaper = {
       "parts": [
         {
           "id": "q1a",
+          "enrichment": {"ar": "الاستحواذ على مراحل", "en": "Step acquisition"},
           "label": "Required",
           "marks": 25,
           "requirement": "Prepare the consolidated statement of financial position of the Asterquay group at 31 December 20X7, showing all material workings including goodwill, group retained earnings and non-controlling interests."
