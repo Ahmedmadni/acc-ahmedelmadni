@@ -10,7 +10,7 @@ export type MockQuestion = {
     paragraphs?: string[];
     table?: { headers: string[]; rows: string[][] };
   }[];
-  parts: { id: string; label: string; marks: number; requirement: string }[];
+  parts: { id: string; label: string; marks: number; requirement: string; enrichment?: Bilingual }[];
 };
 export type DipIfrMockPaper = {
   id: string;

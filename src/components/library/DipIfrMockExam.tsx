@@ -33,13 +33,15 @@ import { paper27 } from "@/data/dipifr-mock-paper-27";
 import { paper28 } from "@/data/dipifr-mock-paper-28";
 import { paper29 } from "@/data/dipifr-mock-paper-29";
 import { paper30 } from "@/data/dipifr-mock-paper-30";
-import type { DipIfrMockPaper, MockQuestion, MockQuestionSolution } from "@/lib/dipifr-mock-types";
+import type { DipIfrMockPaper, MockQuestionSolution } from "@/lib/dipifr-mock-types";
 import {
   createAttempt, reconcileAttempt, selectQuestion, updateAnswer, toggleFlag, submitAttempt,
   remainingMs, loadAttempt, saveAttempt, storageKey, toggleReviewItem, attemptStatus, MAX_WRITING_LENGTH, type Attempt, type AttemptMode,
 } from "@/lib/dipifr-mock-engine";
 import { MockWritingEditor, MockSpreadsheet, MockCalculator, decodeWriting, encodeWriting } from "./DipIfrMockAnswer";
 import { MockReview, MockPrintReport, exportMockAnswers } from "./DipIfrMockReview";
+import { QuestionPaper } from "./DipIfrMockQuestion";
+import { DipIfrAccaIndex } from "./DipIfrAccaIndex";
 import "./dipifr-mock-exam.css";
 
 type ModelSlot = { number: number; paper?: DipIfrMockPaper; loadSolutions?: () => Promise<MockQuestionSolution[]> };
@@ -108,33 +110,7 @@ function warningText(ms: number | null): string {
   return "";
 }
 
-function QuestionPaper({
-  question, partId, onPart,
-}: { question: MockQuestion; partId: string; onPart: (id: string) => void }) {
-  return <section className="dm-question-document" dir="ltr" lang="en" aria-label={`Question ${question.number} paper`}>
-    <header className="dm-document-head">
-      <div><span>QUESTION {question.number} / 4</span><h2>{question.title}</h2></div>
-      <span className="dm-document-marks">25 marks</span>
-    </header>
-    {question.exhibits.map((exhibit, index) => <section className="dm-exhibit" key={index}>
-      <h3><span className="dm-exhibit-index">{String(index + 1).padStart(2, "0")}</span>{exhibit.title}</h3>
-      {exhibit.paragraphs?.map((paragraph, n) => <p key={n}>{paragraph}</p>)}
-      {exhibit.table && <div className="dm-exhibit-scroll" tabIndex={0} aria-label={exhibit.title + " table"}><table className="dm-data-table">
-        <thead><tr>{exhibit.table.headers.map((header, n) => <th scope="col" key={n}>{header}</th>)}</tr></thead>
-        <tbody>{exhibit.table.rows.map((row, n) => <tr key={n}>{row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell}</th> : <td key={k}>{cell}</td>)}</tr>)}</tbody>
-      </table></div>}
-    </section>)}
-    <section className="dm-requirements">
-      <h3>Requirements</h3>
-      {question.parts.map((part) => <div className="dm-requirement" key={part.id} data-current={partId === part.id || undefined}>
-        <div><strong>{part.label}</strong><span>{part.marks} marks</span></div><p>{part.requirement}</p>
-        <button className="dm-inline" type="button" onClick={() => onPart(part.id)}>Answer {part.label} <ChevronRight size={14}/></button>
-      </div>)}
-    </section>
-  </section>;
-}
-
-function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onChoose: (paper: DipIfrMockPaper) => void; onResume: () => void }) {
+function MockCatalog({ saved, ready, onChoose, onResume }: { saved: Attempt | null; ready:boolean; onChoose: (paper: DipIfrMockPaper) => void; onResume: () => void }) {
   return <main className="dm-catalog" data-dipifr-catalog>
     <nav className="dm-breadcrumb" aria-label="مسار الصفحة"><a href="/library/certifications"><GraduationCap size={17} /> الشهادات المهنية</a><ChevronLeft size={14} aria-hidden/><span>DipIFR</span></nav>
     <header className="dm-catalog-hero">
@@ -142,7 +118,8 @@ function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onC
         <span className="dm-eyebrow"><ShieldCheck size={17} /> محاكاة تعليمية أصلية · ديسمبر 2026 / يونيو 2027</span>
         <h1>مختبر امتحانات <bdi>DipIFR</bdi></h1>
         <p>ادخل تجربة منظّمة تحاكي بيئة الامتحان: أربع مسائل تطبيقية، مساحة كتابة وحسابات، وتصحيح ذاتي بعد التسليم.</p>
-        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA. النماذج 02–05 تتضمن بعض تدريبات إثرائية خارج قائمة المقرر؛ النماذج 06–30 تضبط النطاق وفق دليل ديسمبر 2026 / يونيو 2027.</span>
+        <span className="dm-quiet-note">نماذج تدريب أصلية مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA. تظهر شارة «إثرائي خارج المقرر» على الجزء المعني فقط.</span>
+        <button type="button" className="dm-acca-entry" disabled={!ready} aria-controls="dm-acca-past-exams" onClick={()=>{const target=document.getElementById("dm-acca-past-exams");target?.focus({preventScroll:true});target?.scrollIntoView({block:"start",behavior:"instant"});}}><BookOpen size={18} aria-hidden="true"/> امتحانات ACCA السابقة الرسمية <ChevronLeft size={16} aria-hidden="true"/></button>
       </div>
       <div className="dm-hero-stats" aria-label="مواصفات الامتحان">
         <div><Clock3 size={23} /><strong dir="ltr">3:15</strong><span>ساعات : دقائق</span></div>
@@ -152,22 +129,23 @@ function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onC
     </header>
     {saved && <div className="dm-resume" role="status"><div><strong>{saved.status === "submitted" ? "محاولة محفوظة للمراجعة" : "لديك محاولة محفوظة"} · النموذج {modelSlots.find(slot => slot.paper?.id === saved.paperId)?.number}</strong>
       <p>{saved.mode === "timed" ? "الوقت الموقوت يستمر أثناء إغلاق الصفحة." : "إجاباتك محفوظة في هذا المتصفح."}</p></div>
-      <button type="button" className="dm-primary" onClick={onResume} data-mock-resume>{saved.status === "submitted" ? "راجع المحاولة" : "استئناف المحاولة"}<ChevronLeft size={17} /></button></div>}
+      <button type="button" className="dm-primary" onClick={onResume} disabled={!ready} data-mock-resume>{saved.status === "submitted" ? "راجع المحاولة" : "استئناف المحاولة"}<ChevronLeft size={17} /></button></div>}
     <section aria-labelledby="dm-models-heading">
-      <div className="dm-section-heading"><div><h2 id="dm-models-heading">نماذج المحاكاة</h2><p>يتاح كل نموذج بعد مراجعة المحتوى والاختبار.</p></div><span className="dm-status-pill"><bdi>{modelSlots.filter(slot => slot.paper).length} / {modelSlots.length}</bdi> متاح</span></div>
+      <div className="dm-section-heading"><div><h2 id="dm-models-heading" tabIndex={-1}>نماذج المحاكاة</h2><p>يتاح كل نموذج بعد مراجعة المحتوى والاختبار.</p></div><span className="dm-status-pill"><bdi>{modelSlots.filter(slot => slot.paper).length} / {modelSlots.length}</bdi> متاح</span></div>
       <div className="dm-model-grid">
         {modelSlots.map(({ number, paper }) => (
           <article className={`dm-model-card ${paper ? "dm-model-live" : ""}`} data-dipifr-model-card={number} key={number}>
             <div className="dm-model-top"><span className="dm-model-number" dir="ltr">{String(number).padStart(2, "0")}</span>
               <span className={`dm-status-pill ${paper ? "dm-available" : "dm-locked"}`}>{paper ? <><CheckCircle2 size={15} /> متاح</> : <><LockKeyhole size={14} /> قيد الإعداد</>}</span></div>
-            <h3>{paper ? paper.title.ar : `النموذج ${number}`}</h3>
-            {paper ? <><p dir="ltr" lang="en">{paper.title.en}</p><div className="dm-model-details"><span>{paper.questions.length} أسئلة</span><span>{paper.questions.reduce((total,q) => total+q.parts.reduce((subtotal,p) => subtotal+p.marks,0),0)} درجة</span><span>{paper.durationMinutes} دقيقة</span></div>
-              <button className="dm-primary" type="button" data-mock-choose={number} onClick={() => onChoose(paper)}>اختيار النموذج <ChevronLeft size={18} /></button></>
+            <h3>النموذج {number}</h3>
+            {paper ? <><p className="dm-model-topic">{paper.title.ar.replace(/^النموذج[^|—]*[|—]\s*/, "")}<small dir="ltr" lang="en">{paper.title.en.replace(/^Mock\s+\d+\s*[|—]\s*/, "")}</small></p><div className="dm-model-details"><span>{paper.questions.length} أسئلة</span><span>{paper.questions.reduce((total,q) => total+q.parts.reduce((subtotal,p) => subtotal+p.marks,0),0)} درجة</span><span>{paper.durationMinutes} دقيقة</span></div>
+              <button className="dm-primary" type="button" data-mock-choose={number} disabled={!ready} onClick={() => onChoose(paper)}>اختيار النموذج <ChevronLeft size={18} /></button></>
               : <><p>سيضاف المحتوى الأصلي بعد التحقق والمراجعة.</p><span className="dm-model-disabled">غير متاح للتقديم الآن</span></>}
           </article>
         ))}
       </div>
     </section>
+    <DipIfrAccaIndex />
     <footer className="dm-catalog-foot">بيانات المحاولة محفوظة محليًا؛ لا ترسل إجاباتك لأي خدمة خارجية. راجع <a href="/library/standards">دروس المعايير</a> و<a href="/library/glossary">فهرس المصطلحات</a>.</footer>
   </main>;
 }
@@ -368,10 +346,10 @@ export function DipIfrMockExam() {
   }).length ?? 0;
   const marks = attempt?.questionIds.length === 1 ? 25 : 100;
 
-  return <div dir="rtl" lang="ar" className="dipifr-mock-root" data-dipifr-mock>
+  return <div dir="rtl" lang="ar" className="dipifr-mock-root" data-dipifr-mock data-mock-ready={hydrated}>
     {unreadableSaved && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> توجد محاولة محفوظة تعذر قراءتها. لم تُحذف؛ ستُستبدل فقط إذا أكدت بدء محاولة جديدة.</div>}
     {contentWarning && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> تجاوزت سعة الإجابة. لم تُستبدل الإجابة المحفوظة. اختصر النص الجديد أو صدّر إجاباتك.</div>}
-    {stage === "catalog" && <MockCatalog saved={attempt} onChoose={choose} onResume={enterSaved}/>}
+    {stage === "catalog" && <MockCatalog saved={attempt} ready={hydrated} onChoose={choose} onResume={enterSaved}/>}
     {stage === "start" && <main className="dm-start">
       <button className="dm-back" type="button" onClick={() => setStage("catalog")}><ChevronRight size={19}/> العودة إلى النماذج</button>
       <div className="dm-start-hero"><span className="dm-eyebrow">النموذج {String(paper.number).padStart(2, "0")} · {paper.session}</span>

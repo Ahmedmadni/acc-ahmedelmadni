@@ -30,7 +30,7 @@ export const paper04: DipIfrMockPaper = {
         ] },
         { title: "Exhibit 5 — Presentation assumptions", paragraphs: ["Apply IFRS 18 to present profit or loss by function for the year. Present the loss on goodwill impairment and gain or loss on disposal as separate line items if material; no other investing, discontinued-operation or financing items arise apart from those stated. Ignore tax effects of other consolidation adjustments. Attribute profit to owners and NCI; amounts are CU'000."] }
       ],
-      parts: [{ id: "q1a", label: "Required", marks: 25, requirement: "Prepare Varnock group's consolidated statement of profit or loss for the year ended 31 December 20X7, including the attribution of profit. Show all material consolidation and disposal workings." }]
+      parts: [{ id: "q1a", enrichment: {"ar": "تصرف جزئي مع فقدان السيطرة", "en": "Partial disposal with loss of control"}, label: "Required", marks: 25, requirement: "Prepare Varnock group's consolidated statement of profit or loss for the year ended 31 December 20X7, including the attribution of profit. Show all material consolidation and disposal workings." }]
     },
     {
       id: "q2", number: 2, title: "Financial assets, revaluation and professional ethics",
@@ -98,7 +98,7 @@ export const paper04: DipIfrMockPaper = {
         ] }
       ],
       parts: [
-        { id: "q4a", label: "(a)", marks: 9, requirement: "Prepare the summarised cash flow sections and closing cash balance for Fernlace in accordance with current IAS 7 (as amended by IFRS 18). Explain the treatment of the non-cash equipment lease and the interest and dividend flows." },
+        { id: "q4a", enrichment: {"ar": "إعداد قائمة التدفقات النقدية", "en": "Cash flow statement preparation"}, label: "(a)", marks: 9, requirement: "Prepare the summarised cash flow sections and closing cash balance for Fernlace in accordance with current IAS 7 (as amended by IFRS 18). Explain the treatment of the non-cash equipment lease and the interest and dividend flows." },
         { id: "q4b", label: "(b)", marks: 8, requirement: "Advise Norvale on identifying related parties, the disclosures required for the service transaction, guarantee, controlling party and key management compensation, and whether the major customer or an arm's length assertion should be included." },
         { id: "q4c", label: "(c)", marks: 8, requirement: "Calculate and explain Cedarloom's accounting for both grants and the machine for 20X7, including entries and carrying amounts. Briefly demonstrate how the figures would differ under the permitted deduction-from-asset presentation." }
       ]

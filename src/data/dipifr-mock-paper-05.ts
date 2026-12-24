@@ -64,7 +64,7 @@ export const paper05: DipIfrMockPaper = {
         }
       ],
       parts: [
-        { id: "q1a", label: "Required", marks: 25, requirement: "Prepare Orchid Meridian group's consolidated statement of financial position as at 31 December 20X8 in USD'000. Show all material workings, including the translation component of equity and non-controlling interests." }
+        { id: "q1a", enrichment: {"ar": "تجميع شركة تابعة أجنبية", "en": "Foreign subsidiary consolidation"}, label: "Required", marks: 25, requirement: "Prepare Orchid Meridian group's consolidated statement of financial position as at 31 December 20X8 in USD'000. Show all material workings, including the translation component of equity and non-controlling interests." }
       ]
     },
     {
@@ -126,7 +126,7 @@ export const paper05: DipIfrMockPaper = {
       parts: [
         { id: "q3a", label: "(a)", marks: 10, requirement: "Explain the classification and measurement of the convertible bonds at issue and at 31 December 20X8. Show calculations and journal entries and explain the conversion outcome at maturity." },
         { id: "q3b", label: "(b)", marks: 11, requirement: "Explain why the copper-price relationship qualifies as a cash flow hedge and show the journal entries at 31 December 20X8 and on 28 February 20X9, including the inventory's initial carrying amount. Explain the effect on profit or loss and other comprehensive income." },
-        { id: "q3c", label: "(c)", marks: 4, requirement: "Advise on the treatment of the reserve under each alternative discontinuation outcome, and identify relevant risk or hedge-accounting disclosures." }
+        { id: "q3c", enrichment: {"ar": "إفصاحات المخاطر والتحوط فقط (IFRS 7)", "en": "Risk and hedge disclosures only (IFRS 7)"}, label: "(c)", marks: 4, requirement: "Advise on the treatment of the reserve under each alternative discontinuation outcome, and identify relevant risk or hedge-accounting disclosures." }
       ]
     },
     {

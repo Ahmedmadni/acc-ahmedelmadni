@@ -59,7 +59,7 @@ for(const [p,solutions] of kits.slice(25))test(`Paper ${p.number}: self-assessme
  assert.equal(toggleReviewItem(a,ids[0],solutions[0].parts[0].marking[0].id,epoch+1).answers[ids[0]].reviewed.length,0);
  a=submitAttempt(a,epoch+2,"manual");
  let report=makeReviewReport(p,a,solutions);
- assert.equal(report.earned,0);assert.equal(report.possible,100);assert.equal(report.passed,false);assert.equal(sum(report.missed.map(x=>x.missed)),100);
+ assert.equal(report.earned,0);assert.equal(report.possible,100);assert.equal(report.markedCount,0);assert.equal(report.passed,null);assert.equal(sum(report.missed.map(x=>x.missed)),100);
  assert.ok(report.missed.every(x=>x.links.length>0));assert.ok(report.questions.every(x=>x.possible===25));
  for(const [i,s] of solutions.entries()){
   for(const mark of s.parts.flatMap(x=>x.marking))a=toggleReviewItem(a,s.questionId,mark.id,epoch+3+i);

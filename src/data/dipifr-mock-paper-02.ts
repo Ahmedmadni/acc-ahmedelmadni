@@ -218,12 +218,14 @@ export const paper02: DipIfrMockPaper = {
         },
         {
           "id": "q3b",
+          "enrichment": {"ar": "ترجمة قوائم عملية أجنبية", "en": "Foreign operation translation"},
           "label": "(b)",
           "marks": 10,
           "requirement": "Explain translation of Nacre's financial statements and goodwill and calculate the translation difference in other comprehensive income, including its attribution to the parent and NCI."
         },
         {
           "id": "q3c",
+          "enrichment": {"ar": "صافي الاستثمار في عملية أجنبية", "en": "Net investment in a foreign operation"},
           "label": "(c)",
           "marks": 6,
           "requirement": "Explain the key indicators of functional currency and distinguish it from a presentation currency. Evaluate the separate and consolidated treatment of the exchange difference on the long-term funding in exhibit 3."
