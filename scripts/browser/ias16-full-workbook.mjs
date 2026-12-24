@@ -35,13 +35,18 @@ try {
       const worksheets = workbook.locator("[data-ias16-html-sheet]");
       assert.deepEqual(await worksheets.evaluateAll(els => els.map(el => el.id)), ids, "All nine worksheets in learning order");
       const toc = workbook.locator("[data-ias16-workbook-nav]");
-      if (!await toc.isVisible()) await workbook.locator("[data-ias16-workbook-contents] > summary").press("Enter");
+      // Desktop automatically expands on hydration; do not toggle it closed while the effect runs.
+      if (width >= 1024) await toc.waitFor();
+      else if (!await toc.isVisible()) await workbook.locator("[data-ias16-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
       assert.deepEqual(await toc.locator("a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
       let journals = 0;
       let formulas = 0;
       for (const id of ids) {
-        await toc.locator(`a[href="#${id}"]`).press("Enter");
+        const link = toc.locator(`a[href="#${id}"]`);
+        // Center the real control below the sticky toolbar before invoking it.
+        await link.evaluate(el => el.scrollIntoView({block:"center", behavior:"instant"}));
+        await link.click();
         await page.waitForURL(address => address.hash === "#" + id);
         const sheet = workbook.locator("#" + id);
         assert.equal(await sheet.getAttribute("dir"), direction);
@@ -87,6 +92,7 @@ try {
       }
       assert.ok(await page.locator('a[href="/library/standards/ias-23#ias16-ias23-capstone"]').count());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      console.log("IAS16_REGRESSION_OK",width,lang);
     }
     await page.goto(url("/library/standards/ias-23"), { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-ias16-workbook]").count(), 0);

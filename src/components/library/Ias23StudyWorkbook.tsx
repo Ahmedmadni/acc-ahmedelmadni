@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, List } from "lucide-react";
-import type { MouseEvent } from "react";
-import { jumpToStudySection } from "./StudyLessonNavigation";
+import { Ias23MindMap, Ias23StudyCover, Ias23Blueprint, offsetIas23Anchor as offsetFragment } from "./Ias23LifecycleGuide";
+import { Ias23QuickReview } from "./Ias23QuickReview";
 import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
 import { Ias23ExamReview } from "./Ias23ExamReview";
 import { ias23CoreSheets } from "./dipifr-ias23-core-sheets";
@@ -10,7 +10,7 @@ import { ias23TimingSheet, ias23SpecialCasesSheet, ias23DisclosureSheet, ias23Ca
 
 const sheets = [ias23CoreSheets[0], ias23ExcludedCostsSheet, ias23TimingSheet, ias23CoreSheets[1], ias23EirSheet, ias23FxSheet,
   ias23CoreSheets[2], ias23SpecialCasesSheet, ias23PostCapitalisationSheet, ias23DisclosureSheet, ias23CapstoneSheet] as const;
-const jump = "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg px-2 text-sm font-semibold text-[#634932] hover:bg-[#F5F1EB] focus-visible:outline focus-visible:outline-2 [overflow-wrap:anywhere]";
+const jump = "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg px-2 text-sm font-semibold text-[#634932] no-underline hover:bg-[#F5F1EB] focus-visible:outline focus-visible:outline-2 [overflow-wrap:anywhere]";
 const lifecycle = [
   { target: ias23CoreSheets[0].id, ar: "حدّد الأصل المؤهل", en: "Identify the qualifying asset" },
   { target: ias23TimingSheet.id, ar: "حدّد متى تبدأ وتعلّق وتوقف", en: "Determine when to start, suspend and stop" },
@@ -18,13 +18,6 @@ const lifecycle = [
   { target: ias23PostCapitalisationSheet.id, ar: "عالِج الأصل بعد الرسملة", en: "Account for the asset after capitalisation" },
   { target: ias23DisclosureSheet.id, ar: "اعرض النتائج وأفصح عنها", en: "Present and disclose the result" },
 ] as const;
-
-function offsetFragment(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  const id = event.currentTarget.hash.slice(1);
-  // Keep native fragment history and correct for the height of the live sticky navigation.
-  requestAnimationFrame(() => jumpToStudySection(id));
-}
 
 export function Ias23StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
   const ar = lang === "ar";
@@ -43,6 +36,7 @@ export function Ias23StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
   return (
     <section id="ias23-workbook" tabIndex={-1} data-ias23-workbook lang={lang} dir={ar ? "rtl" : "ltr"}
       aria-labelledby="ias23-workbook-title" className="min-w-0 space-y-5 scroll-mt-28">
+      <Ias23MindMap lang={lang} sheets={sheets} />
       <header className="rounded-2xl border border-[#A88765]/40 bg-[#1C1B19] p-4 text-[#F5F1EB] sm:p-5">
         <p className="text-sm font-bold text-[#d6b38f]"><bdi>IAS 23</bdi></p>
         <h2 id="ias23-workbook-title" className="mt-1 font-display text-2xl font-bold">
@@ -69,16 +63,9 @@ export function Ias23StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
         </a>
       </header>
 
-      <details data-ias23-workbook-contents className="rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]">
-        <summary className="min-h-11 cursor-pointer rounded-2xl px-4 py-3 font-bold focus-visible:outline focus-visible:outline-2">
-          {ar ? "فهرس أوراق المراجعة" : "Worksheet contents"}
-        </summary>
-        <nav data-ias23-workbook-nav aria-label={ar ? "فهرس أوراق IAS 23" : "IAS 23 worksheet contents"} className="px-4 pb-4">
-          <ol className="grid min-w-0 gap-x-4 sm:grid-cols-2">
-            {sheets.map(sheet => <li key={sheet.id} className="min-w-0"><a href={"#" + sheet.id} onClick={offsetFragment} className={jump}>{sheet.title[lang]}</a></li>)}
-          </ol>
-        </nav>
-      </details>
+      <Ias23StudyCover lang={lang} />
+      <Ias23Blueprint lang={lang} />
+
 
       {sheets.map((sheet, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard="IAS 23" />
@@ -89,6 +76,7 @@ export function Ias23StudyWorkbook({ lang }: { lang: "ar" | "en" }) {
         </nav>
       </div>)}
       <Ias23ExamReview lang={lang} />
+      <Ias23QuickReview lang={lang} />
       <nav aria-label={ar ? "تطبيقات ومصطلحات IAS 23" : "IAS 23 practice and terms"}
         className="flex min-w-0 flex-wrap gap-2 rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] p-4 text-[#1C1B19]">
         <a href="#ias23-capitalisation-practice" onClick={offsetFragment} className={jump}>{ar ? "تمرين الرسملة التفاعلي" : "Interactive capitalisation practice"}</a>

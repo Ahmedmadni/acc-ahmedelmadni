@@ -46,6 +46,8 @@ jobs:
         run: node --test scripts/tests/article-editorial-batch.test.mjs
       - name: Financial calculation regression
         run: node --test scripts/tests/financial-regression.test.mjs scripts/tests/zakat-period.test.mjs
+      - name: IAS 23 worksheet workings and bilingual parity
+        run: node --test scripts/tests/ias23-working-parity.test.mjs
       - name: IFRS content integrity
         run: npm run ifrs:check-content
       - name: IFRS source catalogue, permission-aware importer and examples
