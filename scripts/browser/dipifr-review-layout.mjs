@@ -62,7 +62,7 @@ async function verifyAnswer(partNode,model,language){
 }
 try{
  for(const width of [360,390,1440]){
-  for(const number of [1,14]){
+  for(const number of [1,14,26,27,28,29,30]){
    const context=await browser.newContext({viewport:{width,height:900}});
    await context.route("**/*",route=>new URL(route.request().url()).origin===origin.origin?route.continue():route.abort());
    const page=await context.newPage();const requests=[],errors=[];
@@ -145,6 +145,19 @@ try{
       const pid="review-"+solutions[1].parts[1].partId;
       await page.locator(`.dm-review-part-nav [aria-controls="${pid}"]`).click();
       assert.equal(await page.evaluate(()=>document.activeElement.id),pid);
+    }
+    if(number>=26){
+      for(const questionNumber of [3,4]){
+        await page.locator(`[data-mock-review-question="${questionNumber}"]`).click();
+        const current=solutions[questionNumber-1], stem=paper.questions[questionNumber-1];
+        const parts=page.locator(".dm-review-part");
+        assert.equal(await parts.count(), current.parts.length);
+        for(let i=0;i<current.parts.length;i++){
+          assert.equal(await parts.nth(i).locator(".dm-requirement-text").textContent(),stem.parts[i].requirement);
+          await verifyAnswer(parts.nth(i),current.parts[i],"both");
+        }
+        await assertNoOverflow(page);
+      }
     }
     await page.locator('[data-mock-review-lang="ar"]').click();
     await page.locator('[data-mock-review-question="1"]').click();
