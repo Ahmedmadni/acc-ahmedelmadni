@@ -22,6 +22,27 @@
       "when": 1798083357401,
       "tag": "0002_editorial_accounting_practice_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798091184894,
+      "tag": "0003_add_service_library_item_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798091198601,
+      "tag": "0004_seed_library_courses_books_cast_compat",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798091203349,
+      "tag": "0005_seed_library_services_cast_compat",
+      "breakpoints": true
     }
   ]
 }
