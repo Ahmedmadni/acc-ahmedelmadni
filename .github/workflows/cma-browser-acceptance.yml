@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/browser/cma-acceptance.mjs'
       - 'scripts/browser/dipifr-mock-exam.mjs'
+      - 'scripts/browser/ias23-full-workbook.mjs'
+      - 'scripts/browser/ias16-full-workbook.mjs'
       - 'scripts/browser/library-certifications.mjs'
       - 'src/lib/dipifr-mock-*'
       - 'src/data/dipifr-mock-*'
@@ -36,7 +38,7 @@ jobs:
     runs-on: ubuntu-24.04
     # 90 complete paper-width journeys plus inherited CMA tests need more runner time.
     # No assertion or artifact removed.
-    timeout-minutes: 42
+    timeout-minutes: 45
     env:
       CI: "true"
       VITE_SUPABASE_URL: http://127.0.0.1:54321
@@ -70,6 +72,8 @@ jobs:
           curl -fsS --max-time 20 "$CMA_SMOKE_URL/library/cma" -o /dev/null
           node scripts/browser/dipifr-mock-exam.mjs
           node scripts/browser/library-certifications.mjs
+          IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias23-full-workbook.mjs
+          IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias16-full-workbook.mjs
           node scripts/browser/study-notebook-visibility.mjs
           node scripts/browser/cma-acceptance.mjs
           node scripts/browser/cma-backup-acceptance.mjs
@@ -77,5 +81,7 @@ jobs:
         if: always()
         with:
           name: cma-browser-acceptance
-          path: artifacts/cma-browser/
+          path: |
+            artifacts/cma-browser/
+            artifacts/ias23-parity/
           retention-days: 7

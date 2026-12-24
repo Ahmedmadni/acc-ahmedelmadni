@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
 
 const origin = new URL(process.env.IFRS_SMOKE_URL ?? "http://127.0.0.1:4173");
 assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use a local preview");
@@ -10,9 +11,11 @@ const ids = ["ias23-scope-qualifying-asset", "ias23-excluded-costs", "ias23-timi
 const toNumber = text => Number(text.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
   .replace(/[٫]/g, ".").replace(/[^\d.]/g, ""));
 const browser = await chromium.launch({ headless: true });
+await mkdir("artifacts/ias23-parity", { recursive: true });
 try {
-  for (const width of [360, 390, 1280]) {
-    const page = await browser.newPage({ viewport: { width, height: 850 } });
+  for (const width of [360, 390, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 850 } });
+    const page = await context.newPage();
     await page.goto(url("/library/standards/ias-23"), { waitUntil: "networkidle" });
     const workbook = page.locator("[data-ias23-workbook]");
     await workbook.waitFor();
@@ -26,6 +29,15 @@ try {
       if (!await toc.isVisible()) await workbook.locator("[data-ias23-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
       assert.deepEqual(await toc.locator("ol a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
+      assert.equal(await workbook.locator("[data-ias23-map-branch]").count(), 7);
+      assert.equal(await workbook.locator("#ias23-study-cover a").count(), 3);
+      const blueprint = workbook.locator("[data-ias23-blueprint]");
+      assert.equal(await blueprint.locator("ol > li").count(), 5);
+      for(const href of await blueprint.locator("a").evaluateAll(els=>els.map(el=>el.hash))) {
+        assert.equal(await page.locator(href).count(), 1, "Blueprint points to a unique target");
+      }
+      await workbook.locator("[data-ias23-mind-map]").scrollIntoViewIfNeeded();
+      await page.screenshot({path:`artifacts/ias23-parity/map-${lang}-${width}.png`});
       const lifecycle = workbook.locator("[data-ias23-lifecycle]");
       assert.equal(await lifecycle.locator("a").count(), 5);
       assert.ok(await lifecycle.evaluate(el => !!(el.compareDocumentPosition(document.querySelector("[data-ias23-html-sheet]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
@@ -50,6 +62,9 @@ try {
         await page.waitForURL(address => address.hash === "#" + id);
         const sheet = workbook.locator("#" + id);
         assert.equal(await sheet.getAttribute("dir"), direction);
+        assert.equal(await sheet.locator("[data-ias23-exam-trap]").count(), 1);
+        assert.ok(await sheet.getByRole("heading",{name:lang==="ar"?"لماذا؟":"Why?",exact:true}).isVisible());
+        for (const ref of await sheet.locator('a[href^="https://www.ifrs.org/"]').all()) assert.equal(await ref.evaluate(el=>getComputedStyle(el).textDecorationLine),"none");
         const cases = sheet.locator("[data-ias23-sheet-case]");
         assert.ok(await cases.count() > 0, "Practice case required: " + id);
         for (const item of await cases.all()) {
@@ -58,10 +73,16 @@ try {
           assert.equal(await solution.isVisible(), false);
           await trigger.press("Enter");
           await solution.waitFor();
+          const explain = item.locator("[data-ias23-explain]");
+          assert.ok(await explain.isVisible());
+          assert.ok(await solution.evaluate(el=>Boolean(el.compareDocumentPosition(el.closest("article").querySelector("[data-ias23-explain]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+          assert.ok(await item.locator("[data-ias23-show] ol li").count()>0);
+          assert.ok((await explain.textContent()).includes("EXPLAIN"));
           assert.equal(await solution.evaluate(el => getComputedStyle(el).direction), direction);
           for (const formula of await solution.locator("[data-ias23-formula]").all()) {
             assert.equal(await formula.getAttribute("dir"), "ltr");
             assert.equal(await formula.evaluate(el => getComputedStyle(el).unicodeBidi), "isolate");
+            assert.ok((await formula.textContent()).trim(), "Working row must have a calculation");
             formulas++;
           }
           const totals = [0, 0];
@@ -79,6 +100,10 @@ try {
             const math = (await solution.locator("[data-ias23-formula]").allTextContents()).join(" ");
             for (const value of ["47,000","7.2%","18,000"]) assert.ok(math.includes(value), "Expected capstone amount " + value);
           }
+          if (id === "ias23-capstone-sheet") {
+            await solution.scrollIntoViewIfNeeded();
+            await page.screenshot({path:`artifacts/ias23-parity/working-${lang}-${width}.png`});
+          }
           await trigger.press("Enter");
           journals++;
         }
@@ -87,10 +112,31 @@ try {
       }
       assert.equal(journals, 12);
       const exam = workbook.locator("[data-ias23-exam-review]");
+      assert.equal(await exam.locator("[data-ias23-exam-time] > div").count(),3);
+      assert.equal(await exam.locator("[data-ias23-exam-keywords] a").count(),4);
+      const writtenModels=exam.locator("[data-written-model]");
+      assert.equal(await writtenModels.count(),2);
+      for (const written of await writtenModels.all()) {
+      await written.locator("summary").press("Enter");
+      assert.ok(await written.locator("[data-ias23-written-show]").isVisible());
+      assert.ok(await written.locator("[data-ias23-written-explain]").isVisible());
+      assert.ok(await written.locator("[data-ias23-written-show]").evaluate(el=>Boolean(el.compareDocumentPosition(el.closest("[data-written-model]").querySelector("[data-ias23-written-explain]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      await written.locator("summary").press("Enter");
+      }
+      const quick = workbook.locator("[data-ias23-quick-review]");
+      assert.equal(await quick.locator("[data-ias23-quick-calculation]").count(),2);
+      assert.equal(await quick.locator("iframe").count(),1);
+      const print = quick.frameLocator("iframe");
+      assert.equal(await print.locator("tbody tr").count(),7);
+      for (const exercise of await quick.locator("[data-ias23-quick-calculation]").all()) {
+        await exercise.locator("summary").press("Enter");
+        assert.ok(await exercise.locator("[data-ias23-quick-show]").isVisible());
+        assert.ok(await exercise.locator("[data-ias23-quick-explain]").isVisible());
+      }
       const questions = exam.locator("[data-ias23-mcq]");
       assert.equal(await questions.count(), 10);
-      assert.equal(await exam.locator("table").count(), 3, "Two diagnostics and one written-case journal");
-      assert.equal(await exam.locator("[data-written-model] table").count(), 1);
+      assert.equal(await exam.locator("table").count(), 4, "Two diagnostics and two written-case journals");
+      assert.equal(await exam.locator("[data-written-model] table").count(), 2);
       for (const question of await questions.all()) {
         const options = question.getByRole("radio");
         const feedback = question.locator("[data-ias23-mcq-feedback]");
@@ -106,11 +152,25 @@ try {
         await options.nth(1).check();
         assert.equal(await feedback.textContent(), "", "Changing a choice requires rechecking");
       }
-      assert.ok(formulas >= 7);
-      await page.locator("#ias23-capitalisation-practice").waitFor();
+      assert.equal(formulas, 37);
+      const interactive=page.locator("#ias23-capitalisation-practice");
+      await interactive.waitFor();
+      await interactive.locator("details > summary").first().press("Enter");
+      assert.ok(await interactive.locator("[data-ias23-practice-show]").isVisible());
+      assert.ok(await interactive.locator("[data-ias23-practice-explain]").isVisible());
+      await interactive.locator("details > summary").first().press("Enter");
       await page.locator("#ias16-ias23-capstone").waitFor();
       const indexLink = workbook.locator('a[href="/library/glossary?standard=ias-23"]');
-      assert.equal((await indexLink.textContent()).trim(), lang === "ar" ? "فهرس المصطلحات" : "Terminology Index");
+      assert.equal(await indexLink.count(),2);
+      for (const link of await indexLink.all()) assert.equal((await link.textContent()).trim(), lang === "ar" ? "فهرس المصطلحات" : "Terminology Index");
+      const glossary = await context.newPage();
+      await glossary.setViewportSize({ width, height:850 });
+      const keyword=exam.locator("[data-ias23-exam-keywords] a").first();
+      await glossary.goto(url(await keyword.getAttribute("href")), { waitUntil: "networkidle" });
+      await glossary.locator("#glossary-qualifying-asset").waitFor();
+      assert.equal(await glossary.locator("#dipifr-glossary-standard").inputValue(),"ias-23");
+      assert.equal(await glossary.locator("#dipifr-glossary-query").inputValue(),"Qualifying asset");
+      await glossary.close();
       assert.ok(await workbook.locator('a[href="#ias16-ias23-capstone"]').count());
       assert.equal(await page.locator("[data-ias16-html-sheet]").count(), 0, "IAS16 test selectors remain scoped");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -118,7 +178,8 @@ try {
     await page.goto(url("/library/standards/ias-16"), { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-ias23-workbook]").count(), 0);
     assert.equal(await page.locator("[data-ias16-html-sheet]").count(), 9);
-    await page.close();
+    console.log("IAS23_PARITY_OK",width,"AR/EN 11 sheets, 12 workings and balanced journals, 7 branches, 5 decision nodes, written practice, 10 MCQ, print and glossary");
+    await context.close();
   }
 } finally {
   await browser.close();

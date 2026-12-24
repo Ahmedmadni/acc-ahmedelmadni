@@ -66,7 +66,7 @@ export const ias23SpecialCasesSheet = {
   cases: [{
     title: b("مخزون طويل الإعداد يُنتج تكراريًا", "Long-maturing inventory produced repetitively"),
     prompt: b("دفعة من مخزون يتطلب بالضرورة فترة جوهرية ضمن إنتاج منتظم ومتكرر بكميات كبيرة. سياسة المنشأة هي استخدام إعفاء الفقرة 4(b) لهذه الفئة. في مارس تكبدت فوائد 2,400 ريال مرتبطة بهذه الدفعة. هل تُضاف إلى المخزون وفق هذه السياسة؟", "A batch of inventory necessarily takes a substantial period and is produced on a repetitive basis in large quantities. The entity’s policy applies the paragraph 4(b) exemption to this category. In March it incurs SAR 2,400 of interest relating to the batch. Is it added to inventory under this policy?"),
-    calculation: [b("المخزون قد يكون مؤهلًا، لكن السياسة تستخدم الإعفاء؛ تُحمَّل الفوائد على المصروف في هذا المثال.", "The inventory can qualify, but the policy uses the exemption; expense the interest in this example."), m("PPE/inventory addition = 0; finance expense = SAR 2,400")],
+    calculation: [b("المخزون قد يكون مؤهلًا، لكن السياسة تستخدم الإعفاء؛ تُحمَّل الفوائد على المصروف في هذا المثال.", "The inventory can qualify, but the policy uses the exemption; expense the interest in this example."), m("Inventory addition = 0; finance expense = SAR 2,400")],
     journals: [j("31 مارس — مصروف فوائد", "31 Mar — finance expense", 2400), j("31 مارس — فوائد مستحقة", "31 Mar — interest payable", 0, 2400)],
     ref: "IAS 23:4(b), 5",
   }],

@@ -21,10 +21,11 @@ const heading = "mb-2 text-base font-bold";
 const list = "list-decimal space-y-1.5 ps-5";
 const summary = "min-h-11 cursor-pointer rounded-lg px-3 py-2.5 font-bold text-[#463222] hover:bg-[#EADAC9] focus-visible:outline focus-visible:outline-2";
 
-export function DipIfrWrittenPractice({ id, lang, content }: {
+export function DipIfrWrittenPractice({ id, lang, content, workingFirst = false }: {
   id: string;
   lang: "ar" | "en";
   content: DipIfrWrittenPracticeContent;
+  workingFirst?: boolean;
 }) {
   const ar = lang === "ar";
   const t = (arabic: string, english: string) => ar ? arabic : english;
@@ -56,17 +57,17 @@ export function DipIfrWrittenPractice({ id, lang, content }: {
     <details key={lang + "-model"} data-written-model className="min-w-0 rounded-xl border border-[#A88765]/55 bg-[#F5F1EB]">
       <summary className={summary}>{t("اكشف الإجابة النموذجية وتوزيع الدرجات", "Reveal model answer and marking guide")}</summary>
       <div className="space-y-3 p-2 pt-0 sm:p-3 sm:pt-0">
-        <div className={card}>
+        {!workingFirst && <div className={card}>
           <h4 className={heading}>{t("استخرج الوقائع واربطها بالمعالجة", "Extract facts and link them to the accounting")}</h4>
           <dl className="space-y-2">{content.facts.map(({ fact, implication }) => <div key={fact} className="border-s-2 border-[#A88765] ps-2"><dt className="font-bold">{fact}</dt><dd>{implication}</dd></div>)}</dl>
-        </div>
+        </div>}
         <div className={card}>
           <h4 className={heading}>{t("الإجابة النموذجية", "Model answer")}</h4>
-          <ol className={list}>{content.model.map(item => <li key={item.title}>
+          {workingFirst ? <div data-ias23-written-show><h5 className="font-bold text-[#634932]"><bdi>SHOW</bdi> · {t("الحساب والقيود", "Working and journals")}</h5><ol className={list}>{content.model.flatMap(item => item.formula ?? []).map(value => <li key={value}><bdi dir="ltr" className="font-mono font-semibold [overflow-wrap:anywhere]">{value}</bdi></li>)}</ol></div> : <ol className={list}>{content.model.map(item => <li key={item.title}>
             <p className="font-bold">{item.title}</p>
             {item.body.map(row => <p key={row}>{row}</p>)}
             {item.formula?.map(value => <p key={value} className="font-semibold tabular-nums"><bdi dir="ltr">{value}</bdi></p>)}
-          </li>)}</ol>
+          </li>)}</ol>}
           <table className="mt-3 w-full table-fixed border-collapse">
             <caption className="text-start font-bold">{t("القيود (ريال سعودي)", "Journal entries (SAR)")}</caption>
             <thead className="border-b border-[#A88765]/50"><tr>
@@ -80,6 +81,11 @@ export function DipIfrWrittenPractice({ id, lang, content }: {
               <td className="py-1 text-end"><bdi>{row.credit ?? "–"}</bdi></td>
             </tr>)}</tbody>
           </table>
+          {workingFirst && <div data-ias23-written-explain className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
+            <h5 className="font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {t("القاعدة والتطبيق والنتيجة", "Rule, application and conclusion")}</h5>
+            <ol className={list}>{content.model.map(item => <li key={item.title}><p className="font-bold">{item.title}</p>{item.body.map(row => <p key={row}>{row}</p>)}</li>)}</ol>
+            <h5 className="mt-2 font-bold">{t("الوقائع الدالة", "Evidence from the facts")}</h5><dl className="space-y-2">{content.facts.map(({fact,implication}) => <div key={fact} className="border-s-2 border-[#A88765] ps-2"><dt className="font-bold">{fact}</dt><dd>{implication}</dd></div>)}</dl>
+          </div>}
         </div>
         <div className={card} data-written-rubric>
           <h4 className={heading}>{t("التصحيح الذاتي", "Self-marking guide")}</h4>

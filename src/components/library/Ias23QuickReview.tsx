@@ -1,0 +1,42 @@
+import { useRef } from "react";
+import { Calculator, ClipboardList, Printer } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+
+type Lang = "ar" | "en";
+const b = (ar: string, en: string) => ({ ar, en });
+const rows = [
+  [b("الأصل المؤهل","Qualifying asset"), b("فترة إعداد جوهرية بالضرورة. افحص الإعفاءين: القيمة العادلة والمخزون المتكرر بكميات كبيرة.","Necessarily substantial preparation. Check the fair-value and large-volume repetitive inventory exemptions."),"IAS 23:4–8"],
+  [b("البدء","Commence"),b("الإنفاق وتكبد تكلفة الاقتراض والأنشطة اللازمة جميعًا؛ ليس تاريخ سحب التمويل وحده.","Expenditure, incurred borrowing cost and necessary activities together; not drawdown alone."),"IAS 23:17–19"],
+  [b("التعليق","Suspend"),b("التوقف الممتد عن التطوير النشط؛ لا التعطّل الفني اللازم أو العمل الفني والإداري الجوهري.","Extended interruption to active development; not necessary delays or substantial technical/administrative work."),"IAS 23:20–21"],
+  [b("التوقف النهائي","Cease"),b("اكتمال الأنشطة اللازمة جوهريًا؛ لكل جزء يُستخدم استقلالًا. اختبر جاهزية الإهلاك وفق IAS 16 منفصلًا.","Substantial completion; assess independently usable parts separately. Separately test IAS 16 availability for depreciation."),"IAS 23:22–25; IAS 16:55"],
+  [b("المخصص","Specific"),b("التكلفة الفعلية المؤهلة − دخل الاستثمار المؤقت للأموال نفسها.","Actual eligible cost less temporary investment income on the same funds."),"IAS 23:12–13"],
+  [b("العام","General"),b("المعدل المرجح × الإنفاق المؤهل الصافي المرجح بالزمن. اطرح المنح ودفعات التقدم؛ افحص سقف التكلفة المتكبدة.","Weighted rate × net time-weighted eligible spending. Deduct grants and progress receipts; check incurred-cost cap."),"IAS 23:14–18"],
+  [b("العرض والإفصاح","Present and disclose"),b("المرسمل ضمن الأصل؛ الباقي مصروف. أفصح عن مبلغ الفترة والمعدل المستخدم.","Capitalised amount in asset cost; remainder expensed. Disclose the period amount and rate used."),"IAS 23:8, 26"],
+] as const;
+const exercises = [
+  {prompt:b("اقتراض مخصص 480,000 ريال بنسبة 9%؛ خمسة أشهر مؤهلة من ثمانية، ودخل استثمار مؤقت مرتبط 1,200 في الفترة المؤهلة. احسب الرسملة والمصروف الزمني.","Specific SAR 480,000 borrowing at 9%; five eligible months out of eight, with related temporary investment income of 1,200 during the eligible period. Calculate capitalisation and time-ineligible expense."),math:["480,000 × 9% ÷ 12 = 3,600","5 × 3,600 − 1,200 = 16,800","3 × 3,600 = 10,800"],why:b("الرسملة 16,800؛ مصروف الأشهر غير المؤهلة 10,800. الدخل المرتبط يخفض الرسملة ولا يخفض الفائدة المستحقة.","Capitalise 16,800; the three ineligible months cost 10,800. Related income reduces capitalisation, not interest payable."),ref:"IAS 23:12–13, 17–22"},
+  {prompt:b("تمويل عام ثابت 600,000 ريال عند 6% و400,000 عند 11% سنة كاملة. نفقات مؤهلة صافية 500,000 من 1 أبريل. ما المعدل والرسملة؟","General borrowings of SAR 600,000 at 6% and 400,000 at 11% all year. Net qualifying spending of 500,000 from 1 April. Find rate and capitalisation."),math:["(600,000 × 6% + 400,000 × 11%) ÷ 1,000,000 = 8%","500,000 × 9/12 = 375,000","375,000 × 8% = 30,000 < 80,000"],why:b("المعدل 8%؛ الرسملة 30,000 لأن الإنفاق مؤهل لتسعة أشهر فقط ولا يتجاوز تكلفة التجميعة 80,000.","Rate 8%; capitalise 30,000 because the expenditure is eligible for nine months and stays within the 80,000 pool cost."),ref:"IAS 23:14, 18"},
+];
+const frame = "min-w-0 rounded-xl border border-[#A88765]/45 bg-white p-3 sm:p-4 [overflow-wrap:anywhere]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+function printHtml(lang: Lang) {
+  const safe = (value: string) => value.replace(/[&<>"']/g, s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[s]??s);
+  const title = lang==="ar"?"IAS 23 | تكاليف الاقتراض":"IAS 23 | Borrowing Costs";
+  return `<!doctype html><html lang="${lang}" dir="${lang==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>${safe(title)}</title><style>@page{size:A4 portrait;margin:14mm}body{color:#211a15;background:white;margin:0;font:11pt/1.45 system-ui,Arial,sans-serif}h1{font-size:23pt;margin:0 0 5mm;border-bottom:2px solid #865f40}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:2.8mm 2mm;vertical-align:top;border-bottom:1px solid #c7afa0}th{width:25%}tr{break-inside:avoid}bdi{display:block;font-size:9pt;font-weight:bold}</style></head><body><h1>${safe(title)}</h1><table><tbody>${rows.map(([title,rule,ref])=>`<tr><th scope="row">${safe(title[lang])}</th><td>${safe(rule[lang])}<bdi dir="ltr">${safe(ref)}</bdi></td></tr>`).join("")}</tbody></table></body></html>`;
+}
+export function Ias23QuickReview({lang}:{lang:Lang}) {
+  const ar=lang==="ar";
+  const iframe=useRef<HTMLIFrameElement>(null);
+  return <section id="ias23-quick-review" data-ias23-quick-review tabIndex={-1} aria-labelledby="ias23-quick-review-title" className="min-w-0 scroll-mt-28 space-y-3 text-sm leading-6 text-[#1C1B19]">
+    <header className="rounded-2xl bg-[#1C1B19] p-4 text-[#F5F1EB]"><p className="font-bold text-[#d6b38f]"><bdi>IAS 23</bdi></p><h3 id="ias23-quick-review-title" className="font-display text-xl font-bold">{ar?"ورقة المراجعة النهائية":"Final review sheet"}</h3></header>
+    <section className={frame}><h4 className="flex items-center gap-2 text-base font-bold"><ClipboardList className="size-5 text-[#634932]" aria-hidden="true" />{ar?"القاعدة في لمحة":"Rules at a glance"}</h4>
+      <button data-ias23-print-button type="button" onClick={()=>iframe.current?.contentWindow?.print()} className={"my-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#A88765]/65 bg-[#F5F1EB] px-3 font-bold text-[#473322] "+focus}><Printer className="size-4" aria-hidden="true" />{ar?"اطبع ورقة A4":"Print A4 sheet"}</button>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{rows.map(([title,rule,ref])=><div key={title.en} className="rounded-lg border border-[#A88765]/35 p-2"><dt className="font-bold">{title[lang]}</dt><dd>{rule[lang]}<bdi dir="ltr" className="mt-1 block text-xs font-semibold text-[#634932]">{ref}</bdi></dd></div>)}</dl>
+      <iframe data-ias23-print-frame ref={iframe} title={ar?"ورقة IAS 23 للطباعة":"IAS 23 printable sheet"} aria-hidden="true" tabIndex={-1} sandbox="allow-same-origin allow-modals" className="pointer-events-none absolute size-px overflow-hidden border-0 opacity-0" srcDoc={printHtml(lang)} />
+    </section>
+    <section className={frame}><h4 className="flex items-center gap-2 text-base font-bold"><Calculator className="size-5 text-[#634932]" aria-hidden="true" />{ar?"اختبر نفسك: حسابان سريعان":"Test yourself: two quick workings"}</h4>
+      <div className="mt-2 grid min-w-0 gap-2 lg:grid-cols-2">{exercises.map((item,index)=><article data-ias23-quick-calculation key={item.ref} className="min-w-0 rounded-lg border border-[#A88765]/45 p-3"><p className="font-bold"><bdi>{index+1}.</bdi> {item.prompt[lang]}</p><details key={lang} className="mt-2 rounded-lg bg-[#F5F1EB] p-2"><summary className={"min-h-11 cursor-pointer py-2 font-bold text-[#634932] "+focus}>{ar?"اكشف ورقة العمل":"Reveal working"}</summary><div data-ias23-quick-show><h5 className="font-bold"><bdi>SHOW</bdi></h5>{item.math.map(value=><p key={value}><bdi dir="ltr" className="font-mono font-semibold [overflow-wrap:anywhere]">{value}</bdi></p>)}</div><div data-ias23-quick-explain className="mt-2 border-s-2 border-[#A88765] ps-2"><h5 className="font-bold"><bdi>EXPLAIN</bdi></h5><p>{item.why[lang]}</p><bdi dir="ltr" className="text-xs font-bold">{item.ref}</bdi></div></details></article>)}</div>
+    </section>
+    <nav className={frame+" flex flex-wrap gap-2"} aria-label={ar?"مواد المراجعة":"Review resources"}><Link to="/library/glossary" search={{standard:"ias-23"}} className={"inline-flex min-h-11 items-center rounded-lg border border-[#A88765]/45 px-3 font-bold text-[#634932] no-underline "+focus}>{ar?"فهرس المصطلحات":"Terminology Index"}</Link><a href="#ias23-exam-review" className={"inline-flex min-h-11 items-center rounded-lg border border-[#A88765]/45 px-3 font-bold text-[#634932] no-underline "+focus}>{ar?"١٠ أسئلة وتدريب كتابي":"10 questions and written practice"}</a><a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/" className={"inline-flex min-h-11 items-center rounded-lg border border-[#A88765]/45 px-3 font-bold text-[#634932] no-underline "+focus}>↗ IAS 23</a></nav>
+  </section>;
+}

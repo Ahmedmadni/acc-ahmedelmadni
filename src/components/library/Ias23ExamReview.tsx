@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ClipboardList, GitBranch, ListChecks, TriangleAlert } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { ias23ExamContent } from "./ias23-exam-content";
 import { DipIfrWrittenPractice } from "./DipIfrWrittenPractice";
 import { ias23WrittenPractice } from "./ias23-written-practice";
+import { ias23GeneralWrittenPractice } from "./ias23-general-written-practice";
 
 type Lang = "ar" | "en";
 const panel = "min-w-0 rounded-xl border border-[#A88765]/40 bg-[#FCFBF9] text-[#1C1B19]";
@@ -74,12 +76,24 @@ export function Ias23ExamReview({ lang }: { lang: Lang }) {
       <h2 id="ias23-exam-review-title" className="mt-1 font-display text-2xl font-bold">{content.title}</h2>
       <p className="mt-2 text-sm leading-7 text-[#D8D1C8]">{content.intro}</p>
     </header>
-    <DipIfrWrittenPractice id="ias23-written-exam" lang={lang} content={ias23WrittenPractice[lang]} />
-    <StudyPanel title={ar ? "خطوات كتابة الإجابة" : "Steps for writing your answer"} Icon={ListChecks}>
-      <ol className="list-decimal space-y-2 ps-5">
-        {content.answerSteps.map(step => <li key={step}>{step}</li>)}
-      </ol>
-    </StudyPanel>
+    <div className="grid min-w-0 items-start gap-3 lg:grid-cols-2">
+      <StudyPanel title={ar ? "هيكل الإجابة في ستة أجزاء" : "Six-part answer structure"} Icon={ListChecks}>
+        <ol className="list-decimal space-y-2 ps-5">{content.answerSteps.map(step => <li key={step}>{step}</li>)}
+          <li>{ar ? "EXPLAIN: اربط كل نتيجة بقاعدة وفقرة، ثم طبّقها على وقائع السؤال واختم بالأثر." : "EXPLAIN: link each result to a rule and paragraph, apply it to the facts, then conclude with the impact."}</li>
+        </ol>
+      </StudyPanel>
+      <StudyPanel title={ar ? "خطة وقت قابلة للتعديل" : "Adjustable time plan"} Icon={ClipboardList}>
+        <p><bdi>1.8</bdi> {ar ? "دقيقة لكل درجة؛ تقسيم تدريبي لا قاعدة رسمية." : "minutes per mark; a study target, not an official rule."}</p>
+        <dl data-ias23-exam-time className="mt-2 space-y-1">{[[20,ar?"قراءة وتخطيط":"Read and plan",9],[70,ar?"كتابة":"Write",31.5],[10,ar?"مراجعة":"Review",4.5]].map(([share,label,time])=><div key={share} className="flex flex-wrap justify-between gap-2"><dt>{label} <bdi>{share}%</bdi></dt><dd><bdi>{time}</bdi> {ar?"دقيقة":"min"}</dd></div>)}</dl>
+        <p className="mt-2 text-xs">{ar?"إجمالي 45 دقيقة لسؤال من 25 درجة.":"45 minutes for a 25-mark question."}</p>
+      </StudyPanel>
+    </div>
+    <nav data-ias23-exam-keywords aria-label={ar?"كلمات يبحث عنها المصحح":"Examiner keywords"} className="rounded-xl border border-[#A88765]/45 bg-[#FCFBF9] p-3">
+      <h3 className="font-bold">{ar?"كلمات يبحث عنها المصحح":"Examiner keywords"}</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">{[["الأصل المؤهل","Qualifying asset"],["فترة زمنية جوهرية","Substantial period of time"],["معدل الرسملة","Capitalisation rate"],["تكاليف يمكن إسنادها مباشرةً","Directly attributable costs"]].map(([a,e])=><li key={e}><Link to="/library/glossary" search={{standard:"ias-23",q:e}} className="inline-flex min-h-11 items-center rounded-lg border border-[#A88765]/45 px-3 font-bold text-[#634932] no-underline hover:bg-[#EADAC9] focus-visible:outline focus-visible:outline-2">↗ {ar?a:e}</Link></li>)}</ul>
+    </nav>
+    <DipIfrWrittenPractice id="ias23-written-exam" lang={lang} content={ias23WrittenPractice[lang]} workingFirst />
+    <DipIfrWrittenPractice id="ias23-written-general" lang={lang} content={ias23GeneralWrittenPractice[lang]} workingFirst />
     <StudyPanel title={ar ? "خريطة أنماط المسائل" : "Exam pattern map"} Icon={GitBranch}>
       <ol className="grid min-w-0 gap-2 lg:grid-cols-2">
         {content.patterns.map(pattern => <li key={pattern.pattern} className="rounded-lg border border-[#A88765]/40 p-3">
