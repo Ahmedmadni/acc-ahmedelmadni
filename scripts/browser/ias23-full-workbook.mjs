@@ -26,7 +26,9 @@ try {
       assert.equal(await workbook.getAttribute("dir"), direction);
       assert.deepEqual(await workbook.locator("[data-ias23-html-sheet]").evaluateAll(els => els.map(el => el.id)), ids);
       const toc = workbook.locator("[data-ias23-workbook-nav]");
-      if (!await toc.isVisible()) await workbook.locator("[data-ias23-workbook-contents] > summary").press("Enter");
+      // Desktop automatically expands on hydration; do not toggle it closed while the effect runs.
+      if (width >= 1024) await toc.waitFor();
+      else if (!await toc.isVisible()) await workbook.locator("[data-ias23-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
       assert.deepEqual(await toc.locator("ol a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
       assert.equal(await workbook.locator("[data-ias23-map-branch]").count(), 7);

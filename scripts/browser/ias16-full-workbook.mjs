@@ -35,7 +35,9 @@ try {
       const worksheets = workbook.locator("[data-ias16-html-sheet]");
       assert.deepEqual(await worksheets.evaluateAll(els => els.map(el => el.id)), ids, "All nine worksheets in learning order");
       const toc = workbook.locator("[data-ias16-workbook-nav]");
-      if (!await toc.isVisible()) await workbook.locator("[data-ias16-workbook-contents] > summary").press("Enter");
+      // Desktop automatically expands on hydration; do not toggle it closed while the effect runs.
+      if (width >= 1024) await toc.waitFor();
+      else if (!await toc.isVisible()) await workbook.locator("[data-ias16-workbook-contents] > summary").press("Enter");
       await toc.waitFor();
       assert.deepEqual(await toc.locator("a").evaluateAll(els => els.map(el => el.hash.slice(1))), ids);
       let journals = 0;
