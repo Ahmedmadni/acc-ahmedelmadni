@@ -15,6 +15,13 @@
       "when": 1795594193086,
       "tag": "0001_november_2026_iasb_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798083357401,
+      "tag": "0002_editorial_accounting_practice_articles",
+      "breakpoints": true
     }
   ]
 }

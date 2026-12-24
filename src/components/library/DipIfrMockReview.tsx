@@ -1,6 +1,7 @@
-import { ArrowUpRight, CheckCircle2, ClipboardCheck, Download, Lightbulb, Printer, RotateCcw } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, ChevronDown, ClipboardCheck, Download, Globe2, Lightbulb, NotebookPen, Printer, RotateCcw, Table2 } from "lucide-react";
+import { useState, type ReactElement } from "react";
 import type { Attempt } from "@/lib/dipifr-mock-engine";
-import type { DipIfrMockPaper, MockQuestionSolution } from "@/lib/dipifr-mock-types";
+import type { Bilingual, DipIfrMockPaper, MockQuestionSolution } from "@/lib/dipifr-mock-types";
 import { criterionStandard, makeReviewReport } from "@/lib/dipifr-mock-review-score";
 import { calculateSpreadsheet } from "@/lib/dipifr-mock-spreadsheet";
 import { decodeWriting, escapeHtml, sanitizeWriting } from "./DipIfrMockAnswer";
@@ -8,6 +9,80 @@ import { decodeWriting, escapeHtml, sanitizeWriting } from "./DipIfrMockAnswer";
 export function getSelfScore(attempt: Attempt, solutions: MockQuestionSolution[]): number {
   return solutions.reduce((total, solution) => total + solution.parts.reduce((sum, part) =>
     sum + part.marking.reduce((earned, mark) => earned + (attempt.answers[solution.questionId]?.reviewed.includes(mark.id) ? mark.marks : 0), 0), 0), 0);
+}
+
+type ReviewLanguage = "ar" | "both" | "en";
+type SolutionTable = NonNullable<MockQuestionSolution["parts"][number]["tables"]>[number];
+
+function jumpToReview(id: string) {
+  const target = document.getElementById(id);
+  if (target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
+
+/** Preserve the exact stored string, but isolate contiguous arithmetic runs so
+ * digits/operators read in the intended order inside Arabic paragraphs. */
+function ArabicReviewText({ value }: { value: string }) {
+  const pattern = /[+(−-]?[0-9٠-٩][0-9٠-٩.,٬٫%() +−×÷*/=-]*[0-9٠-٩%)]/gu;
+  const pieces: (string | ReactElement)[] = [];
+  let end = 0;
+  for (const match of value.matchAll(pattern)) {
+    const expression = match[0], start = match.index;
+    if (start === undefined || !/[+−×÷*/=-]/u.test(expression)) continue;
+    pieces.push(value.slice(end, start));
+    pieces.push(<bdi className="dm-inline-math" dir="ltr" key={start}>{expression}</bdi>);
+    end = start + expression.length;
+  }
+  pieces.push(value.slice(end));
+  return <>{pieces}</>;
+}
+
+function ReviewText({ text, language, className }: { text: Bilingual; language: ReviewLanguage; className?: string }) {
+  return <div className={className ?? "dm-review-text"}>
+    {language !== "en" && <p lang="ar" dir="rtl"><ArabicReviewText value={text.ar}/></p>}
+    {language !== "ar" && <p className={language === "both" ? "dm-review-translation" : undefined} lang="en" dir="ltr">{text.en}</p>}
+  </div>;
+}
+
+const hasWrittenNumber = (text: string) => /^\s*(?:[0-9٠-٩]+[.)،:–—-]|\([0-9٠-٩]+\))\s*/u.test(text);
+const numericCell = (text: string) => /^\s*[+−–—-]?(?:\([+−-]?[0-9٠-٩]+[0-9٠-٩,٫٬.% /:]*\)|[0-9٠-٩]+[0-9٠-٩,٫٬.% /:]*)\s*$/u.test(text) || /^[–—-]$/u.test(text.trim());
+const isTotalRow = (text: string) => /^(?:total(?:\b|$)|grand total|profit for the year|total comprehensive income|net profit|closing\b|net assets|carrying amount at year end)/i.test(text.trim());
+
+function SolutionSteps({ lines, language, phase }: { lines: Bilingual[]; language: ReviewLanguage; phase: "show" | "explain" }) {
+  return <ol className="dm-review-steps" role="list" aria-label={phase === "show" ? "خطوات الحل" : "خطوات التفسير"}>
+    {lines.map((line, index) => {
+      const selected = language === "en" ? line.en : line.ar;
+      return <li key={index} className="dm-review-step">
+        <div className="dm-step-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+        <div className="dm-step-body" data-written-number={hasWrittenNumber(selected) || undefined}>
+          <ReviewText text={line} language={language} />
+        </div>
+      </li>;
+    })}
+  </ol>;
+}
+
+function ReviewTable({ table, language, id }: { table: SolutionTable; language: ReviewLanguage; id: string }) {
+  const languages: ("ar" | "en")[] = language === "both" ? ["ar", "en"] : [language];
+  return <section className="dm-solution-table" aria-labelledby={id + "-title"}>
+    <h5 id={id + "-title"}><Table2 size={17} aria-hidden="true" /><span lang={language === "en" ? "en" : "ar"} dir={language === "en" ? "ltr" : "rtl"}>{table.title[language === "en" ? "en" : "ar"]}</span></h5>
+    {language === "both" && <p className="dm-table-translation-title" lang="en" dir="ltr">{table.title.en}</p>}
+    {table.headers.length > 2 && <p className="dm-table-scroll-hint">يمكن تمرير الجدول أفقيًا لقراءة جميع الأعمدة.</p>}
+    {languages.map(lang => <div key={lang} className="dm-review-table-wrap">
+      {language === "both" && <span className="dm-table-language" lang={lang}>{lang === "ar" ? "العربية" : "English"}</span>}
+      <div className="dm-exhibit-scroll dm-solution-scroll" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} tabIndex={0} role="region" aria-label={table.title[lang]}>
+        <table className="dm-data-table dm-review-table" data-columns={table.headers.length} aria-label={table.title[lang]}>
+          <thead><tr>{table.headers.map((header, k) => <th scope="col" key={k}>{header[lang]}</th>)}</tr></thead>
+          <tbody>{table.rows.map((row, n) => <tr key={n} data-total-row={isTotalRow(row[0]?.en ?? "") || undefined}>
+            {row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell[lang]}</th> :
+              <td key={k} className={numericCell(cell[lang]) ? "dm-numeric-cell" : undefined}>{numericCell(cell[lang]) ? <bdi dir="ltr">{cell[lang]}</bdi> : cell[lang]}</td>)}
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </div>)}
+  </section>;
 }
 
 export function MockReview({
@@ -22,6 +97,8 @@ export function MockReview({
   onExport: () => void;
   onPrint: () => void;
 }) {
+  const [language, setLanguage] = useState<ReviewLanguage>("ar");
+  const [compare, setCompare] = useState(true);
   const available = solutions.filter((item) => attempt.questionIds.includes(item.questionId));
   const current = available.find((item) => item.questionId === attempt.currentQuestionId) ?? available[0];
   const question = paper.questions.find((item) => item.id === current?.questionId);
@@ -32,109 +109,136 @@ export function MockReview({
   const writing = decodeWriting(learner?.writing ?? "");
   const workedResults=calculateSpreadsheet(learner?.cells ?? {});
   const workedCells=Object.entries(learner?.cells ?? {}).sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true}));
-  return <div className="dm-review" data-mock-solutions>
+  const currentScore = getSelfScore(attempt, [current]);
+  const selectQuestion = (questionId: string) => { onSelect(questionId); };
+  return <div className="dm-review" data-mock-solutions data-review-language={language}>
     <header className="dm-review-hero">
       <div><span className="dm-eyebrow"><ClipboardCheck size={16} aria-hidden="true" /> مرحلة المراجعة</span>
-        <h1>أحسنت! انتهت المحاولة.</h1>
-        <p>قارن إجابتك بنقاط التصحيح. لا يوجد تقدير آلي؛ الدرجة هنا من مراجعتك الذاتية فقط.</p>
+        <h1>راجع إجابتك خطوة بخطوة</h1>
+        <p>ابدأ بالحل النموذجي، ثم افهم المعالجة، وقارن إجابتك وعلّم نقاط التصحيح التي حققتها.</p>
       </div>
       <div className="dm-score-card"><span>التقييم الذاتي</span><strong dir="ltr" data-mock-score>{score} / {max}</strong>
         <progress aria-label="نسبة درجات التصحيح الذاتي" value={score} max={max || 1} />
         <span dir="ltr" data-mock-percentage>{report.percentage}%</span>
         <span data-mock-result={report.passed===null?"practice":report.passed?"pass":"fail"}>{report.passed===null?"تدريب سؤال منفرد":report.passed?"ناجح وفق تقييمك الذاتي":"راسب وفق التقييم الحالي"}</span>
-        <small>حد النجاح في نموذج كامل 50/100 · قابل للتعديل أثناء التصحيح</small></div>
+        <small>حد النجاح في نموذج كامل 50/100 · لا يوجد تقدير آلي؛ الدرجة من مراجعتك الذاتية فقط.</small></div>
     </header>
     <div className="dm-review-actions">
       <button type="button" className="dm-secondary" onClick={onExport}><Download size={17} /> تنزيل الإجابات</button>
       <button type="button" className="dm-secondary" onClick={onPrint}><Printer size={17} /> طباعة الإجابات</button>
       <button type="button" className="dm-primary" onClick={onRetry}><RotateCcw size={17} /> إعادة المحاولة</button>
     </div>
-    <nav className="dm-review-nav" aria-label="أسئلة التصحيح">
-      {available.map((solution) => {
-        const item = paper.questions.find((candidate) => candidate.id === solution.questionId);
-        return <button type="button" key={solution.questionId} aria-current={current.questionId === solution.questionId ? "page" : undefined}
-          className="dm-secondary" onClick={() => onSelect(solution.questionId)} data-mock-review-question={item?.number}>
-          س{item?.number} <span dir="ltr">{getSelfScore(attempt, [solution])}/25</span>
-        </button>;
-      })}
-    </nav>
-    <section className="dm-missed-panel" data-mock-missed aria-labelledby="dm-missed-heading">
-      <header><h2 id="dm-missed-heading">نقاط المراجعة حسب المعيار</h2><span dir="ltr" data-mock-missed-total>{max-score} / {max}</span></header>
+    <div className="dm-review-controls">
+      <nav className="dm-review-nav" aria-label="أسئلة التصحيح">
+        {available.map((solution) => {
+          const item = paper.questions.find((candidate) => candidate.id === solution.questionId);
+          return <button type="button" key={solution.questionId} aria-current={current.questionId === solution.questionId ? "page" : undefined}
+            className="dm-secondary" onClick={() => selectQuestion(solution.questionId)} data-mock-review-question={item?.number}>
+            س{item?.number} <span dir="ltr">{getSelfScore(attempt, [solution])}/25</span>
+          </button>;
+        })}
+      </nav>
+      <div className="dm-reading-controls">
+        <div className="dm-reading-setting">
+          <span className="dm-reading-setting-label"><Globe2 size={15} aria-hidden="true" /> لغة الإجابة</span>
+          <div role="group" aria-label="لغة عرض الحل النموذجي" className="dm-segment-control">
+            {([["ar","العربية"],["both","عربي + English"],["en","English"]] as const).map(([value,label])=><button key={value}
+              type="button" data-mock-review-lang={value} aria-pressed={language===value} onClick={()=>setLanguage(value)}>{label}</button>)}
+          </div>
+        </div>
+        <div className="dm-reading-setting">
+          <span className="dm-reading-setting-label"><BookOpen size={15} aria-hidden="true" /> طريقة المراجعة</span>
+          <div role="group" aria-label="طريقة عرض الإجابة" className="dm-segment-control">
+            <button type="button" data-mock-review-view="compare" aria-pressed={compare} onClick={()=>setCompare(true)}>مقارنة بإجابتي</button>
+            <button type="button" data-mock-review-view="study" aria-pressed={!compare} onClick={()=>setCompare(false)}>الحل فقط</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details className="dm-missed-panel" data-mock-missed aria-labelledby="dm-missed-heading">
+      <summary className="dm-missed-summary"><span id="dm-missed-heading">نقاط المراجعة حسب المعيار</span><span className="dm-missed-count" dir="ltr" data-mock-missed-total>{max-score} / {max}</span><ChevronDown size={18} aria-hidden="true"/></summary>
       <p>النقاط التي لم تعلّمها بعد، مجمّعة دون احتساب أي درجة مرتين. افتح كل مجموعة لتعرف ما فاتك وتعود للدرس.</p>
       {report.missed.length ? <div className="dm-missed-grid">{report.missed.map(group=><details key={group.standard} className="dm-missed-group" data-mock-missed-standard={group.standard}>
         <summary><span dir="auto">{group.standard}</span><b dir="ltr">{group.missed}</b></summary>
-        <ul>{group.points.map(point=><li key={point.markId}><button type="button" onClick={()=>onSelect(point.questionId)} className="dm-missed-point"><span>س{point.questionNumber} · {point.text.ar}</span><b>{point.marks}</b></button></li>)}</ul>
+        <ul>{group.points.map(point=><li key={point.markId}><button type="button" onClick={()=>selectQuestion(point.questionId)} className="dm-missed-point"><span>س{point.questionNumber} · {point.text.ar}</span><b>{point.marks}</b></button></li>)}</ul>
         <div className="dm-missed-links">{group.links.map(link=><a key={link.href} href={link.href}><ArrowUpRight size={14}/>{link.title.ar}</a>)}</div>
       </details>)}</div> : <p data-mock-no-missed>تم تعليم جميع نقاط التصحيح.</p>}
-    </section>
+    </details>
     <article className="dm-review-sheet">
       <div className="dm-review-sheet-heading">
-        <span className="dm-eyebrow">السؤال {question.number} · 25 درجة</span>
+        <div className="dm-question-summary"><span className="dm-eyebrow">السؤال {question.number} · 25 درجة</span><span className="dm-question-score" dir="ltr" data-mock-question-review-score>{currentScore} / 25</span></div>
         <h2 dir="ltr" lang="en">{question.title}</h2>
         <div className="dm-tags">{question.standards.map((standard) => <span key={standard} dir="ltr">{standard}</span>)}</div>
+        {current.parts.length>1 && <nav className="dm-review-part-nav" aria-label="أجزاء السؤال">
+          {current.parts.map(part=>{const req=question.parts.find(x=>x.id===part.partId);return <button type="button" key={part.partId} onClick={()=>jumpToReview("review-"+part.partId)} aria-controls={"review-"+part.partId}>الجزء <bdi>{req?.label}</bdi> <small>{req?.marks} درجة</small></button>;})}
+        </nav>}
       </div>
       {current.parts.map((part,partIndex) => {
         const requirement = question.parts.find((item) => item.id === part.partId);
-        return <section className="dm-review-part" key={part.partId}>
-          <header><h3>الجزء {requirement?.label}</h3><span>{requirement?.marks} درجة</span></header>
+        const id = "review-" + part.partId;
+        const earned = part.marking.reduce((sum, mark) => sum + (learner?.reviewed.includes(mark.id) ? mark.marks : 0), 0);
+        const possible = part.marking.reduce((sum, mark) => sum + mark.marks, 0);
+        return <section className="dm-review-part dm-review-jump-target" key={part.partId} id={id} tabIndex={-1}>
+          <header><div><span className="dm-part-kicker">المطلوب</span><h3>{requirement?.label === "Required" ? "المطلوب الكامل" : <>الجزء <bdi>{requirement?.label}</bdi></>}</h3></div><span className="dm-part-score" dir="ltr">{earned} / {possible}</span></header>
           <p className="dm-requirement-text" dir="ltr" lang="en">{requirement?.requirement}</p>
-          <div className="dm-review-compare">
-          <section className="dm-your-answer" data-mock-student-answer>
-            <h4>إجابتك المحفوظة</h4>
-            {writing[part.partId] ? <div className="dm-rich-answer" dir="auto" dangerouslySetInnerHTML={{ __html: sanitizeWriting(writing[part.partId]) }} /> : <p>لم تُكتب إجابة لهذا الجزء.</p>}
-            {partIndex===0 && (workedCells.length>0 || learner?.notes) && <details className="dm-review-workings"><summary>حساباتي وملاحظاتي للسؤال</summary>
-              {workedCells.length>0 && <div className="dm-exhibit-scroll" dir="ltr" tabIndex={0}><table className="dm-data-table"><thead><tr><th>Cell</th><th>Input</th><th>Result</th></tr></thead><tbody>{workedCells.map(([cell,input])=><tr key={cell}><th scope="row">{cell}</th><td>{input}</td><td>{String(workedResults[cell]?.value??"")}</td></tr>)}</tbody></table></div>}
-              {learner?.notes && <p dir="auto" className="dm-review-notes">{learner.notes}</p>}
-            </details>}
-          </section>
-          <section className="dm-model-answer" data-mock-model-answer>
-          <h4 className="dm-model-answer-label">الإجابة النموذجية</h4>
-          <div className="dm-solution-grid">
-            <div className="dm-solution-block">
-              <h4><span dir="ltr">SHOW</span> | خطوات الحل</h4>
-              <ol>{part.show.map((line, index) => <li key={index}><p>{line.ar}</p><details><summary>English</summary><p lang="en" dir="ltr">{line.en}</p></details></li>)}</ol>
-            </div>
-            <div className="dm-solution-block">
-              <h4><span dir="ltr">EXPLAIN</span> | التفسير المهني</h4>
-              <ol>{part.explain.map((line, index) => <li key={index}><p>{line.ar}</p><details><summary>English</summary><p lang="en" dir="ltr">{line.en}</p></details></li>)}</ol>
-            </div>
+          <nav className="dm-review-phase-nav" aria-label={"التنقل داخل " + (requirement?.label ?? "الجزء")}>
+            <button type="button" onClick={()=>jumpToReview(id+"-show")} aria-controls={id+"-show"}><bdi>SHOW</bdi> الخطوات</button>
+            {!!part.tables?.length && <button type="button" onClick={()=>jumpToReview(id+"-tables")} aria-controls={id+"-tables"}>الجداول</button>}
+            <button type="button" onClick={()=>jumpToReview(id+"-explain")} aria-controls={id+"-explain"}><bdi>EXPLAIN</bdi> التفسير</button>
+            {compare && <button type="button" onClick={()=>jumpToReview(id+"-student")} aria-controls={id+"-student"}>إجابتي</button>}
+            <button type="button" onClick={()=>jumpToReview(id+"-marks")} aria-controls={id+"-marks"}>التصحيح</button>
+          </nav>
+          <div className="dm-review-compare" data-review-view={compare ? "compare" : "study"}>
+            <section className="dm-model-answer" data-mock-model-answer>
+              <h4 className="dm-model-answer-label"><BookOpen size={18} aria-hidden="true"/> الإجابة النموذجية</h4>
+              <div className="dm-solution-grid">
+                <section id={id+"-show"} tabIndex={-1} className="dm-solution-block dm-review-jump-target" data-review-phase="show">
+                  <h4><span dir="ltr">SHOW</span><span className="dm-phase-title">خطوات الحل والحسابات</span></h4>
+                  <SolutionSteps lines={part.show} language={language} phase="show"/>
+                </section>
+                {!!part.tables?.length && <section id={id+"-tables"} tabIndex={-1} className="dm-solution-tables dm-review-jump-target" data-review-phase="tables">
+                  <h4><Table2 size={18} aria-hidden="true"/> جداول الحل</h4>
+                  {part.tables.map((table,index)=><ReviewTable key={index} table={table} language={language} id={id+"-table-"+index}/>)}
+                </section>}
+                <section id={id+"-explain"} tabIndex={-1} className="dm-solution-block dm-review-jump-target" data-review-phase="explain">
+                  <h4><span dir="ltr">EXPLAIN</span><span className="dm-phase-title">التفسير المهني</span></h4>
+                  <SolutionSteps lines={part.explain} language={language} phase="explain"/>
+                </section>
+              </div>
+            </section>
+            {compare && <section className="dm-your-answer dm-review-jump-target" data-mock-student-answer id={id+"-student"} tabIndex={-1}>
+              <h4><NotebookPen size={17} aria-hidden="true"/> إجابتك المحفوظة</h4>
+              {writing[part.partId] ? <div className="dm-rich-answer" dir="auto" dangerouslySetInnerHTML={{ __html: sanitizeWriting(writing[part.partId]) }} /> : <p className="dm-review-empty">لم تُكتب إجابة لهذا الجزء.</p>}
+              {partIndex===0 && (workedCells.length>0 || learner?.notes) && <details className="dm-review-workings"><summary>حساباتي وملاحظاتي للسؤال</summary>
+                {workedCells.length>0 && <div className="dm-exhibit-scroll" dir="ltr" tabIndex={0}><table className="dm-data-table"><thead><tr><th>Cell</th><th>Input</th><th>Result</th></tr></thead><tbody>{workedCells.map(([cell,input])=><tr key={cell}><th scope="row">{cell}</th><td>{input}</td><td>{String(workedResults[cell]?.value??"")}</td></tr>)}</tbody></table></div>}
+                {learner?.notes && <p dir="auto" className="dm-review-notes">{learner.notes}</p>}
+              </details>}
+            </section>}
           </div>
-          {part.tables?.map((table, index) => <section className="dm-solution-table" key={index}>
-            <h4>{table.title.ar}</h4>
-            <div className="dm-exhibit-scroll" tabIndex={0} aria-label={table.title.ar}>
-              <table className="dm-data-table">
-                <thead><tr>{table.headers.map((header, k) => <th scope="col" key={k}>{header.ar}</th>)}</tr></thead>
-                <tbody>{table.rows.map((row, n) => <tr key={n}>{row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell.ar}</th> : <td key={k}>{cell.ar}</td>)}</tr>)}</tbody>
-              </table>
-            </div>
-            <details><summary>English table</summary><div className="dm-exhibit-scroll" dir="ltr" lang="en" tabIndex={0} aria-label={table.title.en}>
-              <table className="dm-data-table">
-                <thead><tr>{table.headers.map((header, k) => <th scope="col" key={k}>{header.en}</th>)}</tr></thead>
-                <tbody>{table.rows.map((row, n) => <tr key={n}>{row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell.en}</th> : <td key={k}>{cell.en}</td>)}</tr>)}</tbody>
-              </table>
-            </div></details>
-          </section>)}
-          </section>
-          </div>
-          <div className="dm-marking">
-            <h4><CheckCircle2 size={19} /> مخطط التصحيح الذاتي</h4>
+          <div className="dm-marking dm-review-jump-target" id={id+"-marks"} tabIndex={-1}>
+            <div className="dm-marking-head"><h4><CheckCircle2 size={19} aria-hidden="true"/> مخطط التصحيح الذاتي</h4><strong dir="ltr" aria-live="polite" data-mock-part-score>{earned} / {possible}</strong></div>
+            <progress aria-label={"درجات الجزء "+(requirement?.label ?? "")} value={earned} max={possible||1}/>
             <p>علّم كل نقطة حققتها في إجابتك. احتسب فقط الدرجة المستحقة.</p>
-            {part.marking.map((mark,index) => (
-              <label key={mark.id} className="dm-mark-row">
-                <input type="checkbox" checked={attempt.answers[question.id]?.reviewed.includes(mark.id) ?? false}
-                  onChange={() => onToggle(question.id, mark.id)} data-mock-mark={mark.id} />
-                <span>{mark.text.ar}<small dir="ltr" lang="en">{mark.text.en}</small><small dir="auto" className="dm-mark-standard">{criterionStandard(paper,question.id,part.partId,index)}</small></span>
+            {part.marking.map((mark,index) => {
+              const checked = learner?.reviewed.includes(mark.id) ?? false;
+              return <label key={mark.id} className="dm-mark-row" data-mark-checked={checked || undefined}>
+                <input type="checkbox" checked={checked} onChange={() => onToggle(question.id, mark.id)} data-mock-mark={mark.id} />
+                <span className="dm-mark-copy">
+                  {language !== "en" && <span lang="ar" dir="rtl"><ArabicReviewText value={mark.text.ar}/></span>}
+                  {language !== "ar" && <span className={language==="both"?"dm-mark-translation":undefined} lang="en" dir="ltr">{mark.text.en}</span>}
+                  <small dir="ltr" lang="en" className="dm-mark-standard">{criterionStandard(paper,question.id,part.partId,index)}</small>
+                </span>
                 <b dir="ltr">{mark.marks}</b>
-              </label>
-            ))}
+              </label>;
+            })}
           </div>
-          {part.traps.length > 0 && <aside className="dm-traps"><h4><Lightbulb size={18} /> فخاخ الامتحان</h4>
-            <ul>{part.traps.map((trap, index) => <li key={index}>{trap.ar}<details><summary>English</summary><p lang="en" dir="ltr">{trap.en}</p></details></li>)}</ul>
+          {part.traps.length > 0 && <aside className="dm-traps"><h4><Lightbulb size={18} aria-hidden="true"/> فخاخ الامتحان</h4>
+            <ul>{part.traps.map((trap, index) => <li key={index}><ReviewText text={trap} language={language}/></li>)}</ul>
           </aside>}
         </section>;
       })}
       <aside className="dm-reading-links"><h3>راجع المعايير والمصطلحات</h3>
-        {current.links.map((link) => <a key={link.href} href={link.href}><ArrowUpRight size={15} /> {link.title.ar} <span dir="ltr">({link.standard})</span></a>)}
+        {current.links.map((link) => <a key={link.href} href={link.href}><ArrowUpRight size={15} /> {language==="en"?link.title.en:link.title.ar} <span dir="ltr">({link.standard})</span></a>)}
         <a href="/library/glossary"><ArrowUpRight size={15} /> فهرس المصطلحات</a>
       </aside>
     </article>

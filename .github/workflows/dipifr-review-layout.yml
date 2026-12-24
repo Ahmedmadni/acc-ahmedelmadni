@@ -1,0 +1,52 @@
+name: DipIFR answer review layout
+on:
+  pull_request:
+    paths:
+      - 'src/components/library/DipIfrMockReview.tsx'
+      - 'src/components/library/dipifr-mock-exam.css'
+      - 'src/data/dipifr-mock-*'
+      - 'src/lib/dipifr-mock-*'
+      - 'scripts/browser/dipifr-review-layout.mjs'
+      - '.github/workflows/dipifr-review-layout.yml'
+permissions:
+  contents: read
+jobs:
+  review-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      CMA_SMOKE_URL: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser test dependency
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify real answer pages and exact bilingual content at three widths
+        run: |
+          mkdir -p artifacts/dipifr-review-layout
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/dipifr-review-layout/server.log 2>&1 &
+          APP_PID=$!
+          trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS --max-time 45 "$CMA_SMOKE_URL/library/dipifr-exams" -o /dev/null; then break; fi
+            kill -0 "$APP_PID" || { cat artifacts/dipifr-review-layout/server.log; exit 1; }
+            sleep 2
+          done
+          curl -fsS --max-time 30 "$CMA_SMOKE_URL/library/dipifr-exams" -o /dev/null
+          node scripts/browser/dipifr-review-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dipifr-review-layout
+          path: artifacts/dipifr-review-layout/
+          retention-days: 7
