@@ -53,12 +53,16 @@ export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
       </p>
       {feedback && <details className="rounded-xl border border-stone-300">
         <summary className="min-h-11 cursor-pointer rounded-xl p-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#674d36]">{t("اكشف الحل والقيود", "Reveal solution and entries")}</summary>
-        <ol className="list-decimal space-y-3 pb-4 ps-9 pe-4">
-          <li>{t("تبدأ الرسملة في يناير لاجتماع شروطها، وتتوقف عند اكتمال أنشطة الإعداد اللازمة جوهريًا في نهاية يونيو. الحدث نفسه يجعل الأصل متاحًا للاستخدام، وهو شرط مستقل؛ لذلك يشمل الإهلاك يوليو وأغسطس رغم عدم الإنتاج، وفق افتراض الأشهر الكاملة.", "Capitalisation begins in January when the three conditions are met and ceases when the necessary activities are substantially complete at the end of June. That same event makes the asset available for use, a separate test. Depreciation therefore includes July and August despite no production, under the full-month convention.")} <bdi>IAS 23:17, 22; IAS 16:55</bdi></li>
-          <li>{t("ترسمل فائدة يناير–يونيو: 600,000 × 6% × 6/12 = ", "Capitalise January–June interest: 600,000 × 6% × 6/12 = ")}{m(sixMonthInterest)}. {t("نصيب الهيكل 14,000، والتحكم 4,000. التدريب وفائدة النصف الثاني مصروفان.", "Allocate 14,000 to the frame and 4,000 to controls. Expense training and second-half interest.")} <bdi>IAS 23:8, 12, 22; IAS 16:16–19</bdi></li>
-          <li>{t("تكلفة الهيكل ", "Frame cost ")}{m(frame)}{t("، والتحكم ", "; controls ")}{m(controls)}{t("، والإجمالي ", "; total ")}{m(initial)}. {t("إهلاك ستة أشهر: الهيكل ", "Six-month depreciation: frame ")}{m(frameDep)}{t("، والتحكم ", "; controls ")}{m(controlsDep)}. {t("إجمالي إهلاك الفترة ", "Total depreciation for the period ")}{m(depreciation)}. {t("قيمة دفترية ختامية ", "Closing carrying amount ")}{m(closing)}. <bdi>IAS 16:43, 50–51, 55</bdi></li>
-          <li>{t("إهلاك يوليو وأغسطس دون إنتاج يُحمّل مصروف خمول: ", "July–August depreciation with no output is an idle-period expense: ")}{m(idleDepreciation)}. {t("وإهلاك سبتمبر–ديسمبر عند الطاقة العادية جزء من تكلفة تحويل المخزون: ", "September–December depreciation at normal capacity is part of inventory conversion cost: ")}{m(productionDepreciation)}. {t("يُحمّل ذلك الجزء على تكلفة المبيعات عند البيع. لا تُحمّل الوحدات المنتجة بإهلاك الخمول.", "Expense that portion as cost of sales when units are sold. Do not allocate idle-period depreciation to units produced.")} <bdi>IAS 16:48–49; IAS 2:12–13, 34</bdi></li>
-        </ol>
+        <div data-ias23-joint-show className="mx-3 my-2 rounded-lg border border-[#A88765]/45 bg-[#F5F1EB] p-3">
+          <h3 className="font-bold text-[#634932]"><bdi>SHOW</bdi> · {t("ورقة العمل", "Working")}</h3>
+          <ol className="mt-2 list-decimal space-y-2 ps-5">{[
+            [t("فائدة النصف الأول المؤهلة","Eligible first-half interest"), "600,000 × 6% × 6/12 = 18,000"],
+            [t("توزيع الفائدة وبناء تكلفة المكونات","Allocate interest and build component cost"), "420,000 + 14,000 = 434,000; 120,000 + 4,000 = 124,000"],
+            [t("إهلاك المكونات لستة أشهر","Six-month component depreciation"), "(434,000 − 14,000) ÷ 12 × 6/12 = 17,500; (124,000 − 4,000) ÷ 4 × 6/12 = 15,000"],
+            [t("القيمة الدفترية الختامية","Closing carrying amount"), "558,000 − 32,500 = 525,500"],
+            [t("إهلاك الخمول والإنتاج","Idle and production depreciation"), "32,500 × 2/6 = "+f.format(idleDepreciation)+"; 32,500 − "+f.format(idleDepreciation)+" = "+f.format(productionDepreciation)],
+          ].map(([label,value]) => <li key={label}><strong>{label}</strong><bdi dir="ltr" className="block font-mono font-semibold [overflow-wrap:anywhere]">{value}</bdi></li>)}</ol>
+        </div>
         <h3 className="px-4 font-bold">{t("القيود المختصرة (ريال)", "Journal entries (SAR)")}</h3>
         <ul className="list-disc space-y-2 pb-4 ps-9 pe-4">
           <li>{t("مدين الإنشاء تحت التنفيذ 540,000؛ دائن النقدية 540,000.", "Dr construction in progress 540,000; Cr cash 540,000.")}</li>
@@ -69,6 +73,13 @@ export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
           <li>{t("مدين مصروف خمول ", "Dr idle-period expense ")}{m(idleDepreciation)}{t("؛ مدين مخزون إنتاج تحت التشغيل ", "; Dr work-in-progress inventory ")}{m(productionDepreciation)}{t("؛ دائن مجمع إهلاك الهيكل 17,500 والتحكم 15,000. المجموع 32,500 لكل طرف.", "; Cr accumulated depreciation—frame 17,500 and controls 15,000. Total 32,500 each side.")}</li>
           <li>{t("عند إتمام الإنتاج: مدين مخزون تام ودائن إنتاج تحت التشغيل، كل منهما ", "On completion: Dr finished goods and Cr work in progress, each ")}{m(productionDepreciation)}. {t("عند البيع: مدين تكلفة المبيعات ودائن المخزون التام بالمبلغ نفسه. القيود تعرض مكوّن الإهلاك وحده، لا إجمالي تكلفة المنتج أو قيد الإيراد.", "On sale: Dr cost of sales and Cr finished goods for the same amount. These entries show only the depreciation component, not total product cost or the revenue entry.")}</li>
         </ul>
+        <h3 className="px-4 font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {t("القاعدة والتطبيق","Rule and application")}</h3>
+        <ol data-ias23-joint-explain className="list-decimal space-y-3 pb-4 ps-9 pe-4">
+          <li>{t("تبدأ الرسملة في يناير لاجتماع شروطها، وتتوقف عند اكتمال أنشطة الإعداد اللازمة جوهريًا في نهاية يونيو. الحدث نفسه يجعل الأصل متاحًا للاستخدام، وهو شرط مستقل؛ لذلك يشمل الإهلاك يوليو وأغسطس رغم عدم الإنتاج، وفق افتراض الأشهر الكاملة.", "Capitalisation begins in January when the three conditions are met and ceases when the necessary activities are substantially complete at the end of June. That same event makes the asset available for use, a separate test. Depreciation therefore includes July and August despite no production, under the full-month convention.")} <bdi>IAS 23:17, 22; IAS 16:55</bdi></li>
+          <li>{t("ترسمل فائدة يناير–يونيو: 600,000 × 6% × 6/12 = ", "Capitalise January–June interest: 600,000 × 6% × 6/12 = ")}{m(sixMonthInterest)}. {t("نصيب الهيكل 14,000، والتحكم 4,000. التدريب وفائدة النصف الثاني مصروفان.", "Allocate 14,000 to the frame and 4,000 to controls. Expense training and second-half interest.")} <bdi>IAS 23:8, 12, 22; IAS 16:16–19</bdi></li>
+          <li>{t("تكلفة الهيكل ", "Frame cost ")}{m(frame)}{t("، والتحكم ", "; controls ")}{m(controls)}{t("، والإجمالي ", "; total ")}{m(initial)}. {t("إهلاك ستة أشهر: الهيكل ", "Six-month depreciation: frame ")}{m(frameDep)}{t("، والتحكم ", "; controls ")}{m(controlsDep)}. {t("إجمالي إهلاك الفترة ", "Total depreciation for the period ")}{m(depreciation)}. {t("قيمة دفترية ختامية ", "Closing carrying amount ")}{m(closing)}. <bdi>IAS 16:43, 50–51, 55</bdi></li>
+          <li>{t("إهلاك يوليو وأغسطس دون إنتاج يُحمّل مصروف خمول: ", "July–August depreciation with no output is an idle-period expense: ")}{m(idleDepreciation)}. {t("وإهلاك سبتمبر–ديسمبر عند الطاقة العادية جزء من تكلفة تحويل المخزون: ", "September–December depreciation at normal capacity is part of inventory conversion cost: ")}{m(productionDepreciation)}. {t("يُحمّل ذلك الجزء على تكلفة المبيعات عند البيع. لا تُحمّل الوحدات المنتجة بإهلاك الخمول.", "Expense that portion as cost of sales when units are sold. Do not allocate idle-period depreciation to units produced.")} <bdi>IAS 16:48–49; IAS 2:12–13, 34</bdi></li>
+        </ol>
       </details>}
       <aside className="space-y-2 rounded-xl bg-stone-100 p-3" aria-label={t("ملخص الحالة", "Case recap")}>
         <h3 className="font-bold">{t("ورقة ملخص وأخطاء شائعة", "Recap sheet and common pitfalls")}</h3>
@@ -77,9 +88,9 @@ export function IfrsPpeBorrowingCapstone({ lang }: { lang: "ar" | "en" }) {
         <details><summary className="min-h-11 cursor-pointer font-semibold">{t("بطاقة: متى ينتقل إهلاك الإنتاج إلى تكلفة المبيعات؟", "Recall: when does production depreciation flow to cost of sales?")}</summary><p>{t("يدخل المخزون أولًا ضمن التحويل بالطاقة العادية، ثم يُحمّل على تكلفة المبيعات عند البيع.", "It first enters inventory as normal-capacity conversion cost, then flows to cost of sales when units are sold.")} <bdi>IAS 2:12–13, 34</bdi></p></details>
       </aside>
       <nav aria-label={t("مراجع الحالة", "Case references")} className="flex flex-wrap gap-3">
-        <a className="inline-flex min-h-11 items-center underline" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/">IAS 16</a>
-        <a className="inline-flex min-h-11 items-center underline" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/">IAS 23</a>
-        <a className="inline-flex min-h-11 items-center underline" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/">IAS 2</a>
+        <a className="inline-flex min-h-11 items-center font-semibold text-[#634932] no-underline hover:text-[#463222] focus-visible:outline focus-visible:outline-2" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/">IAS 16</a>
+        <a className="inline-flex min-h-11 items-center font-semibold text-[#634932] no-underline hover:text-[#463222] focus-visible:outline focus-visible:outline-2" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/">IAS 23</a>
+        <a className="inline-flex min-h-11 items-center font-semibold text-[#634932] no-underline hover:text-[#463222] focus-visible:outline focus-visible:outline-2" href="https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/">IAS 2</a>
       </nav>
     </section>
   );

@@ -119,7 +119,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
                 {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
               </summary>
               {working ? <div data-ias23-sheet-calculation data-ias23-show className="mt-3 min-w-0 rounded-lg border border-[#A88765]/45 bg-[#FCFBF9] p-3">
-                <h5 className="flex items-center gap-2 font-bold text-[#634932]"><Calculator aria-hidden="true" className="size-4 shrink-0" /><bdi>SHOW</bdi> · {ar ? "ورقة العمل والحساب" : "Working and calculation"}</h5>
+                <h5 className="flex items-center gap-2 font-bold text-[#634932]"><Calculator aria-hidden="true" className="size-4 shrink-0" /><bdi className="shrink-0 whitespace-nowrap">SHOW</bdi><span className="min-w-0">{ar ? "ورقة العمل والحساب" : "Working and calculation"}</span></h5>
                 <ol className="mt-2 divide-y divide-[#A88765]/25">
                   {working.steps.map((step, i) => <li key={step.en} className="grid min-w-0 gap-1 py-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:items-baseline">
                     <span className="min-w-0 font-semibold"><bdi className="me-1 text-[#634932]">{i + 1}.</bdi>{step[lang]}</span>

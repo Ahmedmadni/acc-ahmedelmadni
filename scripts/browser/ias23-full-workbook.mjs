@@ -39,7 +39,7 @@ try {
       const alignBelowSticky = (el) => {
         const header = document.querySelector("[data-library-header]")?.getBoundingClientRect().height ?? 0;
         const nav = document.querySelector("[data-study-navigation][data-sticky='true']")?.getBoundingClientRect().height ?? 0;
-        window.scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-header-nav-16), behavior:"instant"});
+        window.scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-header-nav-34), behavior:"instant"});
       };
       await workbook.locator("[data-ias23-mind-map]").evaluate(alignBelowSticky);
       await page.screenshot({path:`artifacts/ias23-parity/map-${lang}-${width}.png`});
@@ -166,7 +166,16 @@ try {
       assert.ok(await interactive.locator("[data-ias23-practice-show]").isVisible());
       assert.ok(await interactive.locator("[data-ias23-practice-explain]").isVisible());
       await interactive.locator("details > summary").first().press("Enter");
-      await page.locator("#ias16-ias23-capstone").waitFor();
+      const joint=page.locator("#ias16-ias23-capstone");
+      await joint.waitFor();
+      await joint.locator('input[value="ready"]').check();
+      await joint.getByRole("button",{name:lang==="ar"?"راجع إجابتي":"Check my answer",exact:true}).click();
+      await joint.locator("details > summary").first().press("Enter");
+      assert.ok(await joint.locator("[data-ias23-joint-show]").isVisible());
+      assert.ok(await joint.locator("[data-ias23-joint-explain]").isVisible());
+      assert.ok(await joint.locator("[data-ias23-joint-show]").evaluate(el=>Boolean(el.compareDocumentPosition(el.closest("details").querySelector("[data-ias23-joint-explain]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      assert.ok((await joint.locator("[data-ias23-joint-show]").textContent()).includes("525,500"));
+      await joint.locator("details > summary").first().press("Enter");
       const indexLink = workbook.locator('a[href="/library/glossary?standard=ias-23"]');
       assert.equal(await indexLink.count(),2);
       for (const link of await indexLink.all()) assert.equal((await link.textContent()).trim(), lang === "ar" ? "فهرس المصطلحات" : "Terminology Index");
