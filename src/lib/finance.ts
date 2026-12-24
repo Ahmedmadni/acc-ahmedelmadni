@@ -151,6 +151,9 @@ export function amortize(
 
 /** VAT calculations. mode = "exclusive" (base→total) or "inclusive" (total→base) */
 export function vat(amount: number, ratePct: number, mode: "exclusive" | "inclusive") {
+  if (!Number.isFinite(amount) || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100 || (mode !== "exclusive" && mode !== "inclusive")) {
+    return { base: NaN, tax: NaN, total: NaN };
+  }
   const r = ratePct / 100;
   if (mode === "exclusive") {
     const tax = amount * r;
