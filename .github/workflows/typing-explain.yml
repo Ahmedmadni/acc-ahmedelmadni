@@ -1,0 +1,60 @@
+name: Typing EXPLAIN browser acceptance
+on:
+  pull_request:
+    paths:
+      - "src/components/tools/TypingTest.tsx"
+      - "src/lib/typing-metrics.ts"
+      - "src/data/typing-explain-catalog.ts"
+      - "src/components/library/dipifr-ias*.ts"
+      - "src/data/ifrs-standard*.ts"
+      - "src/data/cma-part*-beginner-notes.ts"
+      - "scripts/browser/typing-explain.mjs"
+      - ".github/workflows/typing-explain.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/components/tools/TypingTest.tsx"
+      - "src/lib/typing-metrics.ts"
+      - "src/data/typing-explain-catalog.ts"
+      - "scripts/browser/typing-explain.mjs"
+permissions:
+  contents: read
+jobs:
+  typing-explain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      TYPING_SMOKE_URL: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Exercise real typing route across Arabic and English at 360, 390 and 1440 pixels
+        run: |
+          mkdir -p artifacts/typing-explain
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/typing-explain/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 90); do
+            if curl -fsS --max-time 5 "$TYPING_SMOKE_URL/tools/typing-test" -o /dev/null; then break; fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat artifacts/typing-explain/server.log; exit 1; fi
+            sleep 2
+          done
+          curl -fsS --max-time 20 "$TYPING_SMOKE_URL/tools/typing-test" -o /dev/null
+          node scripts/browser/typing-explain.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: typing-explain-browser
+          path: artifacts/typing-explain/
+          retention-days: 7
