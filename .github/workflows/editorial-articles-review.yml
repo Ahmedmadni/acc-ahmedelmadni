@@ -1,0 +1,87 @@
+name: Editorial article review
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/20261223083000_editorial_accounting_practice_articles.sql'
+      - 'scripts/tests/article-editorial-batch.test.mjs'
+      - 'scripts/tests/fixtures/editorial-batch-*.sql'
+      - 'scripts/browser/article-editorial-batch.mjs'
+      - 'scripts/browser/editorial-fixture-api.mjs'
+      - '.github/workflows/editorial-articles-review.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: editorial-fixture-only
+          POSTGRES_DB: editorial_fixture
+        ports:
+          - 54320:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d editorial_fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "true"
+      PGHOST: 127.0.0.1
+      PGPORT: 54320
+      PGUSER: postgres
+      PGPASSWORD: editorial-fixture-only
+      PGDATABASE: editorial_fixture
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: editorial-fixture-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: editorial-fixture-only
+      EDITORIAL_FIXTURE_JSON: /tmp/editorial-review-fixture.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Bilingual content, references and independent numerical checks
+        run: node --test scripts/tests/article-editorial-batch.test.mjs
+      - name: Apply seed twice to disposable PostgreSQL, verify RLS and simulate reviewer publication locally
+        run: |
+          psql -v ON_ERROR_STOP=1 -f scripts/tests/fixtures/editorial-batch-schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261223083000_editorial_accounting_practice_articles.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261223083000_editorial_accounting_practice_articles.sql
+          psql -v ON_ERROR_STOP=1 -f scripts/tests/fixtures/editorial-batch-assert.sql
+          psql -v ON_ERROR_STOP=1 -qAt <<'SQL' > "$EDITORIAL_FIXTURE_JSON"
+          SET ROLE editorial_fixture_anon;
+          SELECT jsonb_build_object('articles',(SELECT jsonb_agg(a) FROM public.kb_articles a),'categories',(SELECT jsonb_agg(c) FROM public.kb_categories c));
+          SQL
+          # jsonb produces compact JSON (json_agg may emit inter-row newlines).
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const d=JSON.parse(fs.readFileSync(process.env.EDITORIAL_FIXTURE_JSON,"utf8")); assert.equal(d.articles.length,8); assert.ok(d.articles.every(a=>a.status==="published")); assert.equal(d.categories.length,3);' 
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser dependency
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Check current catalogue and article renderer at 360, 390 and 1440px
+        run: |
+          mkdir -p artifacts/editorial-articles
+          node scripts/browser/editorial-fixture-api.mjs > artifacts/editorial-articles/fixture.log 2>&1 &
+          API_PID=$!
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/editorial-articles/server.log 2>&1 &
+          APP_PID=$!
+          trap 'kill "$API_PID" "$APP_PID" 2>/dev/null || true' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS --max-time 10 http://127.0.0.1:4173/library/articles -o /dev/null; then break; fi
+            kill -0 "$APP_PID" || exit 1
+            sleep 2
+          done
+          curl -fsS --max-time 30 http://127.0.0.1:4173/library/articles -o /dev/null
+          kill -0 "$API_PID" || { cat artifacts/editorial-articles/fixture.log; exit 1; }
+          curl -fsS --max-time 10 http://127.0.0.1:54321/rest/v1/kb_articles | node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; assert.equal(JSON.parse(fs.readFileSync(0,"utf8")).length,8);'
+          node scripts/browser/article-editorial-batch.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-articles-review
+          path: artifacts/editorial-articles/
+          retention-days: 7
