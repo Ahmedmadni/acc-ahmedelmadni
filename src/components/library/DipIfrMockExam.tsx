@@ -28,6 +28,11 @@ import { paper22 } from "@/data/dipifr-mock-paper-22";
 import { paper23 } from "@/data/dipifr-mock-paper-23";
 import { paper24 } from "@/data/dipifr-mock-paper-24";
 import { paper25 } from "@/data/dipifr-mock-paper-25";
+import { paper26 } from "@/data/dipifr-mock-paper-26";
+import { paper27 } from "@/data/dipifr-mock-paper-27";
+import { paper28 } from "@/data/dipifr-mock-paper-28";
+import { paper29 } from "@/data/dipifr-mock-paper-29";
+import { paper30 } from "@/data/dipifr-mock-paper-30";
 import type { DipIfrMockPaper, MockQuestion, MockQuestionSolution } from "@/lib/dipifr-mock-types";
 import {
   createAttempt, reconcileAttempt, selectQuestion, updateAnswer, toggleFlag, submitAttempt,
@@ -66,6 +71,11 @@ const availableModels: ModelSlot[] = [
   { number: 23, paper: paper23, loadSolutions: () => import("@/data/dipifr-mock-solution-23").then(m => m.paper23Solutions) },
   { number: 24, paper: paper24, loadSolutions: () => import("@/data/dipifr-mock-solution-24").then(m => m.paper24Solutions) },
   { number: 25, paper: paper25, loadSolutions: () => import("@/data/dipifr-mock-solution-25").then(m => m.paper25Solutions) },
+  { number: 26, paper: paper26, loadSolutions: () => import("@/data/dipifr-mock-solution-26").then(m => m.paper26Solutions) },
+  { number: 27, paper: paper27, loadSolutions: () => import("@/data/dipifr-mock-solution-27").then(m => m.paper27Solutions) },
+  { number: 28, paper: paper28, loadSolutions: () => import("@/data/dipifr-mock-solution-28").then(m => m.paper28Solutions) },
+  { number: 29, paper: paper29, loadSolutions: () => import("@/data/dipifr-mock-solution-29").then(m => m.paper29Solutions) },
+  { number: 30, paper: paper30, loadSolutions: () => import("@/data/dipifr-mock-solution-30").then(m => m.paper30Solutions) },
 ];
 const modelSlots: ModelSlot[] = Array.from({ length: 30 }, (_, index) =>
   availableModels.find(slot => slot.number === index + 1) ?? { number: index + 1 });
@@ -132,7 +142,7 @@ function MockCatalog({ saved, onChoose, onResume }: { saved: Attempt | null; onC
         <span className="dm-eyebrow"><ShieldCheck size={17} /> محاكاة تعليمية أصلية · ديسمبر 2026 / يونيو 2027</span>
         <h1>مختبر امتحانات <bdi>DipIFR</bdi></h1>
         <p>ادخل تجربة منظّمة تحاكي بيئة الامتحان: أربع مسائل تطبيقية، مساحة كتابة وحسابات، وتصحيح ذاتي بعد التسليم.</p>
-        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA. النماذج 02–05 تتضمن بعض تدريبات إثرائية خارج قائمة المقرر؛ النماذج 06–25 تضبط النطاق وفق دليل ديسمبر 2026 / يونيو 2027.</span>
+        <span className="dm-quiet-note">نماذج تدريب مستقلة وليست أوراقًا رسمية أو معتمدة من ACCA. النماذج 02–05 تتضمن بعض تدريبات إثرائية خارج قائمة المقرر؛ النماذج 06–30 تضبط النطاق وفق دليل ديسمبر 2026 / يونيو 2027.</span>
       </div>
       <div className="dm-hero-stats" aria-label="مواصفات الامتحان">
         <div><Clock3 size={23} /><strong dir="ltr">3:15</strong><span>ساعات : دقائق</span></div>
