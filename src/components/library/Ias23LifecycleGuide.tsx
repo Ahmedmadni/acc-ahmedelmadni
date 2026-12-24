@@ -21,7 +21,12 @@ const groups = [
 export function offsetIas23Anchor(event: MouseEvent<HTMLAnchorElement>) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   const id = event.currentTarget.hash.slice(1);
-  requestAnimationFrame(() => jumpToStudySection(id));
+  if (!document.getElementById(id)) return;
+  event.preventDefault();
+  if (window.location.hash !== event.currentTarget.hash) {
+    window.history.pushState(window.history.state, "", event.currentTarget.hash);
+  }
+  jumpToStudySection(id);
 }
 
 export function Ias23MindMap({lang, sheets}: {lang: Lang; sheets: readonly Ias16StudySheet[]}) {

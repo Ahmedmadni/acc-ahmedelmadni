@@ -36,13 +36,23 @@ try {
       for(const href of await blueprint.locator("a").evaluateAll(els=>els.map(el=>el.hash))) {
         assert.equal(await page.locator(href).count(), 1, "Blueprint points to a unique target");
       }
-      await workbook.locator("[data-ias23-mind-map]").scrollIntoViewIfNeeded();
+      const alignBelowSticky = (el) => {
+        const header = document.querySelector("[data-library-header]")?.getBoundingClientRect().height ?? 0;
+        const nav = document.querySelector("[data-study-navigation][data-sticky='true']")?.getBoundingClientRect().height ?? 0;
+        window.scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-header-nav-16), behavior:"instant"});
+      };
+      await workbook.locator("[data-ias23-mind-map]").evaluate(alignBelowSticky);
       await page.screenshot({path:`artifacts/ias23-parity/map-${lang}-${width}.png`});
       const lifecycle = workbook.locator("[data-ias23-lifecycle]");
       assert.equal(await lifecycle.locator("a").count(), 5);
       assert.ok(await lifecycle.evaluate(el => !!(el.compareDocumentPosition(document.querySelector("[data-ias23-html-sheet]")) & Node.DOCUMENT_POSITION_FOLLOWING)));
-      await lifecycle.locator("a").first().press("Enter");
-      await page.waitForURL(address => address.hash === "#" + ids[0]);
+      const go = async (link, id) => {
+        await link.press("Enter");
+        await page.waitForURL(address => address.hash === "#" + id);
+        // Wait for the app's sticky-nav correction and focus, not just the native hash.
+        await page.waitForFunction(target => document.activeElement?.id === target, id);
+      };
+      await go(lifecycle.locator("a").first(),ids[0]);
       const pagination = workbook.locator("[data-ias23-sheet-pagination]");
       assert.equal(await pagination.count(), ids.length);
       for (let i = 0; i < ids.length; i++) {
@@ -51,15 +61,12 @@ try {
         assert.equal(await prev.getAttribute("href"), "#" + (ids[i - 1] ?? "ias23-lifecycle"));
         assert.equal(await next.getAttribute("href"), "#" + (ids[i + 1] ?? "ias23-exam-review"));
       }
-      await pagination.first().locator("[data-ias23-next]").press("Enter");
-      await page.waitForURL(address => address.hash === "#" + ids[1]);
-      await pagination.nth(1).locator("[data-ias23-prev]").press("Enter");
-      await page.waitForURL(address => address.hash === "#" + ids[0]);
+      await go(pagination.first().locator("[data-ias23-next]"),ids[1]);
+      await go(pagination.nth(1).locator("[data-ias23-prev]"),ids[0]);
       let journals = 0;
       let formulas = 0;
       for (const id of ids) {
-        await toc.locator(`a[href="#${id}"]`).press("Enter");
-        await page.waitForURL(address => address.hash === "#" + id);
+        await go(toc.locator(`a[href="#${id}"]`),id);
         const sheet = workbook.locator("#" + id);
         assert.equal(await sheet.getAttribute("dir"), direction);
         assert.equal(await sheet.locator("[data-ias23-exam-trap]").count(), 1);
@@ -101,7 +108,7 @@ try {
             for (const value of ["47,000","7.2%","18,000"]) assert.ok(math.includes(value), "Expected capstone amount " + value);
           }
           if (id === "ias23-capstone-sheet") {
-            await solution.scrollIntoViewIfNeeded();
+            await solution.evaluate(alignBelowSticky);
             await page.screenshot({path:`artifacts/ias23-parity/working-${lang}-${width}.png`});
           }
           await trigger.press("Enter");
