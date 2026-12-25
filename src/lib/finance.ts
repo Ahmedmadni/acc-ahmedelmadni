@@ -151,10 +151,21 @@ export function amortize(
 
 /** VAT calculations. mode = "exclusive" (base→total) or "inclusive" (total→base) */
 export function vat(amount: number, ratePct: number, mode: "exclusive" | "inclusive") {
+  const invalid = { base: NaN, tax: NaN, total: NaN };
+  if (
+    !Number.isFinite(amount) ||
+    !Number.isFinite(ratePct) ||
+    ratePct < 0 ||
+    ratePct > 100 ||
+    (mode !== "exclusive" && mode !== "inclusive")
+  ) {
+    return invalid;
+  }
   const r = ratePct / 100;
   if (mode === "exclusive") {
     const tax = amount * r;
-    return { base: amount, tax, total: amount + tax };
+    const total = amount + tax;
+    return Number.isFinite(total) ? { base: amount, tax, total } : invalid;
   }
   const base = amount / (1 + r);
   return { base, tax: amount - base, total: amount };

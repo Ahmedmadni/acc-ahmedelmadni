@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Loader2, Plus, Trash2 } from "lucide-react";
 import {
@@ -554,38 +554,85 @@ export function LoanCalculator({ lang }: { lang: Lang }) {
 // ---------- VAT ----------
 export function VATCalculator({ lang }: { lang: Lang }) {
   const locale = lang === "ar" ? "ar-SA" : "en-US";
-  const [amount, setAmount] = useShareState("VATCalculator_v0", 1000);
-  const [rate, setRate] = useShareState("VATCalculator_v1", 15);
+  const [amount, setAmount] = useShareState<number | null>("VATCalculator_v0", 1000);
+  const [rate, setRate] = useShareState<number | null>("VATCalculator_v1", 15);
   const [mode, setMode] = useShareState<"exclusive" | "inclusive">("VATCalculator_v2", "exclusive");
-  const out = vatCalc(amount, rate, mode);
+  const [ready, setReady] = useState(false);
+  // Wait for the three URL-share hooks to settle before displaying results.
+  useEffect(() => setReady(true), []);
+  // Shared URL values are untrusted at runtime despite their TypeScript types.
+  const amountValid = typeof amount === "number" && Number.isFinite(amount);
+  const rateNumeric = typeof rate === "number" && Number.isFinite(rate);
+  const rateValid = rateNumeric && rate >= 0 && rate <= 100;
+  const modeValid = mode === "exclusive" || mode === "inclusive";
+  const out = vatCalc(amountValid ? amount : NaN, rateNumeric ? rate : NaN, mode);
+  const valid = amountValid && rateValid && modeValid && Number.isFinite(out.total);
+  const invalidMessage =
+    !amountValid || !rateValid || !modeValid
+      ? lang === "ar"
+        ? "أدخل مبلغًا رقميًا ونسبة من 0 إلى 100، واختر طريقة احتساب الضريبة."
+        : "Enter a numeric amount and a rate from 0 to 100, then select the VAT mode."
+      : lang === "ar"
+        ? "القيمة كبيرة جدًا ولا يمكن حساب نتيجة محددة."
+        : "The amount is too large to calculate a finite result.";
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <div className="space-y-4">
+    <div
+      className="grid min-w-0 gap-6 md:grid-cols-2"
+      data-vat-calculator
+      data-vat-ready={ready}
+      aria-busy={!ready}
+    >
+      <div className="min-w-0 space-y-4">
         <div>
-          <label className={lbl}>{L(lang, "amount")}</label>
+          <label className={lbl} htmlFor="vat-amount">
+            {L(lang, "amount")}
+          </label>
           <input
+            id="vat-amount"
             type="number"
+            step="any"
+            disabled={!ready}
             className={fieldCls}
-            value={amount}
-            onChange={(e) => setAmount(+e.target.value)}
+            value={amountValid ? amount : ""}
+            aria-invalid={!amountValid}
+            aria-describedby={!amountValid ? "vat-invalid" : undefined}
+            onChange={(e) => setAmount(e.target.value === "" ? null : e.target.valueAsNumber)}
           />
         </div>
         <div>
-          <label className={lbl}>{L(lang, "vatRate")}</label>
+          <label className={lbl} htmlFor="vat-rate">
+            {L(lang, "vatRate")}
+          </label>
           <input
+            id="vat-rate"
             type="number"
-            step="0.1"
+            step="any"
+            min={0}
+            max={100}
+            disabled={!ready}
             className={fieldCls}
-            value={rate}
-            onChange={(e) => setRate(+e.target.value)}
+            value={rateNumeric ? rate : ""}
+            aria-invalid={!rateValid}
+            aria-describedby={!rateValid ? "vat-invalid" : undefined}
+            onChange={(e) => setRate(e.target.value === "" ? null : e.target.valueAsNumber)}
           />
         </div>
         <div>
-          <label className={lbl}>{L(lang, "mode")}</label>
-          <div className="grid grid-cols-2 gap-2">
+          <p className={lbl} id="vat-mode-label">
+            {L(lang, "mode")}
+          </p>
+          <div
+            className="grid grid-cols-2 gap-2"
+            role="group"
+            aria-labelledby="vat-mode-label"
+            aria-describedby={!modeValid ? "vat-invalid" : undefined}
+          >
             {(["exclusive", "inclusive"] as const).map((m) => (
               <button
                 key={m}
+                type="button"
+                disabled={!ready}
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
                 className={`rounded-lg border px-3 py-2 text-xs font-bold transition ${mode === m ? "border-[#d7aa52] bg-[#d7aa52]/15 text-[#f3d28a]" : "border-white/10 text-[var(--fg-soft)] hover:bg-white/5"}`}
               >
@@ -595,15 +642,33 @@ export function VATCalculator({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      <div className="space-y-3">
-        <StatCard title={L(lang, "base")} value={fmtMoney(out.base, "SAR", locale)} />
-        <StatCard
-          title={L(lang, "tax")}
-          value={fmtMoney(out.tax, "SAR", locale)}
-          sub={`${rate}%`}
-        />
-        <StatCard title={L(lang, "total")} value={fmtMoney(out.total, "SAR", locale)} />
-      </div>
+      {!ready ? (
+        <p className="text-sm text-[var(--fg-soft)]" role="status">
+          {lang === "ar" ? "جاري تهيئة الحاسبة…" : "Preparing calculator…"}
+        </p>
+      ) : valid ? (
+        <div
+          className="min-w-0 space-y-3 [overflow-wrap:anywhere]"
+          data-vat-results
+          aria-live="polite"
+        >
+          <StatCard title={L(lang, "base")} value={fmtMoney(out.base, "SAR", locale)} />
+          <StatCard
+            title={L(lang, "tax")}
+            value={fmtMoney(out.tax, "SAR", locale)}
+            sub={`${rate}%`}
+          />
+          <StatCard title={L(lang, "total")} value={fmtMoney(out.total, "SAR", locale)} />
+        </div>
+      ) : (
+        <p
+          id="vat-invalid"
+          role="alert"
+          className="min-w-0 rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+        >
+          {invalidMessage}
+        </p>
+      )}
     </div>
   );
 }
