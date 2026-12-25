@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { zakat } from "../../src/lib/finance.ts";
 import { zakatForPeriod } from "../../src/lib/tax/zakat-period.ts";
+import { buildDeclarationExplanationPrompt } from "../../src/lib/tax/declaration-explanation.ts";
 
 const estimate = (start, end, kind) => zakatForPeriod({ start, end, kind });
 const near = (actual, expected) =>
@@ -73,4 +74,29 @@ test("missing inputs, impossible dates, reversed range, and out-of-scope periods
     reason: "unsupportedLength",
   });
   assert.deepEqual(estimate("2023-12-31", "2024-12-30", "other"), { ok: false, reason: "earlier" });
+});
+
+test("Zakat explanation carries the selected period rate without asserting a fixed 2.5%", () => {
+  const year = estimate("2024-01-01", "2024-12-31", "other");
+  const closing = estimate("2025-01-01", "2025-12-19", "closing");
+  assert.ok(year.ok && closing.ok);
+  for (const lang of ["ar", "en"]) {
+    for (const { days, ratePct } of [year, closing]) {
+      const prompt = buildDeclarationExplanationPrompt({
+        type: "zakat",
+        lang,
+        input_data: {},
+        result_data: { zakat_period_days: days, zakat_rate_pct: ratePct },
+      });
+      assert.doesNotMatch(prompt, /2\.5%/);
+      assert.ok(prompt.includes(`"zakat_period_days": ${days}`));
+      assert.ok(prompt.includes(`"zakat_rate_pct": ${ratePct}`));
+    }
+  }
+});
+
+test("VAT explanations keep their existing subject and do not pick up the Zakat prompt", () => {
+  const prompt = buildDeclarationExplanationPrompt({ type: "vat", lang: "en", input_data: {}, result_data: {} });
+  assert.ok(prompt.startsWith("Subject: Saudi VAT return (15%)\nInputs:\n"));
+  assert.doesNotMatch(prompt, /zakat_rate_pct/);
 });
