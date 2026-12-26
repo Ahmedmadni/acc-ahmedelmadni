@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax, altmanZScore, breakEven, goodwillImpairment, inventoryNrv, marketMultiplesValuation, tieredCommission, vatPenalty, wacc } from "../../src/lib/finance.ts";
+import { vat, pv, effectiveRate, amortize, bondPrice, dcf, depreciation, inventory, fv, irr, leaseLiability, npv, payback, profitabilityIndex, pvAnnuity, ratios, zakat, wht, corporateTax, deferredTax, altmanZScore, breakEven, goodwillImpairment, inventoryNrv, marketMultiplesValuation, tieredCommission, vatPenalty, wacc } from "../../src/lib/finance.ts";
 
 function near(actual, expected, tolerance = 1e-6) {
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -282,4 +282,46 @@ test("impairment allocation, negative NRV and undefined share price", () => {
   const m = {netIncome:10,peMultiple:10,ebitda:20,evEbitdaMultiple:5,netDebt:0,bookValue:50,pbMultiple:2,sharesOutstanding:10};
   near(marketMultiplesValuation(m).averagePrice,10);
   assert.ok(Number.isNaN(marketMultiplesValuation({...m,sharesOutstanding:0}).averagePrice));
+});
+
+
+test("VAT calculates inclusive and exclusive values and signed credit adjustments", () => {
+  for (const [amount, mode, base, tax, total] of [
+    [100, "exclusive", 100, 15, 115],
+    [115, "inclusive", 100, 15, 115],
+    [-100, "exclusive", -100, -15, -115],
+    [-115, "inclusive", -100, -15, -115],
+  ]) {
+    const result = vat(amount, 15, mode);
+    near(result.base, base);
+    near(result.tax, tax);
+    near(result.total, total);
+    near(result.base + result.tax, result.total);
+  }
+  for (const mode of ["exclusive", "inclusive"]) {
+    assert.deepEqual(vat(123.45, 0, mode), { base: 123.45, tax: 0, total: 123.45 });
+    assert.deepEqual(vat(0, 15, mode), { base: 0, tax: 0, total: 0 });
+  }
+  near(vat(100, 100, "exclusive").total, 200);
+  near(vat(200, 100, "inclusive").base, 100);
+  near(vat(115.125, 15.125, "inclusive").total, 115.125);
+});
+
+test("VAT rejects invalid amounts, rates, mode and overflowing totals atomically", () => {
+  const reject = (...args) => {
+    const output = vat(...args);
+    assert.deepEqual(Object.keys(output).sort(), ["base", "tax", "total"]);
+    assert.ok(Object.values(output).every(Number.isNaN), JSON.stringify(args));
+  };
+  for (const mode of ["exclusive", "inclusive"]) {
+    for (const rate of [-1, -100, 101, NaN, Infinity, -Infinity, "15", null, {}, []]) {
+      reject(100, rate, mode);
+    }
+    for (const amount of [NaN, Infinity, -Infinity, "100", null, {}, []]) {
+      reject(amount, 15, mode);
+    }
+  }
+  for (const mode of ["invalid", undefined, null, {}, [], 0]) reject(100, 15, mode);
+  reject(Number.MAX_VALUE, 100, "exclusive");
+  reject(-Number.MAX_VALUE, 100, "exclusive");
 });
