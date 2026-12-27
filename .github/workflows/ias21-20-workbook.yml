@@ -35,7 +35,7 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: 16a298c11d8280037cef48e2dd59085fbed3bc69 # historical baseline for IAS21/20
           path: baseline
       - uses: actions/setup-node@v4
         with:

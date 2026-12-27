@@ -11,6 +11,7 @@ import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-inves
 import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 import { iasProvisionPropertyTopicWorkbooks, type IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
 import { iasEmployeeShareTopicWorkbooks, type IasEmployeeShareCode } from "./ias-employee-share-topic-workbooks";
+import { ifrsPresentationPolicyTopicWorkbooks, type IfrsPresentationPolicyCode } from "./ifrs-presentation-policy-topic-workbooks";
 import { iasCurrencyGrantTopicWorkbooks, type IasCurrencyGrantCode } from "./ias-currency-grant-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
@@ -212,6 +213,22 @@ const routes = {
     exam:[bi("حدد التأكد المعقول من استيفاء الشروط واستلام المنحة قبل الاعتراف؛ الاستلام وحده ليس كافيًا.","Establish reasonable assurance of compliance and receipt before recognition; cash receipt alone insufficient."),bi("SHOW تكاليف الفترات المرتبطة والمنحة المطابقة، وقارن العرض الإجمالي والصافي دون مضاعفة الدخل.","SHOW related period costs and matched grant; compare gross/net presentation without double-counting income."),bi("للقرض بسعر منخفض ابدأ بقياس IFRS9 ثم عالج الفرق كمنحة عند تحقيق الشروط.","For below-market loan start with IFRS9 measurement then account for benefit as grant when conditions met."),bi("EXPLAIN معاملة رد المنحة كتغير تقدير، والإفصاحات واستثناء IAS41 عند انطباقه.","EXPLAIN repayment as estimate change, disclosures and IAS41 exception when applicable.")],
     cross:[{href:"/library/standards/ias-16",text:bi("تكلفة الأصل والإهلاك IAS16","Asset cost and depreciation IAS16")},{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("القروض والتكلفة المطفأة IFRS9","Loans and amortised cost IFRS9")},{href:"/library/standards/ias-41",text:bi("الزراعة IAS41","Agriculture IAS41")}],
   },
+  "IFRS 18": {
+    title:bi("العرض والإفصاح في القوائم المالية","Presentation and disclosure in financial statements"),
+    intro:bi("أوراق أصلية لتصنيف الدخل والمصروفات والمجاميع والعرض والإفصاح؛ مقاييس الأداء المحددة من الإدارة ملحق خارج نطاق الامتحان الحالي.","Original sheets on income and expense categories, subtotals, presentation and disclosure; management-defined performance measures are supplemental outside current exam scope."),
+    blueprint:[bi("حدد القوائم والمبدأ العام للعرض","Identify statements and presentation principles"),bi("صنف عناصر الربح أو الخسارة والمجاميع","Classify profit or loss items and subtotals"),bi("اختبر النشاط الرئيسي المحدد","Test specified main business activity"),bi("راجع التجميع والمصروفات والإفصاحات","Review aggregation, expenses and disclosures"),bi("راجع الانتقال وروابط التدفقات النقدية","Review transition and cash flow links")],
+    targets:["ifrs18-scope-general","ifrs18-categories-subtotals","ifrs18-main-business","ifrs18-aggregation-disaggregation","ifrs18-transition-ias7"],
+    exam:[bi("حدد النشاط وسبب التصنيف حسب الوقائع؛ لا تستخدم النشاط التشغيلي كاختيار عشوائي.","Identify activity and justify classification from facts; do not select operating arbitrarily."),bi("SHOW مجاميع الربح التشغيلي والربح قبل التمويل وضريبة الدخل عند انطباقها.","SHOW operating profit and profit before financing and income taxes where required."),bi("ميز العرض عن الاعتراف والقياس؛ لا تنشئ قيداً لتغيير شكل القائمة وحده.","Distinguish presentation from recognition and measurement; do not create a journal for a presentation-only change."),bi("EXPLAIN التجميع والتحليل والإفصاح؛ MPM خارج نطاق امتحان ACCA المحدد.","EXPLAIN aggregation, disaggregation and disclosure; MPMs are excluded from the specified ACCA exam scope.")],
+    cross:[{href:"/library/standards/ias-8#ifrs-topic-blueprint",text:bi("أساس الإعداد IAS8","Basis of preparation IAS8")},{href:"/library/standards/ias-7",text:bi("التدفقات النقدية IAS7","Cash flows IAS7")}],
+  },
+  "IAS 8": {
+    title:bi("أساس إعداد القوائم المالية","Basis of preparation of financial statements"),
+    intro:bi("أوراق أصلية لأساس الإعداد والسياسات والتقديرات والأخطاء؛ الاسم الجديد يرتبط بتطبيق IFRS18.","Original sheets on basis of preparation, policies, estimates and errors; the renamed standard applies with IFRS18."),
+    blueprint:[bi("حدد أساس الإعداد والاستمرارية والاستحقاق","Identify basis, going concern and accrual"),bi("اختبر الأهمية النسبية والسياسة المناسبة","Test materiality and appropriate policy"),bi("حدد التغيير والسياسة وأحكام الانتقال","Identify change, policy and transition provisions"),bi("فرق بين التقدير والخطأ","Distinguish estimate and error"),bi("راجع التطبيق بأثر رجعي والإفصاحات","Review retrospective application and disclosures")],
+    targets:["ias8-basis-presentation","ias8-policy-hierarchy","ias8-policy-change-transition","ias8-estimates","ias8-prior-errors"],
+    exam:[bi("حدد سبب التغيير قبل الحساب: سياسة، تقدير أم خطأ سابق.","Classify the reason before calculating: policy, estimate or prior error."),bi("SHOW تعديل المقارنات وحقوق الملكية الافتتاحية عند اللزوم دون ازدواج.","SHOW comparative and opening equity adjustments when required, without double-counting."),bi("التقدير الجديد مستقبلي؛ لا تعيد كتابة الفترات بناءً على معلومات لم تكن متاحة.","New estimates are prospective; do not rewrite periods using information unavailable at the time."),bi("EXPLAIN أثر أحكام الانتقال وعدم القدرة العملية والإفصاح بحسب الحالة.","EXPLAIN transition provisions, impracticability and relevant disclosure.")],
+    cross:[{href:"/library/standards/ifrs-18#ifrs-topic-blueprint",text:bi("العرض IFRS18","Presentation IFRS18")},{href:"/library/standards/ias-16",text:bi("العمر الإنتاجي IAS16","Useful life IAS16")},{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("أثر الضريبة IAS12","Tax effects IAS12")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -223,7 +240,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode; lang: Lang; hasOpenPractice: boolean }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode | IfrsPresentationPolicyCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -238,7 +255,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : code === "IAS 21" || code === "IAS 20" ? iasCurrencyGrantTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : code === "IAS 21" || code === "IAS 20" ? iasCurrencyGrantTopicWorkbooks[code] : code === "IFRS 18" || code === "IAS 8" ? ifrsPresentationPolicyTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -279,6 +296,8 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
         {(code === "IAS 37" || code === "IAS 40") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B8 وB2", "Official ACCA syllabus, December 2026 / June 2027, B8 and B2")}</a>}
         {(code === "IAS 19" || code === "IFRS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B9 وB13", "Official ACCA syllabus, December 2026 / June 2027, B9 and B13")}</a>}
         {(code === "IAS 21" || code === "IAS 20") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B11 وارتباطات المنح", "Official ACCA syllabus, December 2026 / June 2027, B11 and grant-related topics")}</a>}
+        {(code === "IFRS 18" || code === "IAS 8") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027","Official ACCA syllabus, December 2026 / June 2027")}</a>}
+        {code === "IFRS 18" && <a className={link} href="https://www.accaglobal.com/sg/en/student/exam-support-resources/dipifr-study-resources/technical-articles/ifrs-18.html">{t("توضيح ACCA: مقاييس الأداء خارج نطاق DipIFR","ACCA guidance: MPMs outside DipIFR scope")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
