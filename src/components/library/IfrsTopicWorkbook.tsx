@@ -9,6 +9,7 @@ import { iasTaxImpairmentTopicWorkbooks, type IasTaxImpairmentCode } from "./ias
 import { iasAssetTopicWorkbooks, type IasAssetCode } from "./ias-asset-topic-workbooks";
 import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-investment-topic-workbooks";
 import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
+import { iasProvisionPropertyTopicWorkbooks, type IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -161,6 +162,22 @@ const routes = {
     exam:[bi("في B15 حدد الأصل أو الالتزام، السوق الرئيسية أو الأكثر منفعة، وسعر الخروج في تاريخ القياس.","In B15 identify asset/liability, principal or most advantageous market and exit price at measurement date."),bi("SHOW التقييم وافصل تكاليف المعاملة والنقل؛ اشرح اختيار السوق والمدخلات.","SHOW valuation, separating transaction and transport costs; explain market and inputs."),bi("حدد المستوى بأدنى مدخل مؤثر في القياس ككل، لا باسم طريقة التقييم.","Identify level by lowest significant input for measurement as a whole, not valuation method name."),bi("EXPLAIN الإفصاح والمستوى الثالث؛ لا تثبت مكسبًا أو خسارة إلا وفق معيار الاعتراف الآخر.","EXPLAIN disclosures and Level 3; recognise gain/loss only under the other applicable standard.")],
     cross:[{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("قياس الأدوات IFRS9","Instrument measurement IFRS9")},{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("قيمة التخلص والاضمحلال IAS36","Disposal value and impairment IAS36")}],
   },
+  "IAS 37": {
+    title:bi("المخصصات والالتزامات والأصول المحتملة","Provisions, contingent liabilities and contingent assets"),
+    intro:bi("تسع أوراق أصلية لاختبار الالتزام وقياسه ومراجعته ثم تطبيق الحالات والإفصاح. ورقة المراجعة السابقة والمذكرة محفوظتان أدناه.","Nine original sheets test obligations, measurement, reviews and practical cases and disclosures. The earlier quick sheet and study-notes download remain below."),
+    blueprint:[bi("حدد الالتزام الحالي والحدث السابق والاحتمال","Identify present obligation, past event and probability"),bi("افصل المخصص عن الالتزام والأصل المحتمل","Separate provision from contingent liability and asset"),bi("حدد أفضل تقدير والخصم والتعويض","Determine best estimate, discount and reimbursement"),bi("اختبر العقد المرهق وإعادة الهيكلة","Test onerous contracts and restructuring"),bi("راجع الإزالة والعكس والإفصاحات","Review decommissioning, reversal and disclosures")],
+    targets:["ias37-scope-recognition","ias37-contingencies","ias37-best-estimate-warranty","ias37-onerous-contracts","ias37-disclosures"],
+    exam:[bi("في B8 ابدأ بالحدث السابق وما إذا كان هناك التزام قانوني أو ضمني، لا النية وحدها.","In B8 start with past event and legal or constructive obligation, not intention alone."),bi("SHOW أفضل تقدير ومبلغ الخصم عند الأهمية، وافصل أصل التعويض عن المخصص.","SHOW best estimate and discount if material; keep reimbursement asset separate."),bi("عالج الضمان والعقد المرهق وإعادة الهيكلة والإزالة وفق شروط كل حالة؛ لا تخصص لخسائر التشغيل المستقبلية.","Apply warranty, onerous contract, restructuring and decommissioning criteria; no future operating-loss provision."),bi("EXPLAIN الاعتراف أو الإفصاح أو عدمهما، ثم الحركة والمبلغ في القوائم.","EXPLAIN recognition, disclosure or neither, then movement and financial-statement effect.")],
+    cross:[{href:"/library/standards/ias-16",text:bi("الإزالة وإعادة الموقع IAS16","Decommissioning and restoration IAS16")},{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("الاضمحلال قبل المخصص المرهق","Impairment before onerous provision")}],
+  },
+  "IAS 40": {
+    title:bi("العقارات الاستثمارية","Investment property"),
+    intro:bi("ثماني أوراق أصلية للتصنيف والتكلفة ونموذج القياس والتحويل والاستبعاد. ورقة المراجعة السابقة والمذكرة محفوظتان أدناه.","Eight original sheets cover classification, cost, measurement models, transfers and disposal. The earlier quick sheet and study-notes download remain below."),
+    blueprint:[bi("حدد الغرض: دخل إيجار أو ارتفاع رأسمالي","Identify purpose: rentals or capital appreciation"),bi("افصل الاستخدام المختلط والخدمات وحقوق الاستخدام","Separate mixed use, services and right-of-use assets"),bi("حدد التكلفة ونموذج القياس اللاحق","Determine cost and subsequent measurement model"),bi("اختبر دليل تغيير الاستخدام والتحويل","Test evidence of change in use and transfer"),bi("راجع الاستبعاد والإفصاح","Review disposal and disclosure")],
+    targets:["ias40-definition-classification","ias40-mixed-ancillary","ias40-subsequent-models","ias40-transfers-into-fv","ias40-disposal-disclosure"],
+    exam:[bi("حدد الاستخدام الفعلي والمنظور المنفصل أو المجمع قبل القياس؛ النية المجردة لا تكفي للتحويل.","Identify actual use and separate/group perspective before measurement; intention alone cannot justify transfer."),bi("SHOW التكلفة الأولية والتكاليف المؤهلة والقياس بنموذج التكلفة أو القيمة العادلة.","SHOW initial cost, eligible costs and cost or fair-value model."),bi("القيمة العادلة: لا إهلاك، وتغيرات القيمة في الربح أو الخسارة. عند التحويل اتبع معيار المصدر والوجهة.","Fair value: no depreciation, FV changes in P/L. On transfer follow source/destination rules."),bi("EXPLAIN أثر IAS16 أو IAS2 أو IFRS16 وIAS36 حسب الوقائع، ثم الاستبعاد والإفصاح.","EXPLAIN IAS16, IAS2, IFRS16 or IAS36 as applicable, then disposal and disclosure.")],
+    cross:[{href:"/library/standards/ifrs-13#ifrs-topic-blueprint",text:bi("قياس القيمة العادلة IFRS13","Fair value measurement IFRS13")},{href:"/library/standards/ifrs-16#ifrs-topic-blueprint",text:bi("حق الاستخدام IFRS16","Right of use IFRS16")},{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة IAS12","Deferred tax IAS12")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -172,7 +189,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode; lang: Lang; hasOpenPractice: boolean }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -187,7 +204,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -225,6 +242,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
         {(code === "IAS 38" || code === "IAS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B5 وB6", "Official ACCA syllabus, December 2026 / June 2027, B5 and B6")}</a>}
         {(code === "IAS 28" || code === "IFRS 11" || code === "IAS 27") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4", "Official ACCA syllabus, December 2026 / June 2027, D4")}</a>}
         {(code === "IFRS 12" || code === "IFRS 13") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4 وB15", "Official ACCA syllabus, December 2026 / June 2027, D4 and B15")}</a>}
+        {(code === "IAS 37" || code === "IAS 40") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B8 وB2", "Official ACCA syllabus, December 2026 / June 2027, B8 and B2")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />

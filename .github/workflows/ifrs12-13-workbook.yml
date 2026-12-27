@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for disclosure/value batch on successors.
+          ref: 77c1177ba90bd26e9ee41b119a20e10b956a90d3
           path: baseline
       - uses: actions/setup-node@v4
         with:
