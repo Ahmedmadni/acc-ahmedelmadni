@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for IAS38/IAS2, unchanged on successors.
+          ref: 1af07e62d9fb896c4a95e4904c1464a36f1b5f66
           path: baseline
       - uses: actions/setup-node@v4
         with:
