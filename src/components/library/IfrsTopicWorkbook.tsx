@@ -4,6 +4,7 @@ import { ArrowLeftRight, BookOpen, Calculator, ClipboardList, GitBranch, Lightbu
 import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
 import { ifrsTopicWorkbooks, type IfrsTopicCode } from "./ifrs-topic-workbooks";
 import { ifrsGroupTopicWorkbooks, type IfrsGroupCode, type IfrsGroupTopic } from "./ifrs-group-topic-workbooks";
+import { ifrsFinancialTopicWorkbooks, type IfrsFinancialCode } from "./ifrs-financial-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -68,6 +69,22 @@ const routes = {
     exam: [bi("السؤال الأول إجباري من 25 درجة، خصص نحو 45 دقيقة للحل ضمن وقت الكتابة، واقرأ المطلوب قبل الحساب.","Compulsory Question 1 is 25 marks; budget about 45 minutes of working time and read the requirement first."),bi("SHOW: اكتب W1–W6 بعناوين؛ انقل كل ناتج مرة واحدة إلى القائمة المطلوبة.","SHOW: label W1–W6; transfer each output once to the required statement."),bi("استبعد الأرصدة والمبيعات والربح الداخلي؛ حدد مصدر الربح لتوزيع أثره على NCI.","Eliminate balances, sales and internal profit; identify the profit source to allocate NCI effects."),bi("EXPLAIN: اربط كل تسوية بواقع المجموعة وصالح إجماليات الأعمدة، دون أسئلة مجموعة خارج نطاق المنهج.","EXPLAIN: link each adjustment to group facts and reconcile column totals; avoid group topics beyond the syllabus.")],
     cross: [{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("الاستحواذ والشهرة IFRS 3","Acquisition and goodwill IFRS 3")},{href:"/library/standards/ias-28",text:bi("الزميلة وطريقة حقوق الملكية IAS 28","Associates and equity method IAS 28")},{href:"/library/standards/ifrs-11",text:bi("الترتيبات المشتركة IFRS 11","Joint arrangements IFRS 11")}],
   },
+  "IFRS 9": {
+    title: bi("الأدوات المالية: الاعتراف والقياس", "Financial instruments: recognition and measurement"),
+    intro: bi("تسع أوراق تدرس التصنيف وEIR وFVOCI والائتمان وإلغاء الاعتراف والتحوط. كل مثال مستقل بقيد أصلي وشرح للأثر في القوائم.", "Nine worksheets cover classification, EIR, FVOCI, impairment, derecognition and hedging. Each is independent with original entries and financial-statement explanations."),
+    blueprint: [bi("اختبر SPPI ونموذج الأعمال والتكاليف", "Assess SPPI, business model and costs"),bi("صالح التكلفة المطفأة وFVOCI وFVTPL","Reconcile amortised cost, FVOCI and FVTPL"),bi("صنّف الالتزامات واختبر مراحل ECL","Classify liabilities and assess ECL stages"),bi("قرر إلغاء الاعتراف أو استمرار التمويل","Decide derecognition or continuing financing"),bi("اختبر التحوط وافصل P/L وOCI وتعديل الأساس","Test hedging and separate P/L, OCI and basis adjustment")],
+    targets: ["ifrs9-classification","ifrs9-amortised-cost","ifrs9-ecl","ifrs9-derecognition","ifrs9-fair-value-hedge"],
+    exam: [bi("في موضوع الأدوات المالية B7 حدد الطرف ونوع الأداة وتوقيت الاعتراف قبل الحساب.","For B7 financial instruments identify the reporting party, instrument and recognition date before calculation."),bi("SHOW: اكتب فئة القياس وجدول EIR أو FV، ثم حركة مخصص ECL لا الرصيد وحده.","SHOW category and EIR/FV schedule, then ECL allowance movement, not only closing balance."),bi("EXPLAIN: طبق SPPI والنموذج، أو شروط التحوط وإلغاء الاعتراف، على وقائع السؤال.","EXPLAIN SPPI/business model, hedge or derecognition criteria using case facts."),bi("اربط القيد والمبلغ بالمركز المالي والربح أو الخسارة وOCI وأي إعادة تصنيف؛ اذكر إفصاح IFRS 7 المناسب.","Link entries and amounts to financial position, P/L, OCI and recycling; mention relevant IFRS 7 disclosures.")],
+    cross: [{href:"/library/standards/ias-32#ifrs-topic-blueprint",text:bi("عرض الأدوات وفق IAS 32","Presentation under IAS 32")},{href:"/library/standards/ifrs-7",text:bi("الإفصاحات وفق IFRS 7","Disclosures under IFRS 7")},{href:"/library/glossary?standard=ias-23#glossary-effective-interest",text:bi("راجع معدل الفائدة الفعلي","Review effective interest")}],
+  },
+  "IAS 32": {
+    title: bi("الأدوات المالية: العرض", "Financial instruments: presentation"),
+    intro: bi("افصل الجوهر الاقتصادي للأداة عن اسمها القانوني، ثم انتقل للتصنيف والقيمة الأولية للسند المركب وعرض بنود حقوق الملكية والمقاصة.", "Distinguish instrument substance from legal labels, then classify, split compound instruments and present equity and offsetting items."),
+    blueprint: [bi("حدد طبيعة الحق أو الالتزام", "Identify the right or obligation"),bi("اختبر الالتزام النقدي مقابل حقوق الملكية","Assess cash obligation versus equity"),bi("افحص التسوية بأسهم المنشأة","Assess own-share settlement"),bi("افصل عنصر الدين وحقوق الملكية في السند المركب","Split compound instrument debt and equity"),bi("عالج أسهم الخزينة والمقاصة والعرض","Address treasury shares, offsetting and presentation")],
+    targets: ["ias32-definitions","ias32-liability-equity-preference","ias32-own-shares-fixed","ias32-compound-initial","ias32-offsetting"],
+    exam: [bi("حدد منظور المصدر أو الحامل؛ عدم وجود التزام تعاقدي نقدي شرط أساسي لتصنيف حقوق الملكية.","Identify issuer or holder perspective; absence of a contractual cash obligation is central to equity classification."),bi("SHOW: للسند المركب احسب القيمة الحالية للمكون الالتزامي بسعر السوق للأداة المشابهة دون تحويل، ثم حقوق الملكية بالفرق.","SHOW compound liability present value at market rate for similar non-convertible debt, then equity residual."),bi("EXPLAIN: اربط الحكم بشروط الاسترداد والتوزيع وعدد الأسهم أو مبلغ التسوية؛ لا تعتمد على الاسم.","EXPLAIN redemption, distribution, share count or settlement amount terms rather than the instrument name."),bi("لا تقاص دون الحق القانوني الحالي مع نية التسوية الصافية أو المتزامنة؛ ثم اربط القياس IFRS 9 والإفصاح IFRS 7.","Do not offset without current legal right and intent for net or simultaneous settlement; link IFRS 9 measurement and IFRS 7 disclosure.")],
+    cross: [{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("قياس الأدوات وفق IFRS 9","Measurement under IFRS 9")},{href:"/library/standards/ifrs-7",text:bi("إفصاحات IFRS 7","IFRS 7 disclosures")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -79,7 +96,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -94,7 +111,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -127,6 +144,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
         <ol className="list-decimal space-y-2 ps-5 text-sm leading-7">{route.exam.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
         <p className="font-semibold">{t("جرّب كل مسألة قبل كشف الحساب والقيد. خصص نحو 1.8 دقيقة لكل درجة في وقت الحل المتاح، وراجع المعالجة لا الرقم وحده.", "Try every case before revealing the calculation and journal. Budget about 1.8 minutes per mark in working time, and check the treatment as well as the number.")}</p>
         {(code === "IFRS 3" || code === "IFRS 10") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، القسم D", "Official ACCA syllabus, December 2026 / June 2027, section D")}</a>}
+        {(code === "IFRS 9" || code === "IAS 32") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B7", "Official ACCA syllabus, December 2026 / June 2027, B7")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
