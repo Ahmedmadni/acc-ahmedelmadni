@@ -203,7 +203,7 @@ function StandardLearningPage() {
   const practiceCases = getIfrsPracticeCases(standard.code);
   const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
   const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
-  const topicWorkbookCode = standard.code === "IFRS 15" || standard.code === "IFRS 16" || standard.code === "IFRS 3" || standard.code === "IFRS 10" || standard.code === "IFRS 9" || standard.code === "IAS 32" || standard.code === "IAS 12" || standard.code === "IAS 36" || standard.code === "IAS 38" || standard.code === "IAS 2" || standard.code === "IAS 28" || standard.code === "IFRS 11" || standard.code === "IAS 27" || standard.code === "IFRS 12" || standard.code === "IFRS 13" || standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
+  const topicWorkbookCode = standard.code === "IFRS 15" || standard.code === "IFRS 16" || standard.code === "IFRS 3" || standard.code === "IFRS 10" || standard.code === "IFRS 9" || standard.code === "IAS 32" || standard.code === "IAS 12" || standard.code === "IAS 36" || standard.code === "IAS 38" || standard.code === "IAS 2" || standard.code === "IAS 28" || standard.code === "IFRS 11" || standard.code === "IAS 27" || standard.code === "IFRS 12" || standard.code === "IFRS 13" || standard.code === "IAS 37" || standard.code === "IAS 40" || standard.code === "IAS 19" || standard.code === "IFRS 2" ? standard.code : undefined;
   const sectionLinks = SECTION_LINKS.filter(item => (item.id !== "expanded-study" || page.studyExpansion) && (!lessonCode || item.id !== "pitfalls")).flatMap(item =>
     item.id === "example"
       ? [

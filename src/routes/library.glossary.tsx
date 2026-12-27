@@ -38,6 +38,8 @@ const standards = [
   { code: "IFRS 13", slug: "ifrs-13" },
   { code: "IAS 37", slug: "ias-37" },
   { code: "IAS 40", slug: "ias-40" },
+  { code: "IAS 19", slug: "ias-19" },
+  { code: "IFRS 2", slug: "ifrs-2" },
 ] as const;
 const entries = standards.flatMap(({ code, slug }) =>
   dipIfrGlossaries[code].terms.map(([id, titleAr, titleEn, paragraph, definitionAr, definitionEn]) => ({
