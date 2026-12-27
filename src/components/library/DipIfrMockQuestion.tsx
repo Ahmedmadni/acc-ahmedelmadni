@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronRight, Info } from "lucide-react";
+import { DipIfrSourceFacsimile } from "./DipIfrSourceFacsimile";
 import type { MockQuestion } from "@/lib/dipifr-mock-types";
 
 export function EnrichmentBadge({ part, language = "ar" }: { part: MockQuestion["parts"][number]; language?: "ar" | "en" | "both" }) {
@@ -54,11 +55,13 @@ function getTranscriptCollection(edition: TranscriptSource["edition"], kind: Tra
 }
 export function SourceTranscript({source, kind}: { source: TranscriptSource; kind: TranscriptRecord["kind"] }) {
   const [retry, setRetry] = useState(0);
+  const [mode,setMode] = useState<"text"|"source">("text");
   const key = `${source.edition}/${source.entryId}/${kind}`;
   const [state, setState] = useState<{key: string; record?: TranscriptRecord; error?: boolean}>({key});
   useEffect(() => {
     let active = true;
     setState({key});
+    setMode("text");
     getTranscriptCollection(source.edition, kind).then(collection => {
       const record = collection[source.entryId];
       if (!record || record.id !== source.entryId || record.edition !== source.edition || record.kind !== kind || !record.pages?.length) throw new Error("Transcript identity mismatch");
@@ -70,8 +73,9 @@ export function SourceTranscript({source, kind}: { source: TranscriptSource; kin
   if (state.error || !state.record) return <div role="alert" dir="rtl"><p>تعذّر تحميل النص المطابق لهذا السؤال.</p><button type="button" className="dm-secondary" onClick={() => setRetry(value=>value+1)}>إعادة المحاولة</button></div>;
   const record = state.record;
   return <section data-source-transcript={kind} data-source-entry={record.id} className="dm-source-transcript">
-    <p className="dm-transcript-note" dir="rtl">{record.method === "ocr" ? "نص مستخرج آليًا من الصفحات الممسوحة؛ لم يُراجع حرفيًا. قد تتأثر بعض الأرقام أو الرموز أو الجداول. راجع ملف المصدر قبل اعتماد الحسابات." : "نص مستخرج من الطبقة النصية لملف المصدر. قد يختلف تنسيق الجداول عن الأصل."}</p>
-    {record.pages.map((page, index) => <section key={index} className="dm-transcript-page">
+    <p className="dm-transcript-note" dir="rtl">{record.method === "ocr" ? "النص المستخرج آليًا لم يُراجع حرفيًا. افتح صورة المصدر المطابقة لمراجعة الأرقام والرموز والجداول قبل اعتماد الحسابات." : "نص مستخرج من طبقة PDF النصية؛ افتح صورة المصدر لرؤية تنسيق الجداول الأصلي."}</p>
+    <div className="dm-source-mode" dir="rtl" role="group" aria-label="طريقة عرض المصدر"><button type="button" aria-pressed={mode==="text"} data-source-view="text" onClick={()=>setMode("text")}>النص القابل للنسخ</button><button type="button" aria-pressed={mode==="source"} data-source-view="source" onClick={()=>setMode("source")}>صورة المصدر</button></div>
+    {mode==="source" ? <DipIfrSourceFacsimile source={source} kind={kind} pages={record.pages}/> : record.pages.map((page, index) => <section key={index} className="dm-transcript-page">
       <small dir="rtl">صفحة PDF الأصلية {page.page}</small>
       <pre dir="ltr" lang="en">{page.text}</pre>
     </section>)}

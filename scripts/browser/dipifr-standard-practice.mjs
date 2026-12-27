@@ -9,7 +9,7 @@ try{
  for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/*",route=>new URL(route.request().url()).origin===origin.origin?route.continue():route.abort());
-  const page=await context.newPage(); const errors=[]; const answerRequests=[];page.on("request",r=>{if(r.url().includes("/dipifr-transcripts/")&&r.url().endsWith("/answers.json"))answerRequests.push(r.url());});page.on("pageerror",e=>errors.push(e.message));
+  const page=await context.newPage(); const errors=[]; const answerRequests=[]; const sourceRequests=[];page.on("request",r=>{if(r.url().includes("/dipifr-transcripts/")&&r.url().endsWith("/answers.json"))answerRequests.push(r.url());if(r.url().includes("/dipifr-source-facsimiles/")&&r.url().endsWith(".bin"))sourceRequests.push(r.url());});page.on("pageerror",e=>errors.push(e.message));
   await page.goto(new URL("/library/dipifr-exams",origin).href,{waitUntil:"domcontentloaded"});
   await page.locator("[data-mock-choose='1']").waitFor({timeout:90000});
   await page.locator("[data-mock-choose='1']").click();
@@ -34,7 +34,14 @@ try{
   await page.locator("[data-mock-attempt]").waitFor();
   const question=page.locator('[data-source-transcript="question"][data-source-entry="Q08"]');await question.waitFor();
   assert.ok((await question.innerText()).length>200);assert.equal(answerRequests.length,0);
+  await question.locator('[data-source-view="source"]').click();
+  const questionImage=question.locator('[data-source-facsimile="question"][data-source-entry="Q08"] img').first();
+  await questionImage.waitFor();
+  await questionImage.evaluate(img=>img.decode());
+  assert.ok(await questionImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.length>0);assert.ok(sourceRequests.every(url=>url.includes("/question-")));
+  assert.equal(answerRequests.length,0);
   await page.screenshot({path:`${out}/source-${width}.png`});
+  await question.locator('[data-source-view="text"]').click();
   if(width<900)await page.locator("[data-mock-mobile-tab=answer]").click();
   await page.locator(".dm-editor:visible").fill("Source practice answer");
   await page.waitForFunction(()=>localStorage.getItem("dipifr-mock-attempt-v1:dipifr-bpp-q08")?.includes("Source practice answer"));
@@ -48,9 +55,12 @@ try{
   await page.locator(".dm-source-review").waitFor();
   assert.match(await page.locator(".dm-source-review").innerText(),/Source practice answer/);
   const answer=page.locator('[data-source-transcript="answer"][data-source-entry="Q08"]');await answer.waitFor();assert.ok((await answer.innerText()).length>200);assert.equal(answerRequests.length,1);
+  await answer.locator('[data-source-view="source"]').click();
+  const answerImage=answer.locator('[data-source-facsimile="answer"][data-source-entry="Q08"] img').first();await answerImage.waitFor();await answerImage.evaluate(img=>img.decode());
+  assert.ok(await answerImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.some(url=>url.includes("/answer-")));
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:`${out}/review-${width}.png`});
-  console.log(`PASS ${width}: ${cards} IAS 23 cards, original attempt preserved, correct question transcript and matching answer loaded only after submit`);
+  console.log(`PASS ${width}: ${cards} IAS 23 cards, original attempt preserved, matching original question and answer images loaded only at the appropriate stage`);
   await context.close();
  }
 }finally{await browser.close();}

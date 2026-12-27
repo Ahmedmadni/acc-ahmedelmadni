@@ -79,3 +79,36 @@ test("All paired sources have matching IDs, disjoint answer boundaries, and no r
    }
  }
 });
+
+test("All 205 source originals match transcript page boundaries; each question and answer pack is distinct and valid", async()=>{
+ const {createHash}=await import("node:crypto");
+ let pairs=0,pages=0;
+ for(const [edition,{question,answer}] of Object.entries(collections)){
+   const dir=new URL(`../../public/dipifr-source-facsimiles/${edition}/`,import.meta.url);
+   const source=JSON.parse(fs.readFileSync(new URL("manifest.json",dir)));
+   const packs=new Map();
+   for(const kind of ["question","answer"]){
+     const records=kind==="question"?question:answer;
+     assert.deepEqual(Object.keys(source[kind]).sort(),Object.keys(records).sort(),`${edition} ${kind}`);
+     for(const [id,record] of Object.entries(records)){
+       const images=source[kind][id];
+       assert.equal(images.length,record.pages.length,`${edition}/${kind}/${id}`);
+       for(let i=0;i<images.length;i++){
+         const img=images[i],p=record.pages[i];
+         for(const field of ["page","start","end","unit"])assert.equal(img[field],p[field]);
+         assert.match(img.file,new RegExp(`^${kind}-[0-9]{3}\\.bin$`));
+         if(!packs.has(img.file))packs.set(img.file,fs.readFileSync(new URL(img.file,dir)));
+         const pack=packs.get(img.file);
+         assert.ok(img.offset>=0&&img.length>12&&img.offset+img.length<=pack.length);
+         const b=pack.subarray(img.offset,img.offset+img.length);
+         assert.equal(b.toString("ascii",0,4),"RIFF");assert.equal(b.toString("ascii",8,12),"WEBP");
+         assert.equal(createHash("sha256").update(b).digest("hex"),img.sha256);
+         assert.ok(img.width>0&&img.height>0);
+         pages++;
+       }
+     }
+   }
+   pairs+=Object.keys(question).length;
+ }
+ assert.equal(pairs,205);assert.equal(pages,1043);
+});

@@ -613,3 +613,12 @@
 .dm-transcript-page{border-top:1px solid #d5ded9;margin:0 0 14px;padding-top:10px;min-width:0}
 .dm-transcript-page small{display:block;color:#52645d;font-size:11px;margin-bottom:8px}
 .dm-transcript-page pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:0;padding:0;background:none;direction:ltr;text-align:left;color:#202b26;user-select:text}
+
+.dm-source-mode{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.dm-source-mode button{font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:8px 13px;border-radius:7px;background:#fff;border:1px solid #d5ded9;color:#30433b;cursor:pointer}
+.dm-source-mode button[aria-pressed="true"]{background:#293e35;color:#fff;border-color:#293e35}
+.dm-source-facsimile{display:grid;gap:14px;min-width:0;max-width:100%}
+.dm-source-facsimile-page{margin:0;border:1px solid #d5ded9;border-radius:8px;padding:9px;background:#fff;min-width:0}
+.dm-source-facsimile-page figcaption{font-size:12px;color:#40554a;margin:0 0 8px}
+.dm-source-facsimile-page figcaption a{color:#2d5b48;text-decoration:underline}
+.dm-source-facsimile-page img{display:block;width:100%;height:auto;max-width:1100px;margin:auto}

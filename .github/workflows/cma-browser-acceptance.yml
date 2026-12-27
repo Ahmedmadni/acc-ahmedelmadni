@@ -10,6 +10,7 @@ on:
       - 'src/data/dipifr-kit-*.json'
       - 'src/data/dipifr-acca-historical-index.json'
       - 'public/dipifr-transcripts/**'
+      - 'public/dipifr-source-facsimiles/**'
       - 'scripts/browser/ias23-full-workbook.mjs'
       - 'scripts/browser/ias16-full-workbook.mjs'
       - 'scripts/browser/library-certifications.mjs'
