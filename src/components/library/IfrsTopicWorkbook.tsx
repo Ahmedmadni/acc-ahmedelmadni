@@ -8,6 +8,7 @@ import { ifrsFinancialTopicWorkbooks, type IfrsFinancialCode } from "./ifrs-fina
 import { iasTaxImpairmentTopicWorkbooks, type IasTaxImpairmentCode } from "./ias-tax-impairment-topic-workbooks";
 import { iasAssetTopicWorkbooks, type IasAssetCode } from "./ias-asset-topic-workbooks";
 import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-investment-topic-workbooks";
+import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -144,6 +145,22 @@ const routes = {
     exam:[bi("حدد هل المطلوب دفاتر المنشأة في القوائم المنفصلة أم القوائم المجمعة؛ لا تخلط بينهما.","Identify whether separate entity statements or consolidated accounts are required; do not mix them."),bi("اكتب السياسة المختارة للفئة: التكلفة، IFRS 9 أو حقوق الملكية، وطبقها باتساق.","State policy for the category: cost, IFRS 9 or equity method, and apply consistently."),bi("SHOW القياس والتوزيعات: دخل في المعتاد، لكن طريقة حقوق الملكية تخفض الاستثمار.","SHOW measurement and dividends: income generally, but equity method reduces investment."),bi("EXPLAIN استثناءات الاستثمارات والإفصاح وعلاقة IFRS5 وIAS36 عند انطباقهما.","EXPLAIN investment exceptions, disclosure and IFRS5/IAS36 application as relevant.")],
     cross:[{href:"/library/standards/ifrs-10",text:bi("القوائم المجمعة IFRS 10","Consolidated statements IFRS 10")},{href:"/library/standards/ias-28#ifrs-topic-blueprint",text:bi("طريقة حقوق الملكية IAS28","Equity method IAS 28")},{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("القياس IFRS9","Measurement IFRS 9")}],
   },
+  "IFRS 12": {
+    title:bi("الإفصاح عن المصالح في منشآت أخرى","Disclosure of interests in other entities"),
+    intro:bi("ثماني أوراق تركز على نوع المصلحة والأحكام المؤثرة والمخاطر وأرقام الإفصاح. المعيار إفصاحي؛ لا يخترع قيدًا لمجرد الإفصاح.","Eight original sheets focus on interest type, significant judgments, risks and disclosure numbers. This is a disclosure standard: no journal is invented merely for a note."),
+    blueprint:[bi("حدد نوع المصلحة والأحكام المؤثرة","Identify interest type and significant judgments"),bi("حدد تكوين المجموعة وNCI وأرقامها","Identify group composition and NCI information"),bi("راجع القيود والتغيرات والدعم","Review restrictions, changes and support"),bi("حدد معلومات المشروع المشترك والزميلة والالتزامات","Identify JV, associate and commitment information"),bi("حلل المنشآت المهيكلة غير المجمعة والمخاطر","Analyse unconsolidated structured entities and risks")],
+    targets:["ifrs12-scope-judgements","ifrs12-group-nci","ifrs12-restrictions-support","ifrs12-associates-jv","ifrs12-structured-entities"],
+    exam:[bi("ابدأ بنوع المصلحة والحكم الذي يدعم التصنيف، ثم حدد مجموعة الإفصاحات المنطبقة.","Start from interest type and judgment supporting classification, then determine applicable disclosure group."),bi("SHOW جدول الأرقام المطلوبة وأساسها، خصوصًا معلومات NCI والملخصات والمصالح بعد التسويات المناسبة.","SHOW required figures and basis, especially NCI, summarized information and interests after relevant adjustments."),bi("EXPLAIN المخاطر والقيود والتغيرات والدعم، ولا تخلط الأرصدة المفصح عنها مع قيود جديدة.","EXPLAIN risks, restrictions, changes and support; do not confuse disclosed balances with new entries."),bi("اربط الإفصاح بالمعيار الذي يحكم القيد الأصلي IFRS10 أو IAS28 أو IFRS11.","Link disclosures to IFRS10, IAS28 or IFRS11 governing original recognition.")],
+    cross:[{href:"/library/standards/ifrs-10#ifrs-topic-blueprint",text:bi("السيطرة والتجميع IFRS10","Control and consolidation IFRS10")},{href:"/library/standards/ias-28#ifrs-topic-blueprint",text:bi("الزميلة والمشروع المشترك","Associate and joint venture")}],
+  },
+  "IFRS 13": {
+    title:bi("قياس القيمة العادلة","Fair value measurement"),
+    intro:bi("ثماني أوراق أصلية من سعر الخروج والسوق إلى الاستخدام الأمثل وطرق التقييم والتسلسل الهرمي والإفصاح.","Eight original sheets from exit price and market to highest and best use, valuation approaches, hierarchy and disclosures."),
+    blueprint:[bi("حدد سعر الخروج والمعاملة العادية والمشاركين","Identify exit price, orderly transaction and market participants"),bi("حدد السوق والتكاليف وخصائص الأصل","Determine market, costs and asset characteristics"),bi("حدد وحدة الحساب أو فرضية الاستخدام والتزام التحويل","Identify unit of account, valuation premise and liability transfer"),bi("طبق طريقة التقييم والمدخلات والتسلسل الهرمي","Apply valuation approach, inputs and hierarchy"),bi("راجع الإفصاح والاعتراف وفق المعيار الأصلي","Review disclosure and recognition under originating standard")],
+    targets:["ifrs13-exit-price","ifrs13-markets-costs","ifrs13-unit-premise","ifrs13-hierarchy-inputs","ifrs13-level3-disclosures"],
+    exam:[bi("في B15 حدد الأصل أو الالتزام، السوق الرئيسية أو الأكثر منفعة، وسعر الخروج في تاريخ القياس.","In B15 identify asset/liability, principal or most advantageous market and exit price at measurement date."),bi("SHOW التقييم وافصل تكاليف المعاملة والنقل؛ اشرح اختيار السوق والمدخلات.","SHOW valuation, separating transaction and transport costs; explain market and inputs."),bi("حدد المستوى بأدنى مدخل مؤثر في القياس ككل، لا باسم طريقة التقييم.","Identify level by lowest significant input for measurement as a whole, not valuation method name."),bi("EXPLAIN الإفصاح والمستوى الثالث؛ لا تثبت مكسبًا أو خسارة إلا وفق معيار الاعتراف الآخر.","EXPLAIN disclosures and Level 3; recognise gain/loss only under the other applicable standard.")],
+    cross:[{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("قياس الأدوات IFRS9","Instrument measurement IFRS9")},{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("قيمة التخلص والاضمحلال IAS36","Disposal value and impairment IAS36")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -155,7 +172,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -170,7 +187,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -207,6 +224,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
         {(code === "IAS 12" || code === "IAS 36") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B3 وB10", "Official ACCA syllabus, December 2026 / June 2027, B3 and B10")}</a>}
         {(code === "IAS 38" || code === "IAS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B5 وB6", "Official ACCA syllabus, December 2026 / June 2027, B5 and B6")}</a>}
         {(code === "IAS 28" || code === "IFRS 11" || code === "IAS 27") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4", "Official ACCA syllabus, December 2026 / June 2027, D4")}</a>}
+        {(code === "IFRS 12" || code === "IFRS 13") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4 وB15", "Official ACCA syllabus, December 2026 / June 2027, D4 and B15")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />

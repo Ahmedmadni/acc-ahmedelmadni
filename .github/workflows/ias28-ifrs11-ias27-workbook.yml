@@ -36,7 +36,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for group investments batch on successors.
+          ref: ed59c8b51537e4bb5f8132bdfb1d489fc432baaf
           path: baseline
       - uses: actions/setup-node@v4
         with:
