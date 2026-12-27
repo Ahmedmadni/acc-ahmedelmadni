@@ -35,7 +35,7 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: 49e030d9153c255bdf66b0ba25f5cff48cc9fa47 # historical baseline for IFRS18/IAS8
           path: baseline
       - uses: actions/setup-node@v4
         with:
