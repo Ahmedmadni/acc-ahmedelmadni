@@ -39,7 +39,7 @@ export function QuestionPaper({
 
 type TranscriptSource = NonNullable<MockQuestion["sourceScan"]>;
 type TranscriptPage = { page: number; start: number; end: number; unit: string; text: string; method: "ocr" | "pdf-text"; lowConfidence?: number; wordCount?: number };
-type TranscriptRecord = { id: string; edition: string; kind: "question" | "answer"; method: "ocr" | "pdf-text"; pages: TranscriptPage[] };
+type TranscriptRecord = { id: string; edition: string; kind: "question" | "answer"; method: "ocr" | "pdf-text"; reviewStatus?: "body-checked"; pages: TranscriptPage[] };
 const transcriptCache = new Map<string, Promise<Record<string, TranscriptRecord>>>();
 function getTranscriptCollection(edition: TranscriptSource["edition"], kind: TranscriptRecord["kind"]) {
   const path = `/dipifr-transcripts/${edition}/${kind === "question" ? "questions" : "answers"}.json`;
@@ -73,7 +73,7 @@ export function SourceTranscript({source, kind}: { source: TranscriptSource; kin
   if (state.error || !state.record) return <div role="alert" dir="rtl"><p>تعذّر تحميل النص المطابق لهذا السؤال.</p><button type="button" className="dm-secondary" onClick={() => setRetry(value=>value+1)}>إعادة المحاولة</button></div>;
   const record = state.record;
   return <section data-source-transcript={kind} data-source-entry={record.id} className="dm-source-transcript">
-    <p className="dm-transcript-note" dir="rtl">{record.method === "ocr" ? "النص المستخرج آليًا لم يُراجع حرفيًا. افتح صورة المصدر المطابقة لمراجعة الأرقام والرموز والجداول قبل اعتماد الحسابات." : "نص مستخرج من طبقة PDF النصية؛ افتح صورة المصدر لرؤية تنسيق الجداول الأصلي."}</p>
+    <p className="dm-transcript-note" dir="rtl">{record.reviewStatus === "body-checked" ? "تمت مراجعة متن النص والأرقام والجداول بصريًا مقابل صورة المصدر. تبقى الصورة المرجع للتنسيق الأصلي." : record.method === "ocr" ? "النص المستخرج آليًا لم يُراجع حرفيًا. اعتمد صورة المصدر المطابقة للأرقام والرموز والجداول قبل إجراء الحسابات." : "نص مستخرج من طبقة PDF النصية؛ افتح صورة المصدر لرؤية تنسيق الجداول الأصلي."}</p>
     <div className="dm-source-mode" dir="rtl" role="group" aria-label="طريقة عرض المصدر"><button type="button" aria-pressed={mode==="text"} data-source-view="text" onClick={()=>setMode("text")}>النص القابل للنسخ</button><button type="button" aria-pressed={mode==="source"} data-source-view="source" onClick={()=>setMode("source")}>صورة المصدر</button></div>
     {mode==="source" ? <DipIfrSourceFacsimile source={source} kind={kind} pages={record.pages}/> : record.pages.map((page, index) => <section key={index} className="dm-transcript-page">
       <small dir="rtl">صفحة PDF الأصلية {page.page}</small>

@@ -112,3 +112,24 @@ test("All 205 source originals match transcript page boundaries; each question a
  }
  assert.equal(pairs,205);assert.equal(pages,1043);
 });
+
+test("Manually compared current Delta and Gamma preserve source figures, misprints and matching answer IDs",()=>{
+  const {question,answer}=collections["bpp-2026-27"];
+  const text=r=>r.pages.map(p=>p.text).join("\n");
+  for(const id of ["Q04","Q05"]){
+    assert.equal(question[id].reviewStatus,"body-checked");
+    assert.equal(answer[id].reviewStatus,"body-checked");
+    assert.equal(question[id].id,answer[id].id);
+  }
+  assert.match(text(question.Q04),/costs incurred to 30 June 20X5 but/);
+  assert.doesNotMatch(text(question.Q04),/20XS5/);
+  assert.match(text(answer.Q04),/Transferred to cost of sales\s+\(26,000\)\s+\(13,000\)/);
+  assert.match(text(answer.Q04),/Balance carried forward \(debit\)\s+15,950/);
+  // The source itself prints an incomplete figure in W3. Do not silently rewrite it.
+  assert.match(text(answer.Q04),/Less: invoiced by 30 June 20X5\s+\(6,00\)/);
+  assert.match(text(answer.Q05),/\$88,520,000/);
+  assert.match(text(answer.Q05),/\$600,000 on 15 May 20X5\./);
+  assert.match(text(question.Q05),/reported in in the financial statements/);
+  assert.match(text(answer.Q05),/½ \+ ½/);
+  assert.doesNotMatch(text(answer.Q05),/\b(?:Vath|Yet|hth|Ye)\b/);
+});
