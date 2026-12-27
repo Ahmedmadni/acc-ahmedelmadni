@@ -201,6 +201,7 @@ function StandardLearningPage() {
   const { standard, guide, deepDive, referenceNotes } = page;
   const practiceCases = getIfrsPracticeCases(standard.code);
   const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
+  const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
   const sectionLinks = SECTION_LINKS.filter(item => (item.id !== "expanded-study" || page.studyExpansion) && (!lessonCode || item.id !== "pitfalls")).flatMap(item =>
     item.id === "example"
       ? [
@@ -215,7 +216,9 @@ function StandardLearningPage() {
         ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : [{ id: "ias23-workbook", ar: "أوراق المراجعة", en: "Review worksheets" }, { id: "ias23-exam-review", ar: "تدريب الامتحان", en: "Exam practice" }, { id: "ias23-quick-review", ar: "المراجعة السريعة", en: "Quick review" }]), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
         : lessonCode && item.id === "checklist"
           ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
-          : [item],
+          : additionalSheetCode && item.id === "summary"
+            ? [{ id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, item]
+            : [item],
   );
   const [practiceCode, setPracticeCode] = useState<string | null>(null);
   const practiceOpen = practiceCode === standard.code;
@@ -305,7 +308,7 @@ function StandardLearningPage() {
                 {isArabic ? "تنزيل مذكرة شرح IAS 23 (PDF)" : "Download IAS 23 study notes (PDF)"}
               </a>
             )}
-            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
+            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : additionalSheetCode ? "#dipifr-standard-cheat-sheet" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : additionalSheetCode ? (isArabic ? "ابدأ بورقة المراجعة" : "Start with the cheat sheet") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
               onClick={() => setPracticeCode(standard.code)}
@@ -343,13 +346,14 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : additionalSheetCode ? ["dipifr-standard-cheat-sheet", "example", "questions"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
         <div className="mt-5">
           <div className="space-y-5">
             {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
             {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
+            {additionalSheetCode && <DipIfrStandardCheatSheet key={additionalSheetCode} code={additionalSheetCode} lang={lang} />}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection
               id="summary"

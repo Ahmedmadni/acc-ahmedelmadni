@@ -1,0 +1,51 @@
+name: IAS 37 and IAS 40 cheat sheets
+on:
+  pull_request:
+    paths:
+      - "src/components/library/DipIfrStandardCheatSheet.tsx"
+      - "src/routes/library.standards_.$standardSlug.tsx"
+      - "scripts/browser/ias37-40-cheat-sheet.mjs"
+      - ".github/workflows/ias37-40-cheat-sheet.yml"
+permissions:
+  contents: read
+jobs:
+  browser-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      NODE_OPTIONS: --max-old-space-size=4096
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      IFRS_SMOKE_URL: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser test dependency
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify both worksheets and existing templates in a real browser
+        run: |
+          mkdir -p artifacts/ias37-40-cheat-sheet
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/ias37-40-cheat-sheet/server.log 2>&1 &
+          APP_PID=$!
+          trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS --max-time 45 "$IFRS_SMOKE_URL/library/standards/ias-37" -o /dev/null; then break; fi
+            kill -0 "$APP_PID" || { cat artifacts/ias37-40-cheat-sheet/server.log; exit 1; }
+            sleep 2
+          done
+          curl -fsS --max-time 30 "$IFRS_SMOKE_URL/library/standards/ias-37" -o /dev/null
+          node scripts/browser/ias37-40-cheat-sheet.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ias37-40-cheat-sheet
+          path: artifacts/ias37-40-cheat-sheet/
+          retention-days: 7
