@@ -89,8 +89,11 @@ for(const width of [360,390,1440]){
           await jump.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
           await jump.press("Enter");
           await page.waitForFunction(id=>document.activeElement?.id===id,sheet.id);
-          const section=page.locator("#"+sheet.id);
-          assert.equal(await section.getAttribute("dir"),lang==="ar"?"rtl":"ltr");
+          const matchingIds=await page.evaluate(id=>Array.from(document.querySelectorAll("[id]")).filter(e=>e.id===id).map(e=>({tag:e.tagName,dir:e.getAttribute("dir"),outer:e.outerHTML.slice(0,220)})),sheet.id);
+          assert.equal(matchingIds.length,1,"Topic anchor must be globally unique: "+sheet.id+" "+JSON.stringify(matchingIds));
+          assert.equal(matchingIds[0].dir,lang==="ar"?"rtl":"ltr");
+          const section=workbook.locator(`[data-ifrs-topic-sheet][id="${sheet.id}"]`);
+          assert.equal(await section.count(),1,"Unique topic belongs to workbook");
           assert.equal(await section.locator("[data-ifrs-topic-exam]").innerText(),review.exam[lang]);
           const items=section.locator("[data-ifrs-topic-case]");
           assert.equal(await items.count(),sheet.cases.length);
