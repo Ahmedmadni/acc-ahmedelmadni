@@ -21,8 +21,10 @@ const align=el=>{
   const nav=document.querySelector("[data-study-navigation][data-sticky='true']")?.getBoundingClientRect().height??0;
   window.scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-header-nav-20),behavior:"instant"});
 };
-const getHashes=async page=>Object.fromEntries(await Promise.all(ids.map(async id=>{
+const getHashes=async (page,code)=>Object.fromEntries(await Promise.all(ids.map(async id=>{
   const section=page.locator("#"+id);
+  // Exact source baseline contains zero IFRS12 open cases, seven IFRS13 cases.
+  if(code==="IFRS 12" && id==="practice-cases"){assert.equal(await section.count(),0,"Original IFRS12 open-practice section remains absent");return [id,"absent"];}
   assert.equal(await section.count(),1,"Existing section "+id+" retained");
   return [id,createHash("sha256").update((await section.innerText()).replace(/\s+/g," ").trim()).digest("hex")];
 })));
@@ -50,7 +52,7 @@ for(const width of [360,390,1440]){
         await page.waitForFunction(l=>document.documentElement.lang===l,lang);
       }
       await noOverflow(page);
-      const hashes=await getHashes(page);
+      const hashes=await getHashes(page,code);
       const row={stage,width,code,lang,hashes,defaultLang,topics:0,cases:0,journals:0,formulaRows:0,glossary:0,overflow:0};
       if(stage==="before"){
         assert.equal(await workbook.count(),0,"Baseline lacks the approved workbook");
@@ -70,6 +72,7 @@ for(const width of [360,390,1440]){
         assert.deepEqual(await workbook.locator("[data-ifrs-topic-sheet]").evaluateAll(els=>els.map(x=>x.id)),expected);
         assert.deepEqual(await blueprint.locator("[data-ifrs-topic-jump]").evaluateAll(els=>els.map(x=>x.hash.slice(1))),expected);
         assert.ok(await workbook.locator("a[href^='#']").evaluateAll(links=>links.every(a=>document.querySelector(a.hash))),"All internal anchors resolve");
+        assert.equal(await workbook.locator('a[href="#practice-cases"]').count(),code==="IFRS 12"?0:1,"No dead open-practice link; existing IFRS13 link retained");
         await noUnderline(workbook.locator("a"));
         await blueprint.evaluate(align);
         await page.screenshot({path:path.join(out,`after-${slug}-${width}-${lang}-blueprint.png`)});
@@ -171,5 +174,5 @@ if(stage==="after"){
   assert.deepEqual(current.hashes,original.hashes,"Detailed guide content must remain unchanged");
   assert.equal(current.topics,({"IFRS 12":8,"IFRS 13":8})[current.code]);assert.equal(current.cases,({"IFRS 12":12,"IFRS 13":12})[current.code]);assert.equal(current.journals,({"IFRS 12":0,"IFRS 13":1})[current.code]);assert.equal(current.glossary,12);
  }
- console.log("12/12 bilingual viewport combinations; 144/144 original interactive cases including 6 balanced journal sets; 132/132 existing section text hashes unchanged; glossary links and Arabic-first/English persistence verified.");
+ console.log("12/12 bilingual viewport combinations; 144/144 original interactive cases including 6 balanced journal sets; 126/126 existing section text hashes unchanged and 6/6 original absent open-practice sections preserved; glossary links and Arabic-first/English persistence verified.");
 }else console.log("12/12 baseline combinations: approved IFRS 12/13 workbooks, blueprint and glossary anchors absent; existing section hashes recorded.");

@@ -356,7 +356,7 @@ function StandardLearningPage() {
           <div className="space-y-5">
             {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
             {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
-            {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} />}
+            {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} hasOpenPractice={practiceCases.length > 0} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
             {additionalSheetCode && <DipIfrStandardCheatSheet key={additionalSheetCode} code={additionalSheetCode} lang={lang} />}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}

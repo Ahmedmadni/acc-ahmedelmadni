@@ -172,7 +172,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -250,7 +250,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
       </section>
       <section className={panel + " space-y-2"} aria-labelledby="ifrs-topic-next-title">
         <h3 id="ifrs-topic-next-title" className="flex items-center gap-2 font-black"><Lightbulb aria-hidden="true" className="size-5 text-[#634932]" />{t("انتقل للتطبيق الأعمق", "Continue deeper practice")}</h3>
-        <div className="flex flex-wrap gap-2"><a className={link} href="#expanded-study" onClick={follow}>{t("الشرح التفصيلي والفقرات", "Detailed explanations and paragraphs")}</a><a className={link} href="#practice-cases" onClick={follow}>{t("الحالات التدريبية الأصلية", "Existing open practice cases")}</a><a className={link} href="#questions">{t("بنك أسئلة المعيار", "Standard question bank")}</a></div>
+        <div className="flex flex-wrap gap-2"><a className={link} href="#expanded-study" onClick={follow}>{t("الشرح التفصيلي والفقرات", "Detailed explanations and paragraphs")}</a>{hasOpenPractice && <a className={link} href="#practice-cases" onClick={follow}>{t("الحالات التدريبية الأصلية", "Existing open practice cases")}</a>}<a className={link} href="#questions">{t("بنك أسئلة المعيار", "Standard question bank")}</a></div>
       </section>
     </section>
   );
