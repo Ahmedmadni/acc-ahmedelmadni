@@ -295,6 +295,16 @@ function StandardLearningPage() {
                 {isArabic ? "تنزيل مذكرة شرح IAS 16 (PDF)" : "Download IAS 16 study notes (PDF)"}
               </a>
             )}
+            {standard.code === "IAS 23" && (
+              <a
+                data-ias23-study-notes-download
+                href="https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
+              >
+                <Download className="size-4" />
+                {isArabic ? "تنزيل مذكرة شرح IAS 23 (PDF)" : "Download IAS 23 study notes (PDF)"}
+              </a>
+            )}
             <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
