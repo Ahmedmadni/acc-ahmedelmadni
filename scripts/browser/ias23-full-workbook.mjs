@@ -20,7 +20,7 @@ try {
     const workbook = page.locator("[data-ias23-workbook]");
     await workbook.waitFor();
     for (const lang of ["en", "ar"]) {
-      if (lang === "ar") await page.getByRole("button", { name: "التبديل إلى العربية", exact: true }).click();
+      if ((await workbook.getAttribute("lang")) !== lang) await page.getByRole("button", { name: lang === "ar" ? "التبديل إلى العربية" : "Switch to English", exact: true }).click();
       await page.locator(`[data-ias23-workbook][lang="${lang}"]`).waitFor();
       const direction = lang === "ar" ? "rtl" : "ltr";
       assert.equal(await workbook.getAttribute("dir"), direction);

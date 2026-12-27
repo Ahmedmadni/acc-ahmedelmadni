@@ -60,7 +60,7 @@ jobs:
           node --test scripts/tests/ifrsquiz-import.test.mjs
       - name: Original IFRS bilingual exam-practice batch
         run: node scripts/check-ifrs-original-practice.mjs
-      - name: English-first CMA and IFRS library language regression
+      - name: Independent CMA English-first and IFRS Arabic-first language regression
         run: node --test scripts/tests/library-study-language.test.mjs
       - name: Offline CMA/IFRS side notebook, paper and handwriting regression
         run: node --test scripts/tests/study-notebook.test.mjs

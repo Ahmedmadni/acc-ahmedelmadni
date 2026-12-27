@@ -21,6 +21,8 @@ export const Route = createFileRoute("/library/glossary")({
 const standards = [
   { code: "IAS 16", slug: "ias-16" },
   { code: "IAS 23", slug: "ias-23" },
+  { code: "IFRS 15", slug: "ifrs-15" },
+  { code: "IFRS 16", slug: "ifrs-16" },
 ] as const;
 const entries = standards.flatMap(({ code, slug }) =>
   dipIfrGlossaries[code].terms.map(([id, titleAr, titleEn, paragraph, definitionAr, definitionEn]) => ({
@@ -45,8 +47,8 @@ function sourceLinks(item: (typeof entries)[number]) {
 }
 
 const inputClass = "min-h-11 min-w-0 w-full rounded-lg border border-[#A88765]/50 bg-[#191715] px-3 text-[#FCFBF9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-const cardActionClass = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-semibold text-[#634932] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+const cardActionClass = "inline-flex min-h-11 max-w-full items-center rounded px-1 font-semibold text-[#634932] no-underline hover:bg-[#A88765]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+const actionClass = "inline-flex min-h-11 items-center gap-2 rounded px-1 font-medium text-[#e5c39c] no-underline hover:bg-[#A88765]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function GlossaryPage() {
   const lang = useLibLang();

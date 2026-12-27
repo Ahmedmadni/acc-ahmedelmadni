@@ -35,16 +35,16 @@ export const Route = createFileRoute("/library/standards")({
     const url = "https://ahmedelmadni.com/library/standards";
     return {
       meta: [
-        { title: "IFRS & IAS Standards — English-first Study Library | Ahmed Elmadani" },
+        { title: "IFRS & IAS Standards — Arabic-first Study Library | Ahmed Elmadani" },
         {
           name: "description",
           content:
-            "Study IFRS and IAS standards in English by default, with optional Arabic explanations, worked examples and a bilingual exam question bank.",
+            "Study IFRS and IAS standards in Arabic by default, with complete English learning views, worked examples and a bilingual exam question bank.",
         },
         { property: "og:title", content: "IFRS & IAS Standards — Study Library" },
         {
           property: "og:description",
-          content: "English-first IFRS and IAS learning guides with practical cases, reference materials and exam practice.",
+          content: "Arabic-first IFRS and IAS learning guides with practical cases, reference materials and exam practice.",
         },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/library/standards")({
             url,
             inLanguage: ["ar-SA", "en"],
             description:
-              "English-first IFRS and IAS guides, interactive questions and applied examples with Arabic available on demand.",
+              "Arabic-first IFRS and IAS guides, interactive questions and applied examples with English available on demand.",
             author: {
               "@type": "Person",
               name: "Ahmed Elmadani",

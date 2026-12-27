@@ -90,6 +90,40 @@ export const dipIfrGlossaries = {
       ["capitalisation-rate","معدل الرسملة","Capitalisation rate","14","متوسط مرجّح لتكاليف الاقتراض المنطبقة على الاقتراض العام المؤهل القائم خلال الفترة. يُطبّق على نفقات الأصل المؤهل، ولا يتجاوز المبلغ المُرسمل تكاليف الاقتراض المتحمَّلة خلال الفترة.","The weighted average of borrowing costs applicable to eligible general borrowings outstanding during the period. Apply it to qualifying asset expenditures; the amount capitalised cannot exceed borrowing costs incurred during the period."],
     ],
   },
+  "IFRS 15": {
+    href: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+    terms: [
+      ["ifrs15-contract","عقد مع عميل","Contract with a customer","9","اتفاق يخلق حقوقًا والتزامات قابلة للإنفاذ، ويجب استيفاء شروط الاعتراف بالعقد.","Agreement creating enforceable rights and obligations that meets the contract recognition criteria."],
+      ["ifrs15-performance-obligation","التزام أداء","Performance obligation","22–23","وعد بنقل سلعة أو خدمة متميزة أو سلسلة من سلع أو خدمات متميزة تستوفي الشروط.","Promise to transfer a distinct good/service or a qualifying series of distinct goods/services."],
+      ["ifrs15-distinct","متميزة","Distinct","27–30","يمكن للعميل الانتفاع بها منفردة أو مع موارد متاحة، ويكون الوعد منفصلًا في سياق العقد.","Customer can benefit alone or with available resources and the promise is separately identifiable in context."],
+      ["ifrs15-transaction-price","سعر المعاملة","Transaction price","47","المقابل المتوقع الاستحقاق لقاء النقل، مستبعدًا المبالغ المحصلة لحساب أطراف أخرى.","Consideration expected in exchange for transfer, excluding amounts collected for third parties."],
+      ["ifrs15-variable-consideration","المقابل المتغير","Variable consideration","50–54","مقابل يتغير حسب نتائج مثل خصومات أو غرامات أو مكافآت.","Consideration varying with outcomes such as discounts, penalties or bonuses."],
+      ["ifrs15-reversal-constraint","قيد الانعكاس الجوهري","Significant reversal constraint","56–59","لا يدخل من المقابل المتغير إلا المقدار الذي ترجح بدرجة عالية عدم انعكاس إيراده جوهريًا عند حسم عدم التأكد.","Include variable consideration only to the extent a significant cumulative revenue reversal is highly probable not to occur on resolution."],
+      ["ifrs15-standalone-price","سعر البيع المستقل","Stand-alone selling price","73–79","السعر الذي تباع به سلعة أو خدمة مستقلة للعميل؛ أساس التخصيص النسبي غالبًا.","Price at which a good/service is sold separately to a customer; normally the relative allocation basis."],
+      ["ifrs15-contract-asset","أصل العقد","Contract asset","107","حق في مقابل أداء منقول مشروط بأمر غير مجرد مرور الزمن.","Right to consideration for transferred performance conditional on something other than passage of time."],
+      ["ifrs15-contract-liability","التزام العقد","Contract liability","106","التزام نقل سلعة أو خدمة بعد قبض مقابلها أو استحقاقه قبل النقل.","Obligation to transfer goods/services after receiving or becoming due consideration before transfer."],
+      ["ifrs15-principal-agent","الأصيل والوكيل","Principal and agent","B34–B38","الأصيل يسيطر على المحدد قبل التحويل ويثبت الإجمالي؛ الوكيل يرتب تقديمه ويثبت أجره.","Principal controls the specified item before transfer and recognises gross; agent arranges provision and recognises its fee."],
+      ["ifrs15-contract-cost","تكلفة عقد مرسملة","Capitalised contract cost","91–104","تكلفة الحصول الإضافية القابلة للاسترداد أو تكلفة الوفاء التي تستوفي الشروط؛ ليست أصل العقد.","Recoverable incremental obtaining cost or qualifying fulfilment cost; not a contract asset."],
+      ["ifrs15-significant-financing","مكوّن التمويل الجوهري","Significant financing component","60–65","منفعة تمويل جوهرية من توقيت الدفع؛ يقاس الإيراد بالسعر النقدي ويُفصل أثر التمويل.","Significant financing benefit arising from payment timing; measure revenue at cash price and separate financing effects."],
+    ],
+  },
+  "IFRS 16": {
+    href: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
+    terms: [
+      ["ifrs16-identified-asset","أصل محدد","Identified asset","B13–B19","أصل محدد صراحة أو ضمنًا ولا يملك المورد حق استبدال جوهريًا طوال فترة استخدامه.","Explicitly or implicitly specified asset without substantive supplier substitution rights throughout use."],
+      ["ifrs16-lease-control","السيطرة على الاستخدام","Control of use","9, B21–B30","حق الحصول على معظم منافع الاستخدام وتوجيه كيفية وغرض الاستخدام.","Right to substantially all economic benefits and to direct how and for what purpose asset is used."],
+      ["ifrs16-rou-asset","أصل حق الاستخدام","Right-of-use asset","22–24","أصل يمثل حق المستأجر في استخدام الأصل الأساسي طوال مدة الإيجار.","Asset representing the lessee's right to use the underlying asset over the lease term."],
+      ["ifrs16-lease-liability","التزام الإيجار","Lease liability","26–28","القيمة الحالية للدفعات المؤهلة غير المسددة عند بدء الإيجار.","Present value of qualifying unpaid lease payments at commencement."],
+      ["ifrs16-commencement","تاريخ بدء الإيجار","Commencement date","Appendix A","التاريخ الذي يجعل المؤجر فيه الأصل متاحًا لاستخدام المستأجر.","Date the lessor makes the underlying asset available for the lessee to use."],
+      ["ifrs16-implicit-rate","المعدل الضمني","Interest rate implicit in lease","26, Appendix A","المعدل الذي يساوي القيمة الحالية للدفعات والقيمة المتبقية غير المضمونة بالقيمة العادلة وتكاليف المؤجر المباشرة الأولية.","Rate equating PV of lease payments and unguaranteed residual value to fair value plus lessor initial direct costs."],
+      ["ifrs16-ibr","معدل الاقتراض الإضافي","Incremental borrowing rate","26, Appendix A","معدل اقتراض المستأجر لمدّة وضمان مشابهين للحصول على أصل بقيمة مماثلة للأصل حق الاستخدام في بيئة اقتصادية مشابهة.","Lessee borrowing rate for similar term and security to obtain an asset of value similar to the ROU asset in a similar economic environment."],
+      ["ifrs16-short-term","إيجار قصير الأجل","Short-term lease","5–8, Appendix A","مدة لا تزيد عن 12 شهرًا عند البدء ولا يتضمن خيار شراء؛ يجوز انتخاب إعفاء الاعتراف.","Term of 12 months or less at commencement with no purchase option; a recognition exemption may be elected."],
+      ["ifrs16-low-value","أصل منخفض القيمة","Low-value asset","5, B3–B8","تقييم انخفاض القيمة للأصل الأساسي عندما يكون جديدًا وفق خصائصه، لا قيمة العقد أو حجم المستأجر.","Assessment of underlying asset value when new, based on its characteristics, not lease price or lessee size."],
+      ["ifrs16-modification","تعديل الإيجار","Lease modification","44–46","تغير نطاق أو مقابل الإيجار لم يكن جزءًا من شروطه الأصلية.","Change in lease scope or consideration not included in original terms."],
+      ["ifrs16-finance-lease","إيجار تمويلي للمؤجر","Lessor finance lease","61–66","إيجار ينقل تقريبًا جميع مخاطر ومنافع ملكية الأصل؛ يصنف المؤجر حسب الجوهر.","Lease transferring substantially all ownership risks and rewards; lessor classifies by substance."],
+      ["ifrs16-sale-leaseback","بيع وإعادة استئجار","Sale and leaseback","99–103","نقل أصل ثم استئجاره مجددًا؛ يختبر البيع وفق IFRS 15 أولًا.","Asset transfer followed by leaseback; first test whether sale qualifies under IFRS 15."],
+    ],
+  },
 } as const;
 
 const reviewNotes = {

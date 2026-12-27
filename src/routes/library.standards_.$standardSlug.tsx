@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
-import { lazy, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowUpLeft,
   BookOpenText,
@@ -37,6 +37,7 @@ import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/l
 import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
 import { Ias16StudyWorkbook } from "@/components/library/Ias16StudyWorkbook";
 import { Ias23StudyWorkbook } from "@/components/library/Ias23StudyWorkbook";
+const IfrsTopicWorkbook = lazy(() => import("@/components/library/IfrsTopicWorkbook").then(m => ({ default: m.IfrsTopicWorkbook })));
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -202,6 +203,7 @@ function StandardLearningPage() {
   const practiceCases = getIfrsPracticeCases(standard.code);
   const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
   const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
+  const topicWorkbookCode = standard.code === "IFRS 15" || standard.code === "IFRS 16" ? standard.code : undefined;
   const sectionLinks = SECTION_LINKS.filter(item => (item.id !== "expanded-study" || page.studyExpansion) && (!lessonCode || item.id !== "pitfalls")).flatMap(item =>
     item.id === "example"
       ? [
@@ -218,7 +220,9 @@ function StandardLearningPage() {
           ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
           : additionalSheetCode && item.id === "summary"
             ? [{ id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, item]
-            : [item],
+            : topicWorkbookCode && item.id === "summary"
+              ? [{ id: "ifrs-topic-workbook", ar: "أوراق المراجعة", en: "Study worksheets" }, { id: "ifrs-topic-blueprint", ar: "خريطة المذاكرة", en: "Blueprint" }, { id: "ifrs-topic-exam", ar: "كيف تجيب؟", en: "How to answer" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
+              : [item],
   );
   const [practiceCode, setPracticeCode] = useState<string | null>(null);
   const practiceOpen = practiceCode === standard.code;
@@ -308,7 +312,7 @@ function StandardLearningPage() {
                 {isArabic ? "تنزيل مذكرة شرح IAS 23 (PDF)" : "Download IAS 23 study notes (PDF)"}
               </a>
             )}
-            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : additionalSheetCode ? "#dipifr-standard-cheat-sheet" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : additionalSheetCode ? (isArabic ? "ابدأ بورقة المراجعة" : "Start with the cheat sheet") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
+            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : additionalSheetCode ? "#dipifr-standard-cheat-sheet" : topicWorkbookCode ? "#ifrs-topic-workbook" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : additionalSheetCode ? (isArabic ? "ابدأ بورقة المراجعة" : "Start with the cheat sheet") : topicWorkbookCode ? (isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
               onClick={() => setPracticeCode(standard.code)}
@@ -346,12 +350,13 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : additionalSheetCode ? ["dipifr-standard-cheat-sheet", "example", "questions"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : additionalSheetCode ? ["dipifr-standard-cheat-sheet", "example", "questions"] : topicWorkbookCode ? ["ifrs-topic-workbook", "ifrs-topic-blueprint", "questions"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
         <div className="mt-5">
           <div className="space-y-5">
             {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
             {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
+            {topicWorkbookCode && <Suspense fallback={<p id="ifrs-topic-workbook" role="status" className="rounded-xl p-4">{isArabic ? "جارٍ تحميل أوراق المراجعة…" : "Loading study worksheets…"}</p>}><IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} /></Suspense>}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
             {additionalSheetCode && <DipIfrStandardCheatSheet key={additionalSheetCode} code={additionalSheetCode} lang={lang} />}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
