@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import fs from "node:fs/promises";
+const origin = new URL(process.env.CMA_SMOKE_URL || "http://127.0.0.1:4173");
+assert.ok(["127.0.0.1","localhost","[::1]"].includes(origin.hostname));
+const browser = await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+const out="artifacts/cma-browser/dipifr-standard-practice";await fs.mkdir(out,{recursive:true});
+try{
+ for(const width of [390,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===origin.origin?route.continue():route.abort());
+  const page=await context.newPage(); const errors=[]; const answerRequests=[];page.on("request",r=>{if(r.url().includes("/dipifr-transcripts/")&&r.url().endsWith("/answers.json"))answerRequests.push(r.url());});page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(new URL("/library/dipifr-exams",origin).href,{waitUntil:"domcontentloaded"});
+  await page.locator("[data-mock-choose='1']").waitFor({timeout:90000});
+  await page.locator("[data-mock-choose='1']").click();
+  await page.locator("[data-mock-start]").click();
+  await page.locator("[data-mock-attempt]").waitFor();
+  const full=await page.evaluate(()=>localStorage.getItem("dipifr-mock-attempt-v1:dipifr-mock-01"));
+  await page.getByTitle("العودة إلى النماذج").click();
+  await page.locator("[data-mock-catalog-view='standards']").click();
+  await page.locator("[data-mock-standard-select]").selectOption("IAS 23");
+  await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').waitFor();
+  const cards=await page.locator("[data-mock-practice-card]").count(); assert.ok(cards>5,`Only ${cards} matching cards`);
+  await page.locator("[data-mock-source-select]").selectOption("dipifr-bpp-current-");
+  await page.locator('[data-mock-practice-choose="dipifr-bpp-current-q05"]').waitFor();
+  assert.equal(await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').count(),0);
+  await page.locator("[data-mock-source-select]").selectOption("all");
+  await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').waitFor();
+  await page.screenshot({path:`${out}/standard-${width}.png`});
+  const geometry=await page.evaluate(()=>({vw:innerWidth,sw:document.documentElement.scrollWidth,oversize:[...document.querySelectorAll(".dipifr-mock-root *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left<-2)}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal??e.className,width:e.getBoundingClientRect().width}))}));assert.ok(geometry.sw<=geometry.vw+1,JSON.stringify(geometry));
+  await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').click();
+  assert.equal(await page.locator("input[name=dipifr-mode]").count(),1);
+  await page.locator("[data-mock-start]").click();
+  await page.locator("[data-mock-attempt]").waitFor();
+  const question=page.locator('[data-source-transcript="question"][data-source-entry="Q08"]');await question.waitFor();
+  assert.ok((await question.innerText()).length>200);assert.equal(answerRequests.length,0);
+  await page.screenshot({path:`${out}/source-${width}.png`});
+  if(width<900)await page.locator("[data-mock-mobile-tab=answer]").click();
+  await page.locator(".dm-editor:visible").fill("Source practice answer");
+  await page.waitForFunction(()=>localStorage.getItem("dipifr-mock-attempt-v1:dipifr-bpp-q08")?.includes("Source practice answer"));
+  await page.reload({waitUntil:"domcontentloaded"});await page.locator("[data-mock-resume]").waitFor();
+  await page.locator("[data-mock-resume]").click();await page.locator("[data-mock-attempt]").waitFor();
+  assert.equal(await page.locator("[data-mock-attempt]").getAttribute("data-mode"),"single");
+  const preserved=await page.evaluate(()=>localStorage.getItem("dipifr-mock-attempt-v1:dipifr-mock-01"));
+  assert.equal(preserved,full);
+  await page.locator("[data-mock-practice-reveal]").click();
+  await page.locator("[data-mock-confirm]").click();
+  await page.locator(".dm-source-review").waitFor();
+  assert.match(await page.locator(".dm-source-review").innerText(),/Source practice answer/);
+  const answer=page.locator('[data-source-transcript="answer"][data-source-entry="Q08"]');await answer.waitFor();assert.ok((await answer.innerText()).length>200);assert.equal(answerRequests.length,1);
+  assert.equal(errors.length,0,errors.join("\n"));
+  await page.screenshot({path:`${out}/review-${width}.png`});
+  console.log(`PASS ${width}: ${cards} IAS 23 cards, original attempt preserved, correct question transcript and matching answer loaded only after submit`);
+  await context.close();
+ }
+}finally{await browser.close();}

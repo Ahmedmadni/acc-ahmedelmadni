@@ -5,6 +5,7 @@ export type MockQuestion = {
   number: number;
   title: string;
   standards: string[];
+  sourceScan?: { label: string; reference: string; edition: "bpp-2024-25" | "bpp-2026-27" | "acca-2013-22"; entryId: string; };
   exhibits: {
     title: string;
     paragraphs?: string[];

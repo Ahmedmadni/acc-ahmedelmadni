@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ChevronRight, Info } from "lucide-react";
 import type { MockQuestion } from "@/lib/dipifr-mock-types";
 
@@ -9,11 +10,12 @@ export function EnrichmentBadge({ part, language = "ar" }: { part: MockQuestion[
 }
 
 export function QuestionPaper({
-  question, partId, onPart,
-}: { question: MockQuestion; partId?: string; onPart?: (id: string) => void }) {
+  question, partId, onPart, standalone = false,
+}: { question: MockQuestion; partId?: string; onPart?: (id: string) => void; standalone?: boolean }) {
+  if (question.sourceScan) return <section className="dm-question-document" dir="ltr" lang="en"><header className="dm-document-head"><div><span>{question.sourceScan.label} · {question.sourceScan.reference}</span><h2>{question.title}</h2></div><span className="dm-document-marks">{question.parts.reduce((n,p)=>n+p.marks,0)} marks</span></header><SourceTranscript source={question.sourceScan} kind="question" /></section>;
   return <section className="dm-question-document" dir="ltr" lang="en" aria-label={`Question ${question.number} paper`}>
     <header className="dm-document-head">
-      <div><span>QUESTION {question.number} / 4</span><h2>{question.title}</h2></div>
+      <div><span>QUESTION {question.number}{standalone ? "" : " / 4"}</span><h2>{question.title}</h2></div>
       <span className="dm-document-marks">25 marks</span>
     </header>
     {question.exhibits.map((exhibit, index) => <section className="dm-exhibit" key={index}>
@@ -31,5 +33,47 @@ export function QuestionPaper({
         {onPart && <button className="dm-inline" type="button" onClick={() => onPart(part.id)}>Answer {part.label} <ChevronRight size={14}/></button>}
       </div>)}
     </section>
+  </section>;
+}
+
+type TranscriptSource = NonNullable<MockQuestion["sourceScan"]>;
+type TranscriptPage = { page: number; start: number; end: number; unit: string; text: string; method: "ocr" | "pdf-text"; lowConfidence?: number; wordCount?: number };
+type TranscriptRecord = { id: string; edition: string; kind: "question" | "answer"; method: "ocr" | "pdf-text"; pages: TranscriptPage[] };
+const transcriptCache = new Map<string, Promise<Record<string, TranscriptRecord>>>();
+function getTranscriptCollection(edition: TranscriptSource["edition"], kind: TranscriptRecord["kind"]) {
+  const path = `/dipifr-transcripts/${edition}/${kind === "question" ? "questions" : "answers"}.json`;
+  let request = transcriptCache.get(path);
+  if (!request) {
+    request = fetch(path).then(response => {
+      if (!response.ok) throw new Error("Transcript not available");
+      return response.json() as Promise<Record<string, TranscriptRecord>>;
+    }).catch(error => { transcriptCache.delete(path); throw error; });
+    transcriptCache.set(path, request);
+  }
+  return request;
+}
+export function SourceTranscript({source, kind}: { source: TranscriptSource; kind: TranscriptRecord["kind"] }) {
+  const [retry, setRetry] = useState(0);
+  const key = `${source.edition}/${source.entryId}/${kind}`;
+  const [state, setState] = useState<{key: string; record?: TranscriptRecord; error?: boolean}>({key});
+  useEffect(() => {
+    let active = true;
+    setState({key});
+    getTranscriptCollection(source.edition, kind).then(collection => {
+      const record = collection[source.entryId];
+      if (!record || record.id !== source.entryId || record.edition !== source.edition || record.kind !== kind || !record.pages?.length) throw new Error("Transcript identity mismatch");
+      if (active) setState({key, record});
+    }).catch(() => { if (active) setState({key, error: true}); });
+    return () => { active = false; };
+  }, [key, source.edition, source.entryId, kind, retry]);
+  if (state.key !== key || (!state.record && !state.error)) return <p role="status" dir="rtl">جارٍ تحميل {kind === "question" ? "نص السؤال" : "نص الإجابة"}…</p>;
+  if (state.error || !state.record) return <div role="alert" dir="rtl"><p>تعذّر تحميل النص المطابق لهذا السؤال.</p><button type="button" className="dm-secondary" onClick={() => setRetry(value=>value+1)}>إعادة المحاولة</button></div>;
+  const record = state.record;
+  return <section data-source-transcript={kind} data-source-entry={record.id} className="dm-source-transcript">
+    <p className="dm-transcript-note" dir="rtl">{record.method === "ocr" ? "نص مستخرج آليًا من الصفحات الممسوحة؛ لم يُراجع حرفيًا. قد تتأثر بعض الأرقام أو الرموز أو الجداول. راجع ملف المصدر قبل اعتماد الحسابات." : "نص مستخرج من الطبقة النصية لملف المصدر. قد يختلف تنسيق الجداول عن الأصل."}</p>
+    {record.pages.map((page, index) => <section key={index} className="dm-transcript-page">
+      <small dir="rtl">صفحة PDF الأصلية {page.page}</small>
+      <pre dir="ltr" lang="en">{page.text}</pre>
+    </section>)}
   </section>;
 }

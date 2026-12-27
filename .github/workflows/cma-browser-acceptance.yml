@@ -5,6 +5,11 @@ on:
     paths:
       - 'scripts/browser/cma-acceptance.mjs'
       - 'scripts/browser/dipifr-mock-exam.mjs'
+      - 'scripts/browser/dipifr-standard-practice.mjs'
+      - 'src/lib/dipifr-standard-practice.ts'
+      - 'src/data/dipifr-kit-*.json'
+      - 'src/data/dipifr-acca-historical-index.json'
+      - 'public/dipifr-transcripts/**'
       - 'scripts/browser/ias23-full-workbook.mjs'
       - 'scripts/browser/ias16-full-workbook.mjs'
       - 'scripts/browser/library-certifications.mjs'
@@ -71,6 +76,7 @@ jobs:
           done
           curl -fsS --max-time 20 "$CMA_SMOKE_URL/library/cma" -o /dev/null
           node scripts/browser/dipifr-mock-exam.mjs
+          node scripts/browser/dipifr-standard-practice.mjs
           node scripts/browser/library-certifications.mjs
           IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias23-full-workbook.mjs
           IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias16-full-workbook.mjs

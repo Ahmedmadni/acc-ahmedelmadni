@@ -1,0 +1,1788 @@
+[
+  {
+    "id": "Q01",
+    "number": 1,
+    "title": "Omega 15 (Dec 2011, amended)",
+    "group": "Regulatory & conceptual framework",
+    "standards": [
+      "Conceptual Framework",
+      "IFRS S1",
+      "IFRS S2",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 3,
+    "sourcePages": [
+      "questions/q01-026.webp"
+    ],
+    "answerPages": [
+      "answers/p105.webp",
+      "answers/p106.webp",
+      "answers/p107.webp"
+    ]
+  },
+  {
+    "id": "Q02",
+    "number": 2,
+    "title": "Mocca",
+    "group": "Revenue",
+    "standards": [
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 4,
+    "sourcePages": [
+      "questions/q02-027.webp"
+    ],
+    "answerPages": [
+      "answers/p107.webp",
+      "answers/p108.webp",
+      "answers/p109.webp",
+      "answers/p110.webp"
+    ]
+  },
+  {
+    "id": "Q03",
+    "number": 3,
+    "title": "Kalya (Dec 2015, amended)",
+    "group": "Revenue",
+    "standards": [
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 5,
+    "sourcePages": [
+      "questions/q03-028.webp",
+      "questions/q03-029.webp"
+    ],
+    "answerPages": [
+      "answers/p110.webp",
+      "answers/p111.webp",
+      "answers/p112.webp"
+    ]
+  },
+  {
+    "id": "Q04",
+    "number": 4,
+    "title": "Delta (Dec 2019, amended)",
+    "group": "Revenue",
+    "standards": [
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 6,
+    "sourcePages": [
+      "questions/q04-029.webp"
+    ],
+    "answerPages": [
+      "answers/p112.webp",
+      "answers/p113.webp",
+      "answers/p114.webp"
+    ]
+  },
+  {
+    "id": "Q05",
+    "number": 5,
+    "title": "Delta (Dec 2021)",
+    "group": "Revenue",
+    "standards": [
+      "IFRS 15",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 7,
+    "sourcePages": [
+      "questions/q05-030.webp"
+    ],
+    "answerPages": [
+      "answers/p114.webp",
+      "answers/p115.webp",
+      "answers/p116.webp",
+      "answers/p117.webp"
+    ]
+  },
+  {
+    "id": "Q06",
+    "number": 6,
+    "title": "Omikron",
+    "group": "Tangible non-current assets",
+    "standards": [
+      "IAS 36"
+    ],
+    "complete": true,
+    "printedPage": 8,
+    "sourcePages": [
+      "questions/q06-031.webp",
+      "questions/q06-032.webp"
+    ],
+    "answerPages": [
+      "answers/p117.webp",
+      "answers/p118.webp",
+      "answers/p119.webp"
+    ]
+  },
+  {
+    "id": "Q07",
+    "number": 7,
+    "title": "Dougal",
+    "group": "Tangible non-current assets",
+    "standards": [
+      "IAS 16",
+      "IAS 40",
+      "IAS 21",
+      "IAS 23",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 9,
+    "sourcePages": [
+      "questions/q07-032.webp",
+      "questions/q07-033.webp"
+    ],
+    "answerPages": [
+      "answers/p119.webp",
+      "answers/p120.webp",
+      "answers/p121.webp"
+    ]
+  },
+  {
+    "id": "Q08",
+    "number": 8,
+    "title": "Gamma (Dec 2020, amended)",
+    "group": "Tangible non-current assets",
+    "standards": [
+      "IAS 16",
+      "IAS 23",
+      "IFRS 9",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 10,
+    "sourcePages": [
+      "questions/q08-033.webp",
+      "questions/q08-034.webp"
+    ],
+    "answerPages": [
+      "answers/p121.webp",
+      "answers/p122.webp",
+      "answers/p123.webp",
+      "answers/p124.webp"
+    ]
+  },
+  {
+    "id": "Q09",
+    "number": 9,
+    "title": "Gamma (Dec 2021)",
+    "group": "Tangible non-current assets",
+    "standards": [
+      "IAS 16",
+      "IAS 23",
+      "IFRS 10",
+      "IFRS 5",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 11,
+    "sourcePages": [
+      "questions/q09-034.webp",
+      "questions/q09-035.webp"
+    ],
+    "answerPages": [
+      "answers/p124.webp",
+      "answers/p125.webp",
+      "answers/p126.webp",
+      "answers/p127.webp"
+    ]
+  },
+  {
+    "id": "Q10",
+    "number": 10,
+    "title": "Wiltshire",
+    "group": "Leases",
+    "standards": [
+      "IFRS 16",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 13,
+    "sourcePages": [
+      "questions/q10-036.webp",
+      "questions/q10-037.webp"
+    ],
+    "answerPages": [
+      "answers/p127.webp",
+      "answers/p128.webp",
+      "answers/p129.webp",
+      "answers/p130.webp",
+      "answers/p131.webp"
+    ]
+  },
+  {
+    "id": "Q11",
+    "number": 11,
+    "title": "Delta (Jun 2015, amended)",
+    "group": "Leases",
+    "standards": [
+      "IFRS 16",
+      "IAS 40",
+      "IFRS 15",
+      "IFRS 9",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 14,
+    "sourcePages": [
+      "questions/q11-037.webp",
+      "questions/q11-038.webp"
+    ],
+    "answerPages": [
+      "answers/p131.webp",
+      "answers/p132.webp",
+      "answers/p133.webp",
+      "answers/p134.webp"
+    ]
+  },
+  {
+    "id": "Q12",
+    "number": 12,
+    "title": "Gamma (Jun 2019, amended)",
+    "group": "Leases",
+    "standards": [
+      "IFRS 16",
+      "IAS 40",
+      "IFRS 2",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 15,
+    "sourcePages": [
+      "questions/q12-038.webp",
+      "questions/q12-039.webp"
+    ],
+    "answerPages": [
+      "answers/p134.webp",
+      "answers/p135.webp",
+      "answers/p136.webp"
+    ]
+  },
+  {
+    "id": "Q13",
+    "number": 13,
+    "title": "Gamma (Dec 2019)",
+    "group": "Leases",
+    "standards": [
+      "IFRS 9",
+      "IFRS 11",
+      "IAS 2"
+    ],
+    "complete": true,
+    "printedPage": 16,
+    "sourcePages": [
+      "questions/q13-039.webp",
+      "questions/q13-040.webp"
+    ],
+    "answerPages": [
+      "answers/p136.webp",
+      "answers/p137.webp"
+    ]
+  },
+  {
+    "id": "Q14",
+    "number": 14,
+    "title": "Omega (Sep 2020)",
+    "group": "Leases",
+    "standards": [
+      "IFRS 16",
+      "IFRS 8",
+      "IAS 8"
+    ],
+    "complete": true,
+    "printedPage": 17,
+    "sourcePages": [
+      "questions/q14-040.webp",
+      "questions/q14-041.webp"
+    ],
+    "answerPages": [
+      "answers/p137.webp",
+      "answers/p138.webp",
+      "answers/p139.webp"
+    ]
+  },
+  {
+    "id": "Q15",
+    "number": 15,
+    "title": "Omega (Dec 2021)",
+    "group": "Intangible assets & goodwill",
+    "standards": [
+      "Conceptual Framework",
+      "IAS 38",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 18,
+    "sourcePages": [
+      "questions/q15-041.webp",
+      "questions/q15-042.webp"
+    ],
+    "answerPages": [
+      "answers/p139.webp",
+      "answers/p140.webp",
+      "answers/p141.webp"
+    ]
+  },
+  {
+    "id": "Q16",
+    "number": 16,
+    "title": "Delta (Dec 2022)",
+    "group": "Intangible assets & goodwill",
+    "standards": [
+      "IAS 38",
+      "IAS 2",
+      "IAS 10",
+      "IFRS 9",
+      "IAS 19"
+    ],
+    "complete": true,
+    "printedPage": 19,
+    "sourcePages": [
+      "questions/q16-042.webp",
+      "questions/q16-043.webp"
+    ],
+    "answerPages": [
+      "answers/p141.webp",
+      "answers/p142.webp",
+      "answers/p143.webp",
+      "answers/p144.webp"
+    ]
+  },
+  {
+    "id": "Q17",
+    "number": 17,
+    "title": "Worldwide Fuels",
+    "group": "Provisions & contingencies",
+    "standards": [
+      "IAS 37",
+      "IAS 16"
+    ],
+    "complete": true,
+    "printedPage": 21,
+    "sourcePages": [
+      "questions/q17-044.webp"
+    ],
+    "answerPages": [
+      "answers/p144.webp",
+      "answers/p145.webp",
+      "answers/p146.webp"
+    ]
+  },
+  {
+    "id": "Q18",
+    "number": 18,
+    "title": "Delta (Jun 2012, amended)",
+    "group": "Provisions & contingencies",
+    "standards": [
+      "IAS 37",
+      "IAS 16",
+      "IFRS 6",
+      "IFRS 2",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 22,
+    "sourcePages": [
+      "questions/q18-045.webp",
+      "questions/q18-046.webp"
+    ],
+    "answerPages": [
+      "answers/p146.webp",
+      "answers/p147.webp",
+      "answers/p148.webp"
+    ]
+  },
+  {
+    "id": "Q19",
+    "number": 19,
+    "title": "Epsilon (Dec 2019, amended)",
+    "group": "Provisions & contingencies",
+    "standards": [
+      "IAS 37",
+      "IAS 8",
+      "IAS 1"
+    ],
+    "complete": true,
+    "printedPage": 23,
+    "sourcePages": [
+      "questions/q19-046.webp",
+      "questions/q19-047.webp"
+    ],
+    "answerPages": [
+      "answers/p148.webp",
+      "answers/p149.webp",
+      "answers/p150.webp"
+    ]
+  },
+  {
+    "id": "Q20",
+    "number": 20,
+    "title": "Omicron 2 (Dec 2011, amended)",
+    "group": "Employee benefits",
+    "standards": [
+      "IAS 19"
+    ],
+    "complete": true,
+    "printedPage": 24,
+    "sourcePages": [
+      "questions/q20-047.webp",
+      "questions/q20-048.webp"
+    ],
+    "answerPages": [
+      "answers/p150.webp",
+      "answers/p151.webp",
+      "answers/p152.webp"
+    ]
+  },
+  {
+    "id": "Q21",
+    "number": 21,
+    "title": "Delta (Jun 2022)",
+    "group": "Employee benefits",
+    "standards": [
+      "IAS 19",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 25,
+    "sourcePages": [
+      "questions/q21-048.webp",
+      "questions/q21-049.webp"
+    ],
+    "answerPages": [
+      "answers/p152.webp",
+      "answers/p153.webp",
+      "answers/p154.webp",
+      "answers/p155.webp"
+    ]
+  },
+  {
+    "id": "Q22",
+    "number": 22,
+    "title": "Kappa (Jun 2016, amended)",
+    "group": "Financial instruments",
+    "standards": [
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 26,
+    "sourcePages": [
+      "questions/q22-049.webp",
+      "questions/q22-050.webp"
+    ],
+    "answerPages": [
+      "answers/p155.webp",
+      "answers/p156.webp",
+      "answers/p157.webp"
+    ]
+  },
+  {
+    "id": "Q23",
+    "number": 23,
+    "title": "Seltec",
+    "group": "Financial instruments",
+    "standards": [
+      "IFRS 9",
+      "IAS 32"
+    ],
+    "complete": true,
+    "printedPage": 27,
+    "sourcePages": [
+      "questions/q23-050.webp",
+      "questions/q23-051.webp"
+    ],
+    "answerPages": [
+      "answers/p157.webp",
+      "answers/p158.webp",
+      "answers/p159.webp"
+    ]
+  },
+  {
+    "id": "Q24",
+    "number": 24,
+    "title": "Delta (Dec 2012, amended)",
+    "group": "Financial instruments",
+    "standards": [
+      "IFRS 9",
+      "IAS 32",
+      "IAS 16",
+      "IAS 37",
+      "IAS 21"
+    ],
+    "complete": true,
+    "printedPage": 28,
+    "sourcePages": [
+      "questions/q24-051.webp",
+      "questions/q24-052.webp"
+    ],
+    "answerPages": [
+      "answers/p159.webp",
+      "answers/p160.webp",
+      "answers/p161.webp",
+      "answers/p162.webp",
+      "answers/p163.webp"
+    ]
+  },
+  {
+    "id": "Q25",
+    "number": 25,
+    "title": "Epsilon",
+    "group": "Financial instruments",
+    "standards": [
+      "IFRS 9",
+      "IAS 32",
+      "IFRS 10"
+    ],
+    "complete": true,
+    "printedPage": 29,
+    "sourcePages": [
+      "questions/q25-052.webp",
+      "questions/q25-053.webp"
+    ],
+    "answerPages": [
+      "answers/p163.webp",
+      "answers/p164.webp",
+      "answers/p165.webp"
+    ]
+  },
+  {
+    "id": "Q26",
+    "number": 26,
+    "title": "Kirkham",
+    "group": "Tax",
+    "standards": [
+      "IAS 12",
+      "IFRS 9",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 36",
+      "IAS 38",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 30,
+    "sourcePages": [
+      "questions/q26-053.webp",
+      "questions/q26-054.webp",
+      "questions/q26-055.webp"
+    ],
+    "answerPages": [
+      "answers/p165.webp",
+      "answers/p166.webp",
+      "answers/p167.webp"
+    ]
+  },
+  {
+    "id": "Q27",
+    "number": 27,
+    "title": "Edgworth (Jun 2016, amended)",
+    "group": "Tax",
+    "standards": [
+      "IAS 12"
+    ],
+    "complete": true,
+    "printedPage": 32,
+    "sourcePages": [
+      "questions/q27-055.webp",
+      "questions/q27-056.webp"
+    ],
+    "answerPages": [
+      "answers/p167.webp",
+      "answers/p168.webp",
+      "answers/p169.webp"
+    ]
+  },
+  {
+    "id": "Q28",
+    "number": 28,
+    "title": "Omega (Jun 2014, amended)",
+    "group": "Foreign currency",
+    "standards": [
+      "IAS 21",
+      "IAS 38",
+      "IFRS 13",
+      "IAS 16"
+    ],
+    "complete": true,
+    "printedPage": 33,
+    "sourcePages": [
+      "questions/q28-056.webp",
+      "questions/q28-057.webp"
+    ],
+    "answerPages": [
+      "answers/p169.webp",
+      "answers/p170.webp",
+      "answers/p171.webp"
+    ]
+  },
+  {
+    "id": "Q29",
+    "number": 29,
+    "title": "Denshaw (Jun 2017, amended)",
+    "group": "Foreign currency",
+    "standards": [
+      "IAS 21",
+      "IFRS 11",
+      "IAS 2",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 34,
+    "sourcePages": [
+      "questions/q29-057.webp",
+      "questions/q29-058.webp"
+    ],
+    "answerPages": [
+      "answers/p171.webp",
+      "answers/p172.webp",
+      "answers/p173.webp"
+    ]
+  },
+  {
+    "id": "Q30",
+    "number": 30,
+    "title": "Gamma (Sep 2020, amended)",
+    "group": "Foreign currency",
+    "standards": [
+      "IAS 21",
+      "IAS 16",
+      "IAS 37"
+    ],
+    "complete": true,
+    "printedPage": 36,
+    "sourcePages": [
+      "questions/q30-059.webp",
+      "questions/q30-060.webp"
+    ],
+    "answerPages": [
+      "answers/p173.webp",
+      "answers/p174.webp",
+      "answers/p175.webp",
+      "answers/p176.webp"
+    ]
+  },
+  {
+    "id": "Q31",
+    "number": 31,
+    "title": "Omega (Jun 2015, amended)",
+    "group": "Agriculture, mineral resources & inventories",
+    "standards": [
+      "IAS 41",
+      "IFRS for SMEs",
+      "Conceptual Framework"
+    ],
+    "complete": true,
+    "printedPage": 37,
+    "sourcePages": [
+      "questions/q31-060.webp"
+    ],
+    "answerPages": [
+      "answers/p176.webp",
+      "answers/p177.webp",
+      "answers/p178.webp",
+      "answers/p179.webp"
+    ]
+  },
+  {
+    "id": "Q32",
+    "number": 32,
+    "title": "Okawa (Dec 2015, amended)",
+    "group": "Agriculture, mineral resources & inventories",
+    "standards": [
+      "IFRS 6",
+      "IAS 2"
+    ],
+    "complete": true,
+    "printedPage": 38,
+    "sourcePages": [
+      "questions/q32-061.webp"
+    ],
+    "answerPages": [
+      "answers/p179.webp",
+      "answers/p180.webp",
+      "answers/p181.webp"
+    ]
+  },
+  {
+    "id": "Q33",
+    "number": 33,
+    "title": "Delta (Sep 2020)",
+    "group": "Agriculture, mineral resources & inventories",
+    "standards": [
+      "IAS 12",
+      "IAS 41"
+    ],
+    "complete": true,
+    "printedPage": 38,
+    "sourcePages": [
+      "questions/q33-061.webp",
+      "questions/q33-062.webp"
+    ],
+    "answerPages": [
+      "answers/p181.webp",
+      "answers/p182.webp",
+      "answers/p183.webp"
+    ]
+  },
+  {
+    "id": "Q34",
+    "number": 34,
+    "title": "Delta (Jun 2021)",
+    "group": "Agriculture, mineral resources & inventories",
+    "standards": [
+      "IAS 41",
+      "IFRS 9",
+      "IFRS 3",
+      "IFRS 10"
+    ],
+    "complete": true,
+    "printedPage": 40,
+    "sourcePages": [
+      "questions/q34-063.webp",
+      "questions/q34-064.webp"
+    ],
+    "answerPages": [
+      "answers/p183.webp",
+      "answers/p184.webp",
+      "answers/p185.webp",
+      "answers/p186.webp"
+    ]
+  },
+  {
+    "id": "Q35",
+    "number": 35,
+    "title": "Omega (Dec 2022)",
+    "group": "Agriculture, mineral resources & inventories",
+    "standards": [
+      "IFRS 3",
+      "IAS 10",
+      "IAS 2",
+      "IAS 16",
+      "IAS 36"
+    ],
+    "complete": true,
+    "printedPage": 41,
+    "sourcePages": [
+      "questions/q35-064.webp",
+      "questions/q35-065.webp"
+    ],
+    "answerPages": [
+      "answers/p186.webp",
+      "answers/p187.webp",
+      "answers/p188.webp"
+    ]
+  },
+  {
+    "id": "Q36",
+    "number": 36,
+    "title": "Delta (Jun 2019, amended)",
+    "group": "Share-based payment",
+    "standards": [
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 42,
+    "sourcePages": [
+      "questions/q36-065.webp",
+      "questions/q36-066.webp",
+      "questions/q36-067.webp"
+    ],
+    "answerPages": [
+      "answers/p188.webp",
+      "answers/p189.webp",
+      "answers/p190.webp"
+    ]
+  },
+  {
+    "id": "Q37",
+    "number": 37,
+    "title": "Dart",
+    "group": "Share-based payment",
+    "standards": [
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 44,
+    "sourcePages": [
+      "questions/q37-067.webp",
+      "questions/q37-068.webp"
+    ],
+    "answerPages": [
+      "answers/p190.webp",
+      "answers/p191.webp",
+      "answers/p192.webp"
+    ]
+  },
+  {
+    "id": "Q38",
+    "number": 38,
+    "title": "Roma (Jun 2016, amended)",
+    "group": "Share-based payment",
+    "standards": [
+      "IFRS 2",
+      "IAS 37",
+      "IAS 24",
+      "IAS 38"
+    ],
+    "complete": false,
+    "printedPage": 46,
+    "sourcePages": [],
+    "answerPages": []
+  },
+  {
+    "id": "Q39",
+    "number": 39,
+    "title": "Gamma (Jun 2022)",
+    "group": "Share-based payment",
+    "standards": [
+      "IFRS 2",
+      "IAS 16",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 47,
+    "sourcePages": [
+      "questions/q39-069.webp",
+      "questions/q39-070.webp"
+    ],
+    "answerPages": [
+      "answers/p194.webp",
+      "answers/p195.webp",
+      "answers/p196.webp",
+      "answers/p197.webp"
+    ]
+  },
+  {
+    "id": "Q40",
+    "number": 40,
+    "title": "Belloso",
+    "group": "Reporting financial performance",
+    "standards": [
+      "IFRS 15",
+      "IAS 2",
+      "IAS 32",
+      "IFRS 9",
+      "IAS 37",
+      "IAS 16",
+      "IAS 28"
+    ],
+    "complete": true,
+    "printedPage": 48,
+    "sourcePages": [
+      "questions/q40-070.webp",
+      "questions/q40-071.webp"
+    ],
+    "answerPages": [
+      "answers/p197.webp",
+      "answers/p198.webp",
+      "answers/p199.webp"
+    ]
+  },
+  {
+    "id": "Q41",
+    "number": 41,
+    "title": "Delta (Dec 2013, amended)",
+    "group": "Reporting financial performance",
+    "standards": [
+      "IFRS 9",
+      "IFRS 5",
+      "IFRS 16",
+      "IAS 19"
+    ],
+    "complete": true,
+    "printedPage": 49,
+    "sourcePages": [
+      "questions/q41-071.webp",
+      "questions/q41-072.webp"
+    ],
+    "answerPages": [
+      "answers/p199.webp",
+      "answers/p200.webp",
+      "answers/p201.webp"
+    ]
+  },
+  {
+    "id": "Q42",
+    "number": 42,
+    "title": "Delta (Dec 2020)",
+    "group": "Reporting financial performance",
+    "standards": [
+      "IFRS 2",
+      "IAS 16",
+      "IAS 40",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 51,
+    "sourcePages": [
+      "questions/q42-073.webp",
+      "questions/q42-074.webp"
+    ],
+    "answerPages": [
+      "answers/p201.webp",
+      "answers/p202.webp",
+      "answers/p203.webp",
+      "answers/p204.webp"
+    ]
+  },
+  {
+    "id": "Q43",
+    "number": 43,
+    "title": "Omega (Dec 2020)",
+    "group": "Reporting financial performance",
+    "standards": [
+      "IFRS 6",
+      "IAS 10",
+      "IFRS S1",
+      "IFRS S2"
+    ],
+    "complete": true,
+    "printedPage": 52,
+    "sourcePages": [
+      "questions/q43-074.webp",
+      "questions/q43-075.webp"
+    ],
+    "answerPages": [
+      "answers/p204.webp",
+      "answers/p205.webp",
+      "answers/p206.webp"
+    ]
+  },
+  {
+    "id": "Q44",
+    "number": 44,
+    "title": "Townsend",
+    "group": "Earnings per share",
+    "standards": [
+      "IAS 33"
+    ],
+    "complete": true,
+    "printedPage": 53,
+    "sourcePages": [
+      "questions/q44-075.webp",
+      "questions/q44-076.webp"
+    ],
+    "answerPages": [
+      "answers/p206.webp",
+      "answers/p207.webp",
+      "answers/p208.webp"
+    ]
+  },
+  {
+    "id": "Q45",
+    "number": 45,
+    "title": "Gamma (Jun 2021)",
+    "group": "Earnings per share",
+    "standards": [
+      "IAS 33",
+      "IFRS 16",
+      "IAS 16",
+      "IAS 21"
+    ],
+    "complete": true,
+    "printedPage": 54,
+    "sourcePages": [
+      "questions/q45-076.webp",
+      "questions/q45-077.webp"
+    ],
+    "answerPages": [
+      "answers/p208.webp",
+      "answers/p209.webp",
+      "answers/p210.webp"
+    ]
+  },
+  {
+    "id": "Q46",
+    "number": 46,
+    "title": "Gamma (Dec 2022)",
+    "group": "Earnings per share",
+    "standards": [
+      "IAS 33",
+      "IAS 40",
+      "IAS 36",
+      "IFRS 15",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 55,
+    "sourcePages": [
+      "questions/q46-077.webp",
+      "questions/q46-078.webp",
+      "questions/q46-079.webp"
+    ],
+    "answerPages": [
+      "answers/p210.webp",
+      "answers/p211.webp",
+      "answers/p212.webp"
+    ]
+  },
+  {
+    "id": "Q47",
+    "number": 47,
+    "title": "Ontario",
+    "group": "Related parties & segments",
+    "standards": [
+      "IFRS 9",
+      "IAS 8",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 57,
+    "sourcePages": [
+      "questions/q47-079.webp",
+      "questions/q47-080.webp"
+    ],
+    "answerPages": [
+      "answers/p212.webp",
+      "answers/p213.webp",
+      "answers/p214.webp"
+    ]
+  },
+  {
+    "id": "Q48",
+    "number": 48,
+    "title": "Omega (Dec 2014, amended)",
+    "group": "Related parties & segments",
+    "standards": [
+      "IFRS 8",
+      "IFRS 2",
+      "IFRS 5",
+      "IAS 36"
+    ],
+    "complete": true,
+    "printedPage": 58,
+    "sourcePages": [
+      "questions/q48-080.webp",
+      "questions/q48-081.webp"
+    ],
+    "answerPages": [
+      "answers/p214.webp",
+      "answers/p215.webp",
+      "answers/p216.webp",
+      "answers/p217.webp"
+    ]
+  },
+  {
+    "id": "Q49",
+    "number": 49,
+    "title": "Omega (Jun 2022)",
+    "group": "Related parties & segments",
+    "standards": [
+      "IFRS 8",
+      "IFRS 10",
+      "IAS 40",
+      "IAS 1",
+      "IAS 8"
+    ],
+    "complete": true,
+    "printedPage": 59,
+    "sourcePages": [
+      "questions/q49-081.webp",
+      "questions/q49-082.webp"
+    ],
+    "answerPages": [
+      "answers/p217.webp",
+      "answers/p218.webp",
+      "answers/p219.webp"
+    ]
+  },
+  {
+    "id": "Q50",
+    "number": 50,
+    "title": "Whitebirk",
+    "group": "SMEs",
+    "standards": [
+      "IFRS for SMEs",
+      "IFRS 3",
+      "IAS 38",
+      "IAS 40"
+    ],
+    "complete": true,
+    "printedPage": 60,
+    "sourcePages": [
+      "questions/q50-082.webp",
+      "questions/q50-083.webp"
+    ],
+    "answerPages": [
+      "answers/p219.webp",
+      "answers/p220.webp",
+      "answers/p221.webp"
+    ]
+  },
+  {
+    "id": "Q51",
+    "number": 51,
+    "title": "Epsilon (Jun 2021)",
+    "group": "SMEs",
+    "standards": [
+      "IFRS for SMEs",
+      "IFRS 3",
+      "IFRS 9",
+      "IAS 8"
+    ],
+    "complete": true,
+    "printedPage": 61,
+    "sourcePages": [
+      "questions/q51-083.webp",
+      "questions/q51-084.webp"
+    ],
+    "answerPages": [
+      "answers/p221.webp",
+      "answers/p222.webp",
+      "answers/p223.webp"
+    ]
+  },
+  {
+    "id": "Q52",
+    "number": 52,
+    "title": "Alpha (Dec 2019)",
+    "group": "Consolidated financial position",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 19",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 62,
+    "sourcePages": [
+      "questions/q52-084.webp",
+      "questions/q52-085.webp",
+      "questions/q52-086.webp"
+    ],
+    "answerPages": [
+      "answers/p223.webp",
+      "answers/p224.webp",
+      "answers/p225.webp",
+      "answers/p226.webp"
+    ]
+  },
+  {
+    "id": "Q53",
+    "number": 53,
+    "title": "Alpha (Dec 2020)",
+    "group": "Consolidated financial position",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 36",
+      "IAS 19"
+    ],
+    "complete": true,
+    "printedPage": 64,
+    "sourcePages": [
+      "questions/q53-086.webp",
+      "questions/q53-087.webp",
+      "questions/q53-088.webp"
+    ],
+    "answerPages": [
+      "answers/p226.webp",
+      "answers/p227.webp",
+      "answers/p228.webp",
+      "answers/p229.webp"
+    ]
+  },
+  {
+    "id": "Q54",
+    "number": 54,
+    "title": "Alpha (Jun 2021)",
+    "group": "Consolidated financial position",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 16",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 66,
+    "sourcePages": [
+      "questions/q54-088.webp",
+      "questions/q54-089.webp",
+      "questions/q54-090.webp"
+    ],
+    "answerPages": [
+      "answers/p229.webp",
+      "answers/p230.webp",
+      "answers/p231.webp",
+      "answers/p232.webp"
+    ]
+  },
+  {
+    "id": "Q55",
+    "number": 55,
+    "title": "Alpha (Jun 2022)",
+    "group": "Consolidated financial position",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 16",
+      "IAS 23",
+      "IAS 32",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 69,
+    "sourcePages": [
+      "questions/q55-091.webp",
+      "questions/q55-092.webp",
+      "questions/q55-093.webp"
+    ],
+    "answerPages": [
+      "answers/p232.webp",
+      "answers/p233.webp",
+      "answers/p234.webp",
+      "answers/p235.webp"
+    ]
+  },
+  {
+    "id": "Q56",
+    "number": 56,
+    "title": "Alpha (Dec 2022)",
+    "group": "Consolidated financial position",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 37",
+      "IAS 16",
+      "IAS 38",
+      "IAS 12",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 71,
+    "sourcePages": [
+      "questions/q56-093.webp",
+      "questions/q56-094.webp",
+      "questions/q56-095.webp"
+    ],
+    "answerPages": [
+      "answers/p235.webp",
+      "answers/p236.webp",
+      "answers/p237.webp"
+    ]
+  },
+  {
+    "id": "Q57",
+    "number": 57,
+    "title": "Alpha (Dec 2012, amended)",
+    "group": "Consolidated profit or loss & OCI",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 28",
+      "IAS 2",
+      "IAS 16"
+    ],
+    "complete": true,
+    "printedPage": 73,
+    "sourcePages": [
+      "questions/q57-095.webp",
+      "questions/q57-096.webp",
+      "questions/q57-097.webp"
+    ],
+    "answerPages": [
+      "answers/p237.webp",
+      "answers/p238.webp",
+      "answers/p239.webp",
+      "answers/p240.webp"
+    ]
+  },
+  {
+    "id": "Q58",
+    "number": 58,
+    "title": "Abiola (Jun 2016, amended)",
+    "group": "Consolidated profit or loss & OCI",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 28",
+      "IAS 2",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 75,
+    "sourcePages": [
+      "questions/q58-097.webp",
+      "questions/q58-098.webp",
+      "questions/q58-099.webp"
+    ],
+    "answerPages": [
+      "answers/p240.webp",
+      "answers/p241.webp",
+      "answers/p242.webp",
+      "answers/p243.webp"
+    ]
+  },
+  {
+    "id": "Q59",
+    "number": 59,
+    "title": "Alpha (Sep 2020)",
+    "group": "Consolidated profit or loss & OCI",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 28",
+      "IAS 2",
+      "IFRS 9",
+      "IAS 16",
+      "IAS 32"
+    ],
+    "complete": true,
+    "printedPage": 77,
+    "sourcePages": [
+      "questions/q59-099.webp",
+      "questions/q59-100.webp",
+      "questions/q59-101.webp"
+    ],
+    "answerPages": [
+      "answers/p243.webp",
+      "answers/p244.webp",
+      "answers/p245.webp",
+      "answers/p246.webp"
+    ]
+  },
+  {
+    "id": "Q60",
+    "number": 60,
+    "title": "Alpha (Dec 2021)",
+    "group": "Consolidated profit or loss & OCI",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 79,
+    "sourcePages": [
+      "questions/q60-101.webp",
+      "questions/q60-102.webp"
+    ],
+    "answerPages": [
+      "answers/p246.webp",
+      "answers/p247.webp",
+      "answers/p248.webp"
+    ]
+  },
+  {
+    "id": "M1-Q1",
+    "number": 1,
+    "title": "June 2023 / Alpha",
+    "group": "Mock exam 1",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 229,
+    "sourcePages": [
+      "questions/m1-q1-251.webp",
+      "questions/m1-q1-252.webp"
+    ],
+    "answerPages": [
+      "answers/p262.webp",
+      "answers/p263.webp",
+      "answers/p264.webp",
+      "answers/p265.webp",
+      "answers/p266.webp",
+      "answers/p267.webp",
+      "answers/p268.webp",
+      "answers/p269.webp",
+      "answers/p270.webp",
+      "answers/p271.webp",
+      "answers/p272.webp",
+      "answers/p273.webp"
+    ]
+  },
+  {
+    "id": "M1-Q2",
+    "number": 2,
+    "title": "June 2023 / Theta",
+    "group": "Mock exam 1",
+    "standards": [
+      "IAS 16",
+      "IAS 23",
+      "IFRS 9",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 230,
+    "sourcePages": [
+      "questions/m1-q2-252.webp",
+      "questions/m1-q2-253.webp",
+      "questions/m1-q2-254.webp"
+    ],
+    "answerPages": [
+      "answers/p262.webp",
+      "answers/p263.webp",
+      "answers/p264.webp",
+      "answers/p265.webp",
+      "answers/p266.webp",
+      "answers/p267.webp",
+      "answers/p268.webp",
+      "answers/p269.webp",
+      "answers/p270.webp",
+      "answers/p271.webp",
+      "answers/p272.webp",
+      "answers/p273.webp"
+    ]
+  },
+  {
+    "id": "M1-Q3",
+    "number": 3,
+    "title": "June 2023 / Delta",
+    "group": "Mock exam 1",
+    "standards": [
+      "IFRS 15",
+      "IAS 2"
+    ],
+    "complete": true,
+    "printedPage": 232,
+    "sourcePages": [
+      "questions/m1-q3-254.webp",
+      "questions/m1-q3-255.webp",
+      "questions/m1-q3-256.webp"
+    ],
+    "answerPages": [
+      "answers/p262.webp",
+      "answers/p263.webp",
+      "answers/p264.webp",
+      "answers/p265.webp",
+      "answers/p266.webp",
+      "answers/p267.webp",
+      "answers/p268.webp",
+      "answers/p269.webp",
+      "answers/p270.webp",
+      "answers/p271.webp",
+      "answers/p272.webp",
+      "answers/p273.webp"
+    ]
+  },
+  {
+    "id": "M1-Q4",
+    "number": 4,
+    "title": "June 2023 / Omega",
+    "group": "Mock exam 1",
+    "standards": [
+      "IAS 24",
+      "IAS 28",
+      "IFRS 10",
+      "IFRS 11",
+      "IAS 38",
+      "IFRS for SMEs"
+    ],
+    "complete": true,
+    "printedPage": 234,
+    "sourcePages": [
+      "questions/m1-q4-256.webp",
+      "questions/m1-q4-258.webp"
+    ],
+    "answerPages": [
+      "answers/p262.webp",
+      "answers/p263.webp",
+      "answers/p264.webp",
+      "answers/p265.webp",
+      "answers/p266.webp",
+      "answers/p267.webp",
+      "answers/p268.webp",
+      "answers/p269.webp",
+      "answers/p270.webp",
+      "answers/p271.webp",
+      "answers/p272.webp",
+      "answers/p273.webp"
+    ]
+  },
+  {
+    "id": "M2-Q1",
+    "number": 1,
+    "title": "December 2023 / Alpha",
+    "group": "Mock exam 2",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 28",
+      "IAS 2",
+      "IAS 32",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 253,
+    "sourcePages": [
+      "questions/m2-q1-276.webp",
+      "questions/m2-q1-277.webp",
+      "questions/m2-q1-278.webp"
+    ],
+    "answerPages": [
+      "answers/p286.webp",
+      "answers/p287.webp",
+      "answers/p288.webp",
+      "answers/p289.webp",
+      "answers/p290.webp",
+      "answers/p291.webp",
+      "answers/p292.webp",
+      "answers/p293.webp",
+      "answers/p294.webp",
+      "answers/p295.webp"
+    ]
+  },
+  {
+    "id": "M2-Q2",
+    "number": 2,
+    "title": "December 2023 / Delta",
+    "group": "Mock exam 2",
+    "standards": [
+      "IAS 19",
+      "IAS 2",
+      "IAS 10",
+      "IAS 33",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 255,
+    "sourcePages": [
+      "questions/m2-q2-278.webp",
+      "questions/m2-q2-279.webp",
+      "questions/m2-q2-280.webp"
+    ],
+    "answerPages": [
+      "answers/p286.webp",
+      "answers/p287.webp",
+      "answers/p288.webp",
+      "answers/p289.webp",
+      "answers/p290.webp",
+      "answers/p291.webp",
+      "answers/p292.webp",
+      "answers/p293.webp",
+      "answers/p294.webp",
+      "answers/p295.webp"
+    ]
+  },
+  {
+    "id": "M2-Q3",
+    "number": 3,
+    "title": "December 2023 / Epsilon",
+    "group": "Mock exam 2",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IFRS 9",
+      "IAS 36",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 257,
+    "sourcePages": [
+      "questions/m2-q3-280.webp",
+      "questions/m2-q3-281.webp"
+    ],
+    "answerPages": [
+      "answers/p286.webp",
+      "answers/p287.webp",
+      "answers/p288.webp",
+      "answers/p289.webp",
+      "answers/p290.webp",
+      "answers/p291.webp",
+      "answers/p292.webp",
+      "answers/p293.webp",
+      "answers/p294.webp",
+      "answers/p295.webp"
+    ]
+  },
+  {
+    "id": "M2-Q4",
+    "number": 4,
+    "title": "December 2023 / Omega",
+    "group": "Mock exam 2",
+    "standards": [
+      "IFRS 13",
+      "IAS 16",
+      "IAS 40",
+      "IFRS 3",
+      "IAS 38",
+      "IFRS 9",
+      "Conceptual Framework"
+    ],
+    "complete": true,
+    "printedPage": 258,
+    "sourcePages": [
+      "questions/m2-q4-281.webp",
+      "questions/m2-q4-282.webp",
+      "questions/m2-q4-283.webp"
+    ],
+    "answerPages": [
+      "answers/p286.webp",
+      "answers/p287.webp",
+      "answers/p288.webp",
+      "answers/p289.webp",
+      "answers/p290.webp",
+      "answers/p291.webp",
+      "answers/p292.webp",
+      "answers/p293.webp",
+      "answers/p294.webp",
+      "answers/p295.webp"
+    ]
+  },
+  {
+    "id": "M3-Q1",
+    "number": 1,
+    "title": "Specimen amended / Question 1",
+    "group": "Mock exam 3",
+    "standards": [
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 2",
+      "IAS 19",
+      "IAS 16",
+      "IAS 36"
+    ],
+    "complete": true,
+    "printedPage": 275,
+    "sourcePages": [
+      "questions/m3-q1-298.webp",
+      "questions/m3-q1-299.webp"
+    ],
+    "answerPages": [
+      "answers/p306.webp",
+      "answers/p307.webp",
+      "answers/p308.webp",
+      "answers/p309.webp",
+      "answers/p310.webp",
+      "answers/p311.webp",
+      "answers/p312.webp",
+      "answers/p313.webp",
+      "answers/p314.webp",
+      "answers/p315.webp",
+      "answers/p316.webp",
+      "answers/p317.webp",
+      "answers/p318.webp",
+      "answers/p319.webp",
+      "answers/p320.webp",
+      "answers/p321.webp",
+      "answers/p322.webp"
+    ]
+  },
+  {
+    "id": "M3-Q2",
+    "number": 2,
+    "title": "Specimen amended / Question 2",
+    "group": "Mock exam 3",
+    "standards": [
+      "IAS 21",
+      "IAS 2",
+      "IAS 16",
+      "Ethics"
+    ],
+    "complete": true,
+    "printedPage": 277,
+    "sourcePages": [
+      "questions/m3-q2-300.webp",
+      "questions/m3-q2-301.webp"
+    ],
+    "answerPages": [
+      "answers/p306.webp",
+      "answers/p307.webp",
+      "answers/p308.webp",
+      "answers/p309.webp",
+      "answers/p310.webp",
+      "answers/p311.webp",
+      "answers/p312.webp",
+      "answers/p313.webp",
+      "answers/p314.webp",
+      "answers/p315.webp",
+      "answers/p316.webp",
+      "answers/p317.webp",
+      "answers/p318.webp",
+      "answers/p319.webp",
+      "answers/p320.webp",
+      "answers/p321.webp",
+      "answers/p322.webp"
+    ]
+  },
+  {
+    "id": "M3-Q3",
+    "number": 3,
+    "title": "Specimen amended / Question 3",
+    "group": "Mock exam 3",
+    "standards": [
+      "IFRS 16",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 278,
+    "sourcePages": [
+      "questions/m3-q3-301.webp"
+    ],
+    "answerPages": [
+      "answers/p306.webp",
+      "answers/p307.webp",
+      "answers/p308.webp",
+      "answers/p309.webp",
+      "answers/p310.webp",
+      "answers/p311.webp",
+      "answers/p312.webp",
+      "answers/p313.webp",
+      "answers/p314.webp",
+      "answers/p315.webp",
+      "answers/p316.webp",
+      "answers/p317.webp",
+      "answers/p318.webp",
+      "answers/p319.webp",
+      "answers/p320.webp",
+      "answers/p321.webp",
+      "answers/p322.webp"
+    ]
+  },
+  {
+    "id": "M3-Q4",
+    "number": 4,
+    "title": "Specimen amended / Question 4",
+    "group": "Mock exam 3",
+    "standards": [
+      "IFRS 8",
+      "IAS 8",
+      "IFRS 3",
+      "IFRS 10",
+      "IAS 16"
+    ],
+    "complete": true,
+    "printedPage": 279,
+    "sourcePages": [
+      "questions/m3-q4-302.webp",
+      "questions/m3-q4-303.webp"
+    ],
+    "answerPages": [
+      "answers/p306.webp",
+      "answers/p307.webp",
+      "answers/p308.webp",
+      "answers/p309.webp",
+      "answers/p310.webp",
+      "answers/p311.webp",
+      "answers/p312.webp",
+      "answers/p313.webp",
+      "answers/p314.webp",
+      "answers/p315.webp",
+      "answers/p316.webp",
+      "answers/p317.webp",
+      "answers/p318.webp",
+      "answers/p319.webp",
+      "answers/p320.webp",
+      "answers/p321.webp",
+      "answers/p322.webp"
+    ]
+  }
+]
