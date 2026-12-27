@@ -163,3 +163,20 @@ test("All 129 BPP question-answer headings match their numbers; exactly three so
   assert.match(latest,/confidentiality/);
   assert.match(latest,/fundamental ethical principle of integrity/);
 });
+
+test("Current Theta Q07 preserves five reviewed source segments and the source's printed W1 inconsistency",()=>{
+  const {question,answer}=collections["bpp-2026-27"];
+  const q=question.Q07,a=answer.Q07;
+  assert.equal(q.reviewStatus,"body-checked");
+  assert.equal(a.reviewStatus,"body-checked");
+  assert.equal(q.id,a.id);
+  assert.deepEqual(q.pages.map(p=>p.page),[33,34]);
+  assert.deepEqual(a.pages.map(p=>p.page),[113,114,115]);
+  assert.match(q.pages[0].text,/An email from the FD/);
+  assert.match(q.pages[1].text,/\$8\.52 million/);
+  assert.match(a.pages[0].text,/IAS 16 Property, plant and equipment\s+5\.5/);
+  assert.match(a.pages[0].text,/Calculations\s+2\.5/);
+  assert.match(a.pages[1].text,/\$8,880,000 \(W1\)/);
+  assert.match(a.pages[2].text,/Environmental rectification provision\s+1,500\s+8,800/);
+  assert.match(a.pages[2].text,/fundamental principle of confidentiality/);
+});
