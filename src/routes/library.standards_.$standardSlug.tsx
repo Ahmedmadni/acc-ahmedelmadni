@@ -312,6 +312,26 @@ function StandardLearningPage() {
                 {isArabic ? "تنزيل مذكرة شرح IAS 23 (PDF)" : "Download IAS 23 study notes (PDF)"}
               </a>
             )}
+            {standard.code === "IAS 37" && (
+              <a
+                data-ias37-study-notes-download
+                href="https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
+              >
+                <Download className="size-4" />
+                {isArabic ? "تنزيل مذكرة شرح IAS 37 (PDF)" : "Download IAS 37 study notes (PDF)"}
+              </a>
+            )}
+            {standard.code === "IAS 40" && (
+              <a
+                data-ias40-study-notes-download
+                href="https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
+              >
+                <Download className="size-4" />
+                {isArabic ? "تنزيل مذكرة شرح IAS 40 (PDF)" : "Download IAS 40 study notes (PDF)"}
+              </a>
+            )}
             <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : additionalSheetCode ? "#dipifr-standard-cheat-sheet" : topicWorkbookCode ? "#ifrs-topic-workbook" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : additionalSheetCode ? (isArabic ? "ابدأ بورقة المراجعة" : "Start with the cheat sheet") : topicWorkbookCode ? (isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
