@@ -359,7 +359,7 @@ function StandardLearningPage() {
             {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
             {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} hasOpenPractice={practiceCases.length > 0} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
-            {additionalSheetCode && <DipIfrStandardCheatSheet key={additionalSheetCode} code={additionalSheetCode} lang={lang} />}
+            {additionalSheetCode && <DipIfrStandardCheatSheet key={"partial-cheat-sheet:" + additionalSheetCode} code={additionalSheetCode} lang={lang} />}
             {standard.code === "IAS 37" && (
               <a
                 data-ias37-study-notes-download

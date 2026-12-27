@@ -34,7 +34,7 @@ for(const width of [360,390,1440]){
  for(const [code,slug] of [["IAS 37","ias-37"],["IAS 40","ias-40"]]){
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
   await context.route("**/*",route=>{try{if(new URL(route.request().url()).origin===origin.origin)return route.continue();}catch{}return route.abort();});
-  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(/Encountered two children with the same key/.test(m.text()))errors.push(m.text());});
   const url=new URL("/library/standards/"+slug,origin).href;
   const workbook=page.locator("[data-ifrs-topic-workbook]");
   try{
@@ -89,6 +89,8 @@ for(const width of [360,390,1440]){
           await jump.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
           await jump.press("Enter");
           await page.waitForFunction(id=>document.activeElement?.id===id,sheet.id);
+          assert.equal(await page.locator("#ifrs-topic-workbook").count(),1,"Workbook remains globally unique after anchor navigation");
+          assert.equal(await page.locator("#dipifr-standard-cheat-sheet").count(),1,"Original partial remains globally unique after anchor navigation");
           const matchingIds=await page.evaluate(id=>Array.from(document.querySelectorAll("[id]")).filter(e=>e.id===id).map(e=>({tag:e.tagName,dir:e.getAttribute("dir"),outer:e.outerHTML.slice(0,220)})),sheet.id);
           assert.equal(matchingIds.length,1,"Topic anchor must be globally unique: "+sheet.id+" "+JSON.stringify(matchingIds));
           assert.equal(matchingIds[0].dir,lang==="ar"?"rtl":"ltr");
@@ -164,6 +166,8 @@ for(const width of [360,390,1440]){
         },lang,{timeout:15000});
         assert.equal(await page.evaluate(()=>document.documentElement.lang),lang,"Study language persists over reload/navigation");
         assert.equal(await workbook.getAttribute("lang"),lang,"Rendered study content restores saved language");
+        assert.equal(await page.locator("#ifrs-topic-workbook").count(),1);
+        assert.equal(await page.locator("#dipifr-standard-cheat-sheet").count(),1);
         assert.equal(await page.evaluate(k=>localStorage.getItem(k),standardKey),savedBeforeReload,"Hydration preserves saved preference");
         if(lang==="en")assert.equal(await page.evaluate(k=>localStorage.getItem(k),standardKey),"en");
         assert.equal(await page.evaluate(k=>localStorage.getItem(k),cmaKey),null,"Never changes CMA preference");
