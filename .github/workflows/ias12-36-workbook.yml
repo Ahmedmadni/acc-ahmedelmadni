@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for the tax/impairment batch on successors.
+          ref: 98076a6b68214c269cb620b8568bcfdad4969edb
           path: baseline
       - uses: actions/setup-node@v4
         with:
