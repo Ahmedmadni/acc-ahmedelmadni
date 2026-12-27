@@ -133,3 +133,33 @@ test("Manually compared current Delta and Gamma preserve source figures, misprin
   assert.match(text(answer.Q05),/½ \+ ½/);
   assert.doesNotMatch(text(answer.Q05),/\b(?:Vath|Yet|hth|Ye)\b/);
 });
+
+test("All 129 BPP question-answer headings match their numbers; exactly three source title discrepancies are explicit",()=>{
+  for(const edition of ["bpp-2024-25","bpp-2026-27"]){
+    const {question,answer}=collections[edition];
+    const mismatches=[];
+    for(const [id,q] of Object.entries(question)){
+      const n=Number(id.split("Q").at(-1)), a=answer[id];
+      const number=new RegExp("^\\s*(?:Question\\s+)?"+n+"(?:\\s|$)","i");
+      const first=r=>r.pages[0].text.split("\n").find(l=>l.trim());
+      const qh=first(q), ah=first(a);
+      assert.match(qh,number,edition+" "+id+" question");
+      assert.match(ah,number,edition+" "+id+" answer");
+      const name=h=>h.replace(number,"").replace(/^[\s—-]+/,"").split("(")[0].trim().split(/\s+/)[0].toLowerCase();
+      if(name(qh)!==name(ah)){
+        mismatches.push(id);
+        assert.equal(name(qh),a.sourceHeadingMismatch.question.toLowerCase());
+        assert.equal(name(ah),a.sourceHeadingMismatch.answer.toLowerCase());
+      }else assert.equal(a.sourceHeadingMismatch,undefined);
+    }
+    assert.deepEqual(mismatches,edition==="bpp-2024-25"?["M1-Q2","M2-Q2","M2-Q3"]:[]);
+  }
+  const old=collections["bpp-2024-25"];
+  assert.match(old.question.Q40.pages[0].text,/retail value of \$28,000 which cost \$20,000/);
+  assert.match(old.answer.Q40.pages[0].text,/total of \$28,000 in revenue/);
+  assert.equal(old.answer["M1-Q2"].sourceGap,"old-theta-ethics");
+  const latest=collections["bpp-2026-27"].answer.Q07.pages.map(p=>p.text).join("\n");
+  assert.match(latest,/Ethical issue/);
+  assert.match(latest,/confidentiality/);
+  assert.match(latest,/fundamental ethical principle of integrity/);
+});

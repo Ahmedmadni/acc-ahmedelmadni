@@ -39,7 +39,7 @@ export function QuestionPaper({
 
 type TranscriptSource = NonNullable<MockQuestion["sourceScan"]>;
 type TranscriptPage = { page: number; start: number; end: number; unit: string; text: string; method: "ocr" | "pdf-text"; lowConfidence?: number; wordCount?: number };
-type TranscriptRecord = { id: string; edition: string; kind: "question" | "answer"; method: "ocr" | "pdf-text"; reviewStatus?: "body-checked"; pages: TranscriptPage[] };
+type TranscriptRecord = { id: string; edition: string; kind: "question" | "answer"; method: "ocr" | "pdf-text"; reviewStatus?: "body-checked"; sourceHeadingMismatch?: {question: string; answer: string}; sourceGap?: "old-theta-ethics"; pages: TranscriptPage[] };
 const transcriptCache = new Map<string, Promise<Record<string, TranscriptRecord>>>();
 function getTranscriptCollection(edition: TranscriptSource["edition"], kind: TranscriptRecord["kind"]) {
   const path = `/dipifr-transcripts/${edition}/${kind === "question" ? "questions" : "answers"}.json`;
@@ -56,12 +56,14 @@ function getTranscriptCollection(edition: TranscriptSource["edition"], kind: Tra
 export function SourceTranscript({source, kind}: { source: TranscriptSource; kind: TranscriptRecord["kind"] }) {
   const [retry, setRetry] = useState(0);
   const [mode,setMode] = useState<"text"|"source">("text");
+  const [showRelated,setShowRelated] = useState(false);
   const key = `${source.edition}/${source.entryId}/${kind}`;
   const [state, setState] = useState<{key: string; record?: TranscriptRecord; error?: boolean}>({key});
   useEffect(() => {
     let active = true;
     setState({key});
     setMode("text");
+    setShowRelated(false);
     getTranscriptCollection(source.edition, kind).then(collection => {
       const record = collection[source.entryId];
       if (!record || record.id !== source.entryId || record.edition !== source.edition || record.kind !== kind || !record.pages?.length) throw new Error("Transcript identity mismatch");
@@ -74,6 +76,12 @@ export function SourceTranscript({source, kind}: { source: TranscriptSource; kin
   const record = state.record;
   return <section data-source-transcript={kind} data-source-entry={record.id} className="dm-source-transcript">
     <p className="dm-transcript-note" dir="rtl">{record.reviewStatus === "body-checked" ? "تمت مراجعة متن النص والأرقام والجداول بصريًا مقابل صورة المصدر. تبقى الصورة المرجع للتنسيق الأصلي." : record.method === "ocr" ? "النص المستخرج آليًا لم يُراجع حرفيًا. اعتمد صورة المصدر المطابقة للأرقام والرموز والجداول قبل إجراء الحسابات." : "نص مستخرج من طبقة PDF النصية؛ افتح صورة المصدر لرؤية تنسيق الجداول الأصلي."}</p>
+    {kind==="answer"&&record.sourceHeadingMismatch&&<p className="dm-transcript-note" dir="rtl" data-source-heading-mismatch>تنبيه: اسم الشركة في عنوان الحل الأصلي ({record.sourceHeadingMismatch.answer}) يختلف عن عنوان السؤال ({record.sourceHeadingMismatch.question}). تم التأكد من تطابق المسألة ومحتوى الحل؛ أُبقي العنوان كما طبعه المصدر.</p>}
+    {kind==="answer"&&record.sourceGap==="old-theta-ethics"&&<div className="dm-transcript-note" dir="rtl" data-source-gap>
+      <p>النسخة القديمة ناقصة في جزء الأخلاقيات: بعد عنوان هذا الجزء يطبع الملف جدولًا توضيحيًا غير متعلق بالمسألة. الحل الأصلي أدناه محفوظ كما ورد. يمكنك مراجعة حل المسألة المناظرة Q07 من أحدث Kit، الذي يحتوي على شرح الأخلاقيات.</p>
+      <button className="dm-secondary" type="button" aria-expanded={showRelated} onClick={()=>setShowRelated(v=>!v)}>{showRelated?"إخفاء الحل من أحدث Kit":"عرض الحل المناظر من أحدث Kit (Q07)"}</button>
+      {showRelated&&<section className="dm-source-transcript" dir="ltr"><h3>Related answer · BPP Dec 2026–Jun 2027 · Q07</h3><SourceTranscript source={{edition:"bpp-2026-27",entryId:"Q07",label:"BPP Dec 2026–Jun 2027",reference:"Q07"}} kind="answer"/></section>}
+    </div>}
     <div className="dm-source-mode" dir="rtl" role="group" aria-label="طريقة عرض المصدر"><button type="button" aria-pressed={mode==="text"} data-source-view="text" onClick={()=>setMode("text")}>النص القابل للنسخ</button><button type="button" aria-pressed={mode==="source"} data-source-view="source" onClick={()=>setMode("source")}>صورة المصدر</button></div>
     {mode==="source" ? <DipIfrSourceFacsimile source={source} kind={kind} pages={record.pages}/> : record.pages.map((page, index) => <section key={index} className="dm-transcript-page">
       <small dir="rtl">صفحة PDF الأصلية {page.page}</small>

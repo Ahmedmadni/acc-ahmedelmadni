@@ -61,6 +61,31 @@ try{
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:`${out}/review-${width}.png`});
   console.log(`PASS ${width}: ${cards} IAS 23 cards, original attempt preserved, matching original question and answer images loaded only at the appropriate stage`);
+  if(width===390){
+   await page.getByRole("button",{name:"العودة إلى اختيار الأسئلة"}).click();
+   await page.locator("[data-mock-standard-select]").selectOption("IAS 23");
+   await page.locator('[data-mock-practice-choose="dipifr-bpp-m1-q2"]').click();
+   await page.locator("[data-mock-start]").click();
+   await page.locator("[data-mock-attempt]").waitFor();
+   await page.locator('[data-source-transcript="question"][data-source-entry="M1-Q2"]').waitFor();
+   assert.equal(await page.locator("[data-source-gap]").count(),0);
+   assert.ok(!answerRequests.some(url=>url.includes("/bpp-2026-27/")));
+   await page.locator("[data-mock-practice-reveal]").click();
+   await page.locator("[data-mock-confirm]").click();
+   const incomplete=page.locator('[data-source-transcript="answer"][data-source-entry="M1-Q2"]');
+   await incomplete.waitFor();
+   assert.match(await incomplete.locator("[data-source-heading-mismatch]").innerText(),/Theta/);
+   assert.match(await incomplete.locator("[data-source-gap]").innerText(),/الأخلاقيات/);
+   assert.equal(await page.locator('[data-source-transcript="answer"][data-source-entry="Q07"]').count(),0);
+   await incomplete.getByRole("button",{name:"عرض الحل المناظر من أحدث Kit (Q07)"}).click();
+   const related=page.locator('[data-source-transcript="answer"][data-source-entry="Q07"]');
+   await related.waitFor();
+   assert.match(await related.innerText(),/confidentiality/);
+   assert.ok(answerRequests.some(url=>url.includes("/bpp-2026-27/")));
+   assert.equal(await incomplete.count(),1);
+   assert.equal(errors.length,0,errors.join("\n"));
+   await page.screenshot({path:`${out}/source-gap-390.png`});
+  }
   await context.close();
  }
 }finally{await browser.close();}
