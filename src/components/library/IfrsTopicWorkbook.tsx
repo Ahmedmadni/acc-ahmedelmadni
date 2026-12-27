@@ -11,6 +11,7 @@ import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-inves
 import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 import { iasProvisionPropertyTopicWorkbooks, type IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
 import { iasEmployeeShareTopicWorkbooks, type IasEmployeeShareCode } from "./ias-employee-share-topic-workbooks";
+import { iasCurrencyGrantTopicWorkbooks, type IasCurrencyGrantCode } from "./ias-currency-grant-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -195,6 +196,22 @@ const routes = {
     exam:[bi("في B13 حدد المعاملة ونوع التسوية وتاريخ القياس قبل الحساب.","In B13 determine transaction, settlement type and measurement date before calculation."),bi("SHOW القيمة العادلة وعدد الأدوات المتوقع استحقاقها والفترة المنقضية؛ استخرج الحركة من الرصيد التراكمي.","SHOW fair value, expected vesting quantity and elapsed service; derive period movement from cumulative balance."),bi("افصل شروط الخدمة وغير السوق عن شروط السوق، وأعد قياس الالتزام النقدي لا حقوق الملكية الأصلية.","Distinguish service/non-market from market conditions; remeasure cash liability rather than original equity."),bi("EXPLAIN التعديل والإلغاء والتسوية وأثرها في المصروف والحقوق أو الالتزام.","EXPLAIN modification, cancellation, settlement, and effect on expense, equity or liability.")],
     cross:[{href:"/library/standards/ias-19#ifrs-topic-blueprint",text:bi("منافع الموظفين IAS19","Employee benefits IAS19")},{href:"/library/standards/ias-32#ifrs-topic-blueprint",text:bi("عرض الالتزامات وحقوق الملكية","Liability/equity presentation")}],
   },
+  "IAS 21": {
+    title:bi("آثار التغيرات في أسعار صرف العملات الأجنبية","The effects of changes in foreign exchange rates"),
+    intro:bi("تسع أوراق أصلية عن العملة الوظيفية والمعاملات النقدية وغير النقدية وتاريخ القياس والدفعات المقدمة وعدم قابلية التبادل، في نطاق المنشأة الفردية.","Nine original sheets on functional currency, monetary and nonmonetary transactions, measurement dates, prepayments and lack of exchangeability in individual-entity scope."),
+    blueprint:[bi("حدد العملة الوظيفية وطبيعة المعاملة","Determine functional currency and transaction nature"),bi("حدد السعر الفوري في تاريخ الاعتراف","Determine spot rate at recognition date"),bi("فرق بين النقدي وغير النقدي عند التقرير","Distinguish monetary and nonmonetary at reporting"),bi("حدد P/L أو OCI والدفعات المقدمة","Determine P/L or OCI and advance consideration"),bi("راجع عدم قابلية التبادل والتغير والإفصاح","Review lack of exchangeability, change and disclosures")],
+    targets:["ias21-functional-currency","ias21-initial-recognition","ias21-monetary-settlement","ias21-advance-consideration","ias21-lack-exchangeability"],
+    exam:[bi("حدد العملة الوظيفية من البيئة الاقتصادية، لا عملة العرض وحدها؛ نطاق B11 المنشأة الفردية.","Determine functional currency from economic environment, not presentation currency alone; B11 individual entity scope."),bi("SHOW المبلغ الأجنبي والسعر واتجاه الضرب أو القسمة؛ افصل تاريخ الاعتراف عن التقرير والسداد.","SHOW foreign amount, rate and multiplication/division; distinguish recognition, reporting and settlement dates."),bi("النقدي بسعر الإقفال، غير النقدي بالتكلفة التاريخية بسعر تاريخ المعاملة، وبالقيمة العادلة بسعر تاريخ قياسها.","Monetary closing rate, historical-cost nonmonetary transaction rate, fair-value nonmonetary valuation-date rate."),bi("EXPLAIN أين يثبت الفرق في P/L أو OCI، وعالج المقدّم وعدم قابلية التبادل وفق الوقائع.","EXPLAIN exchange difference in P/L or OCI; address advance and lack of exchangeability as applicable.")],
+    cross:[{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("قياس الأدوات المالية IFRS9","Instrument measurement IFRS9")},{href:"/library/standards/ias-16",text:bi("إعادة تقييم الأصول IAS16","Asset revaluation IAS16")}],
+  },
+  "IAS 20": {
+    title:bi("المحاسبة عن المنح الحكومية والإفصاح عن المساعدات الحكومية","Accounting for government grants and disclosure of government assistance"),
+    intro:bi("ثماني أوراق أصلية من التأكد المعقول إلى مطابقة المنح مع التكاليف والعرض والقياس والقروض والرد والإفصاح.","Eight original sheets from reasonable assurance to systematic matching, presentation, measurement, loans, repayment and disclosures."),
+    blueprint:[bi("حدد المنحة ونطاقها وشروط التأكد المعقول","Identify grant scope and reasonable-assurance conditions"),bi("فرق بين منحة الدخل والأصل","Distinguish income and asset grants"),bi("حدد القياس والعرض الإجمالي أو الصافي","Determine measurement and gross/net presentation"),bi("عالج القروض الحكومية والرد","Address government loans and repayment"),bi("راجع الاستثناءات والإفصاح","Review exceptions and disclosures")],
+    targets:["ias20-scope-assurance","ias20-income-matching","ias20-asset-gross-net","ias20-government-loans","ias20-disclosures"],
+    exam:[bi("حدد التأكد المعقول من استيفاء الشروط واستلام المنحة قبل الاعتراف؛ الاستلام وحده ليس كافيًا.","Establish reasonable assurance of compliance and receipt before recognition; cash receipt alone insufficient."),bi("SHOW تكاليف الفترات المرتبطة والمنحة المطابقة، وقارن العرض الإجمالي والصافي دون مضاعفة الدخل.","SHOW related period costs and matched grant; compare gross/net presentation without double-counting income."),bi("للقرض بسعر منخفض ابدأ بقياس IFRS9 ثم عالج الفرق كمنحة عند تحقيق الشروط.","For below-market loan start with IFRS9 measurement then account for benefit as grant when conditions met."),bi("EXPLAIN معاملة رد المنحة كتغير تقدير، والإفصاحات واستثناء IAS41 عند انطباقه.","EXPLAIN repayment as estimate change, disclosures and IAS41 exception when applicable.")],
+    cross:[{href:"/library/standards/ias-16",text:bi("تكلفة الأصل والإهلاك IAS16","Asset cost and depreciation IAS16")},{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("القروض والتكلفة المطفأة IFRS9","Loans and amortised cost IFRS9")},{href:"/library/standards/ias-41",text:bi("الزراعة IAS41","Agriculture IAS41")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -206,7 +223,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode; lang: Lang; hasOpenPractice: boolean }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -221,7 +238,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : code === "IAS 21" || code === "IAS 20" ? iasCurrencyGrantTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -261,6 +278,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
         {(code === "IFRS 12" || code === "IFRS 13") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4 وB15", "Official ACCA syllabus, December 2026 / June 2027, D4 and B15")}</a>}
         {(code === "IAS 37" || code === "IAS 40") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B8 وB2", "Official ACCA syllabus, December 2026 / June 2027, B8 and B2")}</a>}
         {(code === "IAS 19" || code === "IFRS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B9 وB13", "Official ACCA syllabus, December 2026 / June 2027, B9 and B13")}</a>}
+        {(code === "IAS 21" || code === "IAS 20") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B11 وارتباطات المنح", "Official ACCA syllabus, December 2026 / June 2027, B11 and grant-related topics")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />

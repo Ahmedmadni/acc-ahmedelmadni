@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for employee/share batch.
+          ref: cde301d332d6c89a2eb237b5a0576de9b1f16a66
           path: baseline
       - uses: actions/setup-node@v4
         with:
