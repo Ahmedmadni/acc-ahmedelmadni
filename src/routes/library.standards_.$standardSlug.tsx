@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import {
   ArrowUpLeft,
   BookOpenText,
@@ -37,7 +37,7 @@ import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/l
 import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
 import { Ias16StudyWorkbook } from "@/components/library/Ias16StudyWorkbook";
 import { Ias23StudyWorkbook } from "@/components/library/Ias23StudyWorkbook";
-const IfrsTopicWorkbook = lazy(() => import("@/components/library/IfrsTopicWorkbook").then(m => ({ default: m.IfrsTopicWorkbook })));
+import { IfrsTopicWorkbook } from "@/components/library/IfrsTopicWorkbook";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
@@ -356,7 +356,7 @@ function StandardLearningPage() {
           <div className="space-y-5">
             {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
             {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
-            {topicWorkbookCode && <Suspense fallback={<p id="ifrs-topic-workbook" role="status" className="rounded-xl p-4">{isArabic ? "جارٍ تحميل أوراق المراجعة…" : "Loading study worksheets…"}</p>}><IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} /></Suspense>}
+            {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
             {additionalSheetCode && <DipIfrStandardCheatSheet key={additionalSheetCode} code={additionalSheetCode} lang={lang} />}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
