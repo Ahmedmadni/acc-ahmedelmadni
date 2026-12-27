@@ -1,7 +1,6 @@
 import { BookOpenText, Lightbulb, ListChecks, Scale, Target } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { DipIfrLessonCode } from "./DipIfrStandardLesson";
 
 type Language = "ar" | "en";
 const pair = (ar: string, en: string) => ({ ar, en });
@@ -48,6 +47,54 @@ const sheets = {
     ],
     practice: "#ias23-capitalisation-practice",
   },
+  "IAS 37": {
+    intro: pair("المخصصات والالتزامات المحتملة والأصول المحتملة: افصل قرار الاعتراف عن القياس والإفصاح.", "Provisions, contingent liabilities and contingent assets: separate recognition, measurement and disclosure."),
+    overview: [
+      pair("ابدأ بالحدث السابق: هل نشأ التزام حالي قانوني أو ضمني لا بديل واقعيًا عن تسويته؟ ثم اختبر رجحان خروج الموارد وإمكان القياس الموثوق. الفقرات 10، 14–26.", "Start with the past event: is there a present legal or constructive obligation with no realistic alternative to settlement? Then assess probable outflow and reliable measurement. Paragraphs 10, 14–26."),
+      pair("قِس أفضل تقدير في تاريخ التقرير. استخدم القيمة المتوقعة لمجموعة كبيرة من الالتزامات، وقيّم الاحتمالات الأخرى عند قياس التزام منفرد. اخصم عند جوهرية أثر الزمن. الفقرات 36–47.", "Measure the best estimate at the reporting date. Use expected value for a large population, and consider other outcomes for a single obligation. Discount when the time value of money is material. Paragraphs 36–47."),
+      pair("الأصل المحتمل لا يُثبت؛ يُفصح عنه إذا كان التدفق الداخل محتملًا، ويُثبت الأصل فقط عندما يصبح التدفق شبه مؤكد. الفقرات 31–35.", "Do not recognise a contingent asset. Disclose it when an inflow is probable; recognise an asset only when the inflow is virtually certain. Paragraphs 31–35."),
+      pair("راجع المخصص في كل تاريخ تقرير، واعكسه إن لم يعد خروج الموارد محتملًا. استخدمه فقط للإنفاق الذي تكوّن لأجله. الفقرتان 59 و61.", "Review provisions at each reporting date and reverse them if outflow is no longer probable. Use them only for expenditure for which they were recognised. Paragraphs 59 and 61."),
+    ],
+    cols: [pair("مخصص — اعتراف", "Provision — recognise"), pair("التزام محتمل — إفصاح", "Contingent liability — disclose")],
+    rows: [
+      entry(pair("طبيعة الالتزام", "Nature of obligation"), pair("التزام حالي من حدث سابق، والمبلغ أو التوقيت غير مؤكد.", "A present obligation from a past event, with uncertain timing or amount."), pair("التزام ممكن من حدث سابق، أو التزام حالي لم يستوف شروط الاعتراف.", "A possible obligation from a past event, or a present obligation not meeting recognition criteria."), "10, 14"),
+      entry(pair("الاحتمال والقياس", "Probability and measurement"), pair("خروج موارد أرجح من عدمه ويمكن تقدير المبلغ بموثوقية.", "Outflow is more likely than not and the amount can be estimated reliably."), pair("الخروج غير محتمل أو القياس غير موثوق؛ لا اعتراف. إذا كان احتمال الخروج بعيدًا فلا إفصاح عادةً.", "Outflow is not probable or measurement is unreliable; do not recognise. Normally no disclosure if outflow is remote."), "14, 23, 25–28"),
+      entry(pair("القوائم المالية", "Financial statements"), pair("أثبت الالتزام بأفضل تقدير؛ عادةً المصروف في الربح أو الخسارة ما لم يتطلب معيار آخر تضمينه في تكلفة أصل، وأفصح عن حركة المخصص.", "Recognise the liability at best estimate; expense usually in profit or loss unless another Standard requires inclusion in asset cost. Disclose provision movements."), pair("لا قيد؛ أفصح عن الطبيعة والأثر المالي عندما يكون تقديره عمليًا، وعدم التأكد وإمكان التعويض.", "No entry; disclose nature, financial effect where practicable, uncertainties and possible reimbursement."), "36, 84–86"),
+    ],
+    ask: pair("باعت منشأة 100 جهاز بضمان. لكل جهاز احتمال 70% دون إصلاح، و20% إصلاح بسيط بتكلفة 500 ريال، و10% إصلاح كبير بتكلفة 1,500 ريال. يوجد التزام حالي وخروج موارد محتمل للمجموعة، والخصم غير جوهري. احسب المخصص والقيد.", "An entity sold 100 devices with a warranty. Per device: 70% no repair, 20% minor repair costing SAR 500, 10% major repair costing SAR 1,500. A present obligation exists and outflow for the population is probable; discounting is immaterial. Calculate the provision and entry."),
+    answer: pair("الحساب: 100 × (70% × 0 + 20% × 500 + 10% × 1,500) = 25,000 ريال. من حـ/ مصروف الضمان 25,000 إلى حـ/ مخصص الضمان 25,000. السبب: يُقاس الضمان لمجموعة كبيرة بالقيمة المتوقعة بعد استيفاء شروط الاعتراف. الفقرات 14، 24 و39.", "SHOW: 100 × (70% × 0 + 20% × 500 + 10% × 1,500) = SAR 25,000. Dr warranty expense 25,000; Cr warranty provision 25,000. EXPLAIN: measure a large warranty population using expected value after recognition criteria are met. Paragraphs 14, 24 and 39."),
+    takeaways: [
+      pair("لا مخصص لخسائر تشغيل مستقبلية. إعادة الهيكلة تتطلب خطة رسمية مفصلة وتوقعًا صحيحًا لدى المتأثرين؛ القرار الداخلي وحده لا يكفي. الفقرات 63–65 و72–75.", "No provision for future operating losses. Restructuring needs a detailed formal plan and valid expectations among affected parties; a private decision is insufficient. Paragraphs 63–65 and 72–75."),
+      pair("في العقد المرهق، الحد الأدنى لصافي تكلفة الخروج هو الأقل من تكلفة الوفاء والتعويض أو الجزاء عند عدم الوفاء. اختبر اضمحلال الأصول المستخدمة أولًا. الفقرات 66–69.", "For an onerous contract, the least net cost of exit is the lower of fulfilment cost and compensation or penalties for non-fulfilment. Test assets used for impairment first. Paragraphs 66–69."),
+      pair("التعويض من طرف آخر أصل منفصل فقط إذا كان استلامه شبه مؤكد عند التسوية؛ لا يتجاوز المخصص. الفقرة 53.", "Reimbursement from another party is a separate asset only if receipt on settlement is virtually certain; it cannot exceed the provision. Paragraph 53."),
+      pair("أفصح عن رصيد بداية ونهاية المخصص، والإضافات والاستخدام والعكس وأثر الخصم، وطبيعة الالتزام وعدم التأكد. الفقرتان 84–85.", "Reconcile opening and closing provisions through additions, use, reversals and discount effects; describe nature and uncertainty. Paragraphs 84–85."),
+    ],
+    practice: "#practice-cases",
+  },
+  "IAS 40": {
+    intro: pair("العقارات الاستثمارية: صنّف حسب الاستخدام الفعلي ثم افصل نموذج القيمة العادلة عن نموذج التكلفة.", "Investment property: classify by actual use, then distinguish the fair value and cost models."),
+    overview: [
+      pair("أرض أو مبنى (أو جزء منه) مملوك أو أصل حق استخدام، محتفظ به للإيجار أو لارتفاع القيمة: IAS 40. الاستخدام الذاتي عادةً IAS 16 أو IFRS 16؛ البيع المعتاد IAS 2. الفقرات 5–9.", "Land or building (or part), owned or a right-of-use asset, held for rent or appreciation: IAS 40. Owner occupation normally falls under IAS 16 or IFRS 16; ordinary-course sale under IAS 2. Paragraphs 5–9."),
+      pair("الاستخدام المختلط: افصل الأجزاء إذا أمكن بيعها أو تأجيرها تمويليًا منفردة؛ وإلا لا يكون العقار كله استثماريًا إلا إذا كان الاستخدام الذاتي غير جوهري. الفقرة 10.", "Mixed use: account separately for portions that can be sold or finance-leased separately; otherwise the whole qualifies only if owner occupation is insignificant. Paragraph 10."),
+      pair("الاعتراف بالعقار المملوك عند احتمال المنافع وإمكان قياس التكلفة بموثوقية. القياس الأولي بالتكلفة بما فيها تكاليف المعاملة؛ حق الاستخدام يقاس وفق IFRS 16. الفقرات 16، 20 و29A.", "Recognise owned property when benefits are probable and cost is reliably measurable. Initially measure at cost including transaction costs; right-of-use assets follow IFRS 16. Paragraphs 16, 20 and 29A."),
+      pair("التحويل لا يتم لمجرد نية الإدارة؛ يلزم دليل على تغير الاستخدام. لا تخلط بين إعادة تقييم IAS 16 وتغير القيمة العادلة IAS 40. الفقرات 57–65.", "Transfer only with evidence of a change in use, not management's intention alone. Do not confuse IAS 16 revaluation with IAS 40 fair-value changes. Paragraphs 57–65."),
+    ],
+    cols: [pair("نموذج القيمة العادلة", "Fair value model"), pair("نموذج التكلفة", "Cost model")],
+    rows: [
+      entry(pair("القياس اللاحق", "Subsequent measurement"), pair("القيمة العادلة بتاريخ التقرير وفق IFRS 13؛ لا إهلاك دوري في هذا النموذج، مع الاستثناء المحدود لعدم موثوقية القياس.", "Fair value at the reporting date under IFRS 13; no periodic depreciation in this model, subject to the limited reliable-measurement exception."), pair("للعقار المملوك نموذج تكلفة IAS 16، ولحق الاستخدام IFRS 16؛ وإذا استوفى شروط التصنيف كمحتفظ به للبيع فطبق IFRS 5 حسب الفقرة 56.", "For owned property use the IAS 16 cost model; for right-of-use use IFRS 16; apply IFRS 5 when the held-for-sale criteria under paragraph 56 are met."), "33–35, 53, 56"),
+      entry(pair("أثر الربح أو الخسارة", "Profit or loss effect"), pair("أثبت مكسب أو خسارة تغير القيمة العادلة في الربح أو الخسارة، وليس OCI.", "Recognise fair-value change gains or losses in profit or loss, not OCI."), pair("إهلاك الأصل القابل للإهلاك واضمحلاله وفق الأساس المنطبق؛ لا تسجل زيادات سوقية مجردة.", "Depreciation of depreciable property and impairment follow the applicable basis; do not recognise standalone market gains."), "35, 56"),
+      entry(pair("السياسة والإفصاح", "Policy and disclosure"), pair("طبّق السياسة على العقارات الاستثمارية حسب متطلبات المعيار؛ قدّم تسوية القيمة الدفترية وإيراد الإيجار والمصروفات ذات الصلة.", "Apply the policy to investment property as required; reconcile carrying amounts and disclose rental income and related expenses."), pair("إضافة إلى تسوية القيمة الدفترية، أفصح عن القيمة العادلة حتى مع نموذج التكلفة، مع الاستثناءات المحدودة للقياس غير الموثوق.", "Alongside carrying-amount reconciliation, disclose fair value even under cost, with limited exceptions for unreliable measurement."), "30–32A, 75–79"),
+    ],
+    ask: pair("اشترت منشأة مبنى للتأجير للغير بمبلغ 1,000,000 ريال، ودفعت 20,000 ريال رسومًا مباشرة للإتمام. اختارت نموذج القيمة العادلة وأصبحت القيمة العادلة في نهاية الفترة 1,140,000 ريال. احسب التكلفة الأولية والمكسب والقيمة الدفترية وقيد التغير.", "An entity bought a building for rental to third parties for SAR 1,000,000 and paid SAR 20,000 directly attributable transaction costs. It chose the fair value model; fair value at period-end was SAR 1,140,000. Calculate initial cost, gain and carrying amount, and the entry for the change."),
+    answer: pair("الحساب: التكلفة = 1,000,000 + 20,000 = 1,020,000 ريال. المكسب = 1,140,000 − 1,020,000 = 120,000 ريال. من حـ/ العقار الاستثماري 120,000 إلى حـ/ مكسب تغير القيمة العادلة في الربح أو الخسارة 120,000. القيمة الدفترية 1,140,000 ريال. السبب: لا إهلاك دوري في نموذج القيمة العادلة، ولا يُرحّل المكسب إلى OCI. الفقرتان 20 و35.", "SHOW: initial cost = 1,000,000 + 20,000 = SAR 1,020,000. Gain = 1,140,000 − 1,020,000 = SAR 120,000. Dr investment property 120,000; Cr fair-value gain in profit or loss 120,000. Carrying amount SAR 1,140,000. EXPLAIN: no periodic depreciation under the fair value model; the gain does not go to OCI. Paragraphs 20 and 35."),
+    takeaways: [
+      pair("من العقار الاستثماري بالقيمة العادلة إلى الإشغال الذاتي أو المخزون: القيمة العادلة في تاريخ التغيير هي التكلفة المفترضة. الفقرة 60.", "From fair-value investment property to owner occupation or inventory: fair value at the change date becomes deemed cost. Paragraph 60."),
+      pair("من الإشغال الذاتي إلى عقار استثماري بالقيمة العادلة: طبّق أساس الإشغال الذاتي حتى تاريخ التحويل، وعالج الفرق كإعادة تقييم وفق IAS 16. الفقرات 61–62.", "From owner occupation to fair-value investment property: apply the owner-occupation basis up to transfer, and treat the difference as an IAS 16 revaluation. Paragraphs 61–62."),
+      pair("من المخزون إلى عقار استثماري بالقيمة العادلة: فرق القيمة العادلة والقيمة الدفترية السابقة في الربح أو الخسارة عند التحويل. الفقرة 63.", "From inventory to fair-value investment property: recognise the difference between fair value and previous carrying amount in profit or loss on transfer. Paragraph 63."),
+      pair("الإلغاء عند الاستبعاد أو السحب الدائم دون منافع مستقبلية؛ صافي المتحصلات ناقص القيمة الدفترية يحدد النتيجة. أفصح عن السياسة وحركة القيمة والإيرادات والمصروفات. الفقرات 66–69 و75–79.", "Derecognise on disposal or permanent withdrawal with no future benefits; net proceeds less carrying amount determine the result. Disclose policy, movements, income and expenses. Paragraphs 66–69 and 75–79."),
+    ],
+    practice: "#practice-cases",
+  },
 } as const;
 
 function Card({ id, title, icon: Icon, children }: { id: string; title: string; icon: LucideIcon; children: ReactNode }) {
@@ -61,8 +108,11 @@ function Card({ id, title, icon: Icon, children }: { id: string; title: string; 
   );
 }
 
-export function DipIfrStandardCheatSheet({ code, lang }: { code: DipIfrLessonCode; lang: Language }) {
+export type DipIfrCheatSheetCode = keyof typeof sheets;
+
+export function DipIfrStandardCheatSheet({ code, lang }: { code: DipIfrCheatSheetCode; lang: Language }) {
   const s = sheets[code];
+  const hasLesson = code === "IAS 16" || code === "IAS 23";
   const l = (ar: string, en: string) => lang === "ar" ? ar : en;
   const heading = l("ورقة مراجعة المعيار", "Standard cheat sheet");
   const body = "min-w-0 space-y-2 [overflow-wrap:anywhere]";
@@ -77,7 +127,7 @@ export function DipIfrStandardCheatSheet({ code, lang }: { code: DipIfrLessonCod
         <div className="min-w-0 md:col-span-2">
         <Card id="dipifr-cheat-rules" title={l("نظرة سريعة والقواعد الحاكمة", "At a glance: core rules")} icon={BookOpenText}>
           <ul className="grid list-disc gap-2 ps-5 md:grid-cols-2">{s.overview.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
-          <a className="inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2" href="#dipifr-lesson-start">{l("شاهد خريطة القرار وأهداف الدرس", "See the decision map and objectives")}</a>
+          <a className="inline-flex min-h-11 items-center font-bold text-[#62482e] underline focus-visible:outline focus-visible:outline-2" href={hasLesson ? "#dipifr-lesson-start" : "#expanded-study"}>{hasLesson ? l("شاهد خريطة القرار وأهداف الدرس", "See the decision map and objectives") : l("تابع شرح الفقرات بالتفصيل", "Continue to the detailed paragraph explanations")}</a>
         </Card>
         </div>
         <div className="min-w-0 md:col-span-2">
