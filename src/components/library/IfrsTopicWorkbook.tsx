@@ -7,6 +7,7 @@ import { ifrsGroupTopicWorkbooks, type IfrsGroupCode, type IfrsGroupTopic } from
 import { ifrsFinancialTopicWorkbooks, type IfrsFinancialCode } from "./ifrs-financial-topic-workbooks";
 import { iasTaxImpairmentTopicWorkbooks, type IasTaxImpairmentCode } from "./ias-tax-impairment-topic-workbooks";
 import { iasAssetTopicWorkbooks, type IasAssetCode } from "./ias-asset-topic-workbooks";
+import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-investment-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -119,6 +120,30 @@ const routes = {
     exam:[bi("حدد هل البند مخزون وهل يوجد استثناء نطاق أو قياس قبل الحساب.","Determine inventory status and scope or measurement exception before calculation."),bi("SHOW: استبعد الخصم والضريبة المستردة والهدر غير الطبيعي؛ احسب نصيب تكاليف التحويل.","SHOW discounts, recoverable tax and abnormal waste excluded; calculate conversion allocation."),bi("طبق FIFO أو المتوسط أو التحديد المحدد حسب الوقائع؛ لا تستخدم LIFO.","Apply FIFO, weighted average or specific identification as applicable; do not use LIFO."),bi("EXPLAIN: قارن التكلفة بصافي القيمة القابلة للتحقق، وحد العكس، وأثر البيع والإفصاح.","EXPLAIN cost versus NRV, reversal cap, sale impact and disclosure.")],
     cross:[{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("فرق اختبار المخزون عن IAS 36","Distinguish inventory test from IAS 36")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("القيمة العادلة للمخزون عند الاستحواذ","Fair value of inventory at acquisition")}],
   },
+  "IAS 28": {
+    title:bi("الاستثمارات في الشركات الزميلة والمشروعات المشتركة","Investments in associates and joint ventures"),
+    intro:bi("ثماني أوراق أصلية لتحديد النفوذ المؤثر وقياس الاستثمار بطريقة حقوق الملكية وتسوية حصته من النتائج والخسائر والمعاملات.","Eight original sheets identify significant influence and equity-method measurement, share of results, losses and transaction adjustments."),
+    blueprint:[bi("حدد النفوذ المؤثر أو المشروع المشترك","Identify significant influence or joint venture"),bi("احسب تكلفة الاقتناء وصافي الأصول","Calculate acquisition cost and net assets"),bi("صالح حركة الاستثمار والربح وOCI والتوزيعات","Reconcile investment, profit, OCI and dividends"),bi("عدّل المعاملات والقيمة العادلة والخسائر","Adjust transactions, fair values and losses"),bi("اختبر الاضمحلال والتوقف عن الطريقة","Test impairment and discontinuation")],
+    targets:["ias28-significant-influence","ias28-initial-recognition","ias28-equity-method-movements","ias28-unrealised-profit","ias28-discontinuation-disclosure"],
+    exam:[bi("في D4 ابدأ من طبيعة العلاقة، لا النسبة وحدها. هل يوجد نفوذ مؤثر أو سيطرة مشتركة؟","In D4 start with relationship, not ownership alone: significant influence or joint control?"),bi("SHOW: تكلفة البداية ثم حصة الربح وOCI، ناقص التوزيعات والتسويات.","SHOW opening cost and share of profit/OCI less dividends and adjustments."),bi("احسب الربح الداخلي غير المحقق بالنسبة المؤثرة، وعدّل الإهلاك والقيمة العادلة حسب الوقائع.","Calculate share of unrealised profit; adjust depreciation and acquisition fair values as facts require."),bi("EXPLAIN أثر الخسائر والأرصدة طويلة الأجل والاضمحلال وفقد النفوذ.","EXPLAIN losses, long-term interests, impairment and loss of influence.")],
+    cross:[{href:"/library/standards/ifrs-11#ifrs-topic-blueprint",text:bi("الترتيبات المشتركة IFRS 11","Joint arrangements IFRS 11")},{href:"/library/standards/ias-27#ifrs-topic-blueprint",text:bi("القوائم المنفصلة IAS 27","Separate financial statements IAS 27")}],
+  },
+  "IFRS 11": {
+    title:bi("الترتيبات المشتركة","Joint arrangements"),
+    intro:bi("سبع أوراق تميز السيطرة المشتركة والعملية المشتركة والمشروع المشترك وفق الحقوق والالتزامات الفعلية.","Seven original sheets distinguish joint control, joint operations and joint ventures using actual rights and obligations."),
+    blueprint:[bi("اختبر الاتفاق والسيطرة المشتركة بالإجماع","Test contractual arrangement and unanimous joint control"),bi("حدد الحقوق والالتزامات مقابل صافي الأصول","Identify rights and obligations versus net assets"),bi("حلل الشكل القانوني والعقد والوقائع الأخرى","Analyse legal form, contract and other facts"),bi("أثبت حصة العملية حسب الحقوق الفعلية","Recognise operation shares using actual rights"),bi("استخدم طريقة حقوق الملكية للمشروع المشترك","Use equity method for joint venture")],
+    targets:["ifrs11-joint-control","ifrs11-classification","ifrs11-other-facts","ifrs11-operation-accounting","ifrs11-venture-equity"],
+    exam:[bi("حدد الأطراف التي تسيطر جماعيًا وهل القرارات ذات الصلة تستلزم موافقتها بالإجماع.","Identify parties controlling collectively and whether relevant decisions require unanimous consent."),bi("EXPLAIN حقوق الأصول والتزامات الخصوم مقابل الحق في صافي الأصول؛ لا تعتمد على الكيان القانوني وحده.","EXPLAIN asset rights and liability obligations versus net asset rights; do not rely on legal vehicle alone."),bi("SHOW حصة كل بند في العملية المشتركة، وتجنب مضاعفة تسجيل الإنتاج الخاص.","SHOW each joint-operation share and avoid double-counting own production."),bi("المشروع المشترك: طريقة حقوق الملكية IAS28 وليس جمع البنود بنسبة ثابتة.","Joint venture: IAS 28 equity method, not proportional line-by-line consolidation.")],
+    cross:[{href:"/library/standards/ias-28#ifrs-topic-blueprint",text:bi("طريقة حقوق الملكية IAS 28","Equity method IAS 28")},{href:"/library/standards/ifrs-10",text:bi("السيطرة وفق IFRS 10","Control under IFRS 10")}],
+  },
+  "IAS 27": {
+    title:bi("القوائم المالية المنفصلة","Separate financial statements"),
+    intro:bi("أوراق أصلية تميز القوائم المنفصلة عن المجمعة وتطبق خيارات السياسة على فئات الاستثمارات مع التوزيعات والاضمحلال والإفصاح.","Original worksheets distinguish separate from consolidated statements and apply policy choices by investment category, dividends, impairment and disclosure."),
+    blueprint:[bi("حدد نوع القوائم ونطاق المعيار","Identify statement type and scope"),bi("حدد سياسة الاستثمار لكل فئة","Determine investment policy by category"),bi("حدد أثر التوزيعات حسب السياسة","Determine dividend treatment by policy"),bi("اختبر القياس اللاحق والاضمحلال","Assess subsequent measurement and impairment"),bi("راجع الاستثناءات والإفصاح","Review exceptions and disclosures")],
+    targets:["ias27-separate-statements","ias27-policy-by-category","ias27-dividends","ias27-impairment-held-sale","ias27-disclosures"],
+    exam:[bi("حدد هل المطلوب دفاتر المنشأة في القوائم المنفصلة أم القوائم المجمعة؛ لا تخلط بينهما.","Identify whether separate entity statements or consolidated accounts are required; do not mix them."),bi("اكتب السياسة المختارة للفئة: التكلفة، IFRS 9 أو حقوق الملكية، وطبقها باتساق.","State policy for the category: cost, IFRS 9 or equity method, and apply consistently."),bi("SHOW القياس والتوزيعات: دخل في المعتاد، لكن طريقة حقوق الملكية تخفض الاستثمار.","SHOW measurement and dividends: income generally, but equity method reduces investment."),bi("EXPLAIN استثناءات الاستثمارات والإفصاح وعلاقة IFRS5 وIAS36 عند انطباقهما.","EXPLAIN investment exceptions, disclosure and IFRS5/IAS36 application as relevant.")],
+    cross:[{href:"/library/standards/ifrs-10",text:bi("القوائم المجمعة IFRS 10","Consolidated statements IFRS 10")},{href:"/library/standards/ias-28#ifrs-topic-blueprint",text:bi("طريقة حقوق الملكية IAS28","Equity method IAS 28")},{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("القياس IFRS9","Measurement IFRS 9")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -130,7 +155,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -145,7 +170,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -181,6 +206,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
         {(code === "IFRS 9" || code === "IAS 32") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B7", "Official ACCA syllabus, December 2026 / June 2027, B7")}</a>}
         {(code === "IAS 12" || code === "IAS 36") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B3 وB10", "Official ACCA syllabus, December 2026 / June 2027, B3 and B10")}</a>}
         {(code === "IAS 38" || code === "IAS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B5 وB6", "Official ACCA syllabus, December 2026 / June 2027, B5 and B6")}</a>}
+        {(code === "IAS 28" || code === "IFRS 11" || code === "IAS 27") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4", "Official ACCA syllabus, December 2026 / June 2027, D4")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
