@@ -18,6 +18,8 @@ import type { IasInvestmentCode } from "./ias-investment-topic-workbooks";
 
 import type { IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 
+import type { IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
+
 type Lang = "ar" | "en";
 const sources = {
   "IAS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
@@ -78,7 +80,7 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
   </section>;
 }
 
-export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode; topicReview?: IfrsTopicReview | IfrsGroupReview }) {
+export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode; topicReview?: IfrsTopicReview | IfrsGroupReview }) {
   const ias16 = standard === "IAS 16";
   const ias23 = standard === "IAS 23";
   const isTopic = !ias16 && !ias23;
@@ -183,7 +185,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicRev
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} data-ifrs-topic-reconciliation={mode === "reconciliation" ? true : undefined} className="mt-2 text-sm font-semibold">{mode === "reconciliation" ? ((standard === "IFRS 12" || standard === "IFRS 13") ? (ar ? "تحليل إفصاح أو قياس؛ لا قيد مستقل لهذه الحالة." : "Disclosure or measurement working; no separate journal for this case.") : (standard === "IFRS 9" || standard === "IAS 32" || standard === "IAS 12" || standard === "IAS 36" || standard === "IAS 38" || standard === "IAS 2" || standard === "IAS 28" || standard === "IFRS 11" || standard === "IAS 27") ? (ar ? "حساب أو تحليل تصنيفي؛ لا قيد مستقل لهذه الحالة." : "Working or classification analysis; no separate journal for this case.") : (ar ? "ورقة حساب أو قائمة مجمعة؛ لا قيد مستقل لهذه المصالحة." : "Working or consolidated statement; no separate journal for this reconciliation.")) : (ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case.")}</p>}
+              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} data-ifrs-topic-reconciliation={mode === "reconciliation" ? true : undefined} className="mt-2 text-sm font-semibold">{mode === "reconciliation" ? ((standard === "IFRS 12" || standard === "IFRS 13") ? (ar ? "تحليل إفصاح أو قياس؛ لا قيد مستقل لهذه الحالة." : "Disclosure or measurement working; no separate journal for this case.") : (standard === "IFRS 9" || standard === "IAS 32" || standard === "IAS 12" || standard === "IAS 36" || standard === "IAS 38" || standard === "IAS 2" || standard === "IAS 28" || standard === "IFRS 11" || standard === "IAS 27" || standard === "IAS 37" || standard === "IAS 40") ? (ar ? "حساب أو تحليل تصنيفي؛ لا قيد مستقل لهذه الحالة." : "Working or classification analysis; no separate journal for this case.") : (ar ? "ورقة حساب أو قائمة مجمعة؛ لا قيد مستقل لهذه المصالحة." : "Working or consolidated statement; no separate journal for this reconciliation.")) : (ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case.")}</p>}
               {working && <div data-ias23-explain={ias23 ? true : undefined} data-ifrs-topic-explain={isTopic ? true : undefined} className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
                 <h5 className="font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {ar ? "لماذا هذه المعالجة؟" : "Why this treatment?"}</h5>
                 <p className="mt-1 font-medium">{working.why[lang]}</p>
