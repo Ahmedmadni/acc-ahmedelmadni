@@ -4,6 +4,8 @@ on:
     paths:
       - "src/components/library/DipIfrStandardCheatSheet.tsx"
       - "src/routes/library.standards_.$standardSlug.tsx"
+      - "src/routes/library.standards.tsx"
+      - "src/data/dipifr-june-2027-scope.ts"
       - "scripts/browser/ias37-40-cheat-sheet.mjs"
       - ".github/workflows/ias37-40-cheat-sheet.yml"
 permissions:

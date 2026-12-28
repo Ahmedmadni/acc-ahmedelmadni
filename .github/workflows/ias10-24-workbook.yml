@@ -9,6 +9,8 @@ on:
       - "src/components/library/ias24-topic-workbook.ts"
       - "src/components/library/DipIfrResources.tsx"
       - "src/routes/library.standards_.$standardSlug.tsx"
+      - "src/routes/library.standards.tsx"
+      - "src/data/dipifr-june-2027-scope.ts"
       - "src/routes/library.glossary.tsx"
       - "src/lib/library-study-language.ts"
       - "src/lib/dipifr-glossary-search.ts"
