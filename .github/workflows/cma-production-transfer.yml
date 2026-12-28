@@ -1,7 +1,7 @@
 name: CMA production transfer
 on:
   pull_request:
-    branches: [main, "feat/ifrs*-study-workbooks-*", "feat/ifrs*-group-workbooks-*", "feat/ifrs*-financial-workbooks-*", "feat/ias*-tax-impairment-workbooks-*"]
+    branches: [main, "feat/ifrs*-study-workbooks-*", "feat/ifrs*-group-workbooks-*", "feat/ifrs*-financial-workbooks-*", "feat/ias*-tax-impairment-workbooks-*", "feat/ias*-asset-workbooks-*"]
     paths:
       - "src/data/cma-*.ts"
       - "src/data/cma-*.json"

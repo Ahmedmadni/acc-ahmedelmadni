@@ -6,6 +6,7 @@ import { ifrsTopicWorkbooks, type IfrsTopicCode } from "./ifrs-topic-workbooks";
 import { ifrsGroupTopicWorkbooks, type IfrsGroupCode, type IfrsGroupTopic } from "./ifrs-group-topic-workbooks";
 import { ifrsFinancialTopicWorkbooks, type IfrsFinancialCode } from "./ifrs-financial-topic-workbooks";
 import { iasTaxImpairmentTopicWorkbooks, type IasTaxImpairmentCode } from "./ias-tax-impairment-topic-workbooks";
+import { iasAssetTopicWorkbooks, type IasAssetCode } from "./ias-asset-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -102,6 +103,22 @@ const routes = {
     exam: [bi("في B3 حدد مؤشرات الاضمحلال، الأصل أو أصغر CGU وتاريخ الاختبار قبل الحساب.","In B3 identify indicators, asset or smallest CGU, and testing date before calculations."),bi("SHOW: الأكبر بين القيمة العادلة ناقص تكاليف التخلص والقيمة الاستخدامية، ثم القيمة الدفترية ناقص القابلة للاسترداد.","SHOW the higher of fair value less costs of disposal and value in use, then carrying amount less recoverable amount."),bi("في CGU خصص للشهرة أولًا، ثم وزع الباقي على الأصول دون تجاوز حدودها الفردية، وأعد توزيع أي فائض.","In CGU allocate goodwill first, then remaining loss pro rata within individual asset floors; reallocate any excess."),bi("EXPLAIN لماذا P/L أو OCI، وأثر الإهلاك اللاحق، وعدم عكس الشهرة وحد العكس للأصول الأخرى.","EXPLAIN P/L or OCI, subsequent depreciation, no goodwill reversal and reversal cap on other assets.")],
     cross: [{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة IAS 12","Deferred tax IAS 12")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("اختبار الشهرة المكتسبة IFRS 3","Acquired goodwill IFRS 3")},{href:"/library/standards/ias-16",text:bi("الإهلاك وإعادة التقييم IAS 16","Depreciation and revaluation IAS 16")}],
   },
+  "IAS 38": {
+    title: bi("الأصول غير الملموسة","Intangible assets"),
+    intro: bi("ثماني أوراق أصلية من اختبار الاعتراف إلى التطوير والتكلفة والعمر والإطفاء وإعادة التقييم والاستبعاد.","Eight original sheets from recognition to development, cost, useful life, amortisation, revaluation and disposal."),
+    blueprint: [bi("حدد القابلية للتحديد والسيطرة والمنافع","Identify identifiability, control and benefits"),bi("حدد مصدر الاقتناء والقياس","Identify acquisition source and measurement"),bi("افصل البحث والتطوير والتكاليف المستبعدة","Separate research, development and excluded costs"),bi("حدد العمر ونموذج القياس والإطفاء","Determine useful life, measurement model and amortisation"),bi("راجع الاضمحلال والاستبعاد والإفصاح","Review impairment, disposal and disclosure")],
+    targets:["ias38-definition-recognition","ias38-acquisition","ias38-research-development","ias38-finite-life","ias38-derecognition-disclosure"],
+    exam:[bi("ابدأ بتحديد الأصل القابل للتحديد والسيطرة والمنافع، ثم شروط الاعتراف.","Start with identifiability, control and benefits, then recognition criteria."),bi("SHOW: حدد تاريخ استيفاء شروط التطوير الستة وافصل المصروف والتكلفة المؤهلة.","SHOW the date all six development criteria are met and separate expense and eligible cost."),bi("احسب الإطفاء من تاريخ الجاهزية للاستخدام؛ لا تطفئ أصلًا ذا عمر غير محدد.","Calculate amortisation from availability for use; do not amortise an indefinite-life asset."),bi("EXPLAIN: اربط نموذج التكلفة أو إعادة التقييم والاضمحلال والاستبعاد بالوقائع.","EXPLAIN the cost or revaluation model, impairment and disposal from the facts.")],
+    cross:[{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("اختبار الاضمحلال IAS 36","Impairment testing IAS 36")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("الأصول المحددة والشهرة عند الاستحواذ","Identifiable assets and goodwill at acquisition")}],
+  },
+  "IAS 2": {
+    title:bi("المخزون","Inventories"),
+    intro:bi("ثماني أوراق أصلية لتكلفة الشراء والتحويل وتوزيع التكاليف وصيغ التكلفة وصافي القيمة القابلة للتحقق والعرض.","Eight original sheets covering purchase and conversion cost, allocation, cost formulas, net realisable value and presentation."),
+    blueprint:[bi("حدد النطاق والقياس والاستثناءات","Identify scope, measurement and exceptions"),bi("حدد تكلفة الشراء والتحويل والطاقة العادية","Determine purchase/conversion cost and normal capacity"),bi("طبق صيغة التكلفة المناسبة","Apply appropriate cost formula"),bi("اختبر صافي القيمة القابلة للتحقق لكل بند","Test net realisable value item by item"),bi("صالح المخصص والمصروف والإفصاح","Reconcile write-down, expense and disclosure")],
+    targets:["ias2-scope-measurement","ias2-conversion-capacity","ias2-cost-formulas","ias2-nrv-item","ias2-expense-disclosure"],
+    exam:[bi("حدد هل البند مخزون وهل يوجد استثناء نطاق أو قياس قبل الحساب.","Determine inventory status and scope or measurement exception before calculation."),bi("SHOW: استبعد الخصم والضريبة المستردة والهدر غير الطبيعي؛ احسب نصيب تكاليف التحويل.","SHOW discounts, recoverable tax and abnormal waste excluded; calculate conversion allocation."),bi("طبق FIFO أو المتوسط أو التحديد المحدد حسب الوقائع؛ لا تستخدم LIFO.","Apply FIFO, weighted average or specific identification as applicable; do not use LIFO."),bi("EXPLAIN: قارن التكلفة بصافي القيمة القابلة للتحقق، وحد العكس، وأثر البيع والإفصاح.","EXPLAIN cost versus NRV, reversal cap, sale impact and disclosure.")],
+    cross:[{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("فرق اختبار المخزون عن IAS 36","Distinguish inventory test from IAS 36")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("القيمة العادلة للمخزون عند الاستحواذ","Fair value of inventory at acquisition")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -113,7 +130,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -128,7 +145,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -163,6 +180,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
         {(code === "IFRS 3" || code === "IFRS 10") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، القسم D", "Official ACCA syllabus, December 2026 / June 2027, section D")}</a>}
         {(code === "IFRS 9" || code === "IAS 32") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B7", "Official ACCA syllabus, December 2026 / June 2027, B7")}</a>}
         {(code === "IAS 12" || code === "IAS 36") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B3 وB10", "Official ACCA syllabus, December 2026 / June 2027, B3 and B10")}</a>}
+        {(code === "IAS 38" || code === "IAS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B5 وB6", "Official ACCA syllabus, December 2026 / June 2027, B5 and B6")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
