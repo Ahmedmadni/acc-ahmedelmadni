@@ -21,7 +21,9 @@ try{
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(new URL("/library",origin).href,{waitUntil:"networkidle",timeout:90000});
-   const entry=page.locator('#library-certifications [data-dipifr-library-link="standards"]');
+   const certifications=page.locator("[data-library-certifications-link]");
+   await certifications.waitFor();await certifications.press("Enter");await page.waitForURL(u=>u.pathname==="/library/certifications");
+   const entry=page.locator('#dipifr-library-entry [data-dipifr-library-link="standards"]');
    await entry.waitFor();await entry.press("Enter");await page.waitForURL(u=>u.pathname==="/library/standards");
    await page.locator("#dipifr-library-title").waitFor();
    await page.waitForFunction(()=>document.documentElement.lang==="ar");
