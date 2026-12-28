@@ -10,6 +10,7 @@ import { iasAssetTopicWorkbooks, type IasAssetCode } from "./ias-asset-topic-wor
 import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-investment-topic-workbooks";
 import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 import { iasProvisionPropertyTopicWorkbooks, type IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
+import { iasEmployeeShareTopicWorkbooks, type IasEmployeeShareCode } from "./ias-employee-share-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -178,6 +179,22 @@ const routes = {
     exam:[bi("حدد الاستخدام الفعلي والمنظور المنفصل أو المجمع قبل القياس؛ النية المجردة لا تكفي للتحويل.","Identify actual use and separate/group perspective before measurement; intention alone cannot justify transfer."),bi("SHOW التكلفة الأولية والتكاليف المؤهلة والقياس بنموذج التكلفة أو القيمة العادلة.","SHOW initial cost, eligible costs and cost or fair-value model."),bi("القيمة العادلة: لا إهلاك، وتغيرات القيمة في الربح أو الخسارة. عند التحويل اتبع معيار المصدر والوجهة.","Fair value: no depreciation, FV changes in P/L. On transfer follow source/destination rules."),bi("EXPLAIN أثر IAS16 أو IAS2 أو IFRS16 وIAS36 حسب الوقائع، ثم الاستبعاد والإفصاح.","EXPLAIN IAS16, IAS2, IFRS16 or IAS36 as applicable, then disposal and disclosure.")],
     cross:[{href:"/library/standards/ifrs-13#ifrs-topic-blueprint",text:bi("قياس القيمة العادلة IFRS13","Fair value measurement IFRS13")},{href:"/library/standards/ifrs-16#ifrs-topic-blueprint",text:bi("حق الاستخدام IFRS16","Right of use IFRS16")},{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة IAS12","Deferred tax IAS12")}],
   },
+  "IAS 19": {
+    title:bi("منافع الموظفين","Employee benefits"),
+    intro:bi("تسع أوراق أصلية تفرق المنافع قصيرة الأجل والمساهمات والمنافع المحددة والمنافع الأخرى وإنهاء الخدمة وتشرح حركة الالتزام وأصول الخطة.","Nine original sheets distinguish short-term, defined contribution, defined benefit, other benefits and termination, with liability and plan-asset reconciliation."),
+    blueprint:[bi("حدد نوع المنفعة والالتزام","Identify benefit type and obligation"),bi("افصل المساهمات المحددة عن المنافع المحددة","Distinguish defined contribution and defined benefit"),bi("احسب حركة الالتزام وأصول الخطة","Calculate obligation and plan-asset movements"),bi("افصل تكلفة الخدمة والفائدة وإعادة القياس","Separate service cost, net interest and remeasurement"),bi("اختبر سقف الأصل والتسوية والإنهاء والإفصاح","Test asset ceiling, settlement, termination and disclosure")],
+    targets:["ias19-short-term","ias19-dc-db","ias19-db-movements","ias19-asset-ceiling","ias19-disclosures"],
+    exam:[bi("ابدأ بتحديد نوع المنفعة: قصيرة الأجل أو مساهمات أو منافع محددة أو أخرى أو إنهاء خدمة.","Identify benefit category first: short-term, contribution, defined benefit, other long-term or termination."),bi("SHOW حركة الالتزام وأصول الخطة، ثم صافي المركز المالي وسقف الأصل عند انطباقه.","SHOW obligation and plan-asset movements, net financial position and asset ceiling if applicable."),bi("افصل تكلفة الخدمة والفائدة الصافية في الربح أو الخسارة عن إعادة القياس في OCI للمنافع المحددة.","Separate defined-benefit service cost and net interest in P/L from remeasurement in OCI."),bi("EXPLAIN لماذا تؤثر المساهمات والمدفوعات على الرصيد لا المصروف تلقائيًا؛ واذكر الإفصاح والمخاطر.","EXPLAIN why contributions and benefits change balances rather than automatic expense; mention disclosures and risks.")],
+    cross:[{href:"/library/standards/ias-37#ifrs-topic-blueprint",text:bi("التمييز عن المخصصات IAS37","Distinguish provisions IAS37")},{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة IAS12","Deferred tax IAS12")}],
+  },
+  "IFRS 2": {
+    title:bi("الدفع على أساس الأسهم","Share-based payment"),
+    intro:bi("تسع أوراق أصلية من التصنيف والقياس إلى شروط الاستحقاق والحركة التراكمية والتعديلات والإلغاء والتسوية.","Nine original sheets from classification and measurement to vesting conditions, cumulative expense, modification, cancellation and settlement."),
+    blueprint:[bi("حدد المقابل وتسوية حقوق الملكية أو النقد","Identify consideration and equity/cash settlement"),bi("حدد تاريخ وأساس القيمة العادلة","Determine fair-value date and basis"),bi("حلل شروط الاستحقاق والتوقعات","Analyse vesting conditions and expectations"),bi("صالح المصروف التراكمي والالتزام","Reconcile cumulative expense and liability"),bi("عالج التعديل والإلغاء والتسوية والإفصاح","Address modification, cancellation, settlement and disclosures")],
+    targets:["ifrs2-scope-classification","ifrs2-equity-measurement","ifrs2-vesting-conditions","ifrs2-cash-settlement","ifrs2-modification-cancellation"],
+    exam:[bi("في B13 حدد المعاملة ونوع التسوية وتاريخ القياس قبل الحساب.","In B13 determine transaction, settlement type and measurement date before calculation."),bi("SHOW القيمة العادلة وعدد الأدوات المتوقع استحقاقها والفترة المنقضية؛ استخرج الحركة من الرصيد التراكمي.","SHOW fair value, expected vesting quantity and elapsed service; derive period movement from cumulative balance."),bi("افصل شروط الخدمة وغير السوق عن شروط السوق، وأعد قياس الالتزام النقدي لا حقوق الملكية الأصلية.","Distinguish service/non-market from market conditions; remeasure cash liability rather than original equity."),bi("EXPLAIN التعديل والإلغاء والتسوية وأثرها في المصروف والحقوق أو الالتزام.","EXPLAIN modification, cancellation, settlement, and effect on expense, equity or liability.")],
+    cross:[{href:"/library/standards/ias-19#ifrs-topic-blueprint",text:bi("منافع الموظفين IAS19","Employee benefits IAS19")},{href:"/library/standards/ias-32#ifrs-topic-blueprint",text:bi("عرض الالتزامات وحقوق الملكية","Liability/equity presentation")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -189,7 +206,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode; lang: Lang; hasOpenPractice: boolean }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -204,7 +221,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -243,6 +260,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
         {(code === "IAS 28" || code === "IFRS 11" || code === "IAS 27") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4", "Official ACCA syllabus, December 2026 / June 2027, D4")}</a>}
         {(code === "IFRS 12" || code === "IFRS 13") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، D4 وB15", "Official ACCA syllabus, December 2026 / June 2027, D4 and B15")}</a>}
         {(code === "IAS 37" || code === "IAS 40") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B8 وB2", "Official ACCA syllabus, December 2026 / June 2027, B8 and B2")}</a>}
+        {(code === "IAS 19" || code === "IFRS 2") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B9 وB13", "Official ACCA syllabus, December 2026 / June 2027, B9 and B13")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />

@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for completed provision/property batch.
+          ref: 10cc4b9a51542efd379d0d79e7870f85ed19ebeb
           path: baseline
       - uses: actions/setup-node@v4
         with:
@@ -72,7 +73,7 @@ jobs:
               sleep 2
             done
             curl -fsS --max-time 30 "$base/library/standards/ias-37" -o /dev/null
-            (cd "$GITHUB_WORKSPACE/candidate" && IFRS_WORKBOOK_STAGE="$stage" IFRS_SMOKE_URL="$base" IFRS_BASE_NOTES_EXPECTED=present node scripts/browser/ias37-40-workbook.mjs)
+            (cd "$GITHUB_WORKSPACE/candidate" && IFRS_WORKBOOK_STAGE="$stage" IFRS_SMOKE_URL="$base" node scripts/browser/ias37-40-workbook.mjs)
             kill -- -"$app_pid" 2>/dev/null || true
             wait "$app_pid" 2>/dev/null || true
             trap - RETURN

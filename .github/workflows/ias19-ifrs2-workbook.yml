@@ -1,0 +1,87 @@
+name: IAS 19 and IFRS 2 study workbooks
+on:
+  pull_request:
+    paths:
+      - "src/components/library/Ias16HtmlCheatSheet.tsx"
+      - "src/components/library/IfrsTopicWorkbook.tsx"
+      - "src/components/library/ias-employee-share-topic-workbooks.ts"
+      - "src/components/library/ias19-topic-workbook.ts"
+      - "src/components/library/ifrs2-topic-workbook.ts"
+      - "src/components/library/DipIfrResources.tsx"
+      - "src/routes/library.standards_.$standardSlug.tsx"
+      - "src/routes/library.glossary.tsx"
+      - "src/lib/library-study-language.ts"
+      - "src/lib/dipifr-glossary-search.ts"
+      - "scripts/tests/ias19-ifrs2-workbook.test.mjs"
+      - "scripts/browser/ias19-ifrs2-workbook.mjs"
+      - ".github/workflows/ias19-ifrs2-workbook.yml"
+permissions:
+  contents: read
+jobs:
+  workbook-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      NODE_OPTIONS: --max-old-space-size=4096
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Install candidate and base dependencies
+        run: |
+          (cd candidate && npm ci --no-audit --no-fund)
+          (cd baseline && npm ci --no-audit --no-fund)
+      - name: Check numerical examples, journals, glossary and language defaults
+        working-directory: candidate
+        run: node --test scripts/tests/ias19-ifrs2-workbook.test.mjs scripts/tests/dipifr-glossary-search.test.mjs scripts/tests/library-study-language.test.mjs
+      - name: Install isolated browser test dependency
+        working-directory: candidate
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node candidate/scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify original base and exact candidate in a real browser
+        run: |
+          mkdir -p candidate/artifacts/ias19-ifrs2-workbook
+          run_stage() {
+            local dir="$1" stage="$2" port="$3"
+            local logfile="$GITHUB_WORKSPACE/candidate/artifacts/ias19-ifrs2-workbook/$stage-server.log"
+            (
+              cd "$GITHUB_WORKSPACE/$dir"
+              exec setsid npm run dev -- --host 127.0.0.1 --port "$port" --strictPort
+            ) > "$logfile" 2>&1 &
+            local app_pid=$!
+            trap 'kill -- -"$app_pid" 2>/dev/null || true' RETURN
+            local base="http://127.0.0.1:$port"
+            for n in $(seq 1 90); do
+              if curl -fsS --max-time 45 "$base/library/standards/ias-19" -o /dev/null; then break; fi
+              kill -0 "$app_pid" || { cat "$logfile"; return 1; }
+              sleep 2
+            done
+            curl -fsS --max-time 30 "$base/library/standards/ias-19" -o /dev/null
+            (cd "$GITHUB_WORKSPACE/candidate" && IFRS_WORKBOOK_STAGE="$stage" IFRS_SMOKE_URL="$base" node scripts/browser/ias19-ifrs2-workbook.mjs)
+            kill -- -"$app_pid" 2>/dev/null || true
+            wait "$app_pid" 2>/dev/null || true
+            trap - RETURN
+          }
+          run_stage baseline before 4173
+          run_stage candidate after 4174
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ias19-ifrs2-workbook
+          path: candidate/artifacts/ias19-ifrs2-workbook/
+          retention-days: 7
