@@ -190,7 +190,7 @@ if(stage==="after"){
  for(const current of result){
   const original=before.find(record=>record.width===current.width&&record.code===current.code&&record.lang===current.lang);
   assert.deepEqual(current.hashes,original.hashes,"Detailed guide content must remain unchanged");
-  assert.equal(current.topics,({"IFRS 14":9,"IFRS 17":9})[current.code]);assert.equal(current.cases,({"IFRS 14":12,"IFRS 17":12})[current.code]);assert.equal(current.journals,({"IFRS 14":4,"IFRS 17":0})[current.code]);assert.equal(current.glossary,12);
+  assert.equal(current.topics,({"IFRS 14":9,"IFRS 17":9})[current.code]);assert.equal(current.cases,({"IFRS 14":12,"IFRS 17":12})[current.code]);assert.equal(current.journals,({"IFRS 14":4,"IFRS 17":2})[current.code]);assert.equal(current.glossary,12);
  }
- console.log("12/12 bilingual viewport combinations; 144/144 original interactive cases including 24 balanced journal sets and 120 no-entry cases; 120 existing section text hashes unchanged and 12 original absence sentinels; glossary links and Arabic-first/English persistence verified.");
+ console.log("12/12 bilingual viewport combinations; 144/144 original interactive cases including 36 balanced journal sets and 108 no-entry cases; 120 existing section text hashes unchanged and 12 original absence sentinels; glossary links and Arabic-first/English persistence verified.");
 }else console.log("12/12 baseline combinations: approved IFRS 14/IFRS 17 workbooks, blueprint and glossary anchors absent; existing section hashes recorded.");

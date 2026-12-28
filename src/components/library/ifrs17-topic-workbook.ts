@@ -904,8 +904,8 @@ export const ifrs17Topics = [
             "en": "Initial loss"
           },
           "prompt": {
-            "ar": "PV أقساط مستقبلية 200,000، PV مدفوعات مستقبلية 215,000، RA 10,000؛ لا نقد عند البداية أو أرصدة سابقة. احسب الخسارة والرصيد.",
-            "en": "PV future premiums 200,000, PV future payments 215,000, RA 10,000; no inception cash or previous balances. Compute loss and carrying amount."
+            "ar": "PV أقساط مستقبلية 200,000، PV مدفوعات مستقبلية 215,000، RA 10,000؛ لا نقد عند البداية أو أرصدة سابقة. احسب الخسارة والرصيد. القيود غير مسجلة؛ أثبت الاعتراف الأولي.",
+            "en": "PV future premiums 200,000, PV future payments 215,000, RA 10,000; no inception cash or previous balances. Compute loss and carrying amount. Entries unposted; record initial recognition."
           },
           "calculation": [
             {
@@ -918,7 +918,24 @@ export const ifrs17Topics = [
               "math": "25,000"
             }
           ],
-          "journals": [],
+          "journals": [
+            {
+              "account": {
+                "ar": "مصروف خدمة التأمين: خسارة أولية",
+                "en": "Insurance service expense: initial loss"
+              },
+              "debit": 25000,
+              "credit": 0
+            },
+            {
+              "account": {
+                "ar": "التزام التغطية المتبقية",
+                "en": "Liability for remaining coverage"
+              },
+              "debit": 0,
+              "credit": 25000
+            }
+          ],
           "ref": "IFRS 17:47–49"
         },
         {
@@ -980,8 +997,8 @@ export const ifrs17Topics = [
             }
           ],
           "why": {
-            "ar": "ورقة قياس؛ الخسارة تعترف فوراً في الربح أو الخسارة والالتزام 25,000؛ مكون الخسارة جزء منه لا يضاف ثانية.",
-            "en": "Measurement worksheet; immediate P/L loss and liability 25,000; loss component is part of liability, not added again."
+            "ar": "تعترف بالخسارة فوراً في الربح أو الخسارة مقابل التزام التغطية المتبقية 25,000؛ مكون الخسارة جزء منه لا يضاف ثانية.",
+            "en": "Recognise loss immediately in profit or loss against remaining coverage liability of 25,000; loss component is part of liability, not added again."
           }
         },
         {
@@ -1102,8 +1119,8 @@ export const ifrs17Topics = [
             "en": "Half-year coverage elapsed"
           },
           "prompt": {
-            "ar": "مجموعة عقود سنة واحدة متساوية الخدمات والمخاطر عبر السنة. قبض قسط 120,000 ببداية التغطية، لا اقتناء أو تمويل أو مكون استثمار. بعد ستة أشهر مطالبات حدثت 32,000، بدون أي مدفوعات، تتضمن 2,000 RA، يتوقع دفعها خلال ثلاثة أشهر، انتخب عدم الخصم. احسب LRC وLIC والإيراد.",
-            "en": "Group of one-year contracts with even service and risk throughout year. Premium 120,000 received at start, no acquisition, financing or investment component. After six months incurred claims 32,000 including RA 2,000, none paid, expected payment in three months; elect no discount. Calculate LRC, LIC and revenue."
+            "ar": "مجموعة عقود سنة واحدة متساوية الخدمات والمخاطر عبر السنة. قبض قسط 120,000 ببداية التغطية، لا اقتناء أو تمويل أو مكون استثمار. بعد ستة أشهر مطالبات حدثت 32,000، بدون أي مدفوعات، تتضمن 2,000 RA، يتوقع دفعها خلال ثلاثة أشهر، انتخب عدم الخصم. احسب LRC وLIC والإيراد. القيود غير مسجلة؛ أثبت المقبوض ثم الإيراد ثم المطالبات.",
+            "en": "Group of one-year contracts with even service and risk throughout year. Premium 120,000 received at start, no acquisition, financing or investment component. After six months incurred claims 32,000 including RA 2,000, none paid, expected payment in three months; elect no discount. Calculate LRC, LIC and revenue. Entries unposted; record premium receipt, revenue release, then incurred claims."
           },
           "calculation": [
             {
@@ -1119,7 +1136,56 @@ export const ifrs17Topics = [
               "math": "60,000 + 32,000 = 92,000"
             }
           ],
-          "journals": [],
+          "journals": [
+            {
+              "account": {
+                "ar": "نقد: قبض القسط",
+                "en": "Cash: premium receipt"
+              },
+              "debit": 120000,
+              "credit": 0
+            },
+            {
+              "account": {
+                "ar": "التزام التغطية المتبقية: قبض القسط",
+                "en": "LRC: premium receipt"
+              },
+              "debit": 0,
+              "credit": 120000
+            },
+            {
+              "account": {
+                "ar": "التزام التغطية المتبقية: تحرير الخدمة",
+                "en": "LRC: service release"
+              },
+              "debit": 60000,
+              "credit": 0
+            },
+            {
+              "account": {
+                "ar": "إيراد التأمين",
+                "en": "Insurance revenue"
+              },
+              "debit": 0,
+              "credit": 60000
+            },
+            {
+              "account": {
+                "ar": "مصروف خدمة التأمين: مطالبات",
+                "en": "Insurance service expense: claims"
+              },
+              "debit": 32000,
+              "credit": 0
+            },
+            {
+              "account": {
+                "ar": "التزام المطالبات المتكبدة",
+                "en": "LIC: incurred claims"
+              },
+              "debit": 0,
+              "credit": 32000
+            }
+          ],
           "ref": "IFRS 17:53–59,B126"
         }
       ],
@@ -1162,8 +1228,8 @@ export const ifrs17Topics = [
             }
           ],
           "why": {
-            "ar": "ورقة قياس فقط؛ الإيراد يتبع الخدمة لا إجمالي القسط المقبوض، ومطالبة الحدث منفصلة عن التغطية المتبقية.",
-            "en": "Measurement worksheet only; revenue follows service rather than total premium receipt, and incurred claims differ from remaining coverage."
+            "ar": "ثلاثة قيود منفصلة: قبض القسط، ثم تحرير الالتزام مع الخدمة، ثم إثبات المطالبات المتكبدة دون سداد. الإيراد لا يساوي القسط المقبوض.",
+            "en": "Three separate entries: premium receipt, then liability release with service, then recognition of incurred claims without payment. Revenue is not equal to premium receipt."
           }
         }
       ],
