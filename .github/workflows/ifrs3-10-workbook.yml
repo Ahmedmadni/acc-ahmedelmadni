@@ -33,7 +33,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Historical before-head for group batch, preserved when a later workbook is tested.
+          ref: d7de2a1a98ffa299e448d7570f25e20cb2900bf7
           path: baseline
       - uses: actions/setup-node@v4
         with:
