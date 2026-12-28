@@ -37,7 +37,7 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: 869c3632c71b34be7a002446bb408a7747bab417
           path: baseline
       - uses: actions/setup-node@v4
         with:
