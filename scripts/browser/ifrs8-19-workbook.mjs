@@ -112,6 +112,17 @@ for(const width of [360,390,1440]){
           assert.equal(Number(await item.locator("[data-journal-credit]").getAttribute("data-journal-credit")),cr);
           const rendered=[];for(const journalRow of await item.locator("table:not([data-ifrs-topic-report]) tbody tr").all()) rendered.push((await journalRow.locator("td").allTextContents()).map(toNumber));
           assert.deepEqual(rendered,sheet.cases[caseIndex].journals.map(r=>[r.debit,r.credit]),"Exact displayed bilingual journal entries");
+          if(code==="IFRS 19"){
+            const table=item.locator("table[data-ifrs19-journal]");
+            assert.equal(await table.count(),1);
+            const sizes=await table.locator("tbody td, tfoot td").evaluateAll(cells=>cells.map(cell=>{
+              const text=cell.querySelector("bdi"),range=document.createRange();range.selectNodeContents(text);
+              const rects=Array.from(range.getClientRects()).filter(r=>r.width>0&&r.height>0),style=getComputedStyle(cell),bounds=cell.getBoundingClientRect();
+              const contentWidth=bounds.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+              return {value:text.textContent,lines:rects.length,width:range.getBoundingClientRect().width,contentWidth,nowrap:style.whiteSpace==="nowrap"};
+            }));
+            assert.ok(sizes.length>0&&sizes.every(x=>x.lines===1&&x.width<=x.contentWidth+1&&x.nowrap),"IFRS19 journal amounts stay on one line without exceeding numeric cells: "+JSON.stringify(sizes));
+          }
           assert.ok(await item.evaluate(el=>Boolean(el.querySelector("[data-journal-debit]").compareDocumentPosition(el.querySelector("[data-ifrs-topic-explain]"))&Node.DOCUMENT_POSITION_FOLLOWING)));
           row.journals++;
           }else{assert.equal(await item.locator("[data-journal-debit]").count(),0);assert.ok(await item.locator("[data-ifrs-topic-reconciliation]").isVisible());}
