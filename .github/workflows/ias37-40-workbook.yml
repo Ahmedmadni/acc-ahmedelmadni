@@ -72,7 +72,7 @@ jobs:
               sleep 2
             done
             curl -fsS --max-time 30 "$base/library/standards/ias-37" -o /dev/null
-            (cd "$GITHUB_WORKSPACE/candidate" && IFRS_WORKBOOK_STAGE="$stage" IFRS_SMOKE_URL="$base" node scripts/browser/ias37-40-workbook.mjs)
+            (cd "$GITHUB_WORKSPACE/candidate" && IFRS_WORKBOOK_STAGE="$stage" IFRS_SMOKE_URL="$base" IFRS_BASE_NOTES_EXPECTED=present node scripts/browser/ias37-40-workbook.mjs)
             kill -- -"$app_pid" 2>/dev/null || true
             wait "$app_pid" 2>/dev/null || true
             trap - RETURN

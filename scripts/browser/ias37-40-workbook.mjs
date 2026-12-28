@@ -7,6 +7,9 @@ import { iasProvisionPropertyTopicWorkbooks } from "../../src/components/library
 
 const stage = process.env.IFRS_WORKBOOK_STAGE ?? "after";
 assert.ok(["before","after"].includes(stage));
+// Explicitly distinguish the reconciled live base from the historical pre-#654 pinned baseline.
+const baseNotesExpected=process.env.IFRS_BASE_NOTES_EXPECTED??"absent";
+assert.ok(["present","absent"].includes(baseNotesExpected));
 const origin = new URL(process.env.IFRS_SMOKE_URL ?? "http://127.0.0.1:4173");
 assert.ok(["127.0.0.1","localhost","[::1]"].includes(origin.hostname));
 const out=path.resolve("artifacts/ias37-40-workbook");
@@ -55,8 +58,18 @@ for(const width of [360,390,1440]){
       const partial=page.locator("#dipifr-standard-cheat-sheet");assert.equal(await partial.count(),1,"Original #648 cheat sheet present");
       const noteSelector=code==="IAS 37"?"[data-ias37-study-notes-download]":"[data-ias40-study-notes-download]";
       const notes=page.locator(noteSelector);
+      const expectedHref=code==="IAS 37"?"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download";
       if(stage==="before"){
-        assert.equal(await page.locator("[data-ias37-study-notes-download],[data-ias40-study-notes-download]").count(),0,"Stack base predates independent #654 owner merge");
+        if(baseNotesExpected==="present"){
+          assert.equal(await page.locator("[data-ias37-study-notes-download],[data-ias40-study-notes-download]").count(),1,"Reconciled base retains exactly one correct #654 study note action");
+          assert.equal(await notes.count(),1);assert.ok(await notes.isVisible());
+          assert.equal(await notes.getAttribute("href"),expectedHref);assert.equal((await notes.innerText()).trim(),lang==="ar"?`تنزيل مذكرة شرح ${code} (PDF)`:`Download ${code} study notes (PDF)`);
+          assert.ok(await notes.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#dipifr-standard-cheat-sheet"))&Node.DOCUMENT_POSITION_FOLLOWING)),"Original #654 hero action precedes partial cheat sheet in reconciled baseline");
+          row.baselineNotes="present";row.baselineNoteHref=expectedHref;
+        }else{
+          assert.equal(await page.locator("[data-ias37-study-notes-download],[data-ias40-study-notes-download]").count(),0,"Historical pinned base predates independent #654 owner merge");
+          row.baselineNotes="absent";
+        }
         assert.equal(await workbook.count(),0,"Baseline lacks the approved workbook");
         assert.equal(await page.locator("[data-ifrs-topic-blueprint], #dipifr-glossary, [data-ifrs-topic-sheet]").count(),0);
         await page.screenshot({path:path.join(out,`before-${slug}-${width}-${lang}.png`)});
@@ -69,7 +82,6 @@ for(const width of [360,390,1440]){
         assert.equal(await page.locator("#standard-guide a[href='#ifrs-topic-workbook']").count(),1);
         assert.equal(await page.locator("[data-ias37-study-notes-download],[data-ias40-study-notes-download]").count(),1,"Exactly one correct #654 study note action");
         assert.equal(await notes.count(),1);assert.ok(await notes.isVisible());
-        const expectedHref=code==="IAS 37"?"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download";
         assert.equal(await notes.getAttribute("href"),expectedHref);assert.equal((await notes.innerText()).trim(),lang==="ar"?`تنزيل مذكرة شرح ${code} (PDF)`:`Download ${code} study notes (PDF)`);
         assert.ok(await notes.evaluate(el=>Boolean(document.querySelector("#ifrs-topic-workbook").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(document.querySelector("#dipifr-standard-cheat-sheet").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),"Both cheat-sheet layers precede the exact notes action");
         await notes.evaluate(align);await page.screenshot({path:path.join(out,`after-${slug}-${width}-${lang}-notes.png`)});
