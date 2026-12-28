@@ -35,7 +35,8 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # Original before-head for financial instruments; preserve when testing stacked successors.
+          ref: 15ec3029288bd07de91cd5f93aebb203f2517d21
           path: baseline
       - uses: actions/setup-node@v4
         with:

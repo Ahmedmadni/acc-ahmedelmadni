@@ -5,6 +5,7 @@ import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
 import { ifrsTopicWorkbooks, type IfrsTopicCode } from "./ifrs-topic-workbooks";
 import { ifrsGroupTopicWorkbooks, type IfrsGroupCode, type IfrsGroupTopic } from "./ifrs-group-topic-workbooks";
 import { ifrsFinancialTopicWorkbooks, type IfrsFinancialCode } from "./ifrs-financial-topic-workbooks";
+import { iasTaxImpairmentTopicWorkbooks, type IasTaxImpairmentCode } from "./ias-tax-impairment-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
@@ -85,6 +86,22 @@ const routes = {
     exam: [bi("حدد منظور المصدر أو الحامل؛ عدم وجود التزام تعاقدي نقدي شرط أساسي لتصنيف حقوق الملكية.","Identify issuer or holder perspective; absence of a contractual cash obligation is central to equity classification."),bi("SHOW: للسند المركب احسب القيمة الحالية للمكون الالتزامي بسعر السوق للأداة المشابهة دون تحويل، ثم حقوق الملكية بالفرق.","SHOW compound liability present value at market rate for similar non-convertible debt, then equity residual."),bi("EXPLAIN: اربط الحكم بشروط الاسترداد والتوزيع وعدد الأسهم أو مبلغ التسوية؛ لا تعتمد على الاسم.","EXPLAIN redemption, distribution, share count or settlement amount terms rather than the instrument name."),bi("لا تقاص دون الحق القانوني الحالي مع نية التسوية الصافية أو المتزامنة؛ ثم اربط القياس IFRS 9 والإفصاح IFRS 7.","Do not offset without current legal right and intent for net or simultaneous settlement; link IFRS 9 measurement and IFRS 7 disclosure.")],
     cross: [{href:"/library/standards/ifrs-9#ifrs-topic-blueprint",text:bi("قياس الأدوات وفق IFRS 9","Measurement under IFRS 9")},{href:"/library/standards/ifrs-7",text:bi("إفصاحات IFRS 7","IFRS 7 disclosures")}],
   },
+  "IAS 12": {
+    title: bi("ضرائب الدخل", "Income taxes"),
+    intro: bi("تسع أوراق أصلية تبدأ بالضريبة الجارية ثم الأساس الضريبي والفروق المؤقتة، مرورًا بالضريبة المؤجلة والاعتراف والعرض. افصل أثر الربح أو الخسارة عن الدخل الشامل الآخر والاستحواذ.", "Nine original worksheets begin with current tax and tax bases, then temporary differences, deferred tax, recognition and presentation. Distinguish profit or loss, OCI and acquisition effects."),
+    blueprint: [bi("احسب الضريبة الجارية وافصل ضرائب المبيعات","Compute current tax and distinguish sales taxes"),bi("حدد القيمة الدفترية والأساس الضريبي للأصل أو الالتزام","Determine carrying amount and tax base of asset or liability"),bi("صنف الفروق المؤقتة واحسب الرصيد المطلوب","Classify temporary differences and calculate required balance"),bi("اختبر قابلية استرداد الأصل المؤجل ومكان الاعتراف","Test deferred asset recoverability and recognition location"),bi("راجع الاستحواذ والاستثناءات والمقاصة والإفصاح","Review acquisition, exceptions, offset and disclosure")],
+    targets: ["ias12-current-tax","ias12-tax-base","ias12-temporary-differences","ias12-losses-dta","ias12-group-investments"],
+    exam: [bi("حدد المطلوب: ضريبة جارية أم مؤجلة أم كلتاهما، وافصل الفرق الدائم عن المؤقت.","Identify current, deferred or both taxes; separate permanent from temporary differences."),bi("SHOW: جدول القيمة الدفترية والأساس الضريبي والفرق ونسبة الضريبة المقررة عند الانعكاس، ثم الرصيد المطلوب ناقص القائم.","SHOW carrying amount, tax base, difference and enacted rate on reversal, then required balance less existing balance."),bi("EXPLAIN: هل يتحقق شرط الاعتراف بـDTA، وهل ينشأ الأثر في P/L أو OCI أو حقوق الملكية أو الاستحواذ؟ طبق الوقائع.","EXPLAIN whether DTA criteria are met and whether effect belongs in P/L, OCI, equity or acquisition; apply facts."),bi("صالح مصروف الضريبة مع الحركة والرصيد، واذكر شروط المقاصة والإفصاح ذات الصلة.","Reconcile tax expense with movement and balance; state offset and disclosure conditions as relevant.")],
+    cross: [{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("اضمحلال الأصل وأثر الأساس الضريبي IAS 36","Asset impairment and tax base IAS 36")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة في الاستحواذ IFRS 3","Deferred tax in acquisition IFRS 3")},{href:"/library/standards/ias-16",text:bi("إعادة التقييم IAS 16","Revaluation IAS 16")}],
+  },
+  "IAS 36": {
+    title: bi("اضمحلال قيمة الأصول", "Impairment of assets"),
+    intro: bi("ثماني أوراق أصلية لاختبار مؤشرات الاضمحلال والقيمة القابلة للاسترداد ووحدات توليد النقد والشهرة، ثم التوزيع وعكس الخسائر والإهلاك اللاحق.", "Eight original worksheets study impairment indicators, recoverable amount, cash-generating units and goodwill, allocation, reversals and subsequent depreciation."),
+    blueprint: [bi("اختبر نطاق المعيار والمؤشرات والاختبار السنوي","Check scope, indicators and annual test"),bi("احسب الأكبر بين FVLCD وVIU","Calculate higher of FVLCD and VIU"),bi("حدد خسارة الأصل وأثر النموذج السابق","Determine asset loss and prior model impact"),bi("حدد CGU ووزع الخسارة على الشهرة أولًا والباقي وفق الحدود","Identify CGU; allocate goodwill first then remaining loss within floors"),bi("راجع العكس والحد والإهلاك والإفصاح","Review reversal, cap, depreciation and disclosure")],
+    targets: ["ias36-scope-indicators","ias36-recoverable-amount","ias36-individual-assets","ias36-cgu-allocation","ias36-reversal-depreciation"],
+    exam: [bi("في B3 حدد مؤشرات الاضمحلال، الأصل أو أصغر CGU وتاريخ الاختبار قبل الحساب.","In B3 identify indicators, asset or smallest CGU, and testing date before calculations."),bi("SHOW: الأكبر بين القيمة العادلة ناقص تكاليف التخلص والقيمة الاستخدامية، ثم القيمة الدفترية ناقص القابلة للاسترداد.","SHOW the higher of fair value less costs of disposal and value in use, then carrying amount less recoverable amount."),bi("في CGU خصص للشهرة أولًا، ثم وزع الباقي على الأصول دون تجاوز حدودها الفردية، وأعد توزيع أي فائض.","In CGU allocate goodwill first, then remaining loss pro rata within individual asset floors; reallocate any excess."),bi("EXPLAIN لماذا P/L أو OCI، وأثر الإهلاك اللاحق، وعدم عكس الشهرة وحد العكس للأصول الأخرى.","EXPLAIN P/L or OCI, subsequent depreciation, no goodwill reversal and reversal cap on other assets.")],
+    cross: [{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("الضريبة المؤجلة IAS 12","Deferred tax IAS 12")},{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("اختبار الشهرة المكتسبة IFRS 3","Acquired goodwill IFRS 3")},{href:"/library/standards/ias-16",text:bi("الإهلاك وإعادة التقييم IAS 16","Depreciation and revaluation IAS 16")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -96,7 +113,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -111,7 +128,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -145,6 +162,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGr
         <p className="font-semibold">{t("جرّب كل مسألة قبل كشف الحساب والقيد. خصص نحو 1.8 دقيقة لكل درجة في وقت الحل المتاح، وراجع المعالجة لا الرقم وحده.", "Try every case before revealing the calculation and journal. Budget about 1.8 minutes per mark in working time, and check the treatment as well as the number.")}</p>
         {(code === "IFRS 3" || code === "IFRS 10") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، القسم D", "Official ACCA syllabus, December 2026 / June 2027, section D")}</a>}
         {(code === "IFRS 9" || code === "IAS 32") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B7", "Official ACCA syllabus, December 2026 / June 2027, B7")}</a>}
+        {(code === "IAS 12" || code === "IAS 36") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B3 وB10", "Official ACCA syllabus, December 2026 / June 2027, B3 and B10")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
