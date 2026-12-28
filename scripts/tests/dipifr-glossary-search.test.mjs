@@ -62,6 +62,8 @@ test("only accepts supported standard codes and bounded text query", () => {
   assert.equal(parseDipIfrGlossarySearch({standard: "ifrs-6"}).standard, "ifrs-6");
   assert.equal(parseDipIfrGlossarySearch({standard: "ifrs-7"}).standard, "ifrs-7");
   assert.equal(parseDipIfrGlossarySearch({standard: "ias-7"}).standard, "ias-7");
+  assert.equal(parseDipIfrGlossarySearch({standard: "ias-1"}).standard, "ias-1");
+  assert.equal(parseDipIfrGlossarySearch({standard: "ifrs-1"}).standard, "ifrs-1");
   assert.equal(parseDipIfrGlossarySearch({standard: "ifrs-17"}).standard, undefined);
   assert.equal(parseDipIfrGlossarySearch({ q: "x".repeat(200) }).q.length, 160);
 });
