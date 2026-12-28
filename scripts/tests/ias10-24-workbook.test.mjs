@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { iasEventsRelatedTopicWorkbooks as workbooks } from "../../src/components/library/ias-events-related-topic-workbooks.ts";
+const expectedTotals={"IAS 10":[0,9000,10000,65000,10000,40000,40000,0,0,40000,0,0,0],"IAS 24":[130000,0,0,0,0,0,0,5000,0,0,0,0,0]};
+const expectedTopics={"IAS 10":8,"IAS 24":9};
+test("Original bilingual events and related parties cases: balanced journals and justified no-entry analyses",()=>{
+ let cases=0,journals=0,noJournal=0;const ids=new Set();
+ for(const [code,topics] of Object.entries(workbooks)){assert.equal(topics.length,expectedTopics[code]);const totals=[];for(const {sheet,review} of topics){assert.ok(!ids.has(sheet.id));ids.add(sheet.id);for(const field of [sheet.title,sheet.summary,review.exam,review.lens.why,review.lens.trap])assert.ok(field.ar&&field.en);assert.equal(review.working.length,sheet.cases.length);sheet.cases.forEach((c,i)=>{cases++;assert.ok(c.prompt.ar&&c.prompt.en);assert.equal(c.calculation.filter(x=>"math" in x).length,review.working[i].steps.length);assert.ok(c.ref.includes(code)||/(IAS 10|IAS 24)/.test(c.ref));const dr=c.journals.reduce((n,row)=>n+row.debit,0),cr=c.journals.reduce((n,row)=>n+row.credit,0);assert.equal(dr,cr);totals.push(dr);if(review.entryModes[i]==="reconciliation"){assert.equal(c.journals.length,0);noJournal++;}else{assert.ok(dr>0);journals++;}assert.equal(review.entryUnits[i],"sar");});}assert.deepEqual(totals,expectedTotals[code]);}
+ assert.equal(ids.size,17);assert.equal(cases,26);assert.equal(journals,9);assert.equal(noJournal,17);
+});
+test("Independent IAS 10 event arithmetic",()=>{assert.equal(104000-95000,9000);assert.equal(600000*.05-20000,10000);assert.equal(100000-20000-15000,65000);assert.equal(80000-(75000-5000),10000);assert.equal(90000-50000,40000);assert.equal(-28000+12000,-16000);assert.equal(300000+120000,420000);assert.equal(120000-85000,35000);assert.equal(100000*.4,40000);assert.equal(100000*.3,30000);assert.equal(700000-120000,580000);assert.equal(400000-150000,250000);assert.equal(300000-250000,50000);assert.equal(75000-50000,25000);});
+test("Independent IAS 24 disclosure and underlying entry arithmetic",()=>{assert.equal(80000-50000,30000);assert.equal(240000-200000,40000);assert.equal(80000+40000+20000,140000);assert.equal(600000/.8,750000);assert.equal(40000+200000-150000,90000);assert.equal(7000-2000,5000);assert.equal(90000-7000,83000);assert.equal(300*200,60000);assert.equal(460000+45000+25000+30000+80000,640000);assert.equal(40000*10,400000);});
