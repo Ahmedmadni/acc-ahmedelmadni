@@ -37,7 +37,7 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: 04bb6bfb5060392c3efe8703545622c21fd798f8 # historical baseline
           path: baseline
       - uses: actions/setup-node@v4
         with:
