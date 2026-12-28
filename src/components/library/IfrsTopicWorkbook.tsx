@@ -1,0 +1,140 @@
+import { useEffect, useRef } from "react";
+import type { MouseEvent } from "react";
+import { ArrowLeftRight, BookOpen, Calculator, ClipboardList, GitBranch, Lightbulb, Network } from "lucide-react";
+import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
+import { ifrsTopicWorkbooks, type IfrsTopicCode } from "./ifrs-topic-workbooks";
+import { dipIfrGlossaries } from "./DipIfrResources";
+import { jumpToStudySection } from "./StudyLessonNavigation";
+
+type Lang = "ar" | "en";
+const bi = (ar: string, en: string) => ({ ar, en });
+const panel = "min-w-0 rounded-2xl border border-[#A88765]/40 bg-[#FCFBF9] p-4 text-[#1C1B19] sm:p-6";
+const link = "inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-[#A88765]/35 px-3 py-2 font-bold text-[#634932] no-underline hover:bg-[#EADAC9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [overflow-wrap:anywhere]";
+
+const routes = {
+  "IFRS 15": {
+    title: bi("الإيراد من العقود مع العملاء", "Revenue from contracts with customers"),
+    intro: bi("ابدأ بتحديد الوعود والسيطرة، ثم قِس المقابل والتوقيت واعرض أثر كل قرار في القوائم. سبع أوراق منطقية بأمثلة وقيود أصلية.", "Start with promises and control, then measure consideration and timing and show the financial-statement impact. Seven sequential sheets with original worked examples and journals."),
+    blueprint: [
+      bi("حدد العقد والوعد المتميز","Identify the contract and distinct promises"),
+      bi("قِس المقابل المتغير وعزل التمويل","Measure variable consideration and separate financing"),
+      bi("حدد توقيت الإيراد وقياس التقدم","Decide revenue timing and measure progress"),
+      bi("حلل السيطرة والحالات الخاصة والتعديل","Analyse control, special cases and modifications"),
+      bi("صالح الأرصدة واكتب الإفصاح المرتبط","Reconcile balances and write case-specific disclosures"),
+    ],
+    targets: ["ifrs15-contract-five-steps","ifrs15-variable-returns","ifrs15-progress","ifrs15-control-special","ifrs15-presentation-disclosure"],
+    exam: [
+      bi("اقرأ المطلوب وحدد المنتج أو الخدمة والحقوق والالتزامات.","Read the requirement; identify the good/service, rights and obligations."),
+      bi("SHOW: اعرض أساس سعر المعاملة والتخصيص والتقدم حسب الوقائع، ثم الإيراد والرصيد والقيد.","SHOW: set out the case-specific transaction price, allocation and progress, then revenue, balance and journal."),
+      bi("EXPLAIN: اربط قاعدة المعيار بالواقعة، ولا تكتفِ بتعريف أو إجابة رقمية.","EXPLAIN: link the rule to the facts rather than stopping at a definition or number."),
+      bi("أغلق الإجابة بأثر الربح أو الخسارة والمركز المالي والإفصاح المناسب.","Finish with profit or loss, financial-position impact and relevant disclosure."),
+    ],
+    cross: [{ href: "/library/glossary?standard=ias-23#glossary-effective-interest", text: bi("راجع مفهوم معدل الفائدة الفعلي في IAS 23","Review the effective-interest concept in IAS 23") }],
+  },
+  "IFRS 16": {
+    title: bi("عقود الإيجار", "Leases"),
+    intro: bi("ابدأ بقرار السيطرة على الاستخدام، ثم افصل أصل الحق عن التزام الإيجار وحركتيهما. افهم معالجة المؤجر والبيع وإعادة الاستئجار، وراجع العرض.", "Start with control of use, distinguish ROU asset from lease liability and their movements, then study lessor and sale-and-leaseback accounting and presentation."),
+    blueprint: [
+      bi("حدد وجود الإيجار ومدته والإعفاء","Identify lease, term and exemption"),
+      bi("اعرض القيمة الحالية وتكلفة أصل الحق","Show present value and ROU asset cost"),
+      bi("صالح الالتزام والإهلاك ثم إعادة القياس","Reconcile liability and depreciation, then remeasurement"),
+      bi("صنف المؤجر واختبر البيع وإعادة الاستئجار","Classify lessor and test sale and leaseback"),
+      bi("افصل المصروفات والتدفقات والإفصاح","Separate expenses, cash flows and disclosure"),
+    ],
+    targets: ["ifrs16-scope-exemptions","ifrs16-initial-measurement","ifrs16-subsequent-measurement","ifrs16-lessor-classification","ifrs16-presentation-disclosure"],
+    exam: [
+      bi("ابدأ بتحديد المستأجر أو المؤجر، الأصل المحدد، السيطرة والمدة.","Start with lessee/lessor, identified asset, control and lease term."),
+      bi("SHOW: جدول القيمة الحالية ثم رصيد الالتزام والفائدة والسداد والإهلاك حسب الحالة.","SHOW: present value schedule, then liability, interest, payment and depreciation as relevant."),
+      bi("EXPLAIN: اذكر لماذا تنطبق طريقة القياس أو التصنيف والمعدل، وميّز الشروط المتغيرة عن التعديل.","EXPLAIN: justify measurement/classification and rate; distinguish reassessment from modification."),
+      bi("في البيع وإعادة الاستئجار اختبر البيع أولًا، ثم الجزء المحتفظ به والمكسب المحول فقط.","For sale and leaseback test sale first, then retained portion and transferred gain only."),
+    ],
+    cross: [{ href: "/library/glossary?standard=ias-16#glossary-depreciation", text: bi("الإهلاك في فهرس IAS 16","Depreciation in IAS 16 glossary") }, { href: "/library/glossary?standard=ias-16#glossary-impairment", text: bi("اضمحلال القيمة في فهرس IAS 16","Impairment in IAS 16 glossary") }],
+  },
+} as const;
+
+function follow(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const id = event.currentTarget.hash.slice(1);
+  if (!document.getElementById(id)) return;
+  event.preventDefault();
+  if (window.location.hash !== event.currentTarget.hash) window.history.pushState(window.history.state, "", event.currentTarget.hash);
+  jumpToStudySection(id);
+}
+
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode; lang: Lang }) {
+  const ar = lang === "ar";
+  const workbook = useRef<HTMLElement>(null);
+  // A glossary deep-link can arrive before this lazy workbook mounts.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target || !workbook.current?.contains(target)) return;
+    let second = 0;
+    const frame = window.requestAnimationFrame(() => {
+      second = window.requestAnimationFrame(() => jumpToStudySection(id));
+    });
+    return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
+  }, [code]);
+  const route = routes[code];
+  const topics = ifrsTopicWorkbooks[code];
+  const slug = code.toLowerCase().replace(" ", "-");
+  const glossary = dipIfrGlossaries[code];
+  const t = (a: string, e: string) => ar ? a : e;
+  return (
+    <section ref={workbook} id="ifrs-topic-workbook" data-ifrs-topic-workbook={code} lang={lang} dir={ar ? "rtl" : "ltr"}
+      className="min-w-0 scroll-mt-28 space-y-4" aria-labelledby="ifrs-topic-workbook-title" tabIndex={-1}>
+      <header className="rounded-2xl border border-[#A88765]/40 bg-[#1C1B19] p-5 text-[#F5F1EB] sm:p-7">
+        <p className="font-bold text-[#d6b38f]"><bdi>{code}</bdi> · {t("أوراق المراجعة والتمارين", "Study sheets and practice")}</p>
+        <h2 id="ifrs-topic-workbook-title" className="mt-2 text-2xl font-black sm:text-3xl">{route.title[lang]}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-7">{route.intro[lang]}</p>
+        <nav className="mt-3 flex flex-wrap gap-2" aria-label={t("ابدأ المذاكرة", "Start studying")}>
+          <a className={link + " bg-[#FCFBF9]"} href="#ifrs-topic-blueprint" onClick={follow}><GitBranch aria-hidden="true" className="size-4 shrink-0" />{t("خريطة القرار", "Decision blueprint")}</a>
+          <a className={link + " bg-[#FCFBF9]"} href="#ifrs-topic-exam" onClick={follow}><ClipboardList aria-hidden="true" className="size-4 shrink-0" />{t("كيف تجيب؟", "How to answer")}</a>
+          <a className={link + " bg-[#FCFBF9]"} href="#dipifr-glossary" onClick={follow}><BookOpen aria-hidden="true" className="size-4 shrink-0" />{t("فهرس المصطلحات", "Terminology Index")}</a>
+        </nav>
+      </header>
+      <section id="ifrs-topic-blueprint" data-ifrs-topic-blueprint className={panel + " space-y-3 scroll-mt-28"} aria-labelledby="ifrs-topic-blueprint-title" tabIndex={-1}>
+        <h3 id="ifrs-topic-blueprint-title" className="flex items-center gap-2 text-xl font-black"><Network aria-hidden="true" className="size-5 shrink-0 text-[#634932]" />{t("Blueprint — خريطة القرار والمذاكرة", "Blueprint — study and decision map")}</h3>
+        <ol className="grid min-w-0 gap-2 sm:grid-cols-2">
+          {route.blueprint.map((step, i) => <li key={route.targets[i]} className="min-w-0"><a href={"#" + route.targets[i]} onClick={follow} className={link + " w-full"}><bdi className="shrink-0">{i + 1}.</bdi>{step[lang]}</a></li>)}
+        </ol>
+        <h4 className="font-bold">{t("تسلسل أوراق المراجعة", "Worksheet sequence")}</h4>
+        <ol className="grid min-w-0 gap-2 sm:grid-cols-2">
+          {topics.map(({sheet}, i) => <li key={sheet.id} className="min-w-0"><a data-ifrs-topic-jump={sheet.id} href={"#" + sheet.id} onClick={follow} className={link + " w-full"}><bdi className="shrink-0">{i + 1}.</bdi>{sheet.title[lang]}</a></li>)}
+        </ol>
+      </section>
+      <section id="ifrs-topic-exam" data-ifrs-topic-exam-guide className={panel + " space-y-3 scroll-mt-28"} aria-labelledby="ifrs-topic-exam-title" tabIndex={-1}>
+        <h3 id="ifrs-topic-exam-title" className="flex items-center gap-2 text-xl font-black"><Calculator aria-hidden="true" className="size-5 shrink-0 text-[#634932]"/>{t("كيف تجيب في DipIFR؟", "How to answer in DipIFR")}</h3>
+        <p className="text-sm leading-7">{t("اعرض الحساب أولًا ثم اشرح السبب. لا تنقل فقرات المعيار دون تطبيق الوقائع؛ هذه أمثلة تدريبية مستقلة وليست نماذج امتحان منشورة.", "SHOW the working first, then EXPLAIN the reason. Do not recite the standard without applying the facts; these are independent study examples, not published exam models.")}</p>
+        <ol className="list-decimal space-y-2 ps-5 text-sm leading-7">{route.exam.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
+        <p className="font-semibold">{t("جرّب كل مسألة قبل كشف الحساب والقيد. خصص نحو 1.8 دقيقة لكل درجة في وقت الحل المتاح، وراجع المعالجة لا الرقم وحده.", "Try every case before revealing the calculation and journal. Budget about 1.8 minutes per mark in working time, and check the treatment as well as the number.")}</p>
+      </section>
+      {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
+        <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
+        <nav className="flex flex-wrap justify-between gap-2" aria-label={t("انتقل بين الأوراق", "Navigate worksheets")}>
+          <a href={"#" + (topics[index - 1]?.sheet.id ?? "ifrs-topic-blueprint")} className={link + " bg-[#FCFBF9]"} onClick={follow}>{t("السابق", "Previous")}</a>
+          <a href="#ifrs-topic-blueprint" className={link + " bg-[#FCFBF9]"} onClick={follow}>{t("خريطة المذاكرة", "Blueprint")}</a>
+          <a href={"#" + (topics[index + 1]?.sheet.id ?? "dipifr-glossary")} className={link + " bg-[#FCFBF9]"} onClick={follow}>{t("التالي", "Next")}</a>
+        </nav>
+      </div>)}
+      <section id="dipifr-glossary" data-ifrs-topic-glossary className={panel + " space-y-4 scroll-mt-28"} aria-labelledby="dipifr-glossary-title" tabIndex={-1}>
+        <h3 id="dipifr-glossary-title" className="flex items-center gap-2 text-xl font-black"><BookOpen aria-hidden="true" className="size-5 shrink-0 text-[#634932]" />{t("فهرس المصطلحات", "Terminology Index")}</h3>
+        <a className={link} href={"/library/glossary?standard=" + slug}><ArrowLeftRight aria-hidden="true" className="size-4 shrink-0"/>{t("افتح الفهرس القابل للبحث لهذا المعيار", "Open searchable index for this standard")}</a>
+        <dl className="grid min-w-0 gap-3 sm:grid-cols-2">
+          {glossary.terms.map(([id, arabic, english, ref, arabicDefinition, englishDefinition]) => (
+            <div key={id} id={"dipifr-term-" + id} tabIndex={-1} className="min-w-0 scroll-mt-28 rounded-xl border border-[#A88765]/30 p-3 [overflow-wrap:anywhere]">
+              <dt className="font-bold"><bdi lang={lang}>{ar ? arabic : english}</bdi> · <bdi lang={ar ? "en" : "ar"}>{ar ? english : arabic}</bdi></dt>
+              <dd className="mt-1 text-sm leading-7">{ar ? arabicDefinition : englishDefinition}</dd>
+              <dd className="mt-2 flex flex-wrap gap-2"><a href={"/library/glossary?standard=" + slug + "#glossary-" + id} className={link}>{t("في الفهرس", "In index")}</a><a className={link} href={glossary.href}><bdi>{code}: {ref}</bdi></a></dd>
+            </div>
+          ))}
+        </dl>
+        {route.cross.map(item => <a key={item.href} className={link + " me-2"} href={item.href}>{item.text[lang]}</a>)}
+      </section>
+      <section className={panel + " space-y-2"} aria-labelledby="ifrs-topic-next-title">
+        <h3 id="ifrs-topic-next-title" className="flex items-center gap-2 font-black"><Lightbulb aria-hidden="true" className="size-5 text-[#634932]" />{t("انتقل للتطبيق الأعمق", "Continue deeper practice")}</h3>
+        <div className="flex flex-wrap gap-2"><a className={link} href="#expanded-study" onClick={follow}>{t("الشرح التفصيلي والفقرات", "Detailed explanations and paragraphs")}</a><a className={link} href="#practice-cases" onClick={follow}>{t("الحالات التدريبية الأصلية", "Existing open practice cases")}</a><a className={link} href="#questions">{t("بنك أسئلة المعيار", "Standard question bank")}</a></div>
+      </section>
+    </section>
+  );
+}

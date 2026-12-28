@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Ias16StudySheet, BilingualSheetText } from "./dipifr-ias16-sheet-schema";
 import { ias16ExamLens } from "./dipifr-ias16-exam-lens";
 import { ias23ExamLens, ias23Working } from "./dipifr-ias23-exam-lens";
+import type { IfrsTopicCode, IfrsTopicReview } from "./ifrs-topic-workbooks";
 
 type Lang = "ar" | "en";
 const sources = {
@@ -57,15 +58,17 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
   </section>;
 }
 
-export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" }) {
+export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode; topicReview?: IfrsTopicReview }) {
   const ias16 = standard === "IAS 16";
+  const ias23 = standard === "IAS 23";
+  const isTopic = !ias16 && !ias23;
   const ar = lang === "ar";
-  const lens = ias16 ? ias16ExamLens[sheet.id] : ias23ExamLens[sheet.id];
+  const lens = topicReview?.lens ?? (ias16 ? ias16ExamLens[sheet.id] : ias23 ? ias23ExamLens[sheet.id] : undefined);
   const numbers = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB");
   const num = (value: number) => value ? numbers.format(value) : "—";
 
   return (
-    <section id={sheet.id} data-ias16-html-sheet={ias16 ? true : undefined} data-ias23-html-sheet={!ias16 ? true : undefined} lang={lang} dir={ar ? "rtl" : "ltr"}
+    <section id={sheet.id} data-ias16-html-sheet={ias16 ? true : undefined} data-ias23-html-sheet={ias23 ? true : undefined} data-ifrs-topic-sheet={isTopic ? true : undefined} lang={lang} dir={ar ? "rtl" : "ltr"}
       aria-labelledby={sheet.id + "-title"} tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-4">
       <header className="rounded-2xl border border-[#A88765]/40 bg-[#1C1B19] p-4 text-[#F5F1EB] sm:p-5">
         <p className="text-sm font-bold text-[#d6b38f]"><bdi>{standard}</bdi>{" · "}{ar ? "ورقة ملخص تفاعلية" : "Interactive cheat sheet"}</p>
@@ -86,6 +89,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
         <div className="min-w-0 space-y-3">
           {lens && <Panel title={ar ? "لماذا؟" : "Why?"} Icon={Lightbulb}><p>{lens.why[lang]}</p></Panel>
           }
+          {topicReview && <Panel title={ar ? "كيف تجيب في الامتحان؟" : "How to answer in the exam"} Icon={BookOpen}><p data-ifrs-topic-exam>{topicReview.exam[lang]}</p></Panel>}
           <Panel title={ar ? "التطبيق — خريطة القرار" : "Apply — decision flow"} Icon={GitBranch}>
             <ol className="list-decimal space-y-2 ps-5">{sheet.flow.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
           </Panel>
@@ -108,27 +112,27 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
         <div className="space-y-4">{sheet.cases.map((item, index) => {
           const debit = item.journals.reduce((sum, row) => sum + row.debit, 0);
           const credit = item.journals.reduce((sum, row) => sum + row.credit, 0);
-          const working = !ias16 ? ias23Working[sheet.id]?.[index] : undefined;
+          const working = topicReview?.working[index] ?? (ias23 ? ias23Working[sheet.id]?.[index] : undefined);
           const formulas = item.calculation.filter(part => "math" in part);
           const explanations = item.calculation.filter((part): part is BilingualSheetText => !("math" in part));
-          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case={ias16 ? true : undefined} data-ias23-sheet-case={!ias16 ? true : undefined}>
+          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case={ias16 ? true : undefined} data-ias23-sheet-case={ias23 ? true : undefined} data-ifrs-topic-case={isTopic ? true : undefined}>
             <h4 className="font-bold">{index + 1}. {item.title[lang]}</h4>
             <p className="mt-1">{item.prompt[lang]}</p>
             <details className="mt-2 rounded-lg border border-[#A88765]/35 bg-white p-2">
               <summary className="min-h-11 cursor-pointer rounded px-1 py-2 font-bold text-[#634932] focus-visible:outline focus-visible:outline-2">
                 {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
               </summary>
-              {working ? <div data-ias23-sheet-calculation data-ias23-show className="mt-3 min-w-0 rounded-lg border border-[#A88765]/45 bg-[#FCFBF9] p-3">
+              {working ? <div data-ias23-sheet-calculation={ias23 ? true : undefined} data-ias23-show={ias23 ? true : undefined} data-ifrs-topic-show={isTopic ? true : undefined} className="mt-3 min-w-0 rounded-lg border border-[#A88765]/45 bg-[#FCFBF9] p-3">
                 <h5 className="flex items-center gap-2 font-bold text-[#634932]"><Calculator aria-hidden="true" className="size-4 shrink-0" /><bdi className="shrink-0 whitespace-nowrap">SHOW</bdi><span className="min-w-0">{ar ? "ورقة العمل والحساب" : "Working and calculation"}</span></h5>
                 <ol className="mt-2 divide-y divide-[#A88765]/25">
                   {working.steps.map((step, i) => <li key={step.en} className="grid min-w-0 gap-1 py-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:items-baseline">
                     <span className="min-w-0 font-semibold"><bdi className="me-1 text-[#634932]">{i + 1}.</bdi>{step[lang]}</span>
-                    <bdi dir="ltr" data-ias23-formula className="block min-w-0 max-w-full whitespace-normal rounded bg-[#F5F1EB] px-2 py-1 text-start font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{formulas[i]?.math ?? working.extra?.[i]}</bdi>
+                    <bdi dir="ltr" data-ias23-formula={ias23 ? true : undefined} data-ifrs-topic-formula={isTopic ? true : undefined} className="block min-w-0 max-w-full whitespace-normal rounded bg-[#F5F1EB] px-2 py-1 text-start font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{formulas[i]?.math ?? working.extra?.[i]}</bdi>
                   </li>)}
                 </ol>
-              </div> : <p className="mt-2 [overflow-wrap:anywhere]" data-ias16-sheet-calculation={ias16 ? true : undefined} data-ias23-sheet-calculation={!ias16 ? true : undefined}>
+              </div> : <p className="mt-2 [overflow-wrap:anywhere]" data-ias16-sheet-calculation={ias16 ? true : undefined} data-ias23-sheet-calculation={ias23 ? true : undefined}>
                 {item.calculation.map((part, partIndex) => "math" in part ? (
-                  <bdi key={partIndex} dir="ltr" data-ias16-formula={ias16 ? true : undefined} data-ias23-formula={!ias16 ? true : undefined}
+                  <bdi key={partIndex} dir="ltr" data-ias16-formula={ias16 ? true : undefined} data-ias23-formula={ias23 ? true : undefined}
                     className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
                 ) : <span key={partIndex}>{part[lang]}</span>)}
               </p>}
@@ -149,8 +153,8 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={!ias16 ? true : undefined} className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
-              {working && <div data-ias23-explain className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
+              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
+              {working && <div data-ias23-explain={ias23 ? true : undefined} data-ifrs-topic-explain={isTopic ? true : undefined} className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
                 <h5 className="font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {ar ? "لماذا هذه المعالجة؟" : "Why this treatment?"}</h5>
                 <p className="mt-1 font-medium">{working.why[lang]}</p>
                 {explanations.map((part, i) => <p key={i} className="mt-1">{part[lang]}</p>)}
@@ -162,7 +166,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16" }: { shee
         })}</div>
       </Panel>
 
-      {lens && <aside data-ias16-exam-trap={ias16 ? true : undefined} data-ias23-exam-trap={!ias16 ? true : undefined} className="rounded-xl border border-[#A88765]/55 bg-[#F5F1EB] p-3 text-sm leading-6 text-[#463222]">
+      {lens && <aside data-ias16-exam-trap={ias16 ? true : undefined} data-ias23-exam-trap={ias23 ? true : undefined} data-ifrs-topic-trap={isTopic ? true : undefined} className="rounded-xl border border-[#A88765]/55 bg-[#F5F1EB] p-3 text-sm leading-6 text-[#463222]">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#634932] px-2 py-0.5 font-bold text-white">
           <TriangleAlert aria-hidden="true" className="size-4" /> {ar ? "فخ امتحاني" : "Exam trap"}
         </span>

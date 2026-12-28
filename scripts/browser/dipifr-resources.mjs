@@ -34,14 +34,14 @@ try {
     }
     await libraryEntry.locator('[data-dipifr-library-link="standards"]').press("Enter");
     await page.waitForURL("**/library/standards");
-    for (const lang of ["en", "ar"]) {
+    for (const lang of ["ar", "en"]) {
       await page.goto(url("/library/standards"), { waitUntil: "networkidle" });
       const intro = page.locator("#dipifr-start");
       await intro.waitFor();
-      if (lang === "en") {
-        assert.equal(await intro.getAttribute("lang"), "en", "A fresh study context defaults to English");
+      if (lang === "ar") {
+        assert.equal(await intro.getAttribute("lang"), "ar", "A fresh standards context defaults to Arabic");
       } else {
-        await page.getByRole("button", { name: "التبديل إلى العربية", exact: true }).click();
+        await page.getByRole("button", { name: "Switch to English", exact: true }).click();
       }
       await page.locator(`#dipifr-start[lang="${lang}"]`).waitFor();
       await verifyLayout(page, intro, lang);
@@ -91,7 +91,7 @@ try {
       await page.goto(url("/library/glossary"), { waitUntil: "networkidle" });
       const query = page.locator("#dipifr-glossary-query");
       const filter = page.locator("#dipifr-glossary-standard");
-      await page.locator('[data-glossary-count="41"]').waitFor();
+      await page.locator('[data-glossary-count="65"]').waitFor();
       await query.fill("إِهْلَاك");
       await page.waitForURL(address => address.searchParams.get("q") === "إِهْلَاك");
       await page.locator("#glossary-depreciation").waitFor();
@@ -107,13 +107,13 @@ try {
       await page.locator('[data-glossary-count="0"]').waitFor();
       const reset = page.getByRole("button", { name: lang === "ar" ? "إعادة ضبط البحث والتصفية" : "Reset search and filter", exact: true });
       await reset.press("Enter");
-      await page.locator('[data-glossary-count="41"]').waitFor();
+      await page.locator('[data-glossary-count="65"]').waitFor();
       assert.equal(await filter.inputValue(), "");
       assert.equal(await query.inputValue(), "");
       assert.equal(await query.evaluate(el => document.activeElement === el), true);
       await page.goto(url("/library/standards/ias-2"));
       await page.locator("#standard-guide").waitFor();
-      assert.equal(await page.locator("#dipifr-glossary").count(), 0, "Starter glossary stays scoped to IAS16/23");
+      assert.equal(await page.locator("#dipifr-glossary").count(), 0, "Unconverted standards do not acquire empty glossary anchors");
     }
     await page.close();
   }

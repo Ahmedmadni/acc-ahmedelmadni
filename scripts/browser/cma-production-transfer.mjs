@@ -86,7 +86,11 @@ async function snapshot(page) {
 try {
   for (const width of [360, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "en-US" });
-    await context.addInitScript(() => performance.setResourceTimingBufferSize(10000));
+    await context.addInitScript(() => {
+      performance.setResourceTimingBufferSize(10000);
+      // This transfer test uses the explicitly saved English study view; the workbook test checks the Arabic default.
+      try { localStorage.setItem("accounting-library-ifrs-language-v1", "en"); } catch { /* No storage on opaque frame origins. */ }
+    });
     await context.route("**/*", route => {
       try {
         if (new URL(route.request().url()).origin === base.origin) return route.continue();
