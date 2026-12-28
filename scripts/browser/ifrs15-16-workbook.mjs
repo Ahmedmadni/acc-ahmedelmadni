@@ -124,8 +124,21 @@ for(const width of [360,390,1440]){
         await back.press("Enter");await page.waitForURL(a=>a.pathname===new URL(url).pathname&&a.hash==="#"+term);
         await page.locator("#"+term).waitFor();
         await page.waitForFunction(id=>document.activeElement?.id===id,term);
+        const savedBeforeReload=await page.evaluate(k=>localStorage.getItem(k),standardKey);
+        if(lang==="en") assert.equal(savedBeforeReload,"en","Explicit English choice saved before reload");
+        if(savedBeforeReload!==null) assert.equal(savedBeforeReload,lang);
         await page.goto(url,{waitUntil:"networkidle",timeout:90000});
+        assert.equal(await page.evaluate(k=>localStorage.getItem(k),standardKey),savedBeforeReload,"Saved preference persists across document reload");
+        // The server renders Arabic by default; the client restores a saved choice in useEffect.
+        // Wait for actual hydrated language in both the document and workbook, not network idle alone.
+        await page.waitForFunction(expected=>{
+          const workbook=document.querySelector("[data-ifrs-topic-workbook]");
+          const dir=expected==="ar"?"rtl":"ltr";
+          return document.documentElement.lang===expected && document.documentElement.dir===dir && workbook?.getAttribute("lang")===expected && workbook?.getAttribute("dir")===dir;
+        },lang,{timeout:15000});
         assert.equal(await page.evaluate(()=>document.documentElement.lang),lang,"Study language persists over reload/navigation");
+        assert.equal(await workbook.getAttribute("lang"),lang,"Rendered study content restores saved language");
+        assert.equal(await page.evaluate(k=>localStorage.getItem(k),standardKey),savedBeforeReload,"Hydration preserves saved preference");
         if(lang==="en")assert.equal(await page.evaluate(k=>localStorage.getItem(k),standardKey),"en");
         assert.equal(await page.evaluate(k=>localStorage.getItem(k),cmaKey),null,"Never changes CMA preference");
       }

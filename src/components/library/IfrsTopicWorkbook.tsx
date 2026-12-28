@@ -3,6 +3,8 @@ import type { MouseEvent } from "react";
 import { ArrowLeftRight, BookOpen, Calculator, ClipboardList, GitBranch, Lightbulb, Network } from "lucide-react";
 import { Ias16HtmlCheatSheet } from "./Ias16HtmlCheatSheet";
 import { ifrsTopicWorkbooks, type IfrsTopicCode } from "./ifrs-topic-workbooks";
+import { ifrsGroupTopicWorkbooks, type IfrsGroupCode, type IfrsGroupTopic } from "./ifrs-group-topic-workbooks";
+import type { IfrsTopic } from "./ifrs-topic-workbooks";
 import { dipIfrGlossaries } from "./DipIfrResources";
 import { jumpToStudySection } from "./StudyLessonNavigation";
 
@@ -50,6 +52,22 @@ const routes = {
     ],
     cross: [{ href: "/library/glossary?standard=ias-16#glossary-depreciation", text: bi("الإهلاك في فهرس IAS 16","Depreciation in IAS 16 glossary") }, { href: "/library/glossary?standard=ias-16#glossary-impairment", text: bi("اضمحلال القيمة في فهرس IAS 16","Impairment in IAS 16 glossary") }],
   },
+  "IFRS 3": {
+    title: bi("تجميع الأعمال", "Business combinations"),
+    intro: bi("من تحديد ما إذا كانت المجموعة أعمالًا إلى طريقة الاستحواذ وقياس الشهرة، ثم الفترة اللاحقة. ثماني أوراق أصلية تمهد للسؤال الأول.", "From distinguishing a business to applying acquisition accounting, goodwill and subsequent measurement: eight original sheets prepare you for Question 1."),
+    blueprint: [bi("اختبر الأعمال وحدد المستحوذ والتاريخ","Test business, identify acquirer and date"),bi("قِس المقابل والأصول والالتزامات بالقيمة العادلة","Measure consideration and fair-value net assets"),bi("اختر طريقة NCI واحسب الشهرة","Choose NCI basis and compute goodwill"),bi("افصل تكاليف الاستحواذ والتغيرات اللاحقة","Separate acquisition costs and later changes"),bi("راجع فترة القياس والاضمحلال","Review measurement period and impairment")],
+    targets: ["ifrs3-business-or-assets","ifrs3-fair-value-tax","ifrs3-goodwill-bargain","ifrs3-costs-subsequent","ifrs3-measurement-impairment"],
+    exam: [bi("السؤال الأول في DipIFR يختبر قوائم مجمعة من 25 درجة. ابدأ بتحديد النسبة وتاريخ السيطرة.","DipIFR Question 1 is a 25-mark consolidated-statement question. Start with ownership and control date."),bi("SHOW: اعرض المقابل وقيم صافي الأصول عند الاستحواذ وNCI والشهرة في أوراق منفصلة.","SHOW: set out consideration, acquisition net assets, NCI and goodwill in separate workings."),bi("افصل تغير ما بعد الاستحواذ وتعديلات القيمة العادلة والضريبة ذات الصلة.","Separate post-acquisition movement, fair-value adjustments and related tax."),bi("EXPLAIN: اربط الحكم بوقائع السؤال وبيّن أثره في القائمة المطلوبة، لا قيدًا وهميًا.","EXPLAIN: relate judgment to the facts and show its statement impact, not a fictitious journal.")],
+    cross: [{href:"/library/standards/ifrs-10#ifrs-topic-blueprint",text:bi("تابع أوراق التجميع IFRS 10","Continue to IFRS 10 consolidation")},{href:"/library/standards/ias-36",text:bi("اضمحلال الشهرة IAS 36","Goodwill impairment IAS 36")}],
+  },
+  "IFRS 10": {
+    title: bi("القوائم المالية المجمعة", "Consolidated financial statements"),
+    intro: bi("ابدأ بالسيطرة ثم طبّق أوراق التجميع خطوة بخطوة على المركز المالي والربح أو الخسارة والدخل الشامل والتغيرات في حقوق الملكية. ثماني أوراق أصلية.", "Start with control, then work through consolidated financial position, profit or loss, comprehensive income and changes in equity in eight original study sheets."),
+    blueprint: [bi("W1 هيكل المجموعة وتوقيت السيطرة","W1 group structure and control date"),bi("W2–W3 صافي الأصول والشهرة ثم المركز المالي","W2–W3 net assets and goodwill then financial position"),bi("W4–W5 نتائج ما بعد الاستحواذ وحقوق غير المسيطرين","W4–W5 post-acquisition results and non-controlling interests"),bi("W6 استبعادات داخل المجموعة والأرباح غير المحققة","W6 intragroup eliminations and unrealised profit"),bi("صالح حقوق الملكية والتوقف الكامل عن السيطرة","Reconcile equity and complete loss of control")],
+    targets: ["ifrs10-control-timing","ifrs10-consolidated-sfp","ifrs10-consolidated-pl-oci","ifrs10-inventory-urp","ifrs10-changes-equity"],
+    exam: [bi("السؤال الأول إجباري من 25 درجة، خصص نحو 45 دقيقة للحل ضمن وقت الكتابة، واقرأ المطلوب قبل الحساب.","Compulsory Question 1 is 25 marks; budget about 45 minutes of working time and read the requirement first."),bi("SHOW: اكتب W1–W6 بعناوين؛ انقل كل ناتج مرة واحدة إلى القائمة المطلوبة.","SHOW: label W1–W6; transfer each output once to the required statement."),bi("استبعد الأرصدة والمبيعات والربح الداخلي؛ حدد مصدر الربح لتوزيع أثره على NCI.","Eliminate balances, sales and internal profit; identify the profit source to allocate NCI effects."),bi("EXPLAIN: اربط كل تسوية بواقع المجموعة وصالح إجماليات الأعمدة، دون أسئلة مجموعة خارج نطاق المنهج.","EXPLAIN: link each adjustment to group facts and reconcile column totals; avoid group topics beyond the syllabus.")],
+    cross: [{href:"/library/standards/ifrs-3#ifrs-topic-blueprint",text:bi("الاستحواذ والشهرة IFRS 3","Acquisition and goodwill IFRS 3")},{href:"/library/standards/ias-28",text:bi("الزميلة وطريقة حقوق الملكية IAS 28","Associates and equity method IAS 28")},{href:"/library/standards/ifrs-11",text:bi("الترتيبات المشتركة IFRS 11","Joint arrangements IFRS 11")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -61,7 +79,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode; lang: Lang }) {
+export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode | IfrsGroupCode; lang: Lang }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -76,7 +94,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode; lang: L
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics = ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -108,6 +126,7 @@ export function IfrsTopicWorkbook({ code, lang }: { code: IfrsTopicCode; lang: L
         <p className="text-sm leading-7">{t("اعرض الحساب أولًا ثم اشرح السبب. لا تنقل فقرات المعيار دون تطبيق الوقائع؛ هذه أمثلة تدريبية مستقلة وليست نماذج امتحان منشورة.", "SHOW the working first, then EXPLAIN the reason. Do not recite the standard without applying the facts; these are independent study examples, not published exam models.")}</p>
         <ol className="list-decimal space-y-2 ps-5 text-sm leading-7">{route.exam.map(step => <li key={step.en}>{step[lang]}</li>)}</ol>
         <p className="font-semibold">{t("جرّب كل مسألة قبل كشف الحساب والقيد. خصص نحو 1.8 دقيقة لكل درجة في وقت الحل المتاح، وراجع المعالجة لا الرقم وحده.", "Try every case before revealing the calculation and journal. Budget about 1.8 minutes per mark in working time, and check the treatment as well as the number.")}</p>
+        {(code === "IFRS 3" || code === "IFRS 10") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، القسم D", "Official ACCA syllabus, December 2026 / June 2027, section D")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />

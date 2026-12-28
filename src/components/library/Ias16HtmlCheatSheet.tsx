@@ -6,6 +6,8 @@ import { ias16ExamLens } from "./dipifr-ias16-exam-lens";
 import { ias23ExamLens, ias23Working } from "./dipifr-ias23-exam-lens";
 import type { IfrsTopicCode, IfrsTopicReview } from "./ifrs-topic-workbooks";
 
+import type { IfrsGroupCode, IfrsGroupReview } from "./ifrs-group-topic-workbooks";
+
 type Lang = "ar" | "en";
 const sources = {
   "IAS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
@@ -22,6 +24,11 @@ const sources = {
   "IAS 37": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
   "IAS 1": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
   "IFRS 5": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-5-non-current-assets-held-for-sale-and-discontinued-operations/",
+  "IFRS 3": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-3-business-combinations/",
+  "IFRS 10": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
+  "IFRS 11": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-11-joint-arrangements/",
+  "IAS 27": "https://www.ifrs.org/issued-standards/list-of-standards/ias-27-separate-financial-statements/",
+  "IAS 28": "https://www.ifrs.org/issued-standards/list-of-standards/ias-28-investments-in-associates-and-joint-ventures/",
   "IFRS 15": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
   "IFRS 16": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
   "IFRS 18": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
@@ -58,7 +65,7 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
   </section>;
 }
 
-export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode; topicReview?: IfrsTopicReview }) {
+export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode | IfrsGroupCode; topicReview?: IfrsTopicReview | IfrsGroupReview }) {
   const ias16 = standard === "IAS 16";
   const ias23 = standard === "IAS 23";
   const isTopic = !ias16 && !ias23;
@@ -113,14 +120,18 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicRev
           const debit = item.journals.reduce((sum, row) => sum + row.debit, 0);
           const credit = item.journals.reduce((sum, row) => sum + row.credit, 0);
           const working = topicReview?.working[index] ?? (ias23 ? ias23Working[sheet.id]?.[index] : undefined);
+          const groupReview = topicReview && "entryModes" in topicReview ? topicReview : undefined;
+          const mode = groupReview?.entryModes[index];
+          const unit = groupReview?.entryUnits[index];
+          const report = groupReview?.reports[index];
           const formulas = item.calculation.filter(part => "math" in part);
           const explanations = item.calculation.filter((part): part is BilingualSheetText => !("math" in part));
-          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case={ias16 ? true : undefined} data-ias23-sheet-case={ias23 ? true : undefined} data-ifrs-topic-case={isTopic ? true : undefined}>
+          return <article key={item.title.en} className="min-w-0 rounded-xl border border-[#A88765]/45 p-3" data-ias16-sheet-case={ias16 ? true : undefined} data-ias23-sheet-case={ias23 ? true : undefined} data-ifrs-topic-case={isTopic ? true : undefined} data-ifrs-topic-entry-mode={mode}>
             <h4 className="font-bold">{index + 1}. {item.title[lang]}</h4>
             <p className="mt-1">{item.prompt[lang]}</p>
             <details className="mt-2 rounded-lg border border-[#A88765]/35 bg-white p-2">
               <summary className="min-h-11 cursor-pointer rounded px-1 py-2 font-bold text-[#634932] focus-visible:outline focus-visible:outline-2">
-                {ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal"}
+                {mode && mode !== "transaction" ? (ar ? "اكشف ورقة العمل" : "Reveal the working") : (ar ? "اكشف الحساب والقيد" : "Reveal calculation and journal")}
               </summary>
               {working ? <div data-ias23-sheet-calculation={ias23 ? true : undefined} data-ias23-show={ias23 ? true : undefined} data-ifrs-topic-show={isTopic ? true : undefined} className="mt-3 min-w-0 rounded-lg border border-[#A88765]/45 bg-[#FCFBF9] p-3">
                 <h5 className="flex items-center gap-2 font-bold text-[#634932]"><Calculator aria-hidden="true" className="size-4 shrink-0" /><bdi className="shrink-0 whitespace-nowrap">SHOW</bdi><span className="min-w-0">{ar ? "ورقة العمل والحساب" : "Working and calculation"}</span></h5>
@@ -136,8 +147,14 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicRev
                     className="inline-block max-w-full whitespace-normal align-baseline font-mono font-semibold [overflow-wrap:anywhere] [unicode-bidi:isolate]">{part.math}</bdi>
                 ) : <span key={partIndex}>{part[lang]}</span>)}
               </p>}
+              {report && <table data-ifrs-topic-report className="mt-3 w-full table-fixed border-collapse text-xs [overflow-wrap:anywhere]">
+                <caption className="py-2 text-start font-bold">{report.title[lang]} · {report.unit[lang]}</caption>
+                <thead className="bg-[#F5F1EB]"><tr><th scope="col" className="w-[29%] p-1 text-start">{ar ? "البند" : "Item"}</th>{report.columns.map(column => <th key={column.en} scope="col" className="p-1 text-end">{column[lang]}</th>)}</tr></thead>
+                <tbody>{report.rows.map((row, i) => <tr key={i} data-ifrs-report-total={row.total ? true : undefined} className={"border-t border-[#A88765]/30 align-top " + (row.total ? "bg-[#F5F1EB] font-bold" : "")}><th scope="row" className="p-1 text-start">{row.label[lang]}</th>{row.values.map((value, j) => <td key={j} data-ifrs-report-value={value} className="p-1 text-end"><bdi dir="ltr">{num(value)}</bdi></td>)}</tr>)}</tbody>
+              </table>}
+              {mode === "adjustment" && <p data-ifrs-topic-worksheet-note className="mt-2 text-sm font-semibold">{ar ? "تسويات ورقة التجميع فقط؛ لا تُرحّل في الدفاتر المنفصلة." : "Consolidation worksheet adjustments only; not posted to separate ledgers."}</p>}
               {item.journals.length ? <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
-                <caption className="py-2 text-start font-semibold">{ar ? "القيود — ريال سعودي" : "Journal — SAR"}</caption>
+                <caption className="py-2 text-start font-semibold">{mode ? (mode === "adjustment" ? (ar ? "تسويات التجميع" : "Consolidation worksheet adjustments") : (ar ? "القيود" : "Journal")) + " — " + (unit === "thousands" ? (ar ? "ألف ريال" : "SAR thousands") : (ar ? "ريال سعودي" : "SAR")) : (ar ? "القيود — ريال سعودي" : "Journal — SAR")}</caption>
                 <thead className="bg-[#F5F1EB]"><tr>
                   <th scope="col" className="w-[48%] p-2 text-start">{ar ? "الحساب" : "Account"}</th>
                   <th scope="col" className="p-2 text-end">{ar ? "مدين" : "Debit"}</th>
@@ -153,7 +170,7 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicRev
                   <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
                   <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} className="mt-2 text-sm font-semibold">{ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case."}</p>}
+              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} data-ifrs-topic-reconciliation={mode === "reconciliation" ? true : undefined} className="mt-2 text-sm font-semibold">{mode === "reconciliation" ? (ar ? "ورقة حساب أو قائمة مجمعة؛ لا قيد مستقل لهذه المصالحة." : "Working or consolidated statement; no separate journal for this reconciliation.") : (ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case.")}</p>}
               {working && <div data-ias23-explain={ias23 ? true : undefined} data-ifrs-topic-explain={isTopic ? true : undefined} className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
                 <h5 className="font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {ar ? "لماذا هذه المعالجة؟" : "Why this treatment?"}</h5>
                 <p className="mt-1 font-medium">{working.why[lang]}</p>

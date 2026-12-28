@@ -91,7 +91,7 @@ try {
       await page.goto(url("/library/glossary"), { waitUntil: "networkidle" });
       const query = page.locator("#dipifr-glossary-query");
       const filter = page.locator("#dipifr-glossary-standard");
-      await page.locator('[data-glossary-count="65"]').waitFor();
+      await page.locator('[data-glossary-count="89"]').waitFor();
       await query.fill("إِهْلَاك");
       await page.waitForURL(address => address.searchParams.get("q") === "إِهْلَاك");
       await page.locator("#glossary-depreciation").waitFor();
@@ -107,7 +107,7 @@ try {
       await page.locator('[data-glossary-count="0"]').waitFor();
       const reset = page.getByRole("button", { name: lang === "ar" ? "إعادة ضبط البحث والتصفية" : "Reset search and filter", exact: true });
       await reset.press("Enter");
-      await page.locator('[data-glossary-count="65"]').waitFor();
+      await page.locator('[data-glossary-count="89"]').waitFor();
       assert.equal(await filter.inputValue(), "");
       assert.equal(await query.inputValue(), "");
       assert.equal(await query.evaluate(el => document.activeElement === el), true);
