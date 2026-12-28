@@ -17,8 +17,8 @@ const links=async cards=>cards.evaluateAll(items=>items.map(c=>new URL(c.querySe
 try{
  for(const width of [360,390,1440]){
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
-  await context.route("**/*",route=>{try{if(new URL(route.request().url()).origin===origin.origin)return route.continue();}catch{}return route.abort();});
-  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+  // Match the existing library entry acceptance context. The app runs locally with synthetic environment values; do not abort its normal resource loaders.
+  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push({url:page.url(),message:e.message,stack:e.stack}));
   try{
    await page.goto(new URL("/library",origin).href,{waitUntil:"networkidle",timeout:90000});
    const certifications=page.locator("[data-library-certifications-link]");
