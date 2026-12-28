@@ -21,6 +21,7 @@ import {
   type StandardFamily,
   type StandardTopic,
 } from "@/data/ifrs-standards";
+import { DIPIFR_JUNE_2027_DOCUMENTS, DIPIFR_JUNE_2027_SYLLABUS, DIPIFR_JUNE_2027_VERIFIED, dipIfrJune2027Scope, dipIfrJune2027ExtraReason, type DipIfrExamScope } from "@/data/dipifr-june-2027-scope";
 import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
 const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBank").then(m => ({ default: m.IfrsQuestionBank })));
 import { IFRS_LOCAL_QUESTION_COUNTS, IFRS_LOCAL_QUESTION_TOTAL } from "@/data/ifrs-question-metadata";
@@ -141,13 +142,16 @@ function StandardsPage() {
   const [family, setFamily] = useState<FamilyFilter>("all");
   const [topic, setTopic] = useState<"all" | StandardTopic>("all");
   const [query, setQuery] = useState("");
+  const [examScope, setExamScope] = useState<DipIfrExamScope>("exam");
+  const scopeCounts = useMemo(() => ({exam: IFRS_STANDARDS.filter(s => dipIfrJune2027Scope(s.code) === "exam").length, extra: IFRS_STANDARDS.filter(s => dipIfrJune2027Scope(s.code) === "extra").length}), []);
 
-  const highlighted = IFRS_STANDARDS.filter((standard) => standard.highlight);
+  const highlighted = IFRS_STANDARDS.filter((standard) => standard.highlight && dipIfrJune2027Scope(standard.code) === examScope);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase(lang === "ar" ? "ar" : "en");
 
     return IFRS_STANDARDS.filter((standard) => {
+      if (dipIfrJune2027Scope(standard.code) !== examScope) return false;
       if (family !== "all" && standard.family !== family) return false;
       if (topic !== "all" && standard.topic !== topic) return false;
       if (!term) return true;
@@ -167,7 +171,7 @@ function StandardsPage() {
 
       return searchable.includes(term);
     });
-  }, [family, lang, query, topic]);
+  }, [examScope, family, lang, query, topic]);
 
   const totals = useMemo(
     () => ({
@@ -313,91 +317,23 @@ function StandardsPage() {
 
         {section === "articles" ? (
           <>
-            <section className="mx-auto mt-8 max-w-6xl">
-              <div className="mb-4 flex items-center gap-2">
-                <Scale className="size-5 text-[#c9a986]" />
-                <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
-                  {lang === "ar" ? "تغييرات مهمة أمامك" : "Key changes ahead"}
-                </h3>
+            <section id="dipifr-exam-scope" data-dipifr-exam-scope={examScope} className="mx-auto mt-6 max-w-6xl rounded-3xl border border-[#A88765]/35 bg-[#1C1B19] p-4 sm:p-6" aria-labelledby="dipifr-exam-scope-title">
+              <h2 id="dipifr-exam-scope-title" className="font-display text-lg font-extrabold text-[#FCFBF9]">{lang === "ar" ? "نطاق امتحان DipIFR — يونيو 2027" : "DipIFR exam scope — June 2027"}</h2>
+              <div role="group" aria-label={lang === "ar" ? "تبويبات نطاق المنهج" : "Syllabus scope tabs"} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {(["exam", "extra"] as const).map(scope => <button key={scope} type="button" data-dipifr-scope-tab={scope} aria-pressed={examScope === scope} aria-controls="ifrs-scope-results" onClick={() => {setExamScope(scope); setFamily("all"); setTopic("all"); setQuery("");}} className={`flex min-h-12 min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-start text-sm font-extrabold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${examScope === scope ? "border-[#A88765] bg-[#F5F1EB] text-[#1C1B19]" : "border-[#A88765]/35 text-[#D8D1C8] hover:border-[#A88765]"}`}>
+                  <span>{scope === "exam" ? (lang === "ar" ? "المعايير المقررة — يونيو 2027" : "Exam standards — June 2027") : (lang === "ar" ? "خارج قائمة الامتحان — مراجع إضافية" : "Outside the exam list — additional references")}</span>
+                  <bdi data-dipifr-scope-count={scope} className="rounded-full border border-[#A88765]/55 px-2.5 py-1">{scopeCounts[scope]}</bdi>
+                </button>)}
               </div>
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {highlighted.map((standard) => (
-                  <Link
-                    key={standard.code}
-                    to="/library/standards/$standardSlug"
-                    params={{ standardSlug: standardSlug(standard.code) }}
-                            hash="standard-guide"
-                            hashScrollIntoView={false}
-                    className="rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#1C1B19]"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full bg-[#7c6045] px-3 py-1 text-xs font-black text-white">
-                        {standard.code}
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7766]">
-                        {standard.family}
-                      </span>
-                    </div>
-                    <h4 className="mt-4 font-display text-base font-extrabold leading-snug">
-                      {lang === "ar" ? standard.titleAr : standard.titleEn}
-                    </h4>
-                    <p className="mt-3 text-xs leading-6 text-[#6B6259]">
-                      {lang === "ar" ? standard.statusAr : standard.statusEn}
-                    </p>
-                  </Link>
-                ))}
+              <p className="mt-3 text-sm leading-7 text-[#D8D1C8]">{examScope === "exam" ? (lang === "ar" ? "هذه المعايير مدرجة صراحة في وثائق ACCA لهذه الدورة. راجع دليل الدراسة لمعرفة حدود كل موضوع؛ الإدراج لا يعني أن كل فقرة مطلوبة." : "These standards are explicitly listed by ACCA for this sitting. Check the study guide for each topic’s limits; listing does not mean every paragraph is examinable.") : (lang === "ar" ? "ليست هذه المعايير مدرجة كمعايير مستقلة في قائمة الدورة. احتفظنا بالشروح والأسئلة للمرجعية والتوسع؛ قد ترد إحالات مرتبطة دون أن تكون دراسة المعيار كاملًا مطلوبة." : "These standards are not independently listed for this sitting. Their guides and questions remain available for reference and further study; related cross-references may still arise.")}</p>
+              <p className="mt-2 text-xs leading-6 text-[#AFA69D]">{lang === "ar" ? "المصدر: دورة ديسمبر 2026 / يونيو 2027؛ تاريخ قطع الوثائق 31 أغسطس 2025، والتحقق في" : "Source: December 2026 / June 2027 sitting; examinable-document cutoff 31 August 2025, verified"} <bdi>{DIPIFR_JUNE_2027_VERIFIED}</bdi>.</p>
+              <p className="mt-2 text-xs leading-6 text-[#AFA69D]">{lang === "ar" ? "العدد خاص بالمعايير المرقمة الموجودة في هذه المكتبة، لا بالمنهج كله؛ موضوعات IFRS للمنشآت الصغيرة والمتوسطة وIFRS S1 وS2 والإطار المفاهيمي والأخلاقيات مدرجة أيضًا في الوثائق الرسمية." : "The count covers numbered standards in this library, not the entire syllabus; IFRS for SMEs, IFRS S1/S2, the Conceptual Framework and ethics are also listed in the official documents."}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <a href={DIPIFR_JUNE_2027_DOCUMENTS} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#A88765]/35 px-3 text-xs font-bold text-[#e5c39c] no-underline" target="_blank" rel="noreferrer">{lang === "ar" ? "قائمة ACCA الرسمية" : "Official ACCA examinable documents"}<ExternalLink className="size-3.5" aria-hidden="true" /></a>
+                <a href={DIPIFR_JUNE_2027_SYLLABUS} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#A88765]/35 px-3 text-xs font-bold text-[#e5c39c] no-underline" target="_blank" rel="noreferrer">{lang === "ar" ? "دليل المنهج وحدود الامتحان" : "Syllabus and exam boundaries"}<ExternalLink className="size-3.5" aria-hidden="true" /></a>
               </div>
             </section>
-
-            <section id="companion-foundations" className="mx-auto mt-10 max-w-6xl">
-              <div className="rounded-3xl border border-[#A88765]/25 bg-[#1C1B19] p-5 sm:p-7">
-                <div className="mb-5 flex items-center gap-3">
-                  <BookOpenText className="size-5 text-[#c9a986]" />
-                  <div>
-                    <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
-                      {lang === "ar" ? "موضوعات مكملة خارج قائمة المعايير المحاسبية" : "Companion topics outside the Accounting Standards list"}
-                    </h3>
-                    <p className="mt-1 text-xs leading-6 text-[#AFA69D]">
-                      {lang === "ar"
-                        ? "حوكمة المعايير والإطار المفاهيمي والاستدامة وIFRS للمنشآت الصغيرة والمتوسطة؛ لكل موضوع أسئلة تحليلية بإجابات مشروحة، دون إدراجه خطأً ضمن معايير IAS وIFRS الكاملة."
-                        : "Standard-setting, the Conceptual Framework, sustainability and IFRS for SMEs, with explained open-response questions, without misclassifying them as full IAS/IFRS Accounting Standards."}
-                    </p>
-                  </div>
-                </div>
-                <div className="grid gap-3 lg:grid-cols-2">
-                  {IFRS_COMPANION_MODULES.map((module) => (
-                    <details key={module.id} className="group rounded-2xl border border-[#A88765]/20 bg-[#151412] p-4">
-                      <summary className="cursor-pointer text-sm font-extrabold text-[#F5F1EB]">
-                        {module.title[lang]}
-                        <span className="ms-2 text-xs font-medium text-[#AFA69D]">
-                          ({module.questions.length} {lang === "ar" ? "أسئلة مفتوحة" : "open questions"})
-                        </span>
-                      </summary>
-                      <p className="mt-3 text-xs leading-6 text-[#AFA69D]">{module.note[lang]}</p>
-                      <div className="mt-4 space-y-4">
-                        {module.questions.map((question, index) => (
-                          <article key={index} className="rounded-xl border border-[#A88765]/15 bg-[#1C1B19] p-4">
-                            <h4 className="text-sm font-bold leading-7 text-[#E6D5BF]">{index + 1}. {question.prompt[lang]}</h4>
-                            <p className="mt-2 text-xs leading-7 text-[#D8D1C8]">{question.answer[lang]}</p>
-                          </article>
-                        ))}
-                      </div>
-                      <a
-                        href={module.referenceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#c9a986] underline underline-offset-4"
-                      >
-                        {module.referenceLabel}
-                        <ExternalLink className="size-3" />
-                      </a>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section className="mx-auto mt-10 max-w-6xl">
+            <section id="ifrs-scope-results" data-dipifr-scope-results={examScope} className="mx-auto mt-10 max-w-6xl">
               <div className="rounded-3xl border border-[#A88765]/20 bg-[#1C1B19] p-4 sm:p-5">
                 <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
                   <div className="relative">
@@ -496,6 +432,8 @@ function StandardsPage() {
                     return (
                       <article
                         key={standard.code}
+                        data-dipifr-standard-code={standard.code}
+                        data-dipifr-standard-scope={examScope}
                         className="group relative flex flex-col rounded-3xl border border-[#A88765]/20 bg-[#FCFBF9] p-5 text-[#1C1B19] transition-all hover:-translate-y-0.5 hover:border-[#A88765]/55 hover:shadow-lg sm:p-6"
                       >
                         <Link
@@ -537,6 +475,7 @@ function StandardsPage() {
                           {lang === "ar" ? standard.summaryAr : standard.summaryEn}
                         </p>
 
+                        {examScope === "extra" && <p data-dipifr-extra-reason className="pointer-events-none relative z-10 mt-3 rounded-xl bg-[#F5F1EB] p-3 text-xs font-semibold leading-6 text-[#634932]">{dipIfrJune2027ExtraReason(standard.code, lang)}</p>}
                         {(standard.statusAr || standard.statusEn) && (
                           <div className="pointer-events-none relative z-10 mt-4 flex items-start gap-2 rounded-2xl border border-[#A88765]/20 bg-[#F5F1EB] p-3 text-xs leading-5 text-[#6B6259]">
                             <Info className="mt-0.5 size-4 shrink-0 text-[#7c6045]" />
@@ -595,6 +534,91 @@ function StandardsPage() {
                 </div>
               )}
             </section>
+
+            <section className="mx-auto mt-8 max-w-6xl" data-dipifr-scope-highlights={examScope}>
+              <div className="mb-4 flex items-center gap-2">
+                <Scale className="size-5 text-[#c9a986]" />
+                <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
+                  {lang === "ar" ? "تغييرات مهمة أمامك" : "Key changes ahead"}
+                </h3>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                {highlighted.map((standard) => (
+                  <Link
+                    key={standard.code}
+                    to="/library/standards/$standardSlug"
+                    params={{ standardSlug: standardSlug(standard.code) }}
+                            hash="standard-guide"
+                            hashScrollIntoView={false}
+                    className="rounded-3xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#1C1B19]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-[#7c6045] px-3 py-1 text-xs font-black text-white">
+                        {standard.code}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7766]">
+                        {standard.family}
+                      </span>
+                    </div>
+                    <h4 className="mt-4 font-display text-base font-extrabold leading-snug">
+                      {lang === "ar" ? standard.titleAr : standard.titleEn}
+                    </h4>
+                    <p className="mt-3 text-xs leading-6 text-[#6B6259]">
+                      {lang === "ar" ? standard.statusAr : standard.statusEn}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section id="companion-foundations" className="mx-auto mt-10 max-w-6xl">
+              <div className="rounded-3xl border border-[#A88765]/25 bg-[#1C1B19] p-5 sm:p-7">
+                <div className="mb-5 flex items-center gap-3">
+                  <BookOpenText className="size-5 text-[#c9a986]" />
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-[#FCFBF9]">
+                      {lang === "ar" ? "موضوعات مكملة خارج قائمة المعايير المحاسبية" : "Companion topics outside the Accounting Standards list"}
+                    </h3>
+                    <p className="mt-1 text-xs leading-6 text-[#AFA69D]">
+                      {lang === "ar"
+                        ? "حوكمة المعايير والإطار المفاهيمي والاستدامة وIFRS للمنشآت الصغيرة والمتوسطة؛ لكل موضوع أسئلة تحليلية بإجابات مشروحة، دون إدراجه خطأً ضمن معايير IAS وIFRS الكاملة."
+                        : "Standard-setting, the Conceptual Framework, sustainability and IFRS for SMEs, with explained open-response questions, without misclassifying them as full IAS/IFRS Accounting Standards."}
+                    </p>
+                  </div>
+                </div>
+                <div className="grid gap-3 lg:grid-cols-2">
+                  {IFRS_COMPANION_MODULES.map((module) => (
+                    <details key={module.id} className="group rounded-2xl border border-[#A88765]/20 bg-[#151412] p-4">
+                      <summary className="cursor-pointer text-sm font-extrabold text-[#F5F1EB]">
+                        {module.title[lang]}
+                        <span className="ms-2 text-xs font-medium text-[#AFA69D]">
+                          ({module.questions.length} {lang === "ar" ? "أسئلة مفتوحة" : "open questions"})
+                        </span>
+                      </summary>
+                      <p className="mt-3 text-xs leading-6 text-[#AFA69D]">{module.note[lang]}</p>
+                      <div className="mt-4 space-y-4">
+                        {module.questions.map((question, index) => (
+                          <article key={index} className="rounded-xl border border-[#A88765]/15 bg-[#1C1B19] p-4">
+                            <h4 className="text-sm font-bold leading-7 text-[#E6D5BF]">{index + 1}. {question.prompt[lang]}</h4>
+                            <p className="mt-2 text-xs leading-7 text-[#D8D1C8]">{question.answer[lang]}</p>
+                          </article>
+                        ))}
+                      </div>
+                      <a
+                        href={module.referenceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#c9a986] underline underline-offset-4"
+                      >
+                        {module.referenceLabel}
+                        <ExternalLink className="size-3" />
+                      </a>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </section>
+
           </>
         ) : (
           <div id="ifrs-question-bank" tabIndex={-1} className="mt-8 scroll-mt-20 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765]">

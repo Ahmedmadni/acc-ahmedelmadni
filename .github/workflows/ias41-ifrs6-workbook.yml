@@ -9,6 +9,8 @@ on:
       - "src/components/library/ifrs6-topic-workbook.ts"
       - "src/components/library/DipIfrResources.tsx"
       - "src/routes/library.standards_.$standardSlug.tsx"
+      - "src/routes/library.standards.tsx"
+      - "src/data/dipifr-june-2027-scope.ts"
       - "src/routes/library.glossary.tsx"
       - "src/lib/library-study-language.ts"
       - "src/lib/dipifr-glossary-search.ts"
@@ -35,7 +37,7 @@ jobs:
           path: candidate
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: 652a3fa478df774d426eb82128a6a2aaf1cb244a # historical baseline for IAS41/IFRS6
           path: baseline
       - uses: actions/setup-node@v4
         with:
