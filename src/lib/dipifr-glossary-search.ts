@@ -1,4 +1,4 @@
-export const dipIfrStandardFilters = ["ias-16", "ias-23", "ifrs-15", "ifrs-16", "ifrs-3", "ifrs-10", "ifrs-9", "ias-32", "ias-12", "ias-36", "ias-38", "ias-2", "ias-28", "ifrs-11", "ias-27", "ifrs-12", "ifrs-13", "ias-37", "ias-40", "ias-19", "ifrs-2", "ias-21", "ias-20", "ifrs-18", "ias-8", "ias-33", "ifrs-5", "ias-10", "ias-24", "ifrs-8", "ifrs-19", "ias-41", "ifrs-6", "ifrs-7", "ias-7", "ias-1", "ifrs-1", "ias-26", "ias-29"] as const;
+export const dipIfrStandardFilters = ["ias-16", "ias-23", "ifrs-15", "ifrs-16", "ifrs-3", "ifrs-10", "ifrs-9", "ias-32", "ias-12", "ias-36", "ias-38", "ias-2", "ias-28", "ifrs-11", "ias-27", "ifrs-12", "ifrs-13", "ias-37", "ias-40", "ias-19", "ifrs-2", "ias-21", "ias-20", "ifrs-18", "ias-8", "ias-33", "ifrs-5", "ias-10", "ias-24", "ifrs-8", "ifrs-19", "ias-41", "ifrs-6", "ifrs-7", "ias-7", "ias-1", "ifrs-1", "ias-26", "ias-29", "ifrs-14", "ifrs-17"] as const;
 export type DipIfrStandardFilter = (typeof dipIfrStandardFilters)[number];
 
 export function parseDipIfrGlossarySearch(input: Record<string, unknown>): {

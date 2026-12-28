@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { ifrsRegulatoryInsuranceTopicWorkbooks as workbooks } from "../../src/components/library/ifrs-regulatory-insurance-topic-workbooks.ts";
+const expectedTotals={"IFRS 14":[0,0,0,32000,15000,25000,0,0,0,25000,0,0],"IFRS 17":[0,0,0,0,0,0,25000,0,212000,0,0,0]};
+const expectedTopics={"IFRS 14":9,"IFRS 17":9};
+test("Original bilingual regulatory and insurance cases: balanced journals and justified no-entry analyses",()=>{
+ let cases=0,journals=0,noJournal=0;const ids=new Set();
+ for(const [code,topics] of Object.entries(workbooks)){assert.equal(topics.length,expectedTopics[code]);const totals=[];for(const {sheet,review} of topics){assert.ok(!ids.has(sheet.id));ids.add(sheet.id);for(const field of [sheet.title,sheet.summary,review.exam,review.lens.why,review.lens.trap])assert.ok(field.ar&&field.en);assert.equal(review.working.length,sheet.cases.length);sheet.cases.forEach((c,i)=>{cases++;assert.ok(c.prompt.ar&&c.prompt.en);assert.equal(c.calculation.filter(x=>"math" in x).length,review.working[i].steps.length);assert.ok(c.ref.includes(code)||/(IFRS 14|IFRS 17|IFRS 20)/.test(c.ref));const dr=c.journals.reduce((n,row)=>n+row.debit,0),cr=c.journals.reduce((n,row)=>n+row.credit,0);assert.equal(dr,cr);totals.push(dr);if(review.entryModes[i]==="reconciliation"){assert.equal(c.journals.length,0);noJournal++;}else{assert.ok(dr>0);journals++;}assert.equal(review.entryUnits[i],"sar");});}assert.deepEqual(totals,expectedTotals[code]);}
+ assert.equal(ids.size,18);assert.equal(cases,24);assert.equal(journals,6);assert.equal(noJournal,18);
+});
+test("Independent IFRS14 arithmetic",()=>{assert.equal(90000-30000,60000);assert.equal(140000-100000,40000);assert.equal(50000+20000-12000,58000);assert.equal(80000-25000,55000);assert.equal(900000+70000,530000+420000+20000);assert.equal(180000+12000,192000);assert.equal(150000-5000+40000+3000,188000);assert.equal(100000*.25,25000);assert.equal(120000+40000-30000-10000,120000);assert.equal(50000+15000-5000,60000);});
+test("Independent IFRS17 arithmetic",()=>{assert.equal(Math.round((88000-99000)/1.1+9000),-1000);assert.equal(390000-500000+35000,-75000);assert.equal(100000+5000-15000,90000);assert.equal(90000-30000,60000);assert.equal(84000*2/7,24000);assert.equal(215000-200000+10000,25000);assert.equal(65000-40000,25000);assert.equal(30000-25000,5000);assert.equal(120000*6/12,60000);assert.equal(60000+32000,92000);assert.equal(80000*.4,32000);assert.equal(80000-32000,48000);assert.equal(180000-133000-12000,35000);});
