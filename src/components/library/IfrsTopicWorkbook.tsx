@@ -11,6 +11,7 @@ import { iasInvestmentTopicWorkbooks, type IasInvestmentCode } from "./ias-inves
 import { ifrsDisclosureValueTopicWorkbooks, type IfrsDisclosureValueCode } from "./ifrs-disclosure-value-topic-workbooks";
 import { iasProvisionPropertyTopicWorkbooks, type IasProvisionPropertyCode } from "./ias-provision-property-topic-workbooks";
 import { iasEmployeeShareTopicWorkbooks, type IasEmployeeShareCode } from "./ias-employee-share-topic-workbooks";
+import { iasEpsHeldSaleTopicWorkbooks, type IasEpsHeldSaleCode } from "./ias-eps-held-sale-topic-workbooks";
 import { ifrsPresentationPolicyTopicWorkbooks, type IfrsPresentationPolicyCode } from "./ifrs-presentation-policy-topic-workbooks";
 import { iasCurrencyGrantTopicWorkbooks, type IasCurrencyGrantCode } from "./ias-currency-grant-topic-workbooks";
 import type { IfrsTopic } from "./ifrs-topic-workbooks";
@@ -229,6 +230,22 @@ const routes = {
     exam:[bi("حدد سبب التغيير قبل الحساب: سياسة، تقدير أم خطأ سابق.","Classify the reason before calculating: policy, estimate or prior error."),bi("SHOW تعديل المقارنات وحقوق الملكية الافتتاحية عند اللزوم دون ازدواج.","SHOW comparative and opening equity adjustments when required, without double-counting."),bi("التقدير الجديد مستقبلي؛ لا تعيد كتابة الفترات بناءً على معلومات لم تكن متاحة.","New estimates are prospective; do not rewrite periods using information unavailable at the time."),bi("EXPLAIN أثر أحكام الانتقال وعدم القدرة العملية والإفصاح بحسب الحالة.","EXPLAIN transition provisions, impracticability and relevant disclosure.")],
     cross:[{href:"/library/standards/ifrs-18#ifrs-topic-blueprint",text:bi("العرض IFRS18","Presentation IFRS18")},{href:"/library/standards/ias-16",text:bi("العمر الإنتاجي IAS16","Useful life IAS16")},{href:"/library/standards/ias-12#ifrs-topic-blueprint",text:bi("أثر الضريبة IAS12","Tax effects IAS12")}],
   },
+  "IAS 33": {
+    title:bi("ربحية السهم","Earnings per share"),
+    intro:bi("تسع أوراق أصلية لحساب ربحية السهم الأساسية والمخفضة وتحديد أثر تغير عدد الأسهم والأدوات المحتملة والعرض.","Nine original sheets covering basic and diluted EPS, changes in shares, potential ordinary shares and presentation."),
+    blueprint:[bi("حدد الربح المنسوب لحملة الأسهم العادية","Determine profit attributable to ordinary shareholders"),bi("احسب المتوسط المرجح للأسهم","Calculate weighted-average shares"),bi("عالج التجزئة والمنحة وحقوق الاكتتاب","Address splits, bonus and rights issues"),bi("اختبر الأدوات المحتملة وأثر التخفيف","Test potential shares and dilution"),bi("راجع العمليات المستمرة والعرض والإفصاح","Review continuing operations, presentation and disclosure")],
+    targets:["ias33-scope-numerator","ias33-weighted-shares","ias33-rights-issue","ias33-convertibles","ias33-antidilution-sequencing"],
+    exam:[bi("SHOW البسط بعد التعديلات اللازمة ومقام المتوسط المرجح بالزمن؛ لا تستخدم عدد آخر الفترة وحده.","SHOW the adjusted numerator and time-weighted denominator; do not use closing shares alone."),bi("احسب عامل المنحة من السعر العادل النظري بعد الحق وطبقه بأثر رجعي حيث يلزم.","Calculate the bonus factor from the theoretical ex-rights price and apply retrospective adjustment where required."),bi("اختبر كل أداة محتملة على أساس العمليات المستمرة، واستبعد الأثر المضاد للتخفيف.","Test each potential instrument using continuing operations and exclude antidilutive effects."),bi("EXPLAIN الفرق بين حساب وعرض ربحية السهم وبين قيد الاعتراف بأداة مالية؛ لا قيد مستقل لحساب EPS.","EXPLAIN the distinction between EPS calculation/presentation and instrument recognition; EPS itself has no separate journal.")],
+    cross:[{href:"/library/standards/ias-32#ifrs-topic-blueprint",text:bi("تصنيف أدوات رأس المال IAS32","Capital instrument classification IAS32")},{href:"/library/standards/ifrs-5#ifrs-topic-blueprint",text:bi("العمليات غير المستمرة IFRS5","Discontinued operations IFRS5")},{href:"/library/standards/ifrs-18#ifrs-topic-blueprint",text:bi("عرض القوائم IFRS18","Statement presentation IFRS18")}],
+  },
+  "IFRS 5": {
+    title:bi("الأصول غير المتداولة المحتفظ بها للبيع والعمليات غير المستمرة","Non-current assets held for sale and discontinued operations"),
+    intro:bi("ثماني أوراق أصلية عن شروط التصنيف وقياس الأصول ومجموعات الاستبعاد وإعادة القياس والعرض والعمليات غير المستمرة.","Eight original sheets on classification criteria, asset/disposal-group measurement, remeasurement, presentation and discontinued operations."),
+    blueprint:[bi("اختبر توفر البيع الفوري والاحتمال المرتفع","Test immediate availability and highly probable sale"),bi("راجع القياس السابق للتصنيف","Review measurement immediately before classification"),bi("احسب الأقل من القيمة الدفترية والقيمة العادلة ناقص تكاليف البيع","Calculate lower of carrying amount and fair value less costs to sell"),bi("اختبر مجموعة الاستبعاد والاسترداد وإلغاء التصنيف","Test disposal group, recovery and declassification"),bi("حدد العملية غير المستمرة واعرضها منفصلة","Identify and separately present discontinued operations")],
+    targets:["ifrs5-classification-criteria","ifrs5-preclassification-measurement","ifrs5-disposal-group","ifrs5-declassification","ifrs5-discontinued-operations"],
+    exam:[bi("حدد الوقائع والتاريخ الذي تستوفى فيه الشروط؛ نية البيع وحدها لا تكفي.","Identify facts and date criteria are met; intention alone is insufficient."),bi("SHOW القياس وفق المعايير المختصة أولاً، ثم انخفاض IFRS5 عند التصنيف وأوقف الإهلاك بعده.","SHOW measurement under applicable standards first, then IFRS5 impairment on classification and stop depreciation thereafter."),bi("في مجموعة الاستبعاد خصص خسارة IFRS5 أولاً للشهرة ثم للأصول الداخلة في نطاق القياس؛ لا تعكس خسارة الشهرة.","For a disposal group allocate IFRS5 loss first to goodwill then eligible measurement-scope assets; never reverse goodwill impairment."),bi("EXPLAIN هل يستوفي المكون تعريف العملية غير المستمرة وأثر المقارنات؛ ليس كل أصل للبيع عملية غير مستمرة.","EXPLAIN whether a component meets the discontinued-operation definition and comparative effect; not every held-for-sale asset qualifies.")],
+    cross:[{href:"/library/standards/ias-36#ifrs-topic-blueprint",text:bi("انخفاض القيمة IAS36","Impairment IAS36")},{href:"/library/standards/ias-16",text:bi("قياس الأصول الثابتة IAS16","PPE measurement IAS16")},{href:"/library/standards/ias-33#ifrs-topic-blueprint",text:bi("ربحية السهم IAS33","EPS IAS33")}],
+  },
 } as const;
 
 function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -240,7 +257,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>) {
   jumpToStudySection(id);
 }
 
-export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode | IfrsPresentationPolicyCode; lang: Lang; hasOpenPractice: boolean }) {
+export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode | IfrsPresentationPolicyCode | IasEpsHeldSaleCode; lang: Lang; hasOpenPractice: boolean }) {
   const ar = lang === "ar";
   const workbook = useRef<HTMLElement>(null);
   // A glossary deep-link can arrive before this lazy workbook mounts.
@@ -255,7 +272,7 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
     return () => { window.cancelAnimationFrame(frame); window.cancelAnimationFrame(second); };
   }, [code]);
   const route = routes[code];
-  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : code === "IAS 21" || code === "IAS 20" ? iasCurrencyGrantTopicWorkbooks[code] : code === "IFRS 18" || code === "IAS 8" ? ifrsPresentationPolicyTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
+  const topics: readonly (IfrsTopic | IfrsGroupTopic)[] = code === "IFRS 3" || code === "IFRS 10" ? ifrsGroupTopicWorkbooks[code] : code === "IFRS 9" || code === "IAS 32" ? ifrsFinancialTopicWorkbooks[code] : code === "IAS 12" || code === "IAS 36" ? iasTaxImpairmentTopicWorkbooks[code] : code === "IAS 38" || code === "IAS 2" ? iasAssetTopicWorkbooks[code] : code === "IAS 28" || code === "IFRS 11" || code === "IAS 27" ? iasInvestmentTopicWorkbooks[code] : code === "IFRS 12" || code === "IFRS 13" ? ifrsDisclosureValueTopicWorkbooks[code] : code === "IAS 37" || code === "IAS 40" ? iasProvisionPropertyTopicWorkbooks[code] : code === "IAS 19" || code === "IFRS 2" ? iasEmployeeShareTopicWorkbooks[code] : code === "IAS 21" || code === "IAS 20" ? iasCurrencyGrantTopicWorkbooks[code] : code === "IFRS 18" || code === "IAS 8" ? ifrsPresentationPolicyTopicWorkbooks[code] : code === "IAS 33" || code === "IFRS 5" ? iasEpsHeldSaleTopicWorkbooks[code] : ifrsTopicWorkbooks[code];
   const slug = code.toLowerCase().replace(" ", "-");
   const glossary = dipIfrGlossaries[code];
   const t = (a: string, e: string) => ar ? a : e;
@@ -298,6 +315,8 @@ export function IfrsTopicWorkbook({ code, lang, hasOpenPractice }: { code: IfrsT
         {(code === "IAS 21" || code === "IAS 20") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027، B11 وارتباطات المنح", "Official ACCA syllabus, December 2026 / June 2027, B11 and grant-related topics")}</a>}
         {(code === "IFRS 18" || code === "IAS 8") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027","Official ACCA syllabus, December 2026 / June 2027")}</a>}
         {code === "IFRS 18" && <a className={link} href="https://www.accaglobal.com/sg/en/student/exam-support-resources/dipifr-study-resources/technical-articles/ifrs-18.html">{t("توضيح ACCA: مقاييس الأداء خارج نطاق DipIFR","ACCA guidance: MPMs outside DipIFR scope")}</a>}
+        {(code === "IAS 33" || code === "IFRS 5") && <a className={link} href="https://www.accaglobal.com/content/dam/acca/global/PDF-students/ifr/ifrint/dipifr_d26_j27_syllabus_and_study_guide.pdf">{t("منهج ACCA الرسمي، ديسمبر 2026 / يونيو 2027","Official ACCA syllabus, December 2026 / June 2027")}</a>}
+        {code === "IFRS 5" && <a className={link} href="https://media.ifrs.org/2016/IFRIC/January/IFRIC-Update-January-2016.html">{t("توضيح IFRIC: توزيع الانخفاض على مجموعة الاستبعاد","IFRIC clarification: disposal-group impairment allocation")}</a>}
       </section>
       {topics.map(({sheet, review}, index) => <div key={sheet.id} className="min-w-0 space-y-3">
         <Ias16HtmlCheatSheet sheet={sheet} lang={lang} standard={code} topicReview={review} />
