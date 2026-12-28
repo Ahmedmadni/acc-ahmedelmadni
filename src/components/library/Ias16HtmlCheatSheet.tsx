@@ -22,6 +22,7 @@ import type { IasProvisionPropertyCode } from "./ias-provision-property-topic-wo
 
 import type { IasEmployeeShareCode } from "./ias-employee-share-topic-workbooks";
 
+import type { IfrsSegmentSubsidiaryCode } from "./ifrs-segment-subsidiary-topic-workbooks";
 import type { IasEventsRelatedCode } from "./ias-events-related-topic-workbooks";
 import type { IasEpsHeldSaleCode } from "./ias-eps-held-sale-topic-workbooks";
 import type { IfrsPresentationPolicyCode } from "./ifrs-presentation-policy-topic-workbooks";
@@ -50,6 +51,8 @@ const sources = {
   "IAS 1": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
   "IAS 10": "https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/",
   "IAS 24": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+  "IFRS 8": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/",
+  "IFRS 19": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-19-subsidiaries-without-public-accountability-disclosures/",
   "IAS 33": "https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/",
   "IFRS 5": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-5-non-current-assets-held-for-sale-and-discontinued-operations/",
   "IFRS 3": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-3-business-combinations/",
@@ -95,10 +98,12 @@ function Panel({ title, Icon, children }: { title: string; Icon: LucideIcon; chi
   </section>;
 }
 
-export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode | IfrsPresentationPolicyCode | IasEpsHeldSaleCode | IasEventsRelatedCode; topicReview?: IfrsTopicReview | IfrsGroupReview }) {
+export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicReview }: { sheet: Ias16StudySheet; lang: Lang; standard?: "IAS 16" | "IAS 23" | IfrsTopicCode | IfrsGroupCode | IfrsFinancialCode | IasTaxImpairmentCode | IasAssetCode | IasInvestmentCode | IfrsDisclosureValueCode | IasProvisionPropertyCode | IasEmployeeShareCode | IasCurrencyGrantCode | IfrsPresentationPolicyCode | IasEpsHeldSaleCode | IasEventsRelatedCode | IfrsSegmentSubsidiaryCode; topicReview?: IfrsTopicReview | IfrsGroupReview }) {
   const ias16 = standard === "IAS 16";
   const ias23 = standard === "IAS 23";
   const isTopic = !ias16 && !ias23;
+  const compactJournal = standard === "IFRS 19";
+  const journalNumberClass = compactJournal ? "px-1 py-2 text-end text-xs tabular-nums whitespace-nowrap [overflow-wrap:normal] sm:p-2 sm:text-sm" : "p-2 text-end";
   const ar = lang === "ar";
   const lens = topicReview?.lens ?? (ias16 ? ias16ExamLens[sheet.id] : ias23 ? ias23ExamLens[sheet.id] : undefined);
   const numbers = new Intl.NumberFormat(ar ? "ar-SA" : "en-GB");
@@ -183,24 +188,24 @@ export function Ias16HtmlCheatSheet({ sheet, lang, standard = "IAS 16", topicRev
                 <tbody>{report.rows.map((row, i) => <tr key={i} data-ifrs-report-total={row.total ? true : undefined} className={"border-t border-[#A88765]/30 align-top " + (row.total ? "bg-[#F5F1EB] font-bold" : "")}><th scope="row" className="p-1 text-start">{row.label[lang]}</th>{row.values.map((value, j) => <td key={j} data-ifrs-report-value={value} className="p-1 text-end"><bdi dir="ltr">{num(value)}</bdi></td>)}</tr>)}</tbody>
               </table>}
               {mode === "adjustment" && <p data-ifrs-topic-worksheet-note className="mt-2 text-sm font-semibold">{ar ? "تسويات ورقة التجميع فقط؛ لا تُرحّل في الدفاتر المنفصلة." : "Consolidation worksheet adjustments only; not posted to separate ledgers."}</p>}
-              {item.journals.length ? <table className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
+              {item.journals.length ? <table data-ifrs19-journal={compactJournal ? true : undefined} className="mt-2 w-full table-fixed border-collapse text-sm [overflow-wrap:anywhere]">
                 <caption className="py-2 text-start font-semibold">{mode ? (mode === "adjustment" ? (ar ? "تسويات التجميع" : "Consolidation worksheet adjustments") : (ar ? "القيود" : "Journal")) + " — " + (unit === "thousands" ? (ar ? "ألف ريال" : "SAR thousands") : (ar ? "ريال سعودي" : "SAR")) : (ar ? "القيود — ريال سعودي" : "Journal — SAR")}</caption>
                 <thead className="bg-[#F5F1EB]"><tr>
-                  <th scope="col" className="w-[48%] p-2 text-start">{ar ? "الحساب" : "Account"}</th>
-                  <th scope="col" className="p-2 text-end">{ar ? "مدين" : "Debit"}</th>
-                  <th scope="col" className="p-2 text-end">{ar ? "دائن" : "Credit"}</th>
+                  <th scope="col" className={compactJournal ? "w-[40%] px-1 py-2 text-start sm:p-2" : "w-[48%] p-2 text-start"}>{ar ? "الحساب" : "Account"}</th>
+                  <th scope="col" className={journalNumberClass}>{ar ? "مدين" : "Debit"}</th>
+                  <th scope="col" className={journalNumberClass}>{ar ? "دائن" : "Credit"}</th>
                 </tr></thead>
                 <tbody>{item.journals.map((row, i) => <tr key={row.account.en + ":" + i} className="border-t border-[#A88765]/30 align-top">
-                  <th scope="row" className="p-2 text-start font-medium">{row.account[lang]}</th>
-                  <td className="p-2 text-end"><bdi>{num(row.debit)}</bdi></td>
-                  <td className="p-2 text-end"><bdi>{num(row.credit)}</bdi></td>
+                  <th scope="row" className={compactJournal ? "px-1 py-2 text-start font-medium sm:p-2" : "p-2 text-start font-medium"}>{row.account[lang]}</th>
+                  <td className={journalNumberClass}><bdi>{num(row.debit)}</bdi></td>
+                  <td className={journalNumberClass}><bdi>{num(row.credit)}</bdi></td>
                 </tr>)}</tbody>
                 <tfoot className="border-t border-[#A88765]/60 bg-[#F5F1EB] font-bold"><tr>
-                  <th scope="row" className="p-2 text-start">{ar ? "الإجمالي" : "Total"}</th>
-                  <td className="p-2 text-end" data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
-                  <td className="p-2 text-end" data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
+                  <th scope="row" className={compactJournal ? "px-1 py-2 text-start sm:p-2" : "p-2 text-start"}>{ar ? "الإجمالي" : "Total"}</th>
+                  <td className={journalNumberClass} data-journal-debit={debit}><bdi>{num(debit)}</bdi></td>
+                  <td className={journalNumberClass} data-journal-credit={credit}><bdi>{num(credit)}</bdi></td>
                 </tr></tfoot>
-              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} data-ifrs-topic-reconciliation={mode === "reconciliation" ? true : undefined} className="mt-2 text-sm font-semibold">{mode === "reconciliation" ? ((standard === "IFRS 12" || standard === "IFRS 13") ? (ar ? "تحليل إفصاح أو قياس؛ لا قيد مستقل لهذه الحالة." : "Disclosure or measurement working; no separate journal for this case.") : (standard === "IFRS 9" || standard === "IAS 32" || standard === "IAS 12" || standard === "IAS 36" || standard === "IAS 38" || standard === "IAS 2" || standard === "IAS 28" || standard === "IFRS 11" || standard === "IAS 27" || standard === "IAS 37" || standard === "IAS 40" || standard === "IAS 19" || standard === "IFRS 2" || standard === "IAS 21" || standard === "IAS 20" || standard === "IFRS 18" || standard === "IAS 8" || standard === "IAS 33" || standard === "IFRS 5" || standard === "IAS 10" || standard === "IAS 24") ? (ar ? "حساب أو تحليل تصنيفي؛ لا قيد مستقل لهذه الحالة." : "Working or classification analysis; no separate journal for this case.") : (ar ? "ورقة حساب أو قائمة مجمعة؛ لا قيد مستقل لهذه المصالحة." : "Working or consolidated statement; no separate journal for this reconciliation.")) : (ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case.")}</p>}
+              </table> : <p data-ias16-no-journal={ias16 ? true : undefined} data-ias23-no-journal={ias23 ? true : undefined} data-ifrs-topic-reconciliation={mode === "reconciliation" ? true : undefined} className="mt-2 text-sm font-semibold">{mode === "reconciliation" ? ((standard === "IFRS 12" || standard === "IFRS 13") ? (ar ? "تحليل إفصاح أو قياس؛ لا قيد مستقل لهذه الحالة." : "Disclosure or measurement working; no separate journal for this case.") : (standard === "IFRS 9" || standard === "IAS 32" || standard === "IAS 12" || standard === "IAS 36" || standard === "IAS 38" || standard === "IAS 2" || standard === "IAS 28" || standard === "IFRS 11" || standard === "IAS 27" || standard === "IAS 37" || standard === "IAS 40" || standard === "IAS 19" || standard === "IFRS 2" || standard === "IAS 21" || standard === "IAS 20" || standard === "IFRS 18" || standard === "IAS 8" || standard === "IAS 33" || standard === "IFRS 5" || standard === "IAS 10" || standard === "IAS 24" || standard === "IFRS 8" || standard === "IFRS 19") ? (ar ? "حساب أو تحليل تصنيفي؛ لا قيد مستقل لهذه الحالة." : "Working or classification analysis; no separate journal for this case.") : (ar ? "ورقة حساب أو قائمة مجمعة؛ لا قيد مستقل لهذه المصالحة." : "Working or consolidated statement; no separate journal for this reconciliation.")) : (ar ? "لا قيد محاسبي إضافي في هذه الحالة." : "No additional journal entry is required in this case.")}</p>}
               {working && <div data-ias23-explain={ias23 ? true : undefined} data-ifrs-topic-explain={isTopic ? true : undefined} className="mt-3 rounded-lg border-s-4 border-[#A88765] bg-[#F5F1EB] p-3">
                 <h5 className="font-bold text-[#634932]"><bdi>EXPLAIN</bdi> · {ar ? "لماذا هذه المعالجة؟" : "Why this treatment?"}</h5>
                 <p className="mt-1 font-medium">{working.why[lang]}</p>
