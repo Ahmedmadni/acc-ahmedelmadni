@@ -37,3 +37,15 @@ export function practiceMatches(slot: PracticeSlot, standard: string): boolean {
 export function practiceOptions(slots: PracticeSlot[]): string[] {
   return [...new Set(slots.flatMap(slot => slot.standards.map(canonicalStandard)))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 }
+
+// Filtering never truncates the searchable catalogue; the view chooses how
+// many results to render. User-facing titles, source IDs and standards are searchable.
+export function practiceSearch(slots: readonly PracticeSlot[], query: string): PracticeSlot[] {
+  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [...slots];
+  return slots.filter(slot => {
+    const searchable = [slot.id, slot.title, slot.label, ...slot.standards].join(" ").toLocaleLowerCase();
+    return words.every(word => searchable.includes(word));
+  });
+}
+export const PRACTICE_PAGE_SIZE = 24;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchSourceRange, planSourceRanges } from "@/lib/dipifr-source-range";
 import type { MockQuestion } from "@/lib/dipifr-mock-types";
 
 type Source = NonNullable<MockQuestion["sourceScan"]>;
@@ -52,17 +53,21 @@ export function DipIfrSourceFacsimile({source,kind,pages}: {source:Source;kind:K
           !Number.isSafeInteger(p.width) || p.width<=0 || !Number.isSafeInteger(p.height) || p.height<=0) {
           throw new Error("Invalid source page location");
         }
-        if(!files.has(p.file))files.set(p.file,fetch(`/dipifr-source-facsimiles/${source.edition}/${p.file}`,{signal:controller.signal}).then(response=>{
-          if(!response.ok)throw new Error("Facsimile page unavailable");
-          return response.arrayBuffer();
-        }));
       }
+      const ranges=planSourceRanges(locations);
+      for(const [file,range] of ranges) {
+        files.set(file,fetchSourceRange(`/dipifr-source-facsimiles/${source.edition}/${file}`,range,controller.signal));
+      }
+      // Observe every request before processing images so parallel failures cannot
+      // become unhandled promise rejections.
+      await Promise.all(files.values());
       const rendered:RenderedPage[]=[];
       for(const p of locations) {
         const data=await files.get(p.file)!;
         if(!active)return;
-        if (p.offset+p.length>data.byteLength)throw new Error("Truncated source page");
-        const bytes=data.slice(p.offset,p.offset+p.length);
+        const offset=p.offset-ranges.get(p.file)!.start;
+        if (offset<0 || offset+p.length>data.byteLength)throw new Error("Truncated source page");
+        const bytes=data.slice(offset,offset+p.length);
         const header=new Uint8Array(bytes,0,12);
         if(String.fromCharCode(...header.slice(0,4))!=="RIFF"||String.fromCharCode(...header.slice(8,12))!=="WEBP")throw new Error("Invalid source image");
         if(globalThis.crypto?.subtle){

@@ -180,3 +180,70 @@ test("Current Theta Q07 preserves five reviewed source segments and the source's
   assert.match(a.pages[2].text,/Environmental rectification provision\s+1,500\s+8,800/);
   assert.match(a.pages[2].text,/fundamental principle of confidentiality/);
 });
+
+test("Progressive catalogue search retains every available source and the missing entry",async()=>{
+ const {practiceSearch,PRACTICE_PAGE_SIZE}=await import("../../src/lib/dipifr-standard-practice.ts");
+ assert.equal(PRACTICE_PAGE_SIZE,24);
+ assert.equal(practiceSearch(all,"  ").length,326);
+ assert.ok(practiceSearch(all,"Theta Q07").some(x=>x.id==="dipifr-bpp-current-q07"));
+ assert.ok(practiceSearch(all,"Roma Q38").some(x=>x.id==="dipifr-bpp-q38"&&!x.paper));
+ assert.ok(practiceSearch(all,"IAS 23").length>=all.filter(x=>x.standards.includes("IAS 23")).length);
+ assert.deepEqual(practiceSearch(all,"unmatchable-test-query"),[]);
+});
+
+test("Byte ranges minimize every source view while preserving all 1043 page locations",async()=>{
+ const {planSourceRanges}=await import("../../src/lib/dipifr-source-range.ts");
+ let totalRequested=0,totalFull=0,totalPages=0;
+ for(const edition of Object.keys(collections)){
+  const dir=new URL(`../../public/dipifr-source-facsimiles/${edition}/`,import.meta.url);
+  const source=JSON.parse(fs.readFileSync(new URL("manifest.json",dir)));
+  for(const kind of ["question","answer"])for(const locations of Object.values(source[kind])){
+   const ranges=planSourceRanges(locations);
+   for(const [file,range] of ranges){
+    const full=fs.statSync(new URL(file,dir)).size;
+    assert.ok(range.start>=0&&range.end<full);
+    totalRequested+=range.end-range.start+1;totalFull+=full;
+   }
+   for(const p of locations){
+    const r=ranges.get(p.file);
+    assert.ok(p.offset>=r.start&&p.offset+p.length-1<=r.end);
+    totalPages++;
+   }
+  }
+ }
+ assert.equal(totalPages,1043);
+ assert.ok(totalRequested<totalFull*.25,`Range bytes ${totalRequested} vs full ${totalFull}`);
+});
+
+test("Source range fetch handles partial responses, full-host fallback and rejects bad metadata",async()=>{
+ const {fetchSourceRange,planSourceRanges}=await import("../../src/lib/dipifr-source-range.ts");
+ const signal=new AbortController().signal;
+ const range={start:2,end:4};const original=new Uint8Array([1,2,3,4,5,6]);
+ let calls=0;
+ const fake=(status,headers,bytes)=>async(url,init)=>{
+  calls++;assert.equal(url,"/question-001.bin");assert.equal(init.signal,signal);
+  assert.equal(init.headers.Range,"bytes=2-4");
+  return new Response(bytes,{status,headers});
+ };
+ const url="/question-001.bin";
+ assert.deepEqual(new Uint8Array(await fetchSourceRange(url,range,signal,fake(206,{"Content-Range":"bytes 2-4/6"},original.slice(2,5)))),original.slice(2,5));
+ assert.deepEqual(new Uint8Array(await fetchSourceRange(url,range,signal,fake(200,{},original))),original.slice(2,5));
+ await assert.rejects(fetchSourceRange(url,range,signal,fake(206,{"Content-Range":"bytes 1-3/6"},original.slice(1,4))),/Invalid source partial response/);
+ await assert.rejects(fetchSourceRange(url,range,signal,fake(200,{},original.slice(0,4))),/Truncated/);
+ assert.equal(calls,4);
+ assert.throws(()=>planSourceRanges([{file:"x",offset:-1,length:3}]),/Invalid/);
+});
+
+test("Current Gamma Q06 preserves disposal and power-plant workings with the matching source answer",()=>{
+ const {question,answer}=collections["bpp-2026-27"];
+ const q=question.Q06,a=answer.Q06;
+ assert.equal(q.reviewStatus,"body-checked");assert.equal(a.reviewStatus,"body-checked");
+ assert.deepEqual(q.pages.map(p=>p.page),[31,32,33]);
+ assert.deepEqual(a.pages.map(p=>p.page),[110,111,112]);
+ assert.match(q.pages[1].text,/75% holding in subsidiary A for \$75 million/);
+ assert.match(a.pages[1].text,/\$16\.9 million \(W1\)/);
+ assert.match(a.pages[1].text,/16,900\s+5½/);
+ assert.match(a.pages[2].text,/33,202,500\s+½/);
+ assert.match(a.pages[2].text,/intimidation/);
+ assert.doesNotMatch(a.pages[1].text,/\[AS 37|Ye\+1|k\+\+/);
+});

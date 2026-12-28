@@ -9,7 +9,7 @@ try{
  for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/*",route=>new URL(route.request().url()).origin===origin.origin?route.continue():route.abort());
-  const page=await context.newPage(); const errors=[]; const answerRequests=[]; const sourceRequests=[];page.on("request",r=>{if(r.url().includes("/dipifr-transcripts/")&&r.url().endsWith("/answers.json"))answerRequests.push(r.url());if(r.url().includes("/dipifr-source-facsimiles/")&&r.url().endsWith(".bin"))sourceRequests.push(r.url());});page.on("pageerror",e=>errors.push(e.message));
+  const page=await context.newPage(); const errors=[]; const answerRequests=[]; const sourceRequests=[]; const sourceRanges=[];page.on("request",r=>{if(r.url().includes("/dipifr-transcripts/")&&r.url().endsWith("/answers.json"))answerRequests.push(r.url());if(r.url().includes("/dipifr-source-facsimiles/")&&r.url().endsWith(".bin")){sourceRequests.push(r.url());sourceRanges.push(r.headers()["range"]);}});page.on("pageerror",e=>errors.push(e.message));
   await page.goto(new URL("/library/dipifr-exams",origin).href,{waitUntil:"domcontentloaded"});
   await page.locator("[data-mock-choose='1']").waitFor({timeout:90000});
   await page.locator("[data-mock-choose='1']").click();
@@ -18,14 +18,32 @@ try{
   const full=await page.evaluate(()=>localStorage.getItem("dipifr-mock-attempt-v1:dipifr-mock-01"));
   await page.getByTitle("العودة إلى النماذج").click();
   await page.locator("[data-mock-catalog-view='standards']").click();
+  const practiceCards=page.locator("[data-mock-practice-card]");
+  assert.equal(await practiceCards.count(),24);
+  await page.locator("[data-mock-practice-more]").click();
+  assert.equal(await practiceCards.count(),48);
+  assert.equal(sourceRequests.length,0);assert.equal(answerRequests.length,0);
+  const search=page.locator("[data-mock-practice-search]");
+  await search.fill("Theta Q07");
+  await page.locator('[data-mock-practice-choose="dipifr-bpp-current-q07"]').waitFor();
+  await search.fill("");
+  assert.equal(await practiceCards.count(),24);
+  const showCard=async selector=>{
+    const card=page.locator(selector);
+    while(await card.count()===0&&await page.locator("[data-mock-practice-more]").count()>0){
+      await page.locator("[data-mock-practice-more]").click();
+    }
+    await card.waitFor();
+    return card;
+  };
   await page.locator("[data-mock-standard-select]").selectOption("IAS 23");
-  await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').waitFor();
+  await showCard('[data-mock-practice-choose="dipifr-bpp-q08"]');
   const cards=await page.locator("[data-mock-practice-card]").count(); assert.ok(cards>5,`Only ${cards} matching cards`);
   await page.locator("[data-mock-source-select]").selectOption("dipifr-bpp-current-");
   await page.locator('[data-mock-practice-choose="dipifr-bpp-current-q05"]').waitFor();
   assert.equal(await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').count(),0);
   await page.locator("[data-mock-source-select]").selectOption("all");
-  await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').waitFor();
+  await showCard('[data-mock-practice-choose="dipifr-bpp-q08"]');
   await page.screenshot({path:`${out}/standard-${width}.png`});
   const geometry=await page.evaluate(()=>({vw:innerWidth,sw:document.documentElement.scrollWidth,oversize:[...document.querySelectorAll(".dipifr-mock-root *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left<-2)}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal??e.className,width:e.getBoundingClientRect().width}))}));assert.ok(geometry.sw<=geometry.vw+1,JSON.stringify(geometry));
   await page.locator('[data-mock-practice-choose="dipifr-bpp-q08"]').click();
@@ -38,7 +56,7 @@ try{
   const questionImage=question.locator('[data-source-facsimile="question"][data-source-entry="Q08"] img').first();
   await questionImage.waitFor();
   await questionImage.evaluate(img=>img.decode());
-  assert.ok(await questionImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.length>0);assert.ok(sourceRequests.every(url=>url.includes("/question-")));
+  assert.ok(await questionImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.length>0);assert.ok(sourceRequests.every(url=>url.includes("/question-")));assert.ok(sourceRanges.every(range=>/^bytes=\d+-\d+$/.test(range)),JSON.stringify(sourceRanges));
   assert.equal(answerRequests.length,0);
   await page.screenshot({path:`${out}/source-${width}.png`});
   await question.locator('[data-source-view="text"]').click();
@@ -57,14 +75,14 @@ try{
   const answer=page.locator('[data-source-transcript="answer"][data-source-entry="Q08"]');await answer.waitFor();assert.ok((await answer.innerText()).length>200);assert.equal(answerRequests.length,1);
   await answer.locator('[data-source-view="source"]').click();
   const answerImage=answer.locator('[data-source-facsimile="answer"][data-source-entry="Q08"] img').first();await answerImage.waitFor();await answerImage.evaluate(img=>img.decode());
-  assert.ok(await answerImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.some(url=>url.includes("/answer-")));
+  assert.ok(await answerImage.evaluate(img=>img.naturalWidth>0));assert.ok(sourceRequests.some(url=>url.includes("/answer-")));assert.ok(sourceRanges.every(range=>/^bytes=\d+-\d+$/.test(range)),JSON.stringify(sourceRanges));
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:`${out}/review-${width}.png`});
   console.log(`PASS ${width}: ${cards} IAS 23 cards, original attempt preserved, matching original question and answer images loaded only at the appropriate stage`);
   if(width===390){
    await page.getByRole("button",{name:"العودة إلى اختيار الأسئلة"}).click();
    await page.locator("[data-mock-standard-select]").selectOption("IAS 23");
-   await page.locator('[data-mock-practice-choose="dipifr-bpp-m1-q2"]').click();
+   await (await showCard('[data-mock-practice-choose="dipifr-bpp-m1-q2"]')).click();
    await page.locator("[data-mock-start]").click();
    await page.locator("[data-mock-attempt]").waitFor();
    await page.locator('[data-source-transcript="question"][data-source-entry="M1-Q2"]').waitFor();
