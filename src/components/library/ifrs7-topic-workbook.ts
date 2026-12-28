@@ -149,8 +149,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد فئات الأدوات وفق طبيعتها وقياسها، ثم SHOW تسوية الإيضاح مع المركز المالي؛ اشرح أثرها دون تغيير القياس.",
+        "en": "Supplementary, not independently examined: Identify instrument classes and measurement, then SHOW the note-to-statement reconciliation; explain significance without changing measurement."
       }
     }
   },
@@ -344,8 +344,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: SHOW الأصول والالتزامات حسب فئة IFRS9 دون مقاصة؛ افصل أثر الربح أو الخسارة عن OCI واذكر المبالغ المسجلة.",
+        "en": "Supplementary, not independently examined: SHOW assets and liabilities by IFRS9 category without offsetting; separate P/L from OCI and identify recognised amounts."
       }
     }
   },
@@ -503,8 +503,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: SHOW التعرض الإجمالي ونسب التركّز والمخصص وصافي القيمة الدفترية؛ لا تخصم الضمانات الاسمية وكأنها مقاصة.",
+        "en": "Supplementary, not independently examined: SHOW gross exposure, concentration percentages, allowance and net carrying amount; do not subtract nominal collateral as if it were offsetting."
       }
     }
   },
@@ -722,8 +722,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: ابدأ برصيد المخصص الافتتاحي ثم اشرح الإضافات والعكس والشطب؛ SHOW الفرق المطلوب والقيد فقط إذا لم يسجل وفق IFRS9.",
+        "en": "Supplementary, not independently examined: Start with opening allowance and explain additions, reversals and write-offs; SHOW required change and journal only if not yet recognised under IFRS9."
       }
     }
   },
@@ -888,8 +888,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: وزع التدفقات التعاقدية غير المخصومة حسب أقرب استحقاق، بما فيها الفوائد؛ لا تستخدم القيمة الدفترية بدلاً منها.",
+        "en": "Supplementary, not independently examined: Allocate undiscounted contractual cash flows to earliest maturity bands, including interest; do not substitute carrying value."
       }
     }
   },
@@ -1083,8 +1083,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد الصدمة المحتملة والافتراضات والاتجاه؛ SHOW أثر ± على الربح أو الخسارة أو OCI بحسب التصنيف ولا تسجل سيناريو افتراضياً.",
+        "en": "Supplementary, not independently examined: State reasonably possible shock, assumptions and direction; SHOW ± effect on P/L or OCI by classification; do not post hypothetical scenarios."
       }
     }
   },
@@ -1242,8 +1242,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد التعثر وشروط المقاصة؛ SHOW الأرصدة الإجمالية أولاً ثم مبالغ الاتفاق المشروط، ولا تخلط الإفصاح بصافي العرض.",
+        "en": "Supplementary, not independently examined: Identify default and offset conditions; SHOW gross balances then conditional netting amounts, distinguishing note exposure from net presentation."
       }
     }
   },
@@ -1401,8 +1401,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: اختبر نتيجة الاستبعاد وفق IFRS9؛ SHOW الأصل المحول والالتزام المرتبط دون مقاصة إذا بقي الأصل، واشرح المخاطر المحتفظ بها.",
+        "en": "Supplementary, not independently examined: Assess derecognition under IFRS9; SHOW transferred asset and associated liability without offset if retained, explain risks retained."
       }
     }
   },
@@ -1560,8 +1560,8 @@ export const ifrs7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: حدد بيانات الإيضاح واطلب القياس من IFRS9 أو العرض من IAS32 فقط عند الحاجة. ليس موضوعا مستقلا في قائمة DipIFR الحالية.",
-        "en": "Supplementary revision: identify disclosure data and use IFRS9 measurement or IAS32 presentation only where relevant. Not an independently listed topic in current DipIFR scope."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: SHOW رصيد احتياطي التحوط أول وآخر الفترة والأثر الفعال وغير الفعال وإعادة التصنيف؛ لا تكرر القيود المسجلة.",
+        "en": "Supplementary, not independently examined: SHOW opening and closing hedge reserve, effective and ineffective amounts and reclassification; do not duplicate posted entries."
       }
     }
   }

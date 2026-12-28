@@ -145,8 +145,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اذكر الشروط وحدد المستبعد.",
-        "en": "Supplementary: state the criteria and identify exclusions."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد قابلية التحويل والسيولة ومخاطر التغير ومدة الاستحقاق من الاقتناء؛ SHOW مكونات النقد واستبعاد الاستثمار غير المؤهل.",
+        "en": "Supplementary, not independently examined: Identify convertibility, liquidity, value risk and maturity from acquisition; SHOW cash components and exclude ineligible investments."
       }
     }
   },
@@ -307,8 +307,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اعرض كل قسم بإشارة موجبة أو سالبة.",
-        "en": "Supplementary: show each category with the appropriate sign."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد طبيعة كل تدفق فعلي ثم SHOW التشغيل والاستثمار والتمويل بالإشارات؛ اربط صافي الحركة بالنقد الختامي.",
+        "en": "Supplementary, not independently examined: Identify nature of each actual flow then SHOW operating, investing and financing with signs; reconcile net movement to closing cash."
       }
     }
   },
@@ -458,8 +458,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اكتب تسوية العملاء والموردين قبل الجمع.",
-        "en": "Supplementary: reconcile customers and suppliers before summing."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: ابدأ بالإيراد والمصروف الاستحقاقي، SHOW تسوية العملاء والموردين والمصروفات المستحقة للوصول للنقد المباشر.",
+        "en": "Supplementary, not independently examined: Start with accrual income and expenses, SHOW receivable/payable and accrued-expense adjustments to arrive at direct cash flows."
       }
     }
   },
@@ -613,8 +613,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اذكر فترة التطبيق قبل التسوية.",
-        "en": "Supplementary: state the applicable reporting period before reconciliation."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: اذكر هل IFRS18 مطبق؛ اختر مقياس الربح الصحيح ثم SHOW غير النقدي ورأس المال العامل والعناصر المصنفة خارج التشغيل دون ازدواج.",
+        "en": "Supplementary, not independently examined: State whether IFRS18 applies; choose correct profit starting point, SHOW noncash, working-capital and non-operating adjustments without duplication."
       }
     }
   },
@@ -818,8 +818,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اكتب النظام قبل وبعد والتخصيص.",
-        "en": "Supplementary: state pre/post rules and allocation."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: اكتب النظام قبل وبعد تطبيق IFRS18؛ SHOW الفوائد والتوزيعات والضرائب بحسب الوقائع ونشاط المنشأة، مع تحقق ثبات مجموع النقد.",
+        "en": "Supplementary, not independently examined: State pre/post IFRS18 rules; SHOW interest, dividends and taxes by facts and entity activities, checking total cash is unchanged."
       }
     }
   },
@@ -991,8 +991,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: فرّق بين صافي النقد وتغير حقوق الملكية.",
-        "en": "Supplementary: distinguish net cash and ownership changes."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: حدد اكتساب أو فقد السيطرة وافصل التغير مع بقاء السيطرة؛ SHOW النقد المدفوع/المقبوض ناقص نقد التابعة واستبعد المقابل غير النقدي.",
+        "en": "Supplementary, not independently examined: Identify acquisition/loss of control separately from ownership changes retaining control; SHOW cash consideration net of subsidiary cash; exclude noncash consideration."
       }
     }
   },
@@ -1142,8 +1142,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: أثبت معادلة أول الرصيد والحركة والفرق وآخر الرصيد.",
-        "en": "Supplementary: prove opening, movements, FX and closing equation."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: SHOW التدفقات بسعر تاريخ الحركة أو تقريب مناسب، والنقد الختامي بسعر الإقفال؛ أثبت فرق العملة منفصلاً عن الأقسام الثلاثة.",
+        "en": "Supplementary, not independently examined: SHOW flows at transaction rates or appropriate approximation, closing cash at closing rate; reconcile FX effect separately from the three categories."
       }
     }
   },
@@ -1340,8 +1340,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: اعرض تسوية التمويل بالعمود النقدي وغير النقدي.",
-        "en": "Supplementary: split the financing reconciliation into cash and non-cash columns."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: افصل التدفقات التمويلية الفعلية من عقود الإيجار والاقتراض عن الالتزامات المنشأة دون نقد؛ SHOW تسوية الرصيد النقدية وغير النقدية.",
+        "en": "Supplementary, not independently examined: Separate actual lease/borrowing flows from liabilities created without cash; SHOW cash and noncash liability reconciliation."
       }
     }
   },
@@ -1502,8 +1502,8 @@ export const ias7Topics = [
         }
       ],
       "exam": {
-        "ar": "مراجعة تكميلية: أثبت الفرق الصفري ولا تدع أنها مهمة إعداد قائمة ممتحنة.",
-        "en": "Supplementary: prove the zero difference; do not imply statement preparation is an examined task."
+        "ar": "مراجعة إثرائية خارج نطاق الامتحان المستقل: SHOW أول النقد والحركات الثلاث وأثر الصرف وآخر النقد، وطابق مع المركز المالي؛ اشرح الإفصاحات ولا تفترض قيداً جديداً.",
+        "en": "Supplementary, not independently examined: SHOW opening cash, three categories, FX effect and closing cash matched to financial position; explain disclosures without inventing entries."
       }
     }
   }
