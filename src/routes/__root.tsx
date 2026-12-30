@@ -12,6 +12,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { GlobalControls } from "@/components/GlobalControls";
+import { GlobalBackButton } from "@/components/GlobalBackButton";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -240,6 +241,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalControls />
+      <GlobalBackButton />
       <Outlet />
       <Toaster />
     </QueryClientProvider>
