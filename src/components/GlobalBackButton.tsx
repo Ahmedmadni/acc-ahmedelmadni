@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCanGoBack, useRouter, useRouterState } from "@tanstack/react-router";
 import { readStudyLanguage, resolveLibraryLanguage } from "@/lib/library-study-language";
 
-type SiteFallback = "/" | "/library" | "/library/standards" | "/library/certifications" | "/knowledge" | "/tools";
+type SiteFallback = "/" | "/library" | "/library/standards" | "/library/certifications" | "/library/articles" | "/tools";
 
 function fallbackFor(pathname: string): SiteFallback | null {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -11,7 +11,8 @@ function fallbackFor(pathname: string): SiteFallback | null {
   if (path.startsWith("/library/standards/") || path === "/library/glossary") return "/library/standards";
   if (path === "/library/cma" || path === "/library/dipifr-exams") return "/library/certifications";
   if (path.startsWith("/library/")) return "/library";
-  if (path.startsWith("/knowledge/")) return "/knowledge";
+  // The historical /knowledge index redirects to the active article catalogue.
+  if (path.startsWith("/knowledge/")) return "/library/articles";
   if (path.startsWith("/tools/")) return "/tools";
   return "/";
 }
