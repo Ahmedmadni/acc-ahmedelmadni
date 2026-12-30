@@ -37,7 +37,7 @@ function browserCanGoBackWithinSite(): boolean | null {
   }
 }
 
-export function GlobalBackButton({ library = false }: { library?: boolean }) {
+export function GlobalBackButton({ library = false, beforeBack }: { library?: boolean; beforeBack?: () => boolean }) {
   const router = useRouter();
   const routerCanGoBack = useCanGoBack();
   const location = useRouterState({ select: (state) => state.location });
@@ -81,10 +81,10 @@ export function GlobalBackButton({ library = false }: { library?: boolean }) {
   }, [location.href, location.state, routerCanGoBack]);
 
   const canGoBack = browserBack ?? routerCanGoBack;
-  if (!canGoBack && !fallback) return null; // Home is the final safe destination.
+  const atHomeWithoutHistory = !canGoBack && !fallback;
 
   function goBack() {
-    if (inFlight.current) return;
+    if (inFlight.current || (beforeBack && !beforeBack())) return;
     const actualBrowserBack = browserCanGoBackWithinSite();
     if (actualBrowserBack ?? router.history.canGoBack()) {
       inFlight.current = true;
@@ -100,6 +100,10 @@ export function GlobalBackButton({ library = false }: { library?: boolean }) {
       inFlight.current = true;
       // Replacing a directly opened child page prevents a back-button loop.
       void router.navigate({ to: fallback, replace: true }).finally(() => { inFlight.current = false; });
+    } else {
+      // The homepage has no parent. Keep Back visible and return to its top
+      // without inventing a history entry or navigating outside the site.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }
 
@@ -109,10 +113,13 @@ export function GlobalBackButton({ library = false }: { library?: boolean }) {
     <button
       type="button"
       data-site-back
+      data-site-back-action={atHomeWithoutHistory ? "home-top" : "navigate"}
       disabled={!mounted}
       lang={isArabic ? "ar" : "en"}
       dir={isArabic ? "rtl" : "ltr"}
-      title={isArabic ? "الرجوع إلى الصفحة السابقة داخل الموقع" : "Go back to the previous page in this site"}
+      title={atHomeWithoutHistory
+        ? (isArabic ? "الرجوع إلى أعلى الصفحة الرئيسية" : "Return to the top of the homepage")
+        : (isArabic ? "الرجوع إلى الصفحة السابقة داخل الموقع" : "Go back to the previous page in this site")}
       aria-label={isArabic ? "رجوع" : "Back"}
       onClick={goBack}
       className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#A88765]/70 bg-[#1C1B19]/95 px-3 py-2 text-xs font-extrabold text-[#e9d9c3] no-underline shadow-lg shadow-black/40 backdrop-blur-md transition-colors hover:border-[#c9a986] hover:bg-[#4A3023] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a986] print:hidden sm:px-4 sm:text-sm"

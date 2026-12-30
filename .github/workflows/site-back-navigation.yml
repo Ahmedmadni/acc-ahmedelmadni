@@ -4,6 +4,11 @@ on:
     paths:
       - "src/components/GlobalBackButton.tsx"
       - "src/routes/__root.tsx"
+      - "src/routes/library.tsx"
+      - "src/components/library/DipIfrMockExam.tsx"
+      - "scripts/browser/site-back-route-audit.mjs"
+      - "scripts/browser/site-back-knowledge-paths.json"
+      - "scripts/browser/site-back-live-baseline.json"
       - "scripts/browser/site-back-navigation.mjs"
       - ".github/workflows/site-back-navigation.yml"
 permissions:
@@ -11,7 +16,7 @@ permissions:
 jobs:
   navigation-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       CI: "true"
       NODE_OPTIONS: --max-old-space-size=4096
@@ -48,6 +53,7 @@ jobs:
           done
           curl -fsS --max-time 30 http://127.0.0.1:4173/library/standards -o /dev/null
           SITE_BACK_SMOKE_URL=http://127.0.0.1:4173 node scripts/browser/site-back-navigation.mjs || { tail -n 70 artifacts/site-back-navigation/server.log; exit 1; }
+          SITE_BACK_SMOKE_URL=http://127.0.0.1:4173 node scripts/browser/site-back-route-audit.mjs || { tail -n 70 artifacts/site-back-navigation/server.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -66,11 +66,7 @@ async function checkDirect(width, lang, from, to) {
     await assertBack(page, from === "/library/dipifr-exams" ? "ar" : lang, width);
     await back(page).click();
     await waitForPath(page, to);
-    if (to === "/") {
-      await page.waitForFunction(() => !document.querySelector("[data-site-back]"));
-    } else {
-      await assertBack(page, lang, width);
-    }
+    await assertBack(page, lang, width);
     results.push({ scenario: "direct fallback", width, lang, from, to, passed: true });
   } finally { await context.close(); }
 }
@@ -119,8 +115,29 @@ try {
       await assertBack(page, lang, width);
       await back(page).click();
       await waitForPath(page, "/");
-      await page.waitForFunction(() => !document.querySelector("[data-site-back]"));
+      await assertBack(page, lang, width);
       results.push({ scenario: "direct visit, SPA back, browser forward, reload, fallback chain", width, lang, passed: true });
+    } finally { await context.close(); }
+  }
+  for (const [width, lang] of [[390, "ar"], [1440, "en"]]) {
+    const context = await contextFor(width, lang);
+    try {
+      const page = await context.newPage();
+      await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+      await assertBack(page, lang, width);
+      assert.equal(await back(page).getAttribute("data-site-back-action"), "home-top");
+      await page.evaluate(() => window.scrollTo(0, 700));
+      // Use the real control without auto-scrolling the page during the test.
+      await back(page).evaluate(button => button.click());
+      await page.waitForFunction(() => window.scrollY === 0);
+      assert.equal(pathname(page), "/");
+      await assertBack(page, lang, width);
+      await page.goto(base + "/about", { waitUntil: "domcontentloaded" });
+      await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+      await assertBack(page, lang, width);
+      await back(page).click();
+      await waitForPath(page, "/about");
+      results.push({ scenario: "homepage direct top and real previous page", width, lang, passed: true });
     } finally { await context.close(); }
   }
   // A prior different origin must never be visited by the custom button.
@@ -152,6 +169,27 @@ try {
   for (const [from, to] of [["/library/books", "/library"], ["/library/dipifr-exams", "/library/certifications"], ["/tools/vat", "/tools"], ["/about", "/"], ["/knowledge/bookmarks", "/library/articles"]]) {
     await checkDirect(390, "ar", from, to);
     await checkDirect(1440, "en", from, to);
+  }
+  for (const width of [390, 1440]) {
+    const context = await contextFor(width, "ar");
+    try {
+      const page = await context.newPage();
+      await page.goto(base + "/library/dipifr-exams", { waitUntil: "domcontentloaded" });
+      await assertBack(page, "ar", width);
+      await page.locator('[data-mock-choose="1"]').click();
+      await page.locator('[data-mock-start]').click();
+      await page.locator('[data-mock-attempt]').waitFor();
+      await assertBack(page, "ar", width);
+      await page.locator('[data-mock-flag]').click();
+      await back(page).click();
+      await waitForPath(page, "/library/certifications");
+      await page.goto(base + "/library/dipifr-exams", { waitUntil: "domcontentloaded" });
+      await page.locator('[data-mock-resume]').click();
+      await page.locator('[data-mock-attempt]').waitFor();
+      assert.equal(await page.locator('[data-mock-flag]').getAttribute('aria-pressed'), 'true');
+      await assertBack(page, "ar", width);
+      results.push({ scenario: "active exam Back preserves resumable attempt", width, passed: true });
+    } finally { await context.close(); }
   }
   // The site's previous page is honored when the preceding same-origin entry
   // was a full document navigation, not just a TanStack Link.
