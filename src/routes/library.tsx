@@ -152,7 +152,7 @@ function LibraryLayout() {
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
         <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9] accounting-library-no-underlines">
-            {(focus || examWorkspace) && <header className="flex px-3 py-1 print:hidden"><GlobalBackButton library /></header>}
+            {(focus && !examWorkspace) && <header className="flex px-3 py-1 print:hidden"><GlobalBackButton library /></header>}
             {!focus && !examWorkspace && (
               <header
                 data-library-header

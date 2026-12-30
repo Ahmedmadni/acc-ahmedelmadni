@@ -1,3 +1,4 @@
+import { GlobalBackButton } from "@/components/GlobalBackButton";
 import transcriptManifest from "@/data/dipifr-transcript-manifest.json";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -380,6 +381,7 @@ export function DipIfrMockExam() {
   return <div dir="rtl" lang="ar" className="dipifr-mock-root" data-dipifr-mock data-mock-ready={hydrated}>
     {unreadableSaved && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> توجد محاولة محفوظة تعذر قراءتها. لم تُحذف؛ ستُستبدل فقط إذا أكدت بدء محاولة جديدة.</div>}
     {contentWarning && <div className="dm-storage-warning" role="alert"><TriangleAlert size={18} /> تجاوزت سعة الإجابة. لم تُستبدل الإجابة المحفوظة. اختصر النص الجديد أو صدّر إجاباتك.</div>}
+    {!(stage === "exam" && attempt?.status === "in-progress") && <header className="flex px-3 py-1 print:hidden"><GlobalBackButton library /></header>}
     {stage === "catalog" && <MockCatalog saved={attempt} ready={hydrated} onChoose={choose} onResume={enterSaved} view={catalogView} onView={setCatalogView} standard={selectedStandard} onStandard={setSelectedStandard} sourceFilter={selectedSource} onSourceFilter={setSelectedSource}/>}
     {stage === "start" && <main className="dm-start">
       <button className="dm-back" type="button" onClick={() => setStage("catalog")}><ChevronRight size={19}/> {standalone ? "العودة إلى اختيار الأسئلة" : "العودة إلى النماذج"}</button>
