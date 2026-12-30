@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "public/dipifr-transcripts/**"
+      - "public/dipifr-source-facsimiles/**"
       - "scripts/**"
       - "docs/ifrs-book2-audit-progress.md"
       - "package.json"
@@ -16,6 +18,8 @@ on:
       - main
     paths:
       - "src/**"
+      - "public/dipifr-transcripts/**"
+      - "public/dipifr-source-facsimiles/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -41,7 +45,7 @@ jobs:
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
       - name: DipIFR mock exam engine and original model verification
-        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs scripts/tests/dipifr-mock-batch-02-05.test.mjs scripts/tests/dipifr-mock-paper-0[2-5].test.mjs scripts/tests/dipifr-mock-batch-06-10.test.mjs scripts/tests/dipifr-mock-paper-0[6-9].test.mjs scripts/tests/dipifr-mock-paper-10.test.mjs scripts/tests/dipifr-mock-batch-11-15.test.mjs scripts/tests/dipifr-mock-paper-1[1-5].test.mjs scripts/tests/dipifr-mock-polish-06-10.test.mjs scripts/tests/dipifr-mock-batch-16-20.test.mjs scripts/tests/dipifr-mock-paper-1[6-9].test.mjs scripts/tests/dipifr-mock-paper-20.test.mjs scripts/tests/dipifr-mock-batch-21-25.test.mjs scripts/tests/dipifr-mock-paper-2[1-5].test.mjs scripts/tests/dipifr-mock-polish-16-20.test.mjs scripts/tests/dipifr-mock-batch-26-30.test.mjs scripts/tests/dipifr-mock-paper-2[6-9].test.mjs scripts/tests/dipifr-mock-paper-30.test.mjs
+        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs scripts/tests/dipifr-mock-batch-02-05.test.mjs scripts/tests/dipifr-mock-paper-0[2-5].test.mjs scripts/tests/dipifr-mock-batch-06-10.test.mjs scripts/tests/dipifr-mock-paper-0[6-9].test.mjs scripts/tests/dipifr-mock-paper-10.test.mjs scripts/tests/dipifr-mock-batch-11-15.test.mjs scripts/tests/dipifr-mock-paper-1[1-5].test.mjs scripts/tests/dipifr-mock-polish-06-10.test.mjs scripts/tests/dipifr-mock-batch-16-20.test.mjs scripts/tests/dipifr-mock-paper-1[6-9].test.mjs scripts/tests/dipifr-mock-paper-20.test.mjs scripts/tests/dipifr-mock-batch-21-25.test.mjs scripts/tests/dipifr-mock-paper-2[1-5].test.mjs scripts/tests/dipifr-mock-polish-16-20.test.mjs scripts/tests/dipifr-mock-batch-26-30.test.mjs scripts/tests/dipifr-mock-paper-2[6-9].test.mjs scripts/tests/dipifr-mock-paper-30.test.mjs scripts/tests/dipifr-standard-practice.test.mjs
       - name: Typing EXPLAIN catalogue and scoring regression
         run: node --test scripts/tests/typing-explain.test.mjs
       - name: Original editorial article batch validation

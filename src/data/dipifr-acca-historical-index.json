@@ -1,0 +1,1844 @@
+[
+  {
+    "id": "2013-jun-q1",
+    "number": 1,
+    "title": "June 2013 · Question 1",
+    "group": "June 2013",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 2",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 2,
+    "sourcePages": [
+      "2013-jun-q1-question-002.webp",
+      "2013-jun-q1-question-003.webp",
+      "2013-jun-q1-question-004.webp"
+    ],
+    "answerPages": [
+      "2013-jun-q1-answer-009.webp",
+      "2013-jun-q1-answer-010.webp",
+      "2013-jun-q1-answer-011.webp",
+      "2013-jun-q1-answer-012.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2013-jun-q2",
+    "number": 2,
+    "title": "June 2013 · Question 2",
+    "group": "June 2013",
+    "standards": [
+      "IAS 16",
+      "IAS 21",
+      "IAS 23",
+      "IFRS 10",
+      "IFRS 11",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 5,
+    "sourcePages": [
+      "2013-jun-q2-question-005.webp"
+    ],
+    "answerPages": [
+      "2013-jun-q2-answer-012.webp",
+      "2013-jun-q2-answer-013.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2013-jun-q3",
+    "number": 3,
+    "title": "June 2013 · Question 3",
+    "group": "June 2013",
+    "standards": [
+      "IAS 18",
+      "IAS 2",
+      "IFRS 13"
+    ],
+    "complete": true,
+    "printedPage": 6,
+    "sourcePages": [
+      "2013-jun-q3-question-006.webp"
+    ],
+    "answerPages": [
+      "2013-jun-q3-answer-013.webp",
+      "2013-jun-q3-answer-014.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2013-jun-q4",
+    "number": 4,
+    "title": "June 2013 · Question 4",
+    "group": "June 2013",
+    "standards": [
+      "IAS 16",
+      "IAS 40",
+      "IAS 41",
+      "IFRS 13",
+      "IFRS 8",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 7,
+    "sourcePages": [
+      "2013-jun-q4-question-007.webp"
+    ],
+    "answerPages": [
+      "2013-jun-q4-answer-014.webp",
+      "2013-jun-q4-answer-015.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2013-dec-q1",
+    "number": 1,
+    "title": "December 2013 · Question 1",
+    "group": "December 2013",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 32",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 18,
+    "sourcePages": [
+      "2013-dec-q1-question-018.webp",
+      "2013-dec-q1-question-019.webp",
+      "2013-dec-q1-question-020.webp"
+    ],
+    "answerPages": [
+      "2013-dec-q1-answer-026.webp",
+      "2013-dec-q1-answer-027.webp",
+      "2013-dec-q1-answer-028.webp",
+      "2013-dec-q1-answer-029.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2013-dec-q2",
+    "number": 2,
+    "title": "December 2013 · Question 2",
+    "group": "December 2013",
+    "standards": [
+      "IAS 10",
+      "IAS 16",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 3",
+      "IFRS 5",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 21,
+    "sourcePages": [
+      "2013-dec-q2-question-021.webp"
+    ],
+    "answerPages": [
+      "2013-dec-q2-answer-029.webp",
+      "2013-dec-q2-answer-030.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2013-dec-q3",
+    "number": 3,
+    "title": "December 2013 · Question 3",
+    "group": "December 2013",
+    "standards": [
+      "IAS 12",
+      "IAS 2"
+    ],
+    "complete": true,
+    "printedPage": 22,
+    "sourcePages": [
+      "2013-dec-q3-question-022.webp"
+    ],
+    "answerPages": [
+      "2013-dec-q3-answer-030.webp",
+      "2013-dec-q3-answer-031.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2013-dec-q4",
+    "number": 4,
+    "title": "December 2013 · Question 4",
+    "group": "December 2013",
+    "standards": [
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 23,
+    "sourcePages": [
+      "2013-dec-q4-question-023.webp",
+      "2013-dec-q4-question-024.webp"
+    ],
+    "answerPages": [
+      "2013-dec-q4-answer-031.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-jun-q1",
+    "number": 1,
+    "title": "June 2014 · Question 1",
+    "group": "June 2014",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 19",
+      "IAS 2",
+      "IAS 36",
+      "IAS 37",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 34,
+    "sourcePages": [
+      "2014-jun-q1-question-034.webp",
+      "2014-jun-q1-question-035.webp",
+      "2014-jun-q1-question-036.webp"
+    ],
+    "answerPages": [
+      "2014-jun-q1-answer-041.webp",
+      "2014-jun-q1-answer-042.webp",
+      "2014-jun-q1-answer-043.webp",
+      "2014-jun-q1-answer-044.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2014-jun-q2",
+    "number": 2,
+    "title": "June 2014 · Question 2",
+    "group": "June 2014",
+    "standards": [
+      "IAS 17",
+      "IAS 18",
+      "IAS 2",
+      "IFRS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 37,
+    "sourcePages": [
+      "2014-jun-q2-question-037.webp"
+    ],
+    "answerPages": [
+      "2014-jun-q2-answer-044.webp",
+      "2014-jun-q2-answer-045.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-jun-q3",
+    "number": 3,
+    "title": "June 2014 · Question 3",
+    "group": "June 2014",
+    "standards": [
+      "IAS 12",
+      "IAS 37",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 38,
+    "sourcePages": [
+      "2014-jun-q3-question-038.webp"
+    ],
+    "answerPages": [
+      "2014-jun-q3-answer-045.webp",
+      "2014-jun-q3-answer-046.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-jun-q4",
+    "number": 4,
+    "title": "June 2014 · Question 4",
+    "group": "June 2014",
+    "standards": [
+      "IAS 16",
+      "IAS 21",
+      "IAS 24",
+      "IAS 38"
+    ],
+    "complete": true,
+    "printedPage": 39,
+    "sourcePages": [
+      "2014-jun-q4-question-039.webp"
+    ],
+    "answerPages": [
+      "2014-jun-q4-answer-046.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-dec-q1",
+    "number": 1,
+    "title": "December 2014 · Question 1",
+    "group": "December 2014",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 19",
+      "IAS 2",
+      "IAS 32",
+      "IAS 36",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 48,
+    "sourcePages": [
+      "2014-dec-q1-question-048.webp",
+      "2014-dec-q1-question-049.webp",
+      "2014-dec-q1-question-050.webp",
+      "2014-dec-q1-question-051.webp"
+    ],
+    "answerPages": [
+      "2014-dec-q1-answer-056.webp",
+      "2014-dec-q1-answer-057.webp",
+      "2014-dec-q1-answer-058.webp",
+      "2014-dec-q1-answer-059.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2014-dec-q2",
+    "number": 2,
+    "title": "December 2014 · Question 2",
+    "group": "December 2014",
+    "standards": [
+      "IAS 10",
+      "IAS 16",
+      "IAS 18",
+      "IAS 37"
+    ],
+    "complete": true,
+    "printedPage": 52,
+    "sourcePages": [
+      "2014-dec-q2-question-052.webp"
+    ],
+    "answerPages": [
+      "2014-dec-q2-answer-059.webp",
+      "2014-dec-q2-answer-060.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-dec-q3",
+    "number": 3,
+    "title": "December 2014 · Question 3",
+    "group": "December 2014",
+    "standards": [
+      "IAS 12",
+      "IAS 36",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 53,
+    "sourcePages": [
+      "2014-dec-q3-question-053.webp"
+    ],
+    "answerPages": [
+      "2014-dec-q3-answer-060.webp",
+      "2014-dec-q3-answer-061.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2014-dec-q4",
+    "number": 4,
+    "title": "December 2014 · Question 4",
+    "group": "December 2014",
+    "standards": [
+      "IAS 36",
+      "IFRS 2",
+      "IFRS 5",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 54,
+    "sourcePages": [
+      "2014-dec-q4-question-054.webp"
+    ],
+    "answerPages": [
+      "2014-dec-q4-answer-061.webp",
+      "2014-dec-q4-answer-062.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-jun-q1",
+    "number": 1,
+    "title": "June 2015 · Question 1",
+    "group": "June 2015",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 32",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 65,
+    "sourcePages": [
+      "2015-jun-q1-question-065.webp",
+      "2015-jun-q1-question-066.webp",
+      "2015-jun-q1-question-067.webp"
+    ],
+    "answerPages": [
+      "2015-jun-q1-answer-074.webp",
+      "2015-jun-q1-answer-075.webp",
+      "2015-jun-q1-answer-076.webp",
+      "2015-jun-q1-answer-077.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2015-jun-q2",
+    "number": 2,
+    "title": "June 2015 · Question 2",
+    "group": "June 2015",
+    "standards": [
+      "IAS 10",
+      "IAS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 68,
+    "sourcePages": [
+      "2015-jun-q2-question-068.webp",
+      "2015-jun-q2-question-069.webp"
+    ],
+    "answerPages": [
+      "2015-jun-q2-answer-077.webp",
+      "2015-jun-q2-answer-078.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-jun-q3",
+    "number": 3,
+    "title": "June 2015 · Question 3",
+    "group": "June 2015",
+    "standards": [
+      "IAS 12",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 70,
+    "sourcePages": [
+      "2015-jun-q3-question-070.webp",
+      "2015-jun-q3-question-071.webp"
+    ],
+    "answerPages": [
+      "2015-jun-q3-answer-078.webp",
+      "2015-jun-q3-answer-079.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-jun-q4",
+    "number": 4,
+    "title": "June 2015 · Question 4",
+    "group": "June 2015",
+    "standards": [
+      "IAS 1",
+      "IAS 16",
+      "IAS 2",
+      "IAS 20",
+      "IAS 33",
+      "IAS 38",
+      "IAS 41",
+      "IFRS for SMEs"
+    ],
+    "complete": true,
+    "printedPage": 72,
+    "sourcePages": [
+      "2015-jun-q4-question-072.webp"
+    ],
+    "answerPages": [
+      "2015-jun-q4-answer-079.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-dec-q1",
+    "number": 1,
+    "title": "December 2015 · Question 1",
+    "group": "December 2015",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 36",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 2",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 82,
+    "sourcePages": [
+      "2015-dec-q1-question-082.webp",
+      "2015-dec-q1-question-083.webp",
+      "2015-dec-q1-question-084.webp"
+    ],
+    "answerPages": [
+      "2015-dec-q1-answer-089.webp",
+      "2015-dec-q1-answer-090.webp",
+      "2015-dec-q1-answer-091.webp",
+      "2015-dec-q1-answer-092.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2015-dec-q2",
+    "number": 2,
+    "title": "December 2015 · Question 2",
+    "group": "December 2015",
+    "standards": [
+      "IAS 2",
+      "IAS 21",
+      "IAS 40",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 85,
+    "sourcePages": [
+      "2015-dec-q2-question-085.webp"
+    ],
+    "answerPages": [
+      "2015-dec-q2-answer-092.webp",
+      "2015-dec-q2-answer-093.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-dec-q3",
+    "number": 3,
+    "title": "December 2015 · Question 3",
+    "group": "December 2015",
+    "standards": [
+      "Conceptual Framework",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 86,
+    "sourcePages": [
+      "2015-dec-q3-question-086.webp"
+    ],
+    "answerPages": [
+      "2015-dec-q3-answer-093.webp",
+      "2015-dec-q3-answer-094.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2015-dec-q4",
+    "number": 4,
+    "title": "December 2015 · Question 4",
+    "group": "December 2015",
+    "standards": [
+      "IAS 16",
+      "IAS 36",
+      "IAS 38",
+      "IAS 8",
+      "IFRS 5",
+      "IFRS 6"
+    ],
+    "complete": true,
+    "printedPage": 87,
+    "sourcePages": [
+      "2015-dec-q4-question-087.webp"
+    ],
+    "answerPages": [
+      "2015-dec-q4-answer-094.webp",
+      "2015-dec-q4-answer-095.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-jun-q1",
+    "number": 1,
+    "title": "June 2016 · Question 1",
+    "group": "June 2016",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 32",
+      "IAS 36",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 98,
+    "sourcePages": [
+      "2016-jun-q1-question-098.webp",
+      "2016-jun-q1-question-099.webp",
+      "2016-jun-q1-question-100.webp"
+    ],
+    "answerPages": [
+      "2016-jun-q1-answer-105.webp",
+      "2016-jun-q1-answer-106.webp",
+      "2016-jun-q1-answer-107.webp",
+      "2016-jun-q1-answer-108.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2016-jun-q2",
+    "number": 2,
+    "title": "June 2016 · Question 2",
+    "group": "June 2016",
+    "standards": [
+      "IAS 24",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 101,
+    "sourcePages": [
+      "2016-jun-q2-question-101.webp"
+    ],
+    "answerPages": [
+      "2016-jun-q2-answer-108.webp",
+      "2016-jun-q2-answer-109.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-jun-q3",
+    "number": 3,
+    "title": "June 2016 · Question 3",
+    "group": "June 2016",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 28",
+      "IAS 40"
+    ],
+    "complete": true,
+    "printedPage": 102,
+    "sourcePages": [
+      "2016-jun-q3-question-102.webp"
+    ],
+    "answerPages": [
+      "2016-jun-q3-answer-109.webp",
+      "2016-jun-q3-answer-110.webp",
+      "2016-jun-q3-answer-111.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-jun-q4",
+    "number": 4,
+    "title": "June 2016 · Question 4",
+    "group": "June 2016",
+    "standards": [
+      "IAS 36",
+      "IAS 40",
+      "IAS 41",
+      "IAS 8",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 103,
+    "sourcePages": [
+      "2016-jun-q4-question-103.webp"
+    ],
+    "answerPages": [
+      "2016-jun-q4-answer-111.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-dec-q1",
+    "number": 1,
+    "title": "December 2016 · Question 1",
+    "group": "December 2016",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 36",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 114,
+    "sourcePages": [
+      "2016-dec-q1-question-114.webp",
+      "2016-dec-q1-question-115.webp",
+      "2016-dec-q1-question-116.webp"
+    ],
+    "answerPages": [
+      "2016-dec-q1-answer-121.webp",
+      "2016-dec-q1-answer-122.webp",
+      "2016-dec-q1-answer-123.webp",
+      "2016-dec-q1-answer-124.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2016-dec-q2",
+    "number": 2,
+    "title": "December 2016 · Question 2",
+    "group": "December 2016",
+    "standards": [
+      "IAS 10",
+      "IAS 2",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 117,
+    "sourcePages": [
+      "2016-dec-q2-question-117.webp"
+    ],
+    "answerPages": [
+      "2016-dec-q2-answer-124.webp",
+      "2016-dec-q2-answer-125.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-dec-q3",
+    "number": 3,
+    "title": "December 2016 · Question 3",
+    "group": "December 2016",
+    "standards": [
+      "IAS 28",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 118,
+    "sourcePages": [
+      "2016-dec-q3-question-118.webp"
+    ],
+    "answerPages": [
+      "2016-dec-q3-answer-125.webp",
+      "2016-dec-q3-answer-126.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2016-dec-q4",
+    "number": 4,
+    "title": "December 2016 · Question 4",
+    "group": "December 2016",
+    "standards": [
+      "IAS 16",
+      "IAS 24",
+      "IAS 33",
+      "IAS 38",
+      "IAS 40"
+    ],
+    "complete": true,
+    "printedPage": 119,
+    "sourcePages": [
+      "2016-dec-q4-question-119.webp"
+    ],
+    "answerPages": [
+      "2016-dec-q4-answer-126.webp",
+      "2016-dec-q4-answer-127.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-jun-q1",
+    "number": 1,
+    "title": "June 2017 · Question 1",
+    "group": "June 2017",
+    "standards": [
+      "IAS 16",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 130,
+    "sourcePages": [
+      "2017-jun-q1-question-130.webp",
+      "2017-jun-q1-question-131.webp",
+      "2017-jun-q1-question-132.webp"
+    ],
+    "answerPages": [
+      "2017-jun-q1-answer-137.webp",
+      "2017-jun-q1-answer-138.webp",
+      "2017-jun-q1-answer-139.webp",
+      "2017-jun-q1-answer-140.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2017-jun-q2",
+    "number": 2,
+    "title": "June 2017 · Question 2",
+    "group": "June 2017",
+    "standards": [
+      "IAS 10",
+      "IAS 16",
+      "IFRS 11",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 133,
+    "sourcePages": [
+      "2017-jun-q2-question-133.webp"
+    ],
+    "answerPages": [
+      "2017-jun-q2-answer-140.webp",
+      "2017-jun-q2-answer-141.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-jun-q3",
+    "number": 3,
+    "title": "June 2017 · Question 3",
+    "group": "June 2017",
+    "standards": [
+      "IAS 1",
+      "IAS 16",
+      "IAS 36",
+      "IAS 38",
+      "IAS 40"
+    ],
+    "complete": true,
+    "printedPage": 134,
+    "sourcePages": [
+      "2017-jun-q3-question-134.webp"
+    ],
+    "answerPages": [
+      "2017-jun-q3-answer-141.webp",
+      "2017-jun-q3-answer-142.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-jun-q4",
+    "number": 4,
+    "title": "June 2017 · Question 4",
+    "group": "June 2017",
+    "standards": [
+      "IFRS 1",
+      "IFRS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 135,
+    "sourcePages": [
+      "2017-jun-q4-question-135.webp"
+    ],
+    "answerPages": [
+      "2017-jun-q4-answer-142.webp",
+      "2017-jun-q4-answer-143.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-dec-q1",
+    "number": 1,
+    "title": "December 2017 · Question 1",
+    "group": "December 2017",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 32",
+      "IFRS 10",
+      "IFRS 2",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 146,
+    "sourcePages": [
+      "2017-dec-q1-question-146.webp",
+      "2017-dec-q1-question-147.webp",
+      "2017-dec-q1-question-148.webp"
+    ],
+    "answerPages": [
+      "2017-dec-q1-answer-153.webp",
+      "2017-dec-q1-answer-154.webp",
+      "2017-dec-q1-answer-155.webp",
+      "2017-dec-q1-answer-156.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2017-dec-q2",
+    "number": 2,
+    "title": "December 2017 · Question 2",
+    "group": "December 2017",
+    "standards": [
+      "IAS 16",
+      "IAS 19"
+    ],
+    "complete": true,
+    "printedPage": 149,
+    "sourcePages": [
+      "2017-dec-q2-question-149.webp"
+    ],
+    "answerPages": [
+      "2017-dec-q2-answer-156.webp",
+      "2017-dec-q2-answer-157.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-dec-q3",
+    "number": 3,
+    "title": "December 2017 · Question 3",
+    "group": "December 2017",
+    "standards": [
+      "IAS 16",
+      "IAS 17",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 150,
+    "sourcePages": [
+      "2017-dec-q3-question-150.webp"
+    ],
+    "answerPages": [
+      "2017-dec-q3-answer-157.webp",
+      "2017-dec-q3-answer-158.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2017-dec-q4",
+    "number": 4,
+    "title": "December 2017 · Question 4",
+    "group": "December 2017",
+    "standards": [
+      "Conceptual Framework",
+      "IAS 12",
+      "IAS 16",
+      "IAS 24",
+      "IAS 33",
+      "IFRS 10",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 151,
+    "sourcePages": [
+      "2017-dec-q4-question-151.webp"
+    ],
+    "answerPages": [
+      "2017-dec-q4-answer-158.webp",
+      "2017-dec-q4-answer-159.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-jun-q1",
+    "number": 1,
+    "title": "June 2018 · Question 1",
+    "group": "June 2018",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 19",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 10",
+      "IFRS 16",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 162,
+    "sourcePages": [
+      "2018-jun-q1-question-162.webp",
+      "2018-jun-q1-question-163.webp",
+      "2018-jun-q1-question-164.webp"
+    ],
+    "answerPages": [
+      "2018-jun-q1-answer-169.webp",
+      "2018-jun-q1-answer-170.webp",
+      "2018-jun-q1-answer-171.webp",
+      "2018-jun-q1-answer-172.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2018-jun-q2",
+    "number": 2,
+    "title": "June 2018 · Question 2",
+    "group": "June 2018",
+    "standards": [
+      "IAS 2",
+      "IAS 21",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 165,
+    "sourcePages": [
+      "2018-jun-q2-question-165.webp"
+    ],
+    "answerPages": [
+      "2018-jun-q2-answer-172.webp",
+      "2018-jun-q2-answer-173.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-jun-q3",
+    "number": 3,
+    "title": "June 2018 · Question 3",
+    "group": "June 2018",
+    "standards": [
+      "IFRS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 166,
+    "sourcePages": [
+      "2018-jun-q3-question-166.webp"
+    ],
+    "answerPages": [
+      "2018-jun-q3-answer-173.webp",
+      "2018-jun-q3-answer-174.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-jun-q4",
+    "number": 4,
+    "title": "June 2018 · Question 4",
+    "group": "June 2018",
+    "standards": [
+      "IAS 16",
+      "IAS 38",
+      "IAS 8",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 167,
+    "sourcePages": [
+      "2018-jun-q4-question-167.webp"
+    ],
+    "answerPages": [
+      "2018-jun-q4-answer-174.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-dec-q1",
+    "number": 1,
+    "title": "December 2018 · Question 1",
+    "group": "December 2018",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 28",
+      "IFRS 10",
+      "IFRS 16",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 177,
+    "sourcePages": [
+      "2018-dec-q1-question-177.webp",
+      "2018-dec-q1-question-178.webp",
+      "2018-dec-q1-question-179.webp"
+    ],
+    "answerPages": [
+      "2018-dec-q1-answer-184.webp",
+      "2018-dec-q1-answer-185.webp",
+      "2018-dec-q1-answer-186.webp",
+      "2018-dec-q1-answer-187.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2018-dec-q2",
+    "number": 2,
+    "title": "December 2018 · Question 2",
+    "group": "December 2018",
+    "standards": [
+      "IAS 16",
+      "IAS 21",
+      "IAS 36",
+      "IAS 37"
+    ],
+    "complete": true,
+    "printedPage": 180,
+    "sourcePages": [
+      "2018-dec-q2-question-180.webp"
+    ],
+    "answerPages": [
+      "2018-dec-q2-answer-187.webp",
+      "2018-dec-q2-answer-188.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-dec-q3",
+    "number": 3,
+    "title": "December 2018 · Question 3",
+    "group": "December 2018",
+    "standards": [
+      "IAS 32",
+      "IAS 33",
+      "IFRS 10",
+      "IFRS 2",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 181,
+    "sourcePages": [
+      "2018-dec-q3-question-181.webp"
+    ],
+    "answerPages": [
+      "2018-dec-q3-answer-188.webp",
+      "2018-dec-q3-answer-189.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2018-dec-q4",
+    "number": 4,
+    "title": "December 2018 · Question 4",
+    "group": "December 2018",
+    "standards": [
+      "IAS 16",
+      "IAS 37",
+      "IAS 38",
+      "IAS 40",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 182,
+    "sourcePages": [
+      "2018-dec-q4-question-182.webp"
+    ],
+    "answerPages": [
+      "2018-dec-q4-answer-189.webp",
+      "2018-dec-q4-answer-190.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2019-jun-q1",
+    "number": 1,
+    "title": "June 2019 · Question 1",
+    "group": "June 2019",
+    "standards": [
+      "IAS 12",
+      "IAS 2",
+      "IAS 28",
+      "IAS 36",
+      "IAS 37",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 193,
+    "sourcePages": [
+      "2019-jun-q1-question-193.webp",
+      "2019-jun-q1-question-194.webp",
+      "2019-jun-q1-question-195.webp"
+    ],
+    "answerPages": [
+      "2019-jun-q1-answer-203.webp",
+      "2019-jun-q1-answer-204.webp",
+      "2019-jun-q1-answer-205.webp",
+      "2019-jun-q1-answer-206.webp"
+    ],
+    "marks": 40
+  },
+  {
+    "id": "2019-jun-q2",
+    "number": 2,
+    "title": "June 2019 · Question 2",
+    "group": "June 2019",
+    "standards": [
+      "IAS 16",
+      "IFRS 15",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 196,
+    "sourcePages": [
+      "2019-jun-q2-question-196.webp",
+      "2019-jun-q2-question-197.webp"
+    ],
+    "answerPages": [
+      "2019-jun-q2-answer-206.webp",
+      "2019-jun-q2-answer-207.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2019-jun-q3",
+    "number": 3,
+    "title": "June 2019 · Question 3",
+    "group": "June 2019",
+    "standards": [
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 198,
+    "sourcePages": [
+      "2019-jun-q3-question-198.webp",
+      "2019-jun-q3-question-199.webp"
+    ],
+    "answerPages": [
+      "2019-jun-q3-answer-207.webp",
+      "2019-jun-q3-answer-208.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2019-jun-q4",
+    "number": 4,
+    "title": "June 2019 · Question 4",
+    "group": "June 2019",
+    "standards": [
+      "IAS 2",
+      "IAS 33",
+      "IAS 37",
+      "IAS 41",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 200,
+    "sourcePages": [
+      "2019-jun-q4-question-200.webp",
+      "2019-jun-q4-question-201.webp"
+    ],
+    "answerPages": [
+      "2019-jun-q4-answer-208.webp",
+      "2019-jun-q4-answer-209.webp"
+    ],
+    "marks": 20
+  },
+  {
+    "id": "2019-dec-q1",
+    "number": 1,
+    "title": "December 2019 · Question 1",
+    "group": "December 2019",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 19",
+      "IAS 2",
+      "IAS 32",
+      "IAS 38",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 211,
+    "sourcePages": [
+      "2019-dec-q1-question-211.webp",
+      "2019-dec-q1-question-212.webp"
+    ],
+    "answerPages": [
+      "2019-dec-q1-answer-218.webp",
+      "2019-dec-q1-answer-219.webp",
+      "2019-dec-q1-answer-220.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2019-dec-q2",
+    "number": 2,
+    "title": "December 2019 · Question 2",
+    "group": "December 2019",
+    "standards": [
+      "IAS 2",
+      "IAS 28",
+      "IFRS 11",
+      "IFRS 13",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 213,
+    "sourcePages": [
+      "2019-dec-q2-question-213.webp",
+      "2019-dec-q2-question-214.webp"
+    ],
+    "answerPages": [
+      "2019-dec-q2-answer-220.webp",
+      "2019-dec-q2-answer-221.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2019-dec-q3",
+    "number": 3,
+    "title": "December 2019 · Question 3",
+    "group": "December 2019",
+    "standards": [
+      "IAS 11",
+      "IAS 18",
+      "IAS 2",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 215,
+    "sourcePages": [
+      "2019-dec-q3-question-215.webp"
+    ],
+    "answerPages": [
+      "2019-dec-q3-answer-221.webp",
+      "2019-dec-q3-answer-222.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2019-dec-q4",
+    "number": 4,
+    "title": "December 2019 · Question 4",
+    "group": "December 2019",
+    "standards": [
+      "IAS 1",
+      "IAS 20",
+      "IAS 33",
+      "IAS 37",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 216,
+    "sourcePages": [
+      "2019-dec-q4-question-216.webp"
+    ],
+    "answerPages": [
+      "2019-dec-q4-answer-222.webp",
+      "2019-dec-q4-answer-223.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-jun-q1",
+    "number": 1,
+    "title": "June 2020 · Question 1",
+    "group": "June 2020",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IFRS 10",
+      "IFRS 2",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 225,
+    "sourcePages": [
+      "2020-jun-q1-question-225.webp",
+      "2020-jun-q1-question-226.webp"
+    ],
+    "answerPages": [
+      "2020-jun-q1-answer-233.webp",
+      "2020-jun-q1-answer-234.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-jun-q2",
+    "number": 2,
+    "title": "June 2020 · Question 2",
+    "group": "June 2020",
+    "standards": [
+      "IAS 16",
+      "IAS 21",
+      "IAS 36",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 227,
+    "sourcePages": [
+      "2020-jun-q2-question-227.webp",
+      "2020-jun-q2-question-228.webp"
+    ],
+    "answerPages": [
+      "2020-jun-q2-answer-234.webp",
+      "2020-jun-q2-answer-235.webp",
+      "2020-jun-q2-answer-236.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-jun-q3",
+    "number": 3,
+    "title": "June 2020 · Question 3",
+    "group": "June 2020",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 41"
+    ],
+    "complete": true,
+    "printedPage": 229,
+    "sourcePages": [
+      "2020-jun-q3-question-229.webp",
+      "2020-jun-q3-question-230.webp"
+    ],
+    "answerPages": [
+      "2020-jun-q3-answer-236.webp",
+      "2020-jun-q3-answer-237.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-jun-q4",
+    "number": 4,
+    "title": "June 2020 · Question 4",
+    "group": "June 2020",
+    "standards": [
+      "IAS 16",
+      "IAS 24",
+      "IFRS 16",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 231,
+    "sourcePages": [
+      "2020-jun-q4-question-231.webp"
+    ],
+    "answerPages": [
+      "2020-jun-q4-answer-237.webp",
+      "2020-jun-q4-answer-238.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-dec-q1",
+    "number": 1,
+    "title": "December 2020 · Question 1",
+    "group": "December 2020",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 19",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 239,
+    "sourcePages": [
+      "2020-dec-q1-question-239.webp",
+      "2020-dec-q1-question-240.webp",
+      "2020-dec-q1-question-241.webp"
+    ],
+    "answerPages": [
+      "2020-dec-q1-answer-247.webp",
+      "2020-dec-q1-answer-248.webp",
+      "2020-dec-q1-answer-249.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-dec-q2",
+    "number": 2,
+    "title": "December 2020 · Question 2",
+    "group": "December 2020",
+    "standards": [
+      "IAS 16",
+      "IAS 23",
+      "IAS 32",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 242,
+    "sourcePages": [
+      "2020-dec-q2-question-242.webp"
+    ],
+    "answerPages": [
+      "2020-dec-q2-answer-249.webp",
+      "2020-dec-q2-answer-250.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-dec-q3",
+    "number": 3,
+    "title": "December 2020 · Question 3",
+    "group": "December 2020",
+    "standards": [
+      "IAS 36",
+      "IFRS 2",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 243,
+    "sourcePages": [
+      "2020-dec-q3-question-243.webp",
+      "2020-dec-q3-question-244.webp"
+    ],
+    "answerPages": [
+      "2020-dec-q3-answer-250.webp",
+      "2020-dec-q3-answer-251.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2020-dec-q4",
+    "number": 4,
+    "title": "December 2020 · Question 4",
+    "group": "December 2020",
+    "standards": [
+      "IAS 10",
+      "IAS 16",
+      "IAS 38",
+      "IAS 8",
+      "IFRS 1",
+      "IFRS 6"
+    ],
+    "complete": true,
+    "printedPage": 244,
+    "sourcePages": [
+      "2020-dec-q4-question-244.webp",
+      "2020-dec-q4-question-245.webp"
+    ],
+    "answerPages": [
+      "2020-dec-q4-answer-251.webp",
+      "2020-dec-q4-answer-252.webp",
+      "2020-dec-q4-answer-253.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-jun-q1",
+    "number": 1,
+    "title": "June 2021 · Question 1",
+    "group": "June 2021",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 36",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 254,
+    "sourcePages": [
+      "2021-jun-q1-question-254.webp",
+      "2021-jun-q1-question-255.webp",
+      "2021-jun-q1-question-256.webp"
+    ],
+    "answerPages": [
+      "2021-jun-q1-answer-263.webp",
+      "2021-jun-q1-answer-264.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-jun-q2",
+    "number": 2,
+    "title": "June 2021 · Question 2",
+    "group": "June 2021",
+    "standards": [
+      "IAS 16",
+      "IAS 33",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 257,
+    "sourcePages": [
+      "2021-jun-q2-question-257.webp",
+      "2021-jun-q2-question-258.webp"
+    ],
+    "answerPages": [
+      "2021-jun-q2-answer-264.webp",
+      "2021-jun-q2-answer-265.webp",
+      "2021-jun-q2-answer-266.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-jun-q3",
+    "number": 3,
+    "title": "June 2021 · Question 3",
+    "group": "June 2021",
+    "standards": [
+      "IAS 16",
+      "IAS 41",
+      "IFRS 10",
+      "IFRS 13",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 259,
+    "sourcePages": [
+      "2021-jun-q3-question-259.webp",
+      "2021-jun-q3-question-260.webp"
+    ],
+    "answerPages": [
+      "2021-jun-q3-answer-266.webp",
+      "2021-jun-q3-answer-267.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-jun-q4",
+    "number": 4,
+    "title": "June 2021 · Question 4",
+    "group": "June 2021",
+    "standards": [
+      "IAS 2",
+      "IAS 28",
+      "IAS 8",
+      "IFRS 10",
+      "IFRS 11",
+      "IFRS for SMEs"
+    ],
+    "complete": true,
+    "printedPage": 260,
+    "sourcePages": [
+      "2021-jun-q4-question-260.webp",
+      "2021-jun-q4-question-261.webp"
+    ],
+    "answerPages": [
+      "2021-jun-q4-answer-267.webp",
+      "2021-jun-q4-answer-268.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-dec-q1",
+    "number": 1,
+    "title": "December 2021 · Question 1",
+    "group": "December 2021",
+    "standards": [
+      "IAS 12",
+      "IAS 2",
+      "IAS 36",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 9"
+    ],
+    "complete": true,
+    "printedPage": 269,
+    "sourcePages": [
+      "2021-dec-q1-question-269.webp",
+      "2021-dec-q1-question-270.webp"
+    ],
+    "answerPages": [
+      "2021-dec-q1-answer-277.webp",
+      "2021-dec-q1-answer-278.webp",
+      "2021-dec-q1-answer-279.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-dec-q2",
+    "number": 2,
+    "title": "December 2021 · Question 2",
+    "group": "December 2021",
+    "standards": [
+      "IAS 16",
+      "IAS 37",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 5"
+    ],
+    "complete": true,
+    "printedPage": 271,
+    "sourcePages": [
+      "2021-dec-q2-question-271.webp",
+      "2021-dec-q2-question-272.webp"
+    ],
+    "answerPages": [
+      "2021-dec-q2-answer-279.webp",
+      "2021-dec-q2-answer-280.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-dec-q3",
+    "number": 3,
+    "title": "December 2021 · Question 3",
+    "group": "December 2021",
+    "standards": [
+      "IAS 2",
+      "IAS 37",
+      "IFRS 15",
+      "IFRS 16"
+    ],
+    "complete": true,
+    "printedPage": 273,
+    "sourcePages": [
+      "2021-dec-q3-question-273.webp",
+      "2021-dec-q3-question-274.webp"
+    ],
+    "answerPages": [
+      "2021-dec-q3-answer-280.webp",
+      "2021-dec-q3-answer-281.webp",
+      "2021-dec-q3-answer-282.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2021-dec-q4",
+    "number": 4,
+    "title": "December 2021 · Question 4",
+    "group": "December 2021",
+    "standards": [
+      "Conceptual Framework",
+      "IAS 38",
+      "IAS 8",
+      "IFRS 10",
+      "IFRS 3",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 274,
+    "sourcePages": [
+      "2021-dec-q4-question-274.webp",
+      "2021-dec-q4-question-275.webp"
+    ],
+    "answerPages": [
+      "2021-dec-q4-answer-282.webp",
+      "2021-dec-q4-answer-283.webp",
+      "2021-dec-q4-answer-284.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2022-jun-q1",
+    "number": 1,
+    "title": "June 2022 · Question 1",
+    "group": "June 2022",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IAS 2",
+      "IAS 32",
+      "IFRS 10",
+      "IFRS 3"
+    ],
+    "complete": true,
+    "printedPage": 285,
+    "sourcePages": [
+      "2022-jun-q1-question-285.webp",
+      "2022-jun-q1-question-286.webp",
+      "2022-jun-q1-question-287.webp"
+    ],
+    "answerPages": [
+      "2022-jun-q1-answer-295.webp",
+      "2022-jun-q1-answer-296.webp",
+      "2022-jun-q1-answer-302.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2022-jun-q2",
+    "number": 2,
+    "title": "June 2022 · Question 2",
+    "group": "June 2022",
+    "standards": [
+      "IAS 12",
+      "IAS 16",
+      "IFRS 2"
+    ],
+    "complete": true,
+    "printedPage": 288,
+    "sourcePages": [
+      "2022-jun-q2-question-288.webp",
+      "2022-jun-q2-question-289.webp"
+    ],
+    "answerPages": [
+      "2022-jun-q2-answer-297.webp",
+      "2022-jun-q2-answer-298.webp",
+      "2022-jun-q2-answer-302.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2022-jun-q3",
+    "number": 3,
+    "title": "June 2022 · Question 3",
+    "group": "June 2022",
+    "standards": [
+      "IAS 19",
+      "IAS 2",
+      "IAS 37",
+      "IFRS 15"
+    ],
+    "complete": true,
+    "printedPage": 290,
+    "sourcePages": [
+      "2022-jun-q3-question-290.webp",
+      "2022-jun-q3-question-291.webp"
+    ],
+    "answerPages": [
+      "2022-jun-q3-answer-298.webp",
+      "2022-jun-q3-answer-299.webp",
+      "2022-jun-q3-answer-302.webp",
+      "2022-jun-q3-answer-303.webp"
+    ],
+    "marks": 25
+  },
+  {
+    "id": "2022-jun-q4",
+    "number": 4,
+    "title": "June 2022 · Question 4",
+    "group": "June 2022",
+    "standards": [
+      "IAS 1",
+      "IAS 16",
+      "IAS 33",
+      "IAS 40",
+      "IAS 8",
+      "IFRS 10",
+      "IFRS 8"
+    ],
+    "complete": true,
+    "printedPage": 292,
+    "sourcePages": [
+      "2022-jun-q4-question-292.webp",
+      "2022-jun-q4-question-293.webp"
+    ],
+    "answerPages": [
+      "2022-jun-q4-answer-300.webp",
+      "2022-jun-q4-answer-301.webp",
+      "2022-jun-q4-answer-303.webp"
+    ],
+    "marks": 25
+  }
+]
