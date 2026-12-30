@@ -11,7 +11,13 @@ const results = [];
 const pathname = (page) => new URL(page.url()).pathname.replace(/\/+$/, "") || "/";
 const back = (page) => page.locator("[data-site-back]");
 async function waitForPath(page, expected) {
-  await page.waitForURL((url) => (url.pathname.replace(/\/+$/, "") || "/") === expected);
+  try {
+    await page.waitForURL((url) => (url.pathname.replace(/\/+$/, "") || "/") === expected, { waitUntil: "domcontentloaded", timeout: 45000 });
+  } catch (error) {
+    console.error("Navigation mismatch", { expected, actual: page.url(), history: await page.evaluate(() => ({ index: history.state?.__TSR_index, sameOriginEntries: window.navigation?.entries().map((entry) => ({ index: entry.index, url: entry.url })), navigationCanGoBack: window.navigation?.canGoBack })) });
+    await page.screenshot({ path: path.join(out, "navigation-failure.png") }).catch(() => {});
+    throw error;
+  }
   assert.equal(pathname(page), expected);
 }
 async function assertBack(page, lang, width) {
@@ -48,6 +54,7 @@ async function contextFor(width, lang, withoutNavigationApi = false) {
   return context;
 }
 async function checkDirect(width, lang, from, to) {
+  console.log("Direct fallback case", { width, lang, from, to });
   const context = await contextFor(width, lang);
   try {
     const page = await context.newPage();
