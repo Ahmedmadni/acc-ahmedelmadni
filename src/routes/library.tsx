@@ -1,9 +1,9 @@
+import { GlobalBackButton } from "@/components/GlobalBackButton";
 import { useSiteLang } from "@/lib/use-site-lang";
 import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
 import { createContext, useContext, useCallback, useEffect, useState } from "react";
 import {
-  ArrowLeft,
   Home,
   Languages,
   BookMarked,
@@ -152,18 +152,20 @@ function LibraryLayout() {
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
         <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9] accounting-library-no-underlines">
+            {(focus && !examWorkspace) && <header className="flex px-3 py-1 print:hidden"><GlobalBackButton library /></header>}
             {!focus && !examWorkspace && (
               <header
                 data-library-header
                 className="sticky top-0 z-40 border-b border-[#A88765]/20 bg-[#151412]/85 backdrop-blur-xl"
               >
                 <div className="flex h-16 w-full min-w-0 items-center justify-between gap-2 px-3 sm:px-8 lg:px-16">
+                  <GlobalBackButton library />
                   <Link
+                    aria-label={lang === "ar" ? "الرئيسية" : "Home"}
                     to="/"
                     className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#c9a986] transition-all hover:bg-[#A88765]/15"
                   >
-                    <ArrowLeft className="size-3.5" />
-                    {lang === "ar" ? "الرئيسية" : "Home"}
+                    <span className="hidden sm:inline">{lang === "ar" ? "الرئيسية" : "Home"}</span>
                     <Home className="size-3.5" />
                   </Link>
                   <ShellHeading className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">

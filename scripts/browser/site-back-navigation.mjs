@@ -37,7 +37,7 @@ async function assertBack(page, lang, width) {
     const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
     return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, height: rect.height, position: style.position, hit: hit === el || el.contains(hit), occupiedBy: hit && { tag: hit.tagName, classes: hit.getAttribute("class"), label: hit.closest("button")?.getAttribute("aria-label") } };
   });
-  assert.equal(placement.position, "fixed");
+  assert.equal(await control.evaluate(el => !!el.closest("header")), true);
   assert.ok(placement.height >= 44 && placement.left >= 0 && placement.right <= width + 1 && placement.top >= 0 && placement.bottom <= 840 + 1);
   if (!placement.hit) {
     console.error("Back button overlap", { url: page.url(), width, lang, placement });

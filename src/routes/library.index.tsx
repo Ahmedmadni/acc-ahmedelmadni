@@ -25,6 +25,11 @@ function LibraryLanding() {
         <p className="mt-2 text-sm text-[#6B6259]">
           {isAR ? "العلم للتعلم — اختر القسم الذي تريد البدء منه." : "Learning for knowledge — pick a section to start."}
         </p>
+        <section className="mt-5 rounded-2xl border border-[#a88765]/50 bg-[#f6eee2] p-5 text-[#261f19]" aria-labelledby="past-papers-title">
+          <h2 id="past-papers-title" className="text-xl font-bold">{isAR ? "امتحانات السنوات السابقة — DipIFR" : "DipIFR past exams"}</h2>
+          <p className="my-2 text-sm leading-6">{isAR ? "76 سؤالًا من 19 دورة امتحانية من يونيو 2013 إلى يونيو 2022. اختر السؤال وراجع إجابته داخل المكتبة." : "76 questions from 19 sittings, June 2013 to June 2022. Practise and view answers in the library."}</p>
+          <Link to="/library/dipifr-exams" hash="past-exams" data-past-exams-link className="inline-flex min-h-11 items-center rounded-xl bg-[#30251c] px-4 text-sm font-bold text-white">{isAR ? "تصفّح امتحانات ACCA" : "Browse ACCA past exams"}</Link>
+        </section>
         <section id="library-certifications-entry" aria-labelledby="library-certifications-entry-heading"
           lang={isAR ? "ar" : "en"} dir={isAR ? "rtl" : "ltr"}
           className="mt-5 min-w-0 overflow-hidden rounded-2xl border border-[#A88765]/35 bg-[#FCFBF9] text-[#1C1B19]">
