@@ -42,8 +42,14 @@ try{
      await cards.first().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,`before-${width}-${lang}.png`)});
      rows.push({stage,width,lang,all:43,links:await links(cards)});
     }else{
+     const library=page.locator("[data-standards-library]");
+     assert.equal(await library.getAttribute("dir"),lang==="ar"?"rtl":"ltr");
+     const stats=library.locator("[data-standards-library-stats] bdi");
+     assert.deepEqual((await stats.allTextContents()).slice(0,3),["43","19","24"]);
      const panel=page.locator("#dipifr-exam-scope");
      await panel.waitFor();
+     assert.equal(await page.evaluate(()=>Boolean(document.querySelector("#dipifr-exam-scope").compareDocumentPosition(document.querySelector("#dipifr-start")) & Node.DOCUMENT_POSITION_FOLLOWING)),true,"Explore first; study roadmap still follows");
+     if(lang==="ar") await page.screenshot({path:path.join(out,"redesigned-index-"+width+".png")});
      const exam=panel.locator('[data-dipifr-scope-tab="exam"]'),extra=panel.locator('[data-dipifr-scope-tab="extra"]');
      assert.ok((await exam.innerText()).includes(lang==="ar"?"المعايير المقررة — يونيو 2027":"Exam standards — June 2027"));
      assert.ok((await extra.innerText()).includes(lang==="ar"?"خارج قائمة الامتحان — مراجع إضافية":"Outside the exam list — additional references"));
@@ -72,17 +78,57 @@ try{
      await search.fill("IFRS 7");assert.ok(await page.locator('[data-dipifr-standard-code="IFRS 7"]').isVisible());
      assert.equal(await page.locator('[data-dipifr-standard-scope="exam"]').count(),0);
      await exam.press("Enter");assert.equal(await search.inputValue(),"");assert.equal(await page.locator("[data-dipifr-standard-code]").count(),33);
+     // Compact codes, reset, and family filtering work within the active scope.
+     await search.fill("IAS-16");
+     assert.ok(await page.locator('[data-dipifr-standard-code="IAS 16"]').isVisible());
+     await search.fill("IAS١٦");
+     assert.ok(await page.locator('[data-dipifr-standard-code="IAS 16"]').isVisible());
+     await page.getByRole("button",{name:lang==="ar"?"إعادة ضبط البحث والتصفية":"Reset search and filters",exact:true}).press("Enter");
+     assert.equal(await search.inputValue(),"");
+     assert.equal(await page.locator("[data-dipifr-standard-code]").count(),33);
+     await page.locator("#ifrs-scope-results").getByRole("button",{name:"IAS",exact:true}).press("Enter");
+     assert.equal(await page.locator('[data-dipifr-standard-code^="IAS "]').count(),19);
+     assert.equal(await page.locator('[data-dipifr-standard-code^="IFRS "]').count(),0);
+     await page.getByRole("button",{name:lang==="ar"?"إعادة ضبط البحث والتصفية":"Reset search and filters",exact:true}).press("Enter");
      // The user's direct standard route remains reachable; #654 buttons and full workbook coexist.
      const IAS37=page.locator('[data-dipifr-standard-code="IAS 37"] a[aria-label]');
      await IAS37.press("Enter");await page.waitForURL(u=>u.pathname==="/library/standards/ias-37");
      await page.locator("#standard-guide").waitFor();await page.locator("#ifrs-topic-workbook").waitFor();
      assert.equal(await page.locator("[data-ias37-study-notes-download]").count(),1);
      assert.equal(await page.locator("[data-ias37-study-notes-download]").getAttribute("href"),"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download");
+     // Every verified memo has exactly one CTA, in the header; do not click a third-party download from CI.
+     const memoLinks={
+       "ias-16":"https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download",
+       "ias-23":"https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download",
+       "ias-37":"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
+       "ias-40":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download"
+     };
+     const memoHeader=async(slug,expectedHref)=>{
+       const memo=page.locator("[data-standard-memo-download]");
+       await memo.waitFor();
+       assert.equal(await memo.count(),1);
+       assert.equal(await page.locator("#standard-guide [data-standard-memo-download]").count(),1);
+       assert.equal(await memo.getAttribute("href"),expectedHref);
+       assert.equal(await memo.getAttribute("data-standard-memo-download"),slug.toUpperCase().replace("-"," "));
+       assert.ok(await memo.evaluate(el=>!getComputedStyle(el).textDecorationLine.includes("underline")));
+       await checkOverflow(page);
+       if(lang==="ar") {
+         await page.locator("#standard-guide").scrollIntoViewIfNeeded();
+         await page.screenshot({path:path.join(out,"header-"+slug+"-"+width+".png")});
+       }
+     };
+     await memoHeader("ias-37",memoLinks["ias-37"]);
+     for(const slug of ["ias-16","ias-23","ias-40"]){
+       await page.goto(new URL("/library/standards/"+slug,origin).href,{waitUntil:"domcontentloaded",timeout:90000});
+       await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:15000});
+       await memoHeader(slug,memoLinks[slug]);
+     }
      await page.goto(new URL("/library/standards",origin).href,{waitUntil:"networkidle",timeout:90000});
      await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:15000});
      const outside=page.locator('[data-dipifr-scope-tab="extra"]');await outside.press("Enter");
      await page.locator('[data-dipifr-standard-code="IAS 1"] a[aria-label]').press("Enter");await page.waitForURL(u=>u.pathname==="/library/standards/ias-1");
      await page.locator("#standard-guide").waitFor();await checkOverflow(page);
+     assert.equal(await page.locator("[data-standard-memo-download]").count(),0,"No placeholder for standards without a verified memo");
      await page.goto(new URL("/library/standards",origin).href,{waitUntil:"networkidle",timeout:90000});await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:15000});
      rows.push({stage,width,lang,exam:33,extra:10,links:partitions,overflow:0});
     }
