@@ -127,10 +127,13 @@ try {
       await page.goto(base + "/", { waitUntil: "domcontentloaded" });
       await assertBack(page, lang, width);
       assert.equal(await back(page).getAttribute("data-site-back-action"), "home-top");
-      await page.evaluate(() => window.scrollTo(0, 700));
+      // The site globally uses smooth scrolling; make the starting offset
+      // immediate and measurable before exercising the home-top action.
+      await page.evaluate(() => window.scrollTo({top:700, left:0, behavior:"instant"}));
+      await page.waitForFunction(() => window.scrollY >= 100);
       // Use the real control without auto-scrolling the page during the test.
       await back(page).evaluate(button => button.click());
-      await page.waitForFunction(() => window.scrollY === 0);
+      await page.waitForFunction(() => window.scrollY <= 1);
       assert.equal(pathname(page), "/");
       await assertBack(page, lang, width);
       await page.goto(base + "/about", { waitUntil: "domcontentloaded" });
