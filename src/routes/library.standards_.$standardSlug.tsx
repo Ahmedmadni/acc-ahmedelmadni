@@ -196,10 +196,19 @@ function ContentSection({
   );
 }
 
+// Only verified, existing study-note PDFs are listed. Never provide placeholders.
+const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
+  "IAS 16": "https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download",
+  "IAS 23": "https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download",
+  "IAS 37": "https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
+  "IAS 40": "https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
+};
+
 function StandardLearningPage() {
   const { page } = Route.useLoaderData();
   const lang = useLibLang();
   const { standard, guide, deepDive, referenceNotes } = page;
+  const memoUrl = STANDARD_MEMO_DOWNLOADS[standard.code];
   const practiceCases = getIfrsPracticeCases(standard.code);
   const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
   const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
@@ -252,7 +261,7 @@ function StandardLearningPage() {
   }, [standard.code, guideHash]);
 
   return (
-    <main data-ias16-study-page={standard.code === "IAS 16" ? true : undefined} className="relative overflow-clip py-8 sm:py-12">
+    <main data-ias16-study-page={standard.code === "IAS 16" ? true : undefined} className="accounting-library-no-underlines relative overflow-clip py-8 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.17),transparent_64%)]" />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
         <nav
@@ -292,24 +301,18 @@ function StandardLearningPage() {
           )}
 
           <div className="mt-5 flex flex-wrap gap-3">
-            {standard.code === "IAS 16" && (
+            {memoUrl && (
               <a
-                data-ias16-study-notes-download
-                href="https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
+                data-standard-memo-download={standard.code}
+                data-ias16-study-notes-download={standard.code === "IAS 16" ? true : undefined}
+                data-ias23-study-notes-download={standard.code === "IAS 23" ? true : undefined}
+                data-ias37-study-notes-download={standard.code === "IAS 37" ? true : undefined}
+                data-ias40-study-notes-download={standard.code === "IAS 40" ? true : undefined}
+                href={memoUrl}
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-emerald-200/70 bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] no-underline transition hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                <Download className="size-4" />
-                {isArabic ? "تنزيل مذكرة شرح IAS 16 (PDF)" : "Download IAS 16 study notes (PDF)"}
-              </a>
-            )}
-            {standard.code === "IAS 23" && (
-              <a
-                data-ias23-study-notes-download
-                href="https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
-              >
-                <Download className="size-4" />
-                {isArabic ? "تنزيل مذكرة شرح IAS 23 (PDF)" : "Download IAS 23 study notes (PDF)"}
+                <Download aria-hidden="true" className="size-4 shrink-0" />
+                {isArabic ? `تنزيل مذكرة شرح ${standard.code} (PDF)` : `Download ${standard.code} study notes (PDF)`}
               </a>
             )}
             {additionalSheetCode && topicWorkbookCode && <a href="#ifrs-topic-workbook" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets"}</a>}
@@ -360,26 +363,6 @@ function StandardLearningPage() {
             {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} hasOpenPractice={practiceCases.length > 0} />}
             {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
             {additionalSheetCode && <DipIfrStandardCheatSheet key={"partial-cheat-sheet:" + additionalSheetCode} code={additionalSheetCode} lang={lang} />}
-            {standard.code === "IAS 37" && (
-              <a
-                data-ias37-study-notes-download
-                href="https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
-              >
-                <Download className="size-4" />
-                {isArabic ? "تنزيل مذكرة شرح IAS 37 (PDF)" : "Download IAS 37 study notes (PDF)"}
-              </a>
-            )}
-            {standard.code === "IAS 40" && (
-              <a
-                data-ias40-study-notes-download
-                href="https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] transition hover:bg-emerald-200"
-              >
-                <Download className="size-4" />
-                {isArabic ? "تنزيل مذكرة شرح IAS 40 (PDF)" : "Download IAS 40 study notes (PDF)"}
-              </a>
-            )}
             {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection
               id="summary"
@@ -530,7 +513,7 @@ function StandardLearningPage() {
 
             {standard.code === "IAS 16" && <Ias16LifecyclePractice lang={lang} />}
             {standard.code === "IAS 16" && (
-              <a className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2" href="/library/standards/ias-23#ias16-ias23-capstone">
+              <a className="inline-flex min-h-11 items-center no-underline focus-visible:outline focus-visible:outline-2" href="/library/standards/ias-23#ias16-ias23-capstone">
                 {isArabic ? "طبّق IAS 16 وIAS 23 في حالة مشتركة" : "Apply IAS 16 and IAS 23 in an integrated case"}
               </a>
             )}
