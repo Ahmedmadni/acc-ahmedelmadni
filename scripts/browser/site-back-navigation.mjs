@@ -149,7 +149,7 @@ try {
       results.push({ scenario: "external entry does not navigate outside site", withoutNavigationApi, passed: true });
     } finally { await context.close(); }
   }
-  for (const [from, to] of [["/library/books", "/library"], ["/library/dipifr-exams", "/library/certifications"], ["/tools/vat", "/tools"], ["/about", "/"], ["/knowledge/bookmarks", "/knowledge"]]) {
+  for (const [from, to] of [["/library/books", "/library"], ["/library/dipifr-exams", "/library/certifications"], ["/tools/vat", "/tools"], ["/about", "/"], ["/knowledge/bookmarks", "/library/articles"]]) {
     await checkDirect(390, "ar", from, to);
     await checkDirect(1440, "en", from, to);
   }
