@@ -83,7 +83,8 @@ for(const width of [360,390,1440]){
         assert.equal(await page.locator("[data-ias37-study-notes-download],[data-ias40-study-notes-download]").count(),1,"Exactly one correct #654 study note action");
         assert.equal(await notes.count(),1);assert.ok(await notes.isVisible());
         assert.equal(await notes.getAttribute("href"),expectedHref);assert.equal((await notes.innerText()).trim(),lang==="ar"?`تنزيل مذكرة شرح ${code} (PDF)`:`Download ${code} study notes (PDF)`);
-        assert.ok(await notes.evaluate(el=>Boolean(document.querySelector("#ifrs-topic-workbook").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(document.querySelector("#dipifr-standard-cheat-sheet").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),"Both cheat-sheet layers precede the exact notes action");
+        assert.equal(await page.locator("#standard-guide "+noteSelector).count(),1,"Verified PDF action appears exactly once in the standard header");
+        assert.ok(await notes.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#ifrs-topic-workbook"))&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(el.compareDocumentPosition(document.querySelector("#dipifr-standard-cheat-sheet"))&Node.DOCUMENT_POSITION_FOLLOWING)),"Header notes action precedes both retained cheat-sheet layers");
         await notes.evaluate(align);await page.screenshot({path:path.join(out,`after-${slug}-${width}-${lang}-notes.png`)});
         const blueprint=workbook.locator("[data-ifrs-topic-blueprint]");
         assert.equal(await blueprint.locator("ol").first().locator("li").count(),5);
