@@ -40,6 +40,7 @@ export function GlobalBackButton() {
   const routerCanGoBack = useCanGoBack();
   const location = useRouterState({ select: (state) => state.location });
   const [browserBack, setBrowserBack] = useState<boolean | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [isArabic, setIsArabic] = useState(true);
   const inFlight = useRef(false);
   const fallback = fallbackFor(location.pathname);
@@ -58,6 +59,7 @@ export function GlobalBackButton() {
 
   useEffect(() => {
     setBrowserBack(browserCanGoBackWithinSite());
+    setMounted(true);
     inFlight.current = false;
   }, [location.href, location.state, routerCanGoBack]);
 
@@ -90,6 +92,7 @@ export function GlobalBackButton() {
     <button
       type="button"
       data-site-back
+      disabled={!mounted}
       lang={isArabic ? "ar" : "en"}
       dir={isArabic ? "rtl" : "ltr"}
       title={isArabic ? "الرجوع إلى الصفحة السابقة داخل الموقع" : "Go back to the previous page in this site"}
