@@ -247,3 +247,26 @@ test("Current Gamma Q06 preserves disposal and power-plant workings with the mat
  assert.match(a.pages[2].text,/intimidation/);
  assert.doesNotMatch(a.pages[1].text,/\[AS 37|Ye\+1|k\+\+/);
 });
+
+test("Current Q09–Q11 retain reviewed source pairs, printed totals and source wording",()=>{
+ const {question,answer}=collections["bpp-2026-27"];
+ const specs={Q09:[[36,37],[118,119]],Q10:[[37,38],[119,120,121]],Q11:[[38,39],[121,122,123,124]]};
+ for(const [id,[qPages,aPages]] of Object.entries(specs)){
+   assert.equal(question[id].reviewStatus,"body-checked");
+   assert.equal(answer[id].reviewStatus,"body-checked");
+   assert.deepEqual(question[id].pages.map(p=>p.page),qPages);
+   assert.deepEqual(answer[id].pages.map(p=>p.page),aPages);
+   assert.equal(question[id].id,answer[id].id);
+ }
+ assert.match(answer.Q09.pages[0].text,/\$373,650/);
+ assert.match(answer.Q09.pages[0].text,/\$373,633/);
+ assert.match(answer.Q09.pages[1].text,/\$30,000\)\.\s+1\s+3\s+25$/);
+ assert.match(question.Q10.pages[0].text,/1 October 20X4/);
+ assert.equal(question.Q10.pages[1].text,"QUESTIONS");
+ assert.match(answer.Q10.pages[1].text,/½ \(principle\)/);
+ assert.match(answer.Q10.pages[2].text,/\s6\s25$/);
+ assert.match(answer.Q11.pages[1].text,/8\s+Marks\s+Brand names/);
+ assert.match(answer.Q11.pages[2].text,/½ \+ ½ \+ ½ \+ ½\s+11/);
+ assert.match(answer.Q11.pages[2].text,/that is has done so/);
+ assert.match(answer.Q11.pages[2].text,/\s6\s25$/);
+});
