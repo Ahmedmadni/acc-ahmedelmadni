@@ -107,7 +107,9 @@ export function GlobalBackButton({ library = false, beforeBack }: { library?: bo
     }
   }
 
-  if (!library && /^\/library(?:\/|$)/.test(location.pathname)) return null;
+  // During route transitions the old layout may briefly remain mounted.
+  // Its Back must not compete with the new page header.
+  if (library !== /^\/library(?:\/|$)/.test(location.pathname)) return null;
   const Icon = isArabic ? ArrowRight : ArrowLeft;
   const control = (
     <button
