@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useCanGoBack, useRouter, useRouterState } from "@tanstack/react-router";
+
+type SiteFallback = "/" | "/library" | "/library/standards" | "/library/certifications" | "/knowledge" | "/tools";
+
+function fallbackFor(pathname: string): SiteFallback | null {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/") return null;
+  if (path.startsWith("/library/standards/") || path === "/library/glossary") return "/library/standards";
+  if (path === "/library/cma" || path === "/library/dipifr-exams") return "/library/certifications";
+  if (path.startsWith("/library/")) return "/library";
+  if (path.startsWith("/knowledge/")) return "/knowledge";
+  if (path.startsWith("/tools/")) return "/tools";
+  return "/";
+}
+
+// The browser Navigation API exposes only contiguous same-origin entries.
+// Where unavailable, the TanStack router's own history index is the safe
+// fallback, never window.history.length or document.referrer.
+type BrowserEntry = { index: number; url: string | null };
+type BrowserNavigation = { currentEntry: BrowserEntry | null; entries(): BrowserEntry[]; canGoBack: boolean };
+
+function browserCanGoBackWithinSite(): boolean | null {
+  if (typeof window === "undefined") return null;
+  const navigation = (window as Window & { navigation?: BrowserNavigation }).navigation;
+  if (!navigation || typeof navigation.entries !== "function") return null;
+  try {
+    const current = navigation.currentEntry;
+    if (!navigation.canGoBack || !current || current.index <= 0) return false;
+    const previous = navigation.entries().find((entry) => entry.index === current.index - 1);
+    return !!previous?.url && new URL(previous.url).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
+export function GlobalBackButton() {
+  const router = useRouter();
+  const routerCanGoBack = useCanGoBack();
+  const location = useRouterState({ select: (state) => state.location });
+  const [browserBack, setBrowserBack] = useState<boolean | null>(null);
+  const [isArabic, setIsArabic] = useState(true);
+  const inFlight = useRef(false);
+  const fallback = fallbackFor(location.pathname);
+
+  // The library changes document language independently from the portfolio.
+  // Observe the resolved language without introducing a competing preference
+  // setter or reading storage during the server render.
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setIsArabic(root.dir !== "ltr");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["dir", "lang"] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    setBrowserBack(browserCanGoBackWithinSite());
+    inFlight.current = false;
+  }, [location.href, location.state, routerCanGoBack]);
+
+  const canGoBack = browserBack ?? routerCanGoBack;
+  if (!canGoBack && !fallback) return null; // Home is the final safe destination.
+
+  function goBack() {
+    if (inFlight.current) return;
+    const actualBrowserBack = browserCanGoBackWithinSite();
+    if (actualBrowserBack ?? router.history.canGoBack()) {
+      inFlight.current = true;
+      // Preserve the router's normal history behavior for client-side links.
+      // A verified same-origin full document traversal is also safe.
+      if (router.history.canGoBack()) router.history.back();
+      else window.history.back();
+      // A router blocker or cancelled traversal must not leave the button inert.
+      window.setTimeout(() => { inFlight.current = false; }, 1000);
+      return;
+    }
+    if (fallback) {
+      inFlight.current = true;
+      // Replacing a directly opened child page prevents a back-button loop.
+      void router.navigate({ to: fallback, replace: true }).finally(() => { inFlight.current = false; });
+    }
+  }
+
+  const Icon = isArabic ? ArrowRight : ArrowLeft;
+  const exam = /^\/library\/dipifr-exams(?:\/|$)/.test(location.pathname);
+  return (
+    <button
+      type="button"
+      data-site-back
+      lang={isArabic ? "ar" : "en"}
+      dir={isArabic ? "rtl" : "ltr"}
+      title={isArabic ? "الرجوع إلى الصفحة السابقة داخل الموقع" : "Go back to the previous page in this site"}
+      aria-label={isArabic ? "رجوع" : "Back"}
+      onClick={goBack}
+      className={`fixed left-1/2 z-[55] inline-flex min-h-11 -translate-x-1/2 items-center justify-center gap-1.5 rounded-full border border-[#A88765]/70 bg-[#1C1B19]/95 px-3 py-2 text-xs font-extrabold text-[#e9d9c3] no-underline shadow-lg shadow-black/40 backdrop-blur-md transition-colors hover:border-[#c9a986] hover:bg-[#4A3023] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a986] print:hidden sm:px-4 sm:text-sm ${exam ? "bottom-[calc(5rem+env(safe-area-inset-bottom))] min-[900px]:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]" : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"}`}
+    >
+      <Icon className="size-4 shrink-0" aria-hidden="true" data-site-back-arrow={isArabic ? "right" : "left"} />
+      <span>{isArabic ? "رجوع" : "Back"}</span>
+    </button>
+  );
+}
