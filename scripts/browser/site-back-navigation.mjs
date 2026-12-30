@@ -25,7 +25,7 @@ async function assertBack(page, lang, width) {
   await control.waitFor({ state: "visible" });
   await page.waitForFunction((expected) => {
     const button = document.querySelector("[data-site-back]");
-    return button && !button.disabled && button.getAttribute("lang") === expected;
+    return document.querySelectorAll("[data-site-back]").length === 1 && button && !button.disabled && button.getAttribute("lang") === expected && button.getAttribute("aria-label") === (expected === "ar" ? "رجوع" : "Back") && button.getAttribute("dir") === (expected === "ar" ? "rtl" : "ltr");
   }, lang);
   assert.equal(await control.count(), 1);
   assert.equal(await control.getAttribute("aria-label"), lang === "ar" ? "رجوع" : "Back");
@@ -83,6 +83,15 @@ try {
       await back(page).click();
       await waitForPath(page, index);
       await assertBack(page, lang, width);
+      // Scoped study-language toggles must change Back immediately without changing the global language.
+      if (width === 360 && lang === "ar") {
+        await page.getByRole("button", { name: "Switch to English", exact: true }).click();
+        await assertBack(page, "en", width);
+        assert.equal(await page.evaluate(() => localStorage.getItem("global-lang")), "ar");
+        await page.getByRole("button", { name: "التبديل إلى العربية", exact: true }).click();
+        await assertBack(page, "ar", width);
+        results.push({ scenario: "scoped study language toggle", passed: true });
+      }
       await page.evaluate(() => { window.__siteBackTestMarker = "same-document"; });
       const link = page.locator('[data-dipifr-standard-code="IAS 16"] a[aria-label]').first();
       await link.waitFor();
