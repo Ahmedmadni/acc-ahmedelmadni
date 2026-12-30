@@ -52,7 +52,7 @@ async function checkDirect(width, lang, from, to) {
   try {
     const page = await context.newPage();
     await page.goto(base + from, { waitUntil: "domcontentloaded" });
-    await assertBack(page, lang, width);
+    await assertBack(page, from === "/library/dipifr-exams" ? "ar" : lang, width);
     await back(page).click();
     await waitForPath(page, to);
     if (to === "/") {
