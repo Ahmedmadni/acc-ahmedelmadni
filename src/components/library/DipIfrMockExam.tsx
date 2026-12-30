@@ -175,7 +175,8 @@ export function DipIfrMockExam() {
   const [catalogView, setCatalogView] = useState<"models"|"standards">("models");
   const [selectedStandard, setSelectedStandard] = useState("all");
   useEffect(() => {
-    if (window.location.hash === "#question-bank") setCatalogView("standards");
+    if (["#question-bank", "#past-exams"].includes(window.location.hash)) setCatalogView("standards");
+    if (window.location.hash === "#past-exams") setSelectedSource("dipifr-acca-");
   }, []);
   const [selectedSource, setSelectedSource] = useState("all");
   const [stage, setStage] = useState<"catalog" | "start" | "exam">("catalog");

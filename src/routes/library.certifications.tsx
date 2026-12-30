@@ -47,6 +47,9 @@ function CertificationsLanding() {
           <BookOpen aria-hidden="true" className={icon} />
           {ar ? "دبلومة التقرير المالي الدولي (DipIFR)" : "Diploma in International Financial Reporting (DipIFR)"}
         </h2>
+        <Link to="/library/dipifr-exams" hash="past-exams" className="mx-4 mt-4 flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#c7ac89] px-4 py-3 font-bold text-[#60462f] hover:bg-[#f6eee2]">
+          {ar ? "امتحانات السنوات السابقة" : "ACCA past exams"} <bdi className="text-sm">2013–2022</bdi>
+        </Link>
         <ul className="grid min-w-0 gap-3 p-3 sm:grid-cols-2 sm:p-5">
           {cards.map(({ id, Icon, to, hash, ar: titleAr, en, descAr, descEn }, index) => (
             <li key={id} className="min-w-0">

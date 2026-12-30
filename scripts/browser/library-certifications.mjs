@@ -46,6 +46,10 @@ try {
         assert.equal(await newTab.getAttribute("aria-current"), "location");
         assert.equal(new URL(page.url()).pathname, href);
       }
+      await page.goto(url("/library"), {waitUntil:"networkidle"});
+      await page.locator("[data-past-exams-link]").click();
+      await page.waitForSelector('[data-mock-source-select]');
+      assert.equal(await page.locator('[data-mock-source-select]').inputValue(),"dipifr-acca-");
       await page.close();
     }
   }
