@@ -103,7 +103,6 @@ export function GlobalBackButton() {
   }
 
   const Icon = isArabic ? ArrowRight : ArrowLeft;
-  const exam = /^\/library\/dipifr-exams(?:\/|$)/.test(location.pathname);
   return (
     <button
       type="button"
@@ -114,7 +113,7 @@ export function GlobalBackButton() {
       title={isArabic ? "الرجوع إلى الصفحة السابقة داخل الموقع" : "Go back to the previous page in this site"}
       aria-label={isArabic ? "رجوع" : "Back"}
       onClick={goBack}
-      className={`fixed left-1/2 z-[55] inline-flex min-h-11 -translate-x-1/2 items-center justify-center gap-1.5 rounded-full border border-[#A88765]/70 bg-[#1C1B19]/95 px-3 py-2 text-xs font-extrabold text-[#e9d9c3] no-underline shadow-lg shadow-black/40 backdrop-blur-md transition-colors hover:border-[#c9a986] hover:bg-[#4A3023] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a986] print:hidden sm:px-4 sm:text-sm ${exam ? "bottom-[calc(5rem+env(safe-area-inset-bottom))] min-[900px]:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]" : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"}`}
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] min-[900px]:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 z-[55] inline-flex min-h-11 -translate-x-1/2 items-center justify-center gap-1.5 rounded-full border border-[#A88765]/70 bg-[#1C1B19]/95 px-3 py-2 text-xs font-extrabold text-[#e9d9c3] no-underline shadow-lg shadow-black/40 backdrop-blur-md transition-colors hover:border-[#c9a986] hover:bg-[#4A3023] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a986] print:hidden sm:px-4 sm:text-sm"
     >
       <Icon className="size-4 shrink-0" aria-hidden="true" data-site-back-arrow={isArabic ? "right" : "left"} />
       <span>{isArabic ? "رجوع" : "Back"}</span>
