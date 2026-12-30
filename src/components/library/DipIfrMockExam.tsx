@@ -174,6 +174,9 @@ function MockCatalog({ saved, ready, onChoose, onResume, view, onView, standard,
 export function DipIfrMockExam() {
   const [catalogView, setCatalogView] = useState<"models"|"standards">("models");
   const [selectedStandard, setSelectedStandard] = useState("all");
+  useEffect(() => {
+    if (window.location.hash === "#question-bank") setCatalogView("standards");
+  }, []);
   const [selectedSource, setSelectedSource] = useState("all");
   const [stage, setStage] = useState<"catalog" | "start" | "exam">("catalog");
   const [paper, setPaper] = useState<DipIfrMockPaper>(paper01);
