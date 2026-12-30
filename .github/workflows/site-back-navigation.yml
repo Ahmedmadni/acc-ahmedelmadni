@@ -1,0 +1,56 @@
+name: Global site Back navigation
+on:
+  pull_request:
+    paths:
+      - "src/components/GlobalBackButton.tsx"
+      - "src/routes/__root.tsx"
+      - "scripts/browser/site-back-navigation.mjs"
+      - ".github/workflows/site-back-navigation.yml"
+permissions:
+  contents: read
+jobs:
+  navigation-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      NODE_OPTIONS: --max-old-space-size=4096
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - name: Install isolated browser acceptance dependency
+        run: |
+          npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+          node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify built production application Back navigation with real Chromium
+        run: |
+          mkdir -p artifacts/site-back-navigation
+          test -f .output/server/wrangler.json
+          setsid npx wrangler dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4173 > artifacts/site-back-navigation/server.log 2>&1 &
+          app_pid=$!
+          trap 'kill -- -"$app_pid" 2>/dev/null || true' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS --max-time 45 http://127.0.0.1:4173/library/standards -o /dev/null; then break; fi
+            kill -0 "$app_pid" || { cat artifacts/site-back-navigation/server.log; exit 1; }
+            sleep 2
+          done
+          curl -fsS --max-time 30 http://127.0.0.1:4173/library/standards -o /dev/null
+          SITE_BACK_SMOKE_URL=http://127.0.0.1:4173 node scripts/browser/site-back-navigation.mjs || { tail -n 70 artifacts/site-back-navigation/server.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-back-navigation-browser-evidence
+          path: artifacts/site-back-navigation/
+          retention-days: 7
