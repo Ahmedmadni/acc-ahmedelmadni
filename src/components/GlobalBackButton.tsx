@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCanGoBack, useRouter, useRouterState } from "@tanstack/react-router";
+import { readStudyLanguage, resolveLibraryLanguage } from "@/lib/library-study-language";
 
 type SiteFallback = "/" | "/library" | "/library/standards" | "/library/certifications" | "/knowledge" | "/tools";
 
@@ -45,17 +46,32 @@ export function GlobalBackButton() {
   const inFlight = useRef(false);
   const fallback = fallbackFor(location.pathname);
 
-  // The library changes document language independently from the portfolio.
-  // Observe the resolved language without introducing a competing preference
-  // setter or reading storage during the server render.
+  // Match the same persisted, route-scoped language as the library. The
+  // document attributes are a change signal, not the source of truth: page
+  // effects can briefly set competing direction values during hydration.
   useEffect(() => {
     const root = document.documentElement;
-    const sync = () => setIsArabic(root.dir !== "ltr");
+    const sync = () => {
+      try {
+        const read = (key: string) => window.localStorage.getItem(key);
+        const siteLang = read("global-lang") === "en" ? "en" : "ar";
+        const studyLanguages = { cma: readStudyLanguage("cma", read), standards: readStudyLanguage("standards", read) };
+        setIsArabic(resolveLibraryLanguage(location.pathname, siteLang, studyLanguages) === "ar");
+      } catch {
+        setIsArabic(root.dir !== "ltr");
+      }
+    };
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(root, { attributes: true, attributeFilter: ["dir", "lang"] });
-    return () => observer.disconnect();
-  }, []);
+    window.addEventListener("site-lang-change", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("site-lang-change", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setBrowserBack(browserCanGoBackWithinSite());
