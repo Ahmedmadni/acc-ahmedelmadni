@@ -1,0 +1,1207 @@
+{
+  "observedAt": "2026-12-30T13:45:00Z (audit began)",
+  "source": "https://ahmedelmadni.com/sitemap.xml + registered UI routes",
+  "note": "HTTP document audit only; buttons from SSR markup, not hydration/click. Private routes are anonymous shell only. Local Chromium suite tests actual interaction. The query-only variant was a GET of the exam page, not a validated bank state.",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "final": "/",
+      "buttonCount": 0
+    },
+    {
+      "path": "/__back-audit-not-found",
+      "status": 404,
+      "final": "/__back-audit-not-found",
+      "buttonCount": 1
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "final": "/about",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "final": "/admin",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin/debug",
+      "status": 200,
+      "final": "/admin/debug",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin/knowledge",
+      "status": 200,
+      "final": "/admin/knowledge",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin/library",
+      "status": 200,
+      "final": "/admin/library",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin/profile",
+      "status": 200,
+      "final": "/admin/profile",
+      "buttonCount": 1
+    },
+    {
+      "path": "/admin/templates",
+      "status": 200,
+      "final": "/admin/templates",
+      "buttonCount": 1
+    },
+    {
+      "path": "/auth",
+      "status": 200,
+      "final": "/auth",
+      "buttonCount": 1
+    },
+    {
+      "path": "/certifications",
+      "status": 200,
+      "final": "/about",
+      "buttonCount": 1
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "final": "/contact",
+      "buttonCount": 1
+    },
+    {
+      "path": "/crm",
+      "status": 200,
+      "final": "/crm",
+      "buttonCount": 1
+    },
+    {
+      "path": "/declarations",
+      "status": 200,
+      "final": "/declarations",
+      "buttonCount": 1
+    },
+    {
+      "path": "/experience",
+      "status": 200,
+      "final": "/about",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge",
+      "status": 200,
+      "final": "/library/articles",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/audit",
+      "status": 200,
+      "final": "/knowledge/audit",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/audit/ai-in-audit-2026",
+      "status": 200,
+      "final": "/knowledge/audit/ai-in-audit-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/audit/audit-fundamentals",
+      "status": 200,
+      "final": "/knowledge/audit/audit-fundamentals",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/audit/isa-315-revised-risk-assessment",
+      "status": 200,
+      "final": "/knowledge/audit/isa-315-revised-risk-assessment",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/bookmarks",
+      "status": 200,
+      "final": "/knowledge/bookmarks",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cma-professional",
+      "status": 200,
+      "final": "/knowledge/cma-professional",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cma-professional/cbqs",
+      "status": 200,
+      "final": "/knowledge/cma-professional/cbqs",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cma-professional/cma-2026-cbqs-final-transition",
+      "status": 200,
+      "final": "/knowledge/cma-professional/cma-2026-cbqs-final-transition",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cma-professional/cma-exam-changes-2026-cbqs",
+      "status": 200,
+      "final": "/knowledge/cma-professional/cma-exam-changes-2026-cbqs",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cost-accounting",
+      "status": 200,
+      "final": "/knowledge/cost-accounting",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cost-accounting/activity-based-costing-modern",
+      "status": 200,
+      "final": "/knowledge/cost-accounting/activity-based-costing-modern",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cost-accounting/cost-accounting-essentials",
+      "status": 200,
+      "final": "/knowledge/cost-accounting/cost-accounting-essentials",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cost-accounting/product-costing-pricing-small-businesses",
+      "status": 200,
+      "final": "/knowledge/cost-accounting/product-costing-pricing-small-businesses",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/cost-accounting/target-costing-vs-kaizen",
+      "status": 200,
+      "final": "/knowledge/cost-accounting/target-costing-vs-kaizen",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/entrepreneurship",
+      "status": 200,
+      "final": "/knowledge/entrepreneurship",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/entrepreneurship/cfo-as-a-service-model",
+      "status": 200,
+      "final": "/knowledge/entrepreneurship/cfo-as-a-service-model",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/entrepreneurship/financial-entrepreneurship",
+      "status": 200,
+      "final": "/knowledge/entrepreneurship/financial-entrepreneurship",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/entrepreneurship/financial-modeling-startups",
+      "status": 200,
+      "final": "/knowledge/entrepreneurship/financial-modeling-startups",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/erp",
+      "status": 200,
+      "final": "/knowledge/erp",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/erp/choosing-accounting-system-small-business",
+      "status": 200,
+      "final": "/knowledge/erp/choosing-accounting-system-small-business",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/erp/erp-systems-intro",
+      "status": 200,
+      "final": "/knowledge/erp/erp-systems-intro",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/erp/sap-s4hana-migration-2027",
+      "status": 200,
+      "final": "/knowledge/erp/sap-s4hana-migration-2027",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/excel",
+      "status": 200,
+      "final": "/knowledge/excel",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/excel/excel-dynamic-arrays-lambda",
+      "status": 200,
+      "final": "/knowledge/excel/excel-dynamic-arrays-lambda",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/excel/excel-for-accountants",
+      "status": 200,
+      "final": "/knowledge/excel/excel-for-accountants",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/excel/excel-power-query-accountants",
+      "status": 200,
+      "final": "/knowledge/excel/excel-power-query-accountants",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting",
+      "status": 200,
+      "final": "/knowledge/financial-accounting",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/cash-flow-management-small-businesses",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/cash-flow-management-small-businesses",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/construction-accounting-percentage-of-completion",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/construction-accounting-percentage-of-completion",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/end-of-service-benefit-saudi",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/end-of-service-benefit-saudi",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/financial-accounting-foundations",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/financial-accounting-foundations",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/ifrs-18-presentation-disclosure",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/ifrs-18-presentation-disclosure",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/ifrs-9-ecl-model-banks",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/ifrs-9-ecl-model-banks",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/ifrs-s1-s2-sustainability",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/ifrs-s1-s2-sustainability",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/ifrs15-construction-change-orders-claims",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/ifrs15-construction-change-orders-claims",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/monthly-bank-reconciliation-guide",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/monthly-bank-reconciliation-guide",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-accounting/supplier-payables-payment-scheduling-liquidity",
+      "status": 200,
+      "final": "/knowledge/financial-accounting/supplier-payables-payment-scheduling-liquidity",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-statements",
+      "status": 200,
+      "final": "/knowledge/financial-statements",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-statements/cash-flow-analysis-red-flags",
+      "status": 200,
+      "final": "/knowledge/financial-statements/cash-flow-analysis-red-flags",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-statements/consolidated-financials-ifrs10",
+      "status": 200,
+      "final": "/knowledge/financial-statements/consolidated-financials-ifrs10",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-statements/financial-statements-reading",
+      "status": 200,
+      "final": "/knowledge/financial-statements/financial-statements-reading",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/financial-statements/year-end-closing-checklist",
+      "status": 200,
+      "final": "/knowledge/financial-statements/year-end-closing-checklist",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs",
+      "status": 200,
+      "final": "/knowledge/ifrs",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ias16-equipment-major-inspection-component-replacement",
+      "status": 200,
+      "final": "/knowledge/ifrs/ias16-equipment-major-inspection-component-replacement",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/iasb-december-2026-cash-flows-provisions-ifrs-17",
+      "status": 200,
+      "final": "/knowledge/ifrs/iasb-december-2026-cash-flows-provisions-ifrs-17",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/iasb-finalises-ias-37-provisions-amendments-december-2026",
+      "status": 200,
+      "final": "/knowledge/ifrs/iasb-finalises-ias-37-provisions-amendments-december-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/iasb-november-2026-crypto-assets-ifrs-16",
+      "status": 200,
+      "final": "/knowledge/ifrs/iasb-november-2026-crypto-assets-ifrs-16",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/iasb-workplan-august-2026-ifrs18-ai",
+      "status": 200,
+      "final": "/knowledge/ifrs/iasb-workplan-august-2026-ifrs18-ai",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs-18",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs-18",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs-18-alternative-income-taxes-amendments-november-2026",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs-18-alternative-income-taxes-amendments-november-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs-18-transfer-pricing-operating-profit-2027",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs-18-transfer-pricing-operating-profit-2027",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs-20-regulatory-assets-liabilities-compliance-roadmap",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs-20-regulatory-assets-liabilities-compliance-roadmap",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs-updates-iasb-ifrs18-2026",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs-updates-iasb-ifrs18-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/ifrs18-ias7-cash-flow-transition-bridge",
+      "status": 200,
+      "final": "/knowledge/ifrs/ifrs18-ias7-cash-flow-transition-bridge",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/ifrs/saudi-zakat-ifrs-18-income-taxes-december-2026",
+      "status": 200,
+      "final": "/knowledge/ifrs/saudi-zakat-ifrs-18-income-taxes-december-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/tax-accounting",
+      "status": 200,
+      "final": "/knowledge/tax-accounting",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/tax-accounting/corporate-tax-uae-guide",
+      "status": 200,
+      "final": "/knowledge/tax-accounting/corporate-tax-uae-guide",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/tax-accounting/tax-accounting-overview",
+      "status": 200,
+      "final": "/knowledge/tax-accounting/tax-accounting-overview",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/tax-accounting/transfer-pricing-ksa-guide",
+      "status": 200,
+      "final": "/knowledge/tax-accounting/transfer-pricing-ksa-guide",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat",
+      "status": 200,
+      "final": "/knowledge/vat",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/ksa-vat-article-50-input-tax-deduction-rules",
+      "status": 200,
+      "final": "/knowledge/vat/ksa-vat-article-50-input-tax-deduction-rules",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/rhq",
+      "status": 200,
+      "final": "/knowledge/vat/rhq",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/vat-e-invoicing-phase2-ksa",
+      "status": 200,
+      "final": "/knowledge/vat/vat-e-invoicing-phase2-ksa",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/vat-refund-non-resident-businesses",
+      "status": 200,
+      "final": "/knowledge/vat/vat-refund-non-resident-businesses",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/vat-return-common-mistakes",
+      "status": 200,
+      "final": "/knowledge/vat/vat-return-common-mistakes",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/vat-saudi-arabia",
+      "status": 200,
+      "final": "/knowledge/vat/vat-saudi-arabia",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/zatca-e-invoicing-small-business",
+      "status": 200,
+      "final": "/knowledge/vat/zatca-e-invoicing-small-business",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/vat/zatca-electronic-credit-note-vat-reconciliation",
+      "status": 200,
+      "final": "/knowledge/vat/zatca-electronic-credit-note-vat-reconciliation",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/late-filing-penalties-zakat-tax-returns",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/late-filing-penalties-zakat-tax-returns",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/saudi-listed-companies-domestic-minimum-top-up-tax-2027",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/saudi-listed-companies-domestic-minimum-top-up-tax-2027",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/withholding-tax-saudi-arabia",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/withholding-tax-saudi-arabia",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zakat-calculation-equity-method",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zakat-calculation-equity-method",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zakat-new-executive-regulations-2025",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zakat-new-executive-regulations-2025",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zakat-return-step-by-step-zatca-portal",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zakat-return-step-by-step-zatca-portal",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zakat-tax-ksa-guide",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zakat-tax-ksa-guide",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zakat-vs-tax-mixed-entities",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zakat-vs-tax-mixed-entities",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zatca-penalty-relief-extension-rhq-2026",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zatca-penalty-relief-extension-rhq-2026",
+      "buttonCount": 1
+    },
+    {
+      "path": "/knowledge/zakat-tax-ksa/zatca-updates-august-2026-wht-penalty-relief",
+      "status": 200,
+      "final": "/knowledge/zakat-tax-ksa/zatca-updates-august-2026-wht-penalty-relief",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library",
+      "status": 200,
+      "final": "/library",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/articles",
+      "status": 200,
+      "final": "/library/articles",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/books",
+      "status": 200,
+      "final": "/library/books",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/certifications",
+      "status": 200,
+      "final": "/library/certifications",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/cma",
+      "status": 200,
+      "final": "/library/cma",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/courses",
+      "status": 200,
+      "final": "/library/courses",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/dipifr-exams",
+      "status": 200,
+      "final": "/library/dipifr-exams",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/dipifr-exams?view=bank",
+      "status": 200,
+      "final": "/library/dipifr-exams",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/glossary",
+      "status": 200,
+      "final": "/library/glossary",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards",
+      "status": 200,
+      "final": "/library/standards",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-1",
+      "status": 200,
+      "final": "/library/standards/ias-1",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-10",
+      "status": 200,
+      "final": "/library/standards/ias-10",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-12",
+      "status": 200,
+      "final": "/library/standards/ias-12",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-16",
+      "status": 200,
+      "final": "/library/standards/ias-16",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-19",
+      "status": 200,
+      "final": "/library/standards/ias-19",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-2",
+      "status": 200,
+      "final": "/library/standards/ias-2",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-20",
+      "status": 200,
+      "final": "/library/standards/ias-20",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-21",
+      "status": 200,
+      "final": "/library/standards/ias-21",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-23",
+      "status": 200,
+      "final": "/library/standards/ias-23",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-24",
+      "status": 200,
+      "final": "/library/standards/ias-24",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-26",
+      "status": 200,
+      "final": "/library/standards/ias-26",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-27",
+      "status": 200,
+      "final": "/library/standards/ias-27",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-28",
+      "status": 200,
+      "final": "/library/standards/ias-28",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-29",
+      "status": 200,
+      "final": "/library/standards/ias-29",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-32",
+      "status": 200,
+      "final": "/library/standards/ias-32",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-33",
+      "status": 200,
+      "final": "/library/standards/ias-33",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-34",
+      "status": 200,
+      "final": "/library/standards/ias-34",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-36",
+      "status": 200,
+      "final": "/library/standards/ias-36",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-37",
+      "status": 200,
+      "final": "/library/standards/ias-37",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-38",
+      "status": 200,
+      "final": "/library/standards/ias-38",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-40",
+      "status": 200,
+      "final": "/library/standards/ias-40",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-41",
+      "status": 200,
+      "final": "/library/standards/ias-41",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-7",
+      "status": 200,
+      "final": "/library/standards/ias-7",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ias-8",
+      "status": 200,
+      "final": "/library/standards/ias-8",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-1",
+      "status": 200,
+      "final": "/library/standards/ifrs-1",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-10",
+      "status": 200,
+      "final": "/library/standards/ifrs-10",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-11",
+      "status": 200,
+      "final": "/library/standards/ifrs-11",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-12",
+      "status": 200,
+      "final": "/library/standards/ifrs-12",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-13",
+      "status": 200,
+      "final": "/library/standards/ifrs-13",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-14",
+      "status": 200,
+      "final": "/library/standards/ifrs-14",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-15",
+      "status": 200,
+      "final": "/library/standards/ifrs-15",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-16",
+      "status": 200,
+      "final": "/library/standards/ifrs-16",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-17",
+      "status": 200,
+      "final": "/library/standards/ifrs-17",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-18",
+      "status": 200,
+      "final": "/library/standards/ifrs-18",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-19",
+      "status": 200,
+      "final": "/library/standards/ifrs-19",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-2",
+      "status": 200,
+      "final": "/library/standards/ifrs-2",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-20",
+      "status": 200,
+      "final": "/library/standards/ifrs-20",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-3",
+      "status": 200,
+      "final": "/library/standards/ifrs-3",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-5",
+      "status": 200,
+      "final": "/library/standards/ifrs-5",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-6",
+      "status": 200,
+      "final": "/library/standards/ifrs-6",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-7",
+      "status": 200,
+      "final": "/library/standards/ifrs-7",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-8",
+      "status": 200,
+      "final": "/library/standards/ifrs-8",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/standards/ifrs-9",
+      "status": 200,
+      "final": "/library/standards/ifrs-9",
+      "buttonCount": 1
+    },
+    {
+      "path": "/library/templates",
+      "status": 200,
+      "final": "/library/templates",
+      "buttonCount": 1
+    },
+    {
+      "path": "/request-service",
+      "status": 200,
+      "final": "/request-service",
+      "buttonCount": 1
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "final": "/services",
+      "buttonCount": 1
+    },
+    {
+      "path": "/skills",
+      "status": 200,
+      "final": "/about",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "final": "/tools",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/altman-zscore",
+      "status": 200,
+      "final": "/tools/altman-zscore",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/bank-reconciliation",
+      "status": 200,
+      "final": "/tools/bank-reconciliation",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/bond",
+      "status": 200,
+      "final": "/tools/bond",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/break-even",
+      "status": 200,
+      "final": "/tools/break-even",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/budget-variance",
+      "status": 200,
+      "final": "/tools/budget-variance",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/chart-of-accounts",
+      "status": 200,
+      "final": "/tools/chart-of-accounts",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/corp-tax",
+      "status": 200,
+      "final": "/tools/corp-tax",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/cv-builder",
+      "status": 200,
+      "final": "/tools/cv-builder",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/dcf",
+      "status": 200,
+      "final": "/tools/dcf",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/deferred-tax",
+      "status": 200,
+      "final": "/tools/deferred-tax",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/depreciation",
+      "status": 200,
+      "final": "/tools/depreciation",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/ear",
+      "status": 200,
+      "final": "/tools/ear",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/einvoicing-readiness",
+      "status": 200,
+      "final": "/tools/einvoicing-readiness",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/exam-prep",
+      "status": 200,
+      "final": "/tools/exam-prep",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/financial-statements",
+      "status": 200,
+      "final": "/tools/financial-statements",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/fv",
+      "status": 200,
+      "final": "/tools/fv",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/goodwill-impairment",
+      "status": 200,
+      "final": "/tools/goodwill-impairment",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/gosi",
+      "status": 200,
+      "final": "/tools/gosi",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/gratuity",
+      "status": 200,
+      "final": "/tools/gratuity",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/inheritance",
+      "status": 200,
+      "final": "/tools/inheritance",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/inventory",
+      "status": 200,
+      "final": "/tools/inventory",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/inventory-nrv",
+      "status": 200,
+      "final": "/tools/inventory-nrv",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/irr",
+      "status": 200,
+      "final": "/tools/irr",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/job-order-costing",
+      "status": 200,
+      "final": "/tools/job-order-costing",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/landed-cost",
+      "status": 200,
+      "final": "/tools/landed-cost",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/lease",
+      "status": 200,
+      "final": "/tools/lease",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/loan",
+      "status": 200,
+      "final": "/tools/loan",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/market-multiples",
+      "status": 200,
+      "final": "/tools/market-multiples",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/nitaqat",
+      "status": 200,
+      "final": "/tools/nitaqat",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/npv",
+      "status": 200,
+      "final": "/tools/npv",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/office-ai",
+      "status": 200,
+      "final": "/tools/office-ai",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/payback",
+      "status": 200,
+      "final": "/tools/payback",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/payroll",
+      "status": 200,
+      "final": "/tools/payroll",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/pi",
+      "status": 200,
+      "final": "/tools/pi",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/pv",
+      "status": 200,
+      "final": "/tools/pv",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/ratios",
+      "status": 200,
+      "final": "/tools/ratios",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/sales-commission",
+      "status": 200,
+      "final": "/tools/sales-commission",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/study-companion",
+      "status": 200,
+      "final": "/tools/study-companion",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/typing-test",
+      "status": 200,
+      "final": "/tools/typing-test",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/vat",
+      "status": 200,
+      "final": "/tools/vat",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/vat-penalty",
+      "status": 200,
+      "final": "/tools/vat-penalty",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/vat-return",
+      "status": 200,
+      "final": "/tools/vat-return",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/wacc",
+      "status": 200,
+      "final": "/tools/wacc",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/wht",
+      "status": 200,
+      "final": "/tools/wht",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/zakat",
+      "status": 200,
+      "final": "/tools/zakat",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/zakat-declaration",
+      "status": 200,
+      "final": "/tools/zakat-declaration",
+      "buttonCount": 1
+    },
+    {
+      "path": "/tools/zakat-shares",
+      "status": 200,
+      "final": "/tools/zakat-shares",
+      "buttonCount": 1
+    }
+  ]
+}

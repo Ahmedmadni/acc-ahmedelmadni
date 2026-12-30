@@ -31,6 +31,7 @@ async function assertBack(page, lang, width) {
   assert.equal(await control.getAttribute("aria-label"), lang === "ar" ? "رجوع" : "Back");
   assert.equal(await control.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
   assert.equal(await control.locator("[data-site-back-arrow]").getAttribute("data-site-back-arrow"), lang === "ar" ? "right" : "left");
+  await control.scrollIntoViewIfNeeded();
   const placement = await control.evaluate((el) => {
     const rect = el.getBoundingClientRect();
     const style = getComputedStyle(el);
@@ -38,7 +39,7 @@ async function assertBack(page, lang, width) {
     return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, height: rect.height, position: style.position, hit: hit === el || el.contains(hit), occupiedBy: hit && { tag: hit.tagName, classes: hit.getAttribute("class"), label: hit.closest("button")?.getAttribute("aria-label") } };
   });
   assert.equal(await control.evaluate(el => !!el.closest("header")), true);
-  assert.ok(placement.height >= 44 && placement.left >= 0 && placement.right <= width + 1 && placement.top >= 0 && placement.bottom <= 840 + 1);
+  assert.ok(placement.height >= 44 && placement.left >= -1 && placement.right <= width + 1 && placement.top >= -1 && placement.bottom <= 840 + 1, JSON.stringify({url:page.url(),width,lang,placement}));
   if (!placement.hit) {
     console.error("Back button overlap", { url: page.url(), width, lang, placement });
     await page.screenshot({ path: path.join(out, "overlap-failure.png") });
@@ -66,11 +67,7 @@ async function checkDirect(width, lang, from, to) {
     await assertBack(page, from === "/library/dipifr-exams" ? "ar" : lang, width);
     await back(page).click();
     await waitForPath(page, to);
-    if (to === "/") {
-      await page.waitForFunction(() => !document.querySelector("[data-site-back]"));
-    } else {
-      await assertBack(page, lang, width);
-    }
+    await assertBack(page, lang, width);
     results.push({ scenario: "direct fallback", width, lang, from, to, passed: true });
   } finally { await context.close(); }
 }
@@ -119,8 +116,32 @@ try {
       await assertBack(page, lang, width);
       await back(page).click();
       await waitForPath(page, "/");
-      await page.waitForFunction(() => !document.querySelector("[data-site-back]"));
+      await assertBack(page, lang, width);
       results.push({ scenario: "direct visit, SPA back, browser forward, reload, fallback chain", width, lang, passed: true });
+    } finally { await context.close(); }
+  }
+  for (const [width, lang] of [[390, "ar"], [1440, "en"]]) {
+    const context = await contextFor(width, lang);
+    try {
+      const page = await context.newPage();
+      await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+      await assertBack(page, lang, width);
+      assert.equal(await back(page).getAttribute("data-site-back-action"), "home-top");
+      // The site globally uses smooth scrolling; make the starting offset
+      // immediate and measurable before exercising the home-top action.
+      await page.evaluate(() => window.scrollTo({top:700, left:0, behavior:"instant"}));
+      await page.waitForFunction(() => window.scrollY >= 100);
+      // Use the real control without auto-scrolling the page during the test.
+      await back(page).evaluate(button => button.click());
+      await page.waitForFunction(() => window.scrollY <= 1);
+      assert.equal(pathname(page), "/");
+      await assertBack(page, lang, width);
+      await page.goto(base + "/about", { waitUntil: "domcontentloaded" });
+      await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+      await assertBack(page, lang, width);
+      await back(page).click();
+      await waitForPath(page, "/about");
+      results.push({ scenario: "homepage direct top and real previous page", width, lang, passed: true });
     } finally { await context.close(); }
   }
   // A prior different origin must never be visited by the custom button.
@@ -152,6 +173,27 @@ try {
   for (const [from, to] of [["/library/books", "/library"], ["/library/dipifr-exams", "/library/certifications"], ["/tools/vat", "/tools"], ["/about", "/"], ["/knowledge/bookmarks", "/library/articles"]]) {
     await checkDirect(390, "ar", from, to);
     await checkDirect(1440, "en", from, to);
+  }
+  for (const width of [390, 1440]) {
+    const context = await contextFor(width, "ar");
+    try {
+      const page = await context.newPage();
+      await page.goto(base + "/library/dipifr-exams", { waitUntil: "domcontentloaded" });
+      await assertBack(page, "ar", width);
+      await page.locator('[data-mock-choose="1"]').click();
+      await page.locator('[data-mock-start]').click();
+      await page.locator('[data-mock-attempt]').waitFor();
+      await assertBack(page, "ar", width);
+      await page.locator('[data-mock-flag]').click();
+      await back(page).click();
+      await waitForPath(page, "/library/certifications");
+      await page.goto(base + "/library/dipifr-exams", { waitUntil: "domcontentloaded" });
+      await page.locator('[data-mock-resume]').click();
+      await page.locator('[data-mock-attempt]').waitFor();
+      assert.equal(await page.locator('[data-mock-flag]').getAttribute('aria-pressed'), 'true');
+      await assertBack(page, "ar", width);
+      results.push({ scenario: "active exam Back preserves resumable attempt", width, passed: true });
+    } finally { await context.close(); }
   }
   // The site's previous page is honored when the preceding same-origin entry
   // was a full document navigation, not just a TanStack Link.

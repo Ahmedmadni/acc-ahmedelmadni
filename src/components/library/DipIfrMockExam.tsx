@@ -415,6 +415,7 @@ export function DipIfrMockExam() {
     {stage === "exam" && attempt && attempt.status === "in-progress" && question && answer && part && (
       <main className="dm-exam" data-mock-attempt data-mode={attempt.mode}>
         <header className="dm-exam-bar">
+          <div className="flex mb-2 print:hidden"><GlobalBackButton library beforeBack={() => saveOk || window.confirm("تعذر حفظ المحاولة محليًا. هل تريد المغادرة رغم ذلك؟")} /></div>
           <div className="dm-exam-topline">
             <button type="button" className="dm-icon-button" aria-label="العودة إلى النماذج مع حفظ المحاولة" title="العودة إلى النماذج" onClick={() => setStage("catalog")}><ArrowLeft size={19}/></button>
             <span className="dm-exam-brand"><GraduationCap size={20}/> <bdi>DipIFR · {standalone ? ("Q" + paper.questions[0].number) : String(paper.number).padStart(2, "0")}</bdi></span>
