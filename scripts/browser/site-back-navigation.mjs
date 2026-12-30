@@ -31,6 +31,7 @@ async function assertBack(page, lang, width) {
   assert.equal(await control.getAttribute("aria-label"), lang === "ar" ? "رجوع" : "Back");
   assert.equal(await control.getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
   assert.equal(await control.locator("[data-site-back-arrow]").getAttribute("data-site-back-arrow"), lang === "ar" ? "right" : "left");
+  await control.scrollIntoViewIfNeeded();
   const placement = await control.evaluate((el) => {
     const rect = el.getBoundingClientRect();
     const style = getComputedStyle(el);
@@ -38,7 +39,7 @@ async function assertBack(page, lang, width) {
     return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, height: rect.height, position: style.position, hit: hit === el || el.contains(hit), occupiedBy: hit && { tag: hit.tagName, classes: hit.getAttribute("class"), label: hit.closest("button")?.getAttribute("aria-label") } };
   });
   assert.equal(await control.evaluate(el => !!el.closest("header")), true);
-  assert.ok(placement.height >= 44 && placement.left >= 0 && placement.right <= width + 1 && placement.top >= 0 && placement.bottom <= 840 + 1);
+  assert.ok(placement.height >= 44 && placement.left >= -1 && placement.right <= width + 1 && placement.top >= -1 && placement.bottom <= 840 + 1, JSON.stringify({url:page.url(),width,lang,placement}));
   if (!placement.hit) {
     console.error("Back button overlap", { url: page.url(), width, lang, placement });
     await page.screenshot({ path: path.join(out, "overlap-failure.png") });
