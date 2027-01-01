@@ -547,7 +547,7 @@ function StandardLearningPage() {
                   <ClipboardCheck className="size-5" />
                 </span>
                 <h2 className="font-display text-xl font-black text-[#1C1B19] sm:text-2xl">
-                  {isArabic ? "قائمة مراجعة ما قبل الإقفال" : "Pre-close checklist"}
+                  {isArabic ? "Checklist قبل الإقفال" : "Pre-close checklist"}
                 </h2>
               </div>
               {referenceNotes.checklistStatus === "overview_only" && (

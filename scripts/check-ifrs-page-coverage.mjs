@@ -39,7 +39,7 @@ const requiredPageSignals = [
   "IfrsStandardCase",
   "فنيات وملاحظات مهنية",
   "البيانات والعلاقات",
-  "قائمة مراجعة ما قبل الإقفال",
+  "Checklist قبل الإقفال",
   "المصادر والمنهجية",
   "IfrsQuestionBank",
 ];

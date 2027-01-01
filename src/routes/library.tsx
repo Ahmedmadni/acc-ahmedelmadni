@@ -1,5 +1,5 @@
 import { GlobalBackButton } from "@/components/GlobalBackButton";
-import { Footer } from "@/components/home/SiteChrome";
+import { LibraryFooter } from "@/components/library/LibraryFooter";
 import { useSiteLang } from "@/lib/use-site-lang";
 import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
@@ -273,7 +273,7 @@ function LibraryLayout() {
             )}
           </div>
 
-          {!focus && !examWorkspace && <Footer lang={lang} />}
+          {!focus && !examWorkspace && <LibraryFooter lang={lang} />}
 
           {focus && studySection && (
             <button
