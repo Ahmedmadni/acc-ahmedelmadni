@@ -207,11 +207,23 @@ const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
   "IAS 40": "https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
 };
 
+// Only supplied summary PDFs are listed; no placeholder links.
+const STANDARD_SUMMARY_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
+  "IAS 16": "https://drive.google.com/uc?id=1Vlw9YbyE449TcEZcEPqpNcvkvnBV-nHo&export=download",
+  "IAS 21": "https://drive.google.com/uc?id=1F9sIwGnx7SbDfjrbrazFCBEhG7i6SMcm&export=download",
+  "IAS 23": "https://drive.google.com/uc?id=1B51gCMIoRCyHpIzj16K_jC8XqBwoHq6L&export=download",
+  "IAS 36": "https://drive.google.com/uc?id=1tex3q0NMjuC3DK1hX8N4qNfF4AQPnnHl&export=download",
+  "IAS 37": "https://drive.google.com/uc?id=1bp7YnNEIwggoTJoStwCD8kzcwjsJ6k_6&export=download",
+  "IAS 38": "https://drive.google.com/uc?id=17i70vL2vMIoT-c7tEkutdGtuGWsdr2X8&export=download",
+  "IAS 40": "https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download",
+};
+
 function StandardLearningPage() {
   const { page } = Route.useLoaderData();
   const lang = useLibLang();
   const { standard, guide, deepDive, referenceNotes } = page;
   const memoUrl = STANDARD_MEMO_DOWNLOADS[standard.code];
+  const summaryUrl = STANDARD_SUMMARY_DOWNLOADS[standard.code];
   const practiceCases = getIfrsPracticeCases(standard.code);
   const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
   const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
@@ -316,6 +328,16 @@ function StandardLearningPage() {
               >
                 <Download aria-hidden="true" className="size-4 shrink-0" />
                 {isArabic ? `تنزيل مذكرة شرح ${standard.code} (PDF)` : `Download ${standard.code} study notes (PDF)`}
+              </a>
+            )}
+            {summaryUrl && (
+              <a
+                data-standard-summary-download={standard.code}
+                href={summaryUrl}
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-emerald-200/70 bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] no-underline transition hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Download aria-hidden="true" className="size-4 shrink-0" />
+                {isArabic ? `تنزيل مختصر ${standard.code} (PDF)` : `Download ${standard.code} summary (PDF)`}
               </a>
             )}
             {additionalSheetCode && topicWorkbookCode && <a href="#ifrs-topic-workbook" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets"}</a>}
