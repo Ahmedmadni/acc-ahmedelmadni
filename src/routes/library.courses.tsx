@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { useSiteLang } from "@/lib/use-site-lang";
+import { usePublicLibraryItems } from "@/lib/library/public-items";
 
 export const Route = createFileRoute("/library/courses")({
   head: () => ({
@@ -62,7 +63,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "Coursera",
     icon: "🎓",
     color: "#0056d2",
-    url: "https://www.coursera.org/specializations/ifrs",
+    url: "https://www.coursera.org/specializations/financial-reporting-accounting-standards",
   },
   "cert-cma": {
     name: "Udemy",
@@ -80,7 +81,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "SOCPA",
     icon: "🏛️",
     color: "#0d7a5f",
-    url: "https://socpa.org.sa/en/Education/Pages/default.aspx",
+    url: "https://socpa.org.sa/Training-Course/Home.aspx",
   },
   "rep-mgmt": {
     name: "Coursera",
@@ -89,10 +90,10 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     url: "https://www.coursera.org/learn/uva-darden-managerial-accounting",
   },
   "rep-cost": {
-    name: "YouTube",
-    icon: "🎬",
-    color: "#ff0033",
-    url: "https://www.youtube.com/@AccountingLectures/playlists",
+    name: "Saylor Academy",
+    icon: "🎓",
+    color: "#1f6f8b",
+    url: "https://learn.saylor.org/course/bus105",
   },
   "aud-1": {
     name: "Coursera",
@@ -140,7 +141,7 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     name: "OpenLearn",
     icon: "📚",
     color: "#7b1fa2",
-    url: "https://www.open.edu/openlearn/money-business/introducing-bookkeeping-and-accounting/content-section-overview",
+    url: "https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/",
   },
   "free-financial-accounting": {
     name: "Saylor Academy",
@@ -190,11 +191,35 @@ const COURSE_PLATFORMS: Record<string, Platform> = {
     color: "#0d7a5f",
     url: "https://zatca.gov.sa/ar/Education/Pages/default.aspx",
   },
+  "ar-edraak-accounting-mgmt": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://www.edraak.info/en/programs/course/afm101-vt4_2019/",
+  },
+  "ar-edraak-non-accountants": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://edraak.org/en/programs/course/afna102-v2026-t3/",
+  },
+  "ar-edraak-cma-reports": {
+    name: "Edraak",
+    icon: "🎓",
+    color: "#0d7a5f",
+    url: "https://www.edraak.org/en/programs/course/cma-c1-v1/",
+  },
+  "ar-zatca-einvoicing-journey": {
+    name: "ZATCA",
+    icon: "🏛️",
+    color: "#0d7a5f",
+    url: "https://zatca.gov.sa/ar/MediaCenter/News/Pages/E-Invoicing-Instructional-Journey.aspx",
+  },
   "free-audit-basics": {
     name: "OpenLearn",
     icon: "📚",
     color: "#7b1fa2",
-    url: "https://www.open.edu/openlearn/money-business",
+    url: "https://www.open.edu/openlearn/money-business/fundamentals-accounting",
   },
 };
 
@@ -227,9 +252,29 @@ function CoursesPage() {
   const [level, setLevel] = useState<LevelKey>("all");
   const [price, setPrice] = useState<PriceKey>("all");
 
+  const dbCourses = usePublicLibraryItems("course");
+  const courses = useMemo(
+    () =>
+      dbCourses
+        ? dbCourses.map((c) => ({
+            id: c.id,
+            ar: c.title_ar,
+            en: c.title_en ?? c.title_ar,
+            cat: c.category_slug,
+            level: c.level ?? "beginner",
+            lang: c.tags?.includes("ar") ? "ar" : "en",
+            price: c.is_free ? "free" : "paid",
+            lessons: Number(c.tags?.find((x) => x.startsWith("lessons:"))?.slice(8)) || 0,
+            hours: c.duration_hours ?? 0,
+            desc: { ar: c.description_ar ?? "", en: c.description_en ?? c.description_ar ?? "" },
+            platform: { name: c.provider ?? "", icon: "🎓", color: "#0056d2", url: c.url ?? undefined },
+          }))
+        : t.library.courses.map((c) => ({ ...c, platform: COURSE_PLATFORMS[c.id] ?? SOON })),
+    [dbCourses],
+  );
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return t.library.courses.filter((c) => {
+    return courses.filter((c) => {
       if (cat !== "all" && c.cat !== cat) return false;
       if (level !== "all" && c.level !== level) return false;
       if (price !== "all" && c.price !== price) return false;
@@ -239,7 +284,7 @@ function CoursesPage() {
       }
       return true;
     });
-  }, [query, cat, level, price]);
+  }, [courses, query, cat, level, price]);
 
   return (
     <section className="relative py-10">
@@ -305,7 +350,7 @@ function CoursesPage() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((c, i) => {
-              const platform = COURSE_PLATFORMS[c.id] ?? SOON;
+              const platform = c.platform ?? SOON;
               const disabled = !platform.url;
               return (
                 <motion.div
@@ -344,6 +389,10 @@ function CoursesPage() {
                     <span className="inline-flex items-center gap-1">
                       <Layers className="size-3 text-[#A88765]" />
                       {t.library.cats[c.cat as Exclude<CatKey, "all">][lang]}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GraduationCap className="size-3 text-[#A88765]" />
+                      {t.library.levels[c.level as Exclude<LevelKey, "all">][lang]}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3 text-[#A88765]" />

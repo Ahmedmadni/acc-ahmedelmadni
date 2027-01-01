@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {paper15} from "../../src/data/dipifr-mock-paper-15.ts";
+import {paper15Solutions} from "../../src/data/dipifr-mock-solution-15.ts";
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<0.001, a+" != "+b);
+assert.equal(paper15.durationMinutes,195);assert.equal(paper15.questions.length,4);
+for(const q of paper15.questions){assert.equal(sum(q.parts.map(p=>p.marks)),25);const s=paper15Solutions.find(s=>s.questionId===q.id);for(const p of q.parts){const x=s.parts.find(x=>x.partId===p.id);assert.equal(sum(x.marking.map(x=>x.marks)),p.marks);assert(x.show.every(x=>x.ar&&x.en));}}
+const acq=3000+1200+600;
+const consideration=4800-100-Math.min(140,100);
+const gw=consideration+.25*acq-acq;
+const dep=600/5/2;const post=3000+2200+600-dep-acq;
+const re=9500-200+.75*post,nci=.25*(acq+post);
+const assets=12000+5200+600-dep+1600*.5+gw+2200+1100+1800+1500-25+1200+400+400*.5;
+const liabilities=4000+1400-500+1600+1600-25+800*.5;
+assert.equal(gw,1000);assert.equal(nci,1435);assert.equal(re,10005);assert.equal(assets,27915);assert.equal(assets-(8000+re+nci+liabilities),0);
+const interest1=(1500-1200)*.05/2;
+const oci1=1700-(1500+1500*.05/2+100)-(1250-(1200+1200*.05/2));
+const amended=1700-120;
+const interest2=(amended-1250)*.06/2;
+const oci2=1720-(amended+amended*.06/2+70)-(1300-(1250+1250*.06/2));
+near(oci1,42.5);near(oci2,10.1);near(interest1+interest2,17.4);near(300+100+70-120+interest1+interest2+oci1+oci2,420);
+assert.equal(610-(600-12),22);
+const modified=450/1.05+500/1.05**2;near(modified,882.086);near(1000-modified,117.914);near(modified-55,827.086);
+const op=1200-400-20-100-30,inv=80-15+40+60-25+10;
+assert.equal(op,650);assert.equal(inv,150);assert.equal(op+inv-50-30-12-140,568);assert.equal(op+inv-50,750);assert.equal(op+inv-50-30,720);
+assert.equal(900-820,80);assert.equal(120/800*100,15);
+console.log("Mock 15: 100 marks, rubrics reconcile, Q1 27,915 = 27,915; Q2/Q3/Q4 arithmetic checked.");

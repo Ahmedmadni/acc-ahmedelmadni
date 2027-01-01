@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { generateText } from "ai";
+import { buildDeclarationExplanationPrompt } from "./declaration-explanation";
 
 const DeclTypeSchema = z.enum(["vat", "zakat"]);
 
@@ -96,27 +97,10 @@ export const explainCalculationFn = createServerFn({ method: "POST" })
     const systemEn =
       "You are a professional Saudi tax & zakat consultant. Briefly explain the calculation shown to the user with clear references to ZATCA rules. Use numbered points and finish with one practical tip.";
 
-    const subject =
-      data.type === "vat"
-        ? data.lang === "ar"
-          ? "الإقرار الضريبي السعودي (15%)"
-          : "Saudi VAT return (15%)"
-        : data.lang === "ar"
-          ? "الإقرار الزكوي السعودي (2.5%)"
-          : "Saudi Zakat declaration (2.5%)";
-
-    const prompt = [
-      data.lang === "ar" ? `الموضوع: ${subject}` : `Subject: ${subject}`,
-      data.lang === "ar" ? "المدخلات:" : "Inputs:",
-      JSON.stringify(data.input_data, null, 2),
-      data.lang === "ar" ? "النتائج:" : "Results:",
-      JSON.stringify(data.result_data, null, 2),
-    ].join("\n");
-
     const { text } = await generateText({
       model: gateway("google/gemini-3-flash-preview"),
       system: data.lang === "ar" ? systemAr : systemEn,
-      prompt,
+      prompt: buildDeclarationExplanationPrompt(data),
     });
 
     return { explanation: text };

@@ -18,15 +18,18 @@ import {
   Handshake,
 } from "lucide-react";
 import { CalculatorById } from "@/components/tools/Calculators";
-import { labelByCategory, toolById, TOOLS } from "@/lib/tools-registry";
 import { exportToolReportPdf } from "@/lib/pdf-export";
 import type { Lang } from "@/lib/i18n";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/tools/$toolId")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { labelByCategory, toolById, TOOLS } = await import("@/lib/tools-registry");
     const tool = toolById(params.toolId);
     if (!tool) throw notFound();
-    return { tool };
+    const related = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 3);
+    const categoryLabel = { ar: labelByCategory(tool.category, "ar"), en: labelByCategory(tool.category, "en") };
+    return { tool, related, categoryLabel };
   },
   head: ({ loaderData, params }) => {
     const tool = loaderData?.tool;
@@ -115,7 +118,7 @@ function InfoBlock({
 }
 
 function ToolDetailPage() {
-  const { tool } = Route.useLoaderData();
+  const { tool, related, categoryLabel } = Route.useLoaderData();
   const [lang, setLang] = useSiteLang();
   const [copied, setCopied] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -132,8 +135,6 @@ function ToolDetailPage() {
 
   const isRTL = lang === "ar";
 
-  const related = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 3);
-
   const onShare = async () => {
     if (typeof window === "undefined") return;
     const url = window.location.href;
@@ -145,8 +146,10 @@ function ToolDetailPage() {
     try {
       if (nav.share) await nav.share(data);
       else if (nav.clipboard) await nav.clipboard.writeText(url);
-    } catch {
-      // user dismissed
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      console.error("Share failed", error);
+      toast.error(lang === "ar" ? "تعذرت مشاركة الرابط" : "Could not share the link");
     }
   };
 
@@ -164,8 +167,10 @@ function ToolDetailPage() {
       } else {
         window.prompt(lang === "ar" ? "انسخ الرابط:" : "Copy link:", url);
       }
-    } catch {
-      // ignore
+    } catch (error) {
+      console.error("Copy link failed", error);
+      toast.error(lang === "ar" ? "تعذر نسخ الرابط. حاول نسخه يدويًا." : "Could not copy the link. Please copy it manually.");
+      window.prompt(lang === "ar" ? "انسخ الرابط:" : "Copy link:", url);
     }
   };
 
@@ -228,7 +233,7 @@ function ToolDetailPage() {
 
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-[#A88765]/40 bg-[#A88765]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#c9a986]">
-            {labelByCategory(tool.category, lang)}
+            {categoryLabel[lang]}
           </span>
           {tool.standard && (
             <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#D8D1C8]">
@@ -252,6 +257,9 @@ function ToolDetailPage() {
                 if (document.fonts && document.fonts.ready) await document.fonts.ready;
                 await new Promise((r) => setTimeout(r, 200));
                 window.print();
+              } catch (error) {
+                console.error("Print failed", error);
+                toast.error(lang === "ar" ? "تعذر فتح نافذة الطباعة" : "Couldn't open the print dialog");
               } finally {
                 setPrinting(false);
               }
@@ -279,8 +287,22 @@ function ToolDetailPage() {
                   about: tool.about,
                   lang,
                 });
+                toast.success(
+                  lang === "ar"
+                    ? "تم تجهيز تقرير PDF. تحقق من التنزيلات."
+                    : "PDF report prepared. Check your downloads.",
+                );
               } catch (err) {
                 console.error("PDF export failed", err);
+                toast.error(
+                  lang === "ar" ? "تعذر تصدير تقرير PDF" : "Couldn't export the PDF report",
+                  {
+                    description:
+                      lang === "ar"
+                        ? "حاول مرة أخرى. إذا استمر الخطأ، استخدم خيار الطباعة."
+                        : "Please retry, or use Print if the error continues.",
+                  },
+                );
               } finally {
                 setExporting(false);
               }
@@ -320,7 +342,13 @@ function ToolDetailPage() {
           </button>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
+        <div
+          className={
+            tool.id === "typing-test"
+              ? "mt-8 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px]"
+              : "mt-8 grid gap-6 lg:grid-cols-[1fr_360px]"
+          }
+        >
           <section
             id="tool-report-capture"
             dir={lang === "ar" ? "rtl" : "ltr"}
@@ -332,7 +360,7 @@ function ToolDetailPage() {
                   : "'Inter', Arial, sans-serif",
               textAlign: lang === "ar" ? "right" : "left",
             }}
-            className="rounded-2xl border border-[#d7aa52]/25 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-xl md:p-7"
+            className={`rounded-2xl border border-[#d7aa52]/25 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-xl md:p-7 ${tool.id === "typing-test" ? "min-w-0" : ""}`}
           >
             <CalculatorById id={tool.id} lang={lang} />
           </section>
@@ -346,8 +374,8 @@ function ToolDetailPage() {
                 </h2>
                 <p className="mb-3 text-sm leading-relaxed text-[var(--fg-soft)]">
                   {lang === "ar"
-                    ? "أعدّها لك بدقة واحترافية كمحاسب معتمد — أرسل بياناتك وسنتواصل خلال 24 ساعة."
-                    : "I'll prepare it accurately as a certified accountant — send your details and I'll be in touch within 24 hours."}
+                    ? "أرسل تفاصيل الخدمة المطلوبة للتواصل بشأن إعدادها ومراجعتها."
+                    : "Share what you need so we can discuss preparing and reviewing it."}
                 </p>
                 <Link
                   to="/request-service"

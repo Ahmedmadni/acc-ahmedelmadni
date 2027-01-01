@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 
-const ITEM_TYPES = ["course", "book", "video", "external_link", "tool"] as const;
+const ITEM_TYPES = ["course", "book", "video", "external_link", "tool", "service"] as const;
 
 const ItemSchema = z.object({
   type: z.enum(ITEM_TYPES),

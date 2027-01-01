@@ -14,7 +14,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Managerial performance should be evaluated on the basis of\nthose factors controllable by the manager. Managers may\ncontrol revenues, costs, and/or investment in resources. A well-\ndesigned responsibility accounting system establishes\nresponsibility centers within the organization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عادةً، ما الأساس الأنسب لتقييم أداء مدير أحد أقسام الشركة؟",
+    "choicesAr": [
+      "هامش المساهمة للقسم.",
+      "صافي إيرادات القسم مطروحًا منه تكاليف القسم الخاضعة لسيطرة المدير.",
+      "مجمل الربح.",
+      "صافي الدخل مطروحًا منه التكاليف الثابتة للقسم."
+    ],
+    "explanationAr": "ينبغي تقييم الأداء الإداري على أساس العوامل التي يستطيع المدير التحكم فيها. وقد يتحكم المديرون في الإيرادات والتكاليف و/أو الاستثمار في الموارد. ويحدد نظام محاسبة المسؤولية المصمم جيدًا مراكز المسؤولية داخل المنشأة."
   },
   {
     "unit": 16,
@@ -31,7 +39,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The allocation reminds managers that support costs exist and\nthat the managers would incur these costs if their operations\nwere independent. The allocation also reminds managers that\nprofit center earnings must cover some amount of support\ncosts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "توزع شركة كبيرة تكاليف موظفي مقرها الرئيسي على أقسامها اللامركزية. ما أفضل مبرر لهذا التوزيع؟",
+    "choicesAr": [
+      "قياس نتائج تشغيل الأقسام بدقة أكبر.",
+      "رفع الروح المعنوية لإدارات الأقسام.",
+      "تذكير مديري الأقسام بوجود تكاليف مشتركة.",
+      "الحد من أي استخدام لخدمات الدعم المركزية."
+    ],
+    "explanationAr": "يذكّر التوزيع المديرين بوجود تكاليف الدعم، وأن أقسامهم ستتحمل تكاليف مماثلة إذا كانت مستقلة. كما يذكّرهم بأن أرباح مراكز الربحية يجب أن تغطي جزءًا من تكاليف الدعم."
   },
   {
     "unit": 16,
@@ -48,7 +64,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Control is the process of making certain that plans are\nachieving the desired objectives. A controllable cost is one\nthat is directly regulated by a specific manager at a given level\nof production within a given time span or that the manager can\nsignificantly influence",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في محاسبة المسؤولية، يقاس أداء المركز بالتكاليف القابلة للتحكم. ما أفضل وصف لهذه التكاليف؟",
+    "choicesAr": [
+      "المواد المباشرة والعمل المباشر فقط.",
+      "فقط التكاليف التي يستطيع المدير التأثير فيها خلال الفترة الحالية.",
+      "التكاليف الاختيارية فقط.",
+      "التكاليف التي يملك المدير معلومات ومعرفة عنها."
+    ],
+    "explanationAr": "الرقابة هي عملية التأكد من أن الخطط تحقق الأهداف المطلوبة. والتكلفة القابلة للتحكم هي التي يستطيع مدير محدد تنظيمها مباشرة عند مستوى إنتاج معين وخلال فترة زمنية معينة، أو يستطيع التأثير فيها بصورة جوهرية."
   },
   {
     "unit": 16,
@@ -82,7 +106,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Managerial performance ordinarily should be evaluated only\non the basis of those factors controllable by the manager. If a\nmanager is allocated costs that (s)he cannot control,\ndysfunctional motivation can result. In the case of allocations,\na cause-and-effect basis should be used. Allocating the costs\nof upkeep on a headquarters building on the basis of sales\nrevenue is arbitrary because cost may have no relationship to\ndivisional sales revenues. Consequently, divisional return on\ninvestment is reduced by a cost over which a division\nmanager has no control. Furthermore, the divisions with the\ngreatest sales are penalized by receiving the greatest\nallocation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الشركات التالية يُحتمل أن يعاني مديروها من حوافز تؤدي إلى سلوك غير متوافق مع أهداف الشركة بسبب أساليب توزيع التكاليف؟",
+    "choicesAr": [
+      "تستخدم الشركة A مبالغ محددة مسبقًا، محسوبة على أساس متوسط الاستخدام طويل الأجل للخدمات، لتوزيع إهلاك الرافعات الشوكية المستخدمة في مستودعها المركزي.",
+      "تستخدم الشركة B إيرادات مبيعات أقسامها لتوزيع تكاليف صيانة مبنى مقرها الرئيسي، وتستخدم أيضًا العائد على الاستثمار لتقييم أداء الأقسام.",
+      "لا تسمح الشركة C لأقسام الخدمات بتحميل تجاوزات تكاليفها على أقسام الإنتاج.",
+      "يعمل نظام المعلومات الإدارية للشركة D من المقر الرئيسي ويخدم أقسامها المختلفة. ويقتصر توزيع تكاليفه على الأقسام على التكاليف التي ستتحملها إذا استعانت بجهات خارجية لتلبية احتياجاتها من نظام المعلومات الإدارية."
+    ],
+    "explanationAr": "ينبغي عادة تقييم الأداء الإداري على أساس العوامل التي يستطيع المدير التحكم فيها. وقد يؤدي تحميله تكاليف لا يتحكم فيها إلى حوافز غير سليمة. وعند توزيع التكاليف ينبغي استخدام أساس يعكس علاقة السبب والنتيجة. ويعد توزيع تكاليف صيانة مبنى المقر الرئيسي بناء على إيرادات المبيعات أساسًا اعتباطيًا؛ إذ قد لا ترتبط التكلفة بإيرادات الأقسام. ونتيجة لذلك ينخفض العائد على استثمار القسم بتكلفة لا يتحكم فيها مديره. فضلًا عن ذلك، تتحمل الأقسام الأعلى مبيعات النصيب الأكبر من التكاليف الموزعة، مما يعاقبها على ارتفاع مبيعاتها."
   },
   {
     "unit": 16,
@@ -99,7 +131,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A service center exists primarily and sometimes solely to\nprovide specialized support to other units within the\norganization. Service centers are usually operated as cost\ncenters.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يُطلق على جزء من المنشأة اسم مركز خدمات إذا كان لديه:",
+    "choicesAr": [
+      "مسؤولية تطوير الأسواق وبيع مخرجات المنشأة.",
+      "مسؤولية دمج المواد الخام والعمل المباشر وعوامل الإنتاج الأخرى لإنتاج مخرج نهائي.",
+      "سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق ومصادر التوريد.",
+      "سلطة تقديم دعم متخصص لوحدات أخرى داخل المنشأة."
+    ],
+    "explanationAr": "يوجد مركز الخدمات أساسًا، وأحيانًا حصريًا، لتقديم دعم متخصص للوحدات الأخرى داخل المنشأة. وتدار مراكز الخدمات عادة باعتبارها مراكز تكلفة."
   },
   {
     "unit": 16,
@@ -116,7 +156,15 @@
     ],
     "answerIndex": 0,
     "explanation": "In a responsibility accounting system, managerial performance\nshould be evaluated only on the basis of those factors directly\nregulated (or at least capable of being significantly influenced)\nby the manager. For this purpose, operations are organized\ninto responsibility centers. Costs are classified as controllable\nand noncontrollable, which implies that some revenues and\ncosts can be changed through effective management. If a\nmanager has authority to incur costs, a responsibility\naccounting system will charge them to the manager’s\nresponsibility center. However, controllability is not an\nabsolute basis for establishment of responsibility. More than\none manager may be able to influence a cost, and\nresponsibility may be assigned on the basis of knowledge\nabout the incurrence of a cost rather than the ability to control\nit.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة نظامًا محاسبيًا يحمّل التكاليف على المدير الذي فُوضت إليه سلطة اتخاذ القرارات المنشئة لها. فمثلًا، إذا قبل مدير المبيعات أمرًا عاجلًا يؤدي إلى تكاليف تصنيع أعلى من المعتاد، تحمل عليه التكاليف الإضافية لأنه يملك سلطة قبول الأمر أو رفضه. ما اسم هذا النظام المحاسبي؟",
+    "choicesAr": [
+      "محاسبة المسؤولية.",
+      "المحاسبة الوظيفية.",
+      "التوزيع التبادلي.",
+      "محاسبة الأسعار التحويلية."
+    ],
+    "explanationAr": "في نظام محاسبة المسؤولية، ينبغي تقييم الأداء الإداري على أساس العوامل التي ينظمها المدير مباشرة أو يستطيع على الأقل التأثير فيها بصورة جوهرية. ولهذا الغرض تنظم العمليات في مراكز مسؤولية، وتصنف التكاليف إلى قابلة للتحكم وغير قابلة للتحكم، مما يعني إمكانية تغيير بعض الإيرادات والتكاليف بالإدارة الفعالة. فإذا امتلك المدير سلطة تكبد تكاليف معينة، حملها النظام على مركز مسؤوليته. ومع ذلك فإن قابلية التحكم ليست أساسًا مطلقًا لتحديد المسؤولية؛ فقد يتمكن أكثر من مدير من التأثير في تكلفة واحدة، وقد تسند المسؤولية وفق المعرفة بظروف نشوء التكلفة بدل القدرة على التحكم فيها."
   },
   {
     "unit": 16,
@@ -133,7 +181,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The basic purpose of a responsibility accounting system is to\nmotivate management to perform in a manner consistent with\noverall company objectives. The assignment of responsibility\nimplies that some revenues and costs can be changed\nthrough effective management. The system should have\ncertain controls that provide for feedback reports indicating\ndeviations from expectations. Higher-level management may\nfocus on those deviations for either reinforcement or\ncorrection.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما الغرض الأساسي من نظام محاسبة المسؤولية؟",
+    "choicesAr": [
+      "إعداد الموازنات.",
+      "التحفيز.",
+      "السلطة.",
+      "تحليل الانحرافات."
+    ],
+    "explanationAr": "الغرض الأساسي من نظام محاسبة المسؤولية هو تحفيز الإدارة على الأداء بما يتفق مع أهداف الشركة العامة. ويعني إسناد المسؤولية إمكانية تغيير بعض الإيرادات والتكاليف بالإدارة الفعالة. وينبغي أن يتضمن النظام ضوابط توفر تقارير تغذية راجعة توضح الانحرافات عن التوقعات. ويمكن للإدارة العليا التركيز على هذه الانحرافات لتعزيز الأداء أو تصحيحه."
   },
   {
     "unit": 16,
@@ -150,7 +206,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A cost center is a responsibility center that is accountable only\nfor costs. The cost center is the least complex type of segment\nbecause it has no responsibility for revenues or investments.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما أقل أنواع الأجزاء أو مجالات المسؤولية التي توزع عليها التكاليف تعقيدًا؟",
+    "choicesAr": [
+      "مركز الربحية.",
+      "مركز الاستثمار.",
+      "مركز المساهمة.",
+      "مركز التكلفة."
+    ],
+    "explanationAr": "مركز التكلفة هو مركز مسؤولية يحاسب عن التكاليف فقط. وهو أقل أنواع مراكز المسؤولية تعقيدًا؛ إذ لا يتحمل مسؤولية الإيرادات أو الاستثمارات."
   },
   {
     "unit": 16,
@@ -167,7 +231,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A profit center is responsible for both revenues and costs,\nwhereas a cost center is responsible only for costs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "بماذا تسمي محاسبة المسؤولية مركز تشغيل مسؤولًا عن الإيرادات والتكاليف؟",
+    "choicesAr": [
+      "مركز الربحية.",
+      "مركز الإيرادات.",
+      "قسم.",
+      "وحدة تشغيلية."
+    ],
+    "explanationAr": "مركز الربحية مسؤول عن الإيرادات والتكاليف معًا، بينما يكون مركز التكلفة مسؤولًا عن التكاليف فقط."
   },
   {
     "unit": 16,
@@ -184,7 +256,15 @@
     ],
     "answerIndex": 3,
     "explanation": "An investment center is the organizational type most like an\nindependent business because it is responsible for its own\nrevenues, costs incurred, and capital invested. The other\ntypes of centers do not incorporate all three elements.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستطيع المنشآت اللامركزية تفويض السلطة مع الاحتفاظ بالرقابة ومتابعة أداء المديرين من خلال تنظيم المنشأة في مراكز مسؤولية. أي الأجزاء التنظيمية التالية يشبه المنشأة المستقلة أكثر من غيره؟",
+    "choicesAr": [
+      "مركز الإيرادات.",
+      "مركز الربحية.",
+      "مركز التكلفة.",
+      "مركز الاستثمار."
+    ],
+    "explanationAr": "مركز الاستثمار هو النوع التنظيمي الأكثر شبهًا بالمنشأة المستقلة؛ لأنه مسؤول عن إيراداته وتكاليفه ورأس المال المستثمر فيه. ولا تجمع الأنواع الأخرى من المراكز هذه العناصر الثلاثة."
   },
   {
     "unit": 16,
@@ -201,7 +281,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A well-designed responsibility accounting system establishes\nresponsibility centers within an organization. In a responsibility\naccounting system, managerial performance should be\nevaluated only on the basis of those factors directly regulated\n(or at least capable of being significantly influenced) by the\nmanager. Thus, a manager of an assembly line is responsible\nfor direct labor, materials, repairs and maintenance, and\nsupervisory salaries. The manager is not responsible for\ndepreciation on the manufacturing facility. (S)he is not in a\nposition to control or influence capital budgeting decisions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة نظام محاسبة المسؤولية في عملياتها. أي البنود التالية هو الأقل احتمالًا للظهور في تقرير أداء مدير أحد خطوط التجميع؟",
+    "choicesAr": [
+      "العمل المباشر.",
+      "المواد.",
+      "الإصلاح والصيانة.",
+      "إهلاك منشأة التصنيع."
+    ],
+    "explanationAr": "يحدد نظام محاسبة المسؤولية المصمم جيدًا مراكز المسؤولية داخل المنشأة. وينبغي تقييم أداء المديرين على أساس العوامل التي ينظمونها مباشرة أو يستطيعون التأثير فيها بصورة جوهرية. لذا يكون مدير خط التجميع مسؤولًا عن العمل المباشر والمواد والإصلاح والصيانة ورواتب المشرفين. لكنه لا يكون مسؤولًا عن إهلاك منشأة التصنيع؛ لأنه لا يملك التحكم في قرارات الموازنة الرأسمالية أو التأثير فيها."
   },
   {
     "unit": 16,
@@ -218,7 +306,15 @@
     ],
     "answerIndex": 3,
     "explanation": "In a responsibility accounting system, managerial performance\nshould be evaluated only on the basis of those factors directly\nregulated (or at least capable of being significantly influenced)\nby the manager. For this purpose, operations are organized\ninto responsibility centers. Costs are classified as controllable\nand noncontrollable, which implies that some revenues and\ncosts can be changed through effective management. If a\nmanager has authority to incur costs, a responsibility\naccounting system will charge those costs to the manager’s\nresponsibility center.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة نظام تقارير أداء يعكس لامركزية اتخاذ القرارات. ويعرض تقرير أداء الأقسام سطر بيانات لكل مرؤوس يتبع نائب رئيس المجموعة. وتبين البيانات التكاليف الفعلية المتكبدة خلال الفترة والتكاليف المقدرة وجميع الانحرافات عن الموازنة لقسم ذلك المرؤوس. ما نوع النظام المستخدم؟",
+    "choicesAr": [
+      "محاسبة المساهمة.",
+      "محاسبة التكلفة والمنفعة.",
+      "الموازنة المرنة.",
+      "محاسبة المسؤولية."
+    ],
+    "explanationAr": "في نظام محاسبة المسؤولية، ينبغي تقييم الأداء الإداري على أساس العوامل التي ينظمها المدير مباشرة أو يستطيع التأثير فيها بصورة جوهرية. ولهذا تنظم العمليات في مراكز مسؤولية. وتصنف التكاليف إلى قابلة للتحكم وغير قابلة للتحكم، مما يعني إمكانية تغيير بعض الإيرادات والتكاليف بالإدارة الفعالة. وإذا كانت للمدير سلطة تكبد تكاليف معينة، يحملها نظام محاسبة المسؤولية على مركز مسؤوليته."
   },
   {
     "unit": 16,
@@ -235,7 +331,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Manufacturing subunits have costs but not revenues. Also,\nthey do not make marketing or product decisions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في منشأة شديدة اللامركزية، ما الخيار الأفضل لقياس أداء وحدات التصنيع الفرعية؟",
+    "choicesAr": [
+      "إنشاء مراكز تسويق.",
+      "إنشاء مراكز منتجات.",
+      "إنشاء مراكز إيرادات.",
+      "إنشاء مراكز تكلفة."
+    ],
+    "explanationAr": "تتحمل وحدات التصنيع الفرعية تكاليف ولا تحقق إيرادات، كما أنها لا تتخذ قرارات التسويق أو المنتجات."
   },
   {
     "unit": 16,
@@ -252,7 +356,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A profit center is responsible for both revenues and expenses.\nFor example, the perfume department in a department store is\na profit center. The manager of a profit center usually has the\nauthority to make decisions affecting the major determinants\nof profit, including the power to choose markets (revenue\nsources) and suppliers (costs).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يُسمى جزء من المنشأة مركز ربحية إذا كان لديه:",
+    "choicesAr": [
+      "سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق ومصادر التوريد.",
+      "سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق ومصادر التوريد والتحكم الجوهري في مقدار رأس المال المستثمر.",
+      "سلطة اتخاذ القرارات المتعلقة بأهم تكاليف التشغيل، بما فيها اختيار مصادر التوريد.",
+      "سلطة تقديم دعم متخصص للوحدات الأخرى داخل المنشأة."
+    ],
+    "explanationAr": "مركز الربحية مسؤول عن الإيرادات والمصروفات معًا. فمثلًا يعد قسم العطور في متجر متعدد الأقسام مركز ربحية. وعادة ما يملك مدير مركز الربحية سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق (مصادر الإيرادات) والموردين (التكاليف)."
   },
   {
     "unit": 16,
@@ -269,7 +381,15 @@
     ],
     "answerIndex": 1,
     "explanation": "An investment center is responsible for revenues, expenses,\nand invested capital. Return on investment is usually the key\nperformance measure of an investment center.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يُسمى جزء من المنشأة مركز استثمار إذا كان لديه:",
+    "choicesAr": [
+      "سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق ومصادر التوريد.",
+      "سلطة اتخاذ القرارات المؤثرة في المحددات الرئيسية للربح، بما فيها اختيار الأسواق ومصادر التوريد والتحكم الجوهري في مقدار رأس المال المستثمر.",
+      "سلطة اتخاذ القرارات المتعلقة بأهم تكاليف التشغيل، بما فيها اختيار مصادر التوريد.",
+      "سلطة تقديم دعم متخصص للوحدات الأخرى داخل المنشأة."
+    ],
+    "explanationAr": "مركز الاستثمار مسؤول عن الإيرادات والمصروفات ورأس المال المستثمر. ويعد العائد على الاستثمار عادة مقياس الأداء الرئيسي لمركز الاستثمار."
   },
   {
     "unit": 16,
@@ -286,7 +406,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A well-designed responsibility accounting system establishes\nresponsibility centers within an organization. Managerial\nperformance should be evaluated only on the basis of those\nfactors controllable by the manager. Managers may control\nrevenues, costs, and/or investment activities. A departmental\nperformance report showing actual costs incurred against\nbudgeted costs permits evaluation of a manager and the area\nfor which (s)he is responsible.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة نظام تقارير أداء يعكس لامركزية اتخاذ القرارات. وتعرض تقارير أداء الأقسام التكاليف الفعلية المتكبدة خلال الفترة مقابل التكاليف المقدرة. وتسند أي انحرافات عن الموازنة إلى مدير القسم الذي يتحكم في التكاليف. ما اسم هذا النظام؟",
+    "choicesAr": [
+      "محاسبة التسعير التحويلي.",
+      "الموازنة المرنة.",
+      "محاسبة المسؤولية.",
+      "الموازنة على أساس الأنشطة."
+    ],
+    "explanationAr": "يحدد نظام محاسبة المسؤولية المصمم جيدًا مراكز المسؤولية داخل المنشأة. وينبغي تقييم الأداء الإداري على أساس العوامل التي يتحكم فيها المدير. وقد يتحكم المديرون في الإيرادات والتكاليف و/أو أنشطة الاستثمار. ويتيح تقرير أداء القسم الذي يعرض التكاليف الفعلية مقابل المقدرة تقييم المدير والمجال الذي تقع مسؤوليته عليه."
   },
   {
     "unit": 16,
@@ -303,7 +431,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A well-designed responsibility accounting system establishes\nresponsibility centers within an organization. Managerial\nperformance should be evaluated only on the basis of those\nfactors controllable by the manager. Managers may control\nrevenues, costs, and/or investment activities. The\nresponsibility system should induce management performance\nthat adheres to overall company objectives. Charging the\ncosts of a rush order to the sales manager who authorized the\njob creates an incentive for that individual to minimize such\ncosts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم منشأة تقنية نظامًا محاسبيًا يحمّل التكاليف على المدير الذي يملك سلطة اتخاذ القرارات المنشئة لها. فمثلًا، إذا وافق مدير المبيعات على أمر عاجل يؤدي إلى تكاليف تصنيع إضافية، تحمل عليه تلك التكاليف. ما اسم هذا النظام المحاسبي؟",
+    "choicesAr": [
+      "محاسبة المسؤولية.",
+      "المحاسبة الوظيفية.",
+      "محاسبة التسعير التحويلي.",
+      "محاسبة المساهمة."
+    ],
+    "explanationAr": "يحدد نظام محاسبة المسؤولية المصمم جيدًا مراكز المسؤولية داخل المنشأة. وينبغي تقييم الأداء الإداري على أساس العوامل التي يتحكم فيها المدير. وقد يتحكم المديرون في الإيرادات والتكاليف و/أو أنشطة الاستثمار. وينبغي أن يحفز نظام المسؤولية الأداء الإداري المتوافق مع أهداف الشركة العامة. ويؤدي تحميل تكاليف الأمر العاجل على مدير المبيعات الذي وافق عليه إلى تحفيزه على تقليل هذه التكاليف."
   },
   {
     "unit": 16,
@@ -337,7 +473,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Responsibility accounting stresses that managers are\nresponsible only for factors under their control. For this\npurpose, the operations of the business are organized into\nresponsibility centers. Costs are classified as controllable and\nuncontrollable. This implies that some revenues and costs can\nbe changed through effective management. Management may\nthen focus on deviations for either reinforcement or correction.\nThus, the statement that every factor is ultimately controllable\nby someone is not a premise of responsibility accounting.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية غير صحيحة بشأن محاسبة المسؤولية؟",
+    "choicesAr": [
+      "ينبغي مساءلة المديرين فقط عن العوامل التي يستطيعون التأثير فيها بصورة جوهرية.",
+      "عادة ما يكون نطاق اهتمام مديري مراكز التكلفة أضيق من نطاق اهتمام مديري مراكز الربحية.",
+      "كل عامل يؤثر في الأداء المالي للمنشأة يخضع في النهاية لسيطرة شخص ما، حتى لو كان ذلك الشخص في قمة الإدارة.",
+      "عند وجود نظام محاسبة المسؤولية تنظم عمليات المنشأة في مجالات مستقلة يسيطر عليها مديرون محددون."
+    ],
+    "explanationAr": "تؤكد محاسبة المسؤولية أن المديرين مسؤولون فقط عن العوامل الخاضعة لسيطرتهم. ولهذا تنظم عمليات المنشأة في مراكز مسؤولية، وتصنف التكاليف إلى قابلة للتحكم وغير قابلة للتحكم. ويعني ذلك إمكانية تغيير بعض الإيرادات والتكاليف بالإدارة الفعالة. ويمكن للإدارة بعد ذلك التركيز على الانحرافات للتعزيز أو التصحيح. لذلك لا تعد فرضية أن كل عامل يخضع في النهاية لسيطرة شخص ما من مبادئ محاسبة المسؤولية."
   },
   {
     "unit": 16,
@@ -354,7 +498,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The variable computer cost can be included. The segments\nare charged for actual usage, which is under each segment’s\ncontrol. The predetermined standard rate is set at the\nbeginning of the year and is known by the segment managers.\nMoreover, the efficiencies and inefficiencies of the computer\ndepartment are not passed on to the segments. Both\nprocedures promote a degree of control by the segments.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تخطط شركة لتطبيق نظام مكافآت يعتمد على أداء الأقسام، كما تخطط للتحول إلى نظام محاسبة المسؤولية لإعداد تقارير الأقسام. وتتضمن تقارير الأداء الحالية التكاليف التالية، التي تراجع لتحديد مدى إدراجها في تقارير محاسبة المسؤولية:\nI. التكاليف الإدارية للشركة الموزعة على أساس صافي مبيعات الأقسام.\nII. تكاليف شؤون العاملين المحملة على أساس عدد الموظفين بكل قسم.\nIII. التكاليف الثابتة لمرفق الحاسب الآلي المقسمة بالتساوي على الأقسام.\nIV. تكاليف تشغيل الحاسب المتغيرة المحملة على كل قسم على أساس ساعات الاستخدام الفعلية مضروبة في معدل معياري محدد مسبقًا، مع بقاء أي كفاءة أو عدم كفاءة في التكاليف المتغيرة داخل قسم الحاسب.\nما البند الوحيد الذي يمكن إدراجه منطقيًا في تقارير أداء الأقسام المعدة على أساس محاسبة المسؤولية؟",
+    "choicesAr": [
+      "التكاليف الإدارية للشركة.",
+      "تكاليف شؤون العاملين.",
+      "التكاليف الثابتة لمرفق الحاسب الآلي.",
+      "تكاليف تشغيل الحاسب المتغيرة."
+    ],
+    "explanationAr": "يمكن إدراج تكاليف الحاسب المتغيرة؛ إذ تحمل الأقسام وفق الاستخدام الفعلي الذي يقع تحت سيطرة كل قسم. ويحدد المعدل المعياري مسبقًا في بداية السنة ويكون معلومًا لمديري الأقسام. فضلًا عن ذلك، لا تحمل الأقسام كفاءة أو عدم كفاءة قسم الحاسب. ويعزز الإجراءان قدرة الأقسام على التحكم في التكاليف."
   },
   {
     "unit": 16,
@@ -371,7 +523,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The most desirable measure for evaluating a departmental\nmanager is one that holds the manager responsible for the\nrevenues and expenses (s)he can control. Controllability is the\nbasic concept of responsibility accounting.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في نظام محاسبة المسؤولية، عن أي تكاليف يُساءل المديرون؟",
+    "choicesAr": [
+      "التكاليف المتغيرة دون التكاليف الثابتة.",
+      "تكاليف المنتج دون تكاليف الفترة.",
+      "التكاليف الإضافية.",
+      "التكاليف التي يستطيعون التأثير فيها بصورة جوهرية."
+    ],
+    "explanationAr": "أفضل مقياس لتقييم مدير القسم هو الذي يجعله مسؤولًا عن الإيرادات والمصروفات التي يستطيع التحكم فيها. وقابلية التحكم هي المفهوم الأساسي لمحاسبة المسؤولية."
   },
   {
     "unit": 16,
@@ -388,7 +548,15 @@
     ],
     "answerIndex": 2,
     "explanation": "In investment centers, managers are responsible for all\nactivities, including costs, revenues, and investments. An\ninvestment center is a profit center with significant control over\nthe amount of capital invested. This control extends to\ninvestments such as receivables and property, plant, and\nequipment, as well as entry into new markets. A cost center,\nfor example, a production department, is responsible for costs\nonly. A profit center, for example, the appliance department in\na retail store, is responsible for both revenues and expenses.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي أنواع مراكز المسؤولية التالية تتضمن الإيرادات القابلة للرقابة في تقارير أدائها؟\nمراكز التكلفة | مراكز الاستثمار | مراكز الربح",
+    "choicesAr": [
+      "نعم | نعم | نعم",
+      "نعم | لا | لا",
+      "لا | نعم | نعم",
+      "لا | لا | لا"
+    ],
+    "explanationAr": "في مراكز الاستثمار يكون المديرون مسؤولين عن جميع الأنشطة بما فيها التكاليف والإيرادات والاستثمارات. ومركز الاستثمار هو مركز ربح له رقابة جوهرية على مقدار رأس المال المستثمر. وتمتد هذه الرقابة إلى الاستثمارات مثل الذمم المدينة والممتلكات والآلات والمعدات، وكذلك دخول أسواق جديدة. أما مركز التكلفة، مثل قسم الإنتاج، فمسؤول عن التكاليف فقط. ومركز الربح، مثل قسم الأجهزة في متجر تجزئة، مسؤول عن الإيرادات والمصروفات معًا."
   },
   {
     "unit": 16,
@@ -405,7 +573,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Allocated fixed overhead should not be included in internal\nreports based on a responsibility accounting system because\nit cannot be controlled by a manager of a responsibility center.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ينبغي ألا تتضمن التقارير الداخلية الدورية المعدة لتقييم الأداء وفق نظام محاسبة المسؤولية:",
+    "choicesAr": [
+      "التكاليف الصناعية غير المباشرة الثابتة الموزعة.",
+      "التمييز بين التكاليف القابلة وغير القابلة للرقابة.",
+      "هيكلًا تنظيميًا.",
+      "الانحرافات بين التكاليف القابلة للرقابة الفعلية والمقدرة."
+    ],
+    "explanationAr": "ينبغي عدم تضمين التكاليف الصناعية غير المباشرة الثابتة الموزعة في تقارير تقييم المسؤولية، عندما لا يستطيع مدير مركز المسؤولية التحكم فيها."
   },
   {
     "unit": 16,
@@ -422,7 +598,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Management of a profit center is responsible for revenues and\nexpenses but not invested capital. Of the four responsibility\ncenters listed, a new car sales division for a large local auto\nagency is the only one that fits this description.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل مركز ربح على أفضل وجه؟",
+    "choicesAr": [
+      "قسم تقنية المعلومات في شركة كبيرة للمنتجات الاستهلاكية.",
+      "شركة كبيرة للألعاب.",
+      "قسم عمليات الإنتاج في منشأة صغيرة لتشغيل الآلات بنظام أوامر التشغيل.",
+      "قسم بيع السيارات الجديدة لدى وكالة سيارات محلية كبيرة."
+    ],
+    "explanationAr": "إدارة مركز الربح مسؤولة عن الإيرادات والمصروفات، ولكنها ليست مسؤولة عن رأس المال المستثمر. ومن مراكز المسؤولية المعروضة، فإن قسم بيع السيارات الجديدة لدى وكالة محلية كبيرة هو الوحيد الذي ينطبق عليه هذا الوصف."
   },
   {
     "unit": 16,
@@ -439,7 +623,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Management of a cost center is, by definition, only responsible\nfor costs. To make management answerable for revenues as\nwell undercuts the purpose of sound responsibility accounting.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تشمل خصائص نظام محاسبة المسؤولية جميع ما يلي باستثناء:",
+    "choicesAr": [
+      "ضرورة ربط المسؤولية عن الأداء وفق الموازنة بالسلطة المناسبة.",
+      "تشجيع النظام مشاركة الموظفين وإشراكهم.",
+      "مسؤولية مراكز التكلفة عن الإيرادات والتكاليف المشتركة معًا.",
+      "مسؤولية كل مستوى إداري عن عمليات قسمه وموظفيه."
+    ],
+    "explanationAr": "تكون إدارة مركز التكلفة، بحكم تعريفه، مسؤولة عن التكاليف فقط. ومساءلتها عن الإيرادات أيضًا تتعارض مع غرض محاسبة المسؤولية السليمة."
   },
   {
     "unit": 16,
@@ -456,7 +648,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Responsibility costs are designed to motivate managers of a\nresponsibility center to act in the best interest of the\norganization. Therefore, the costs should be allocated only if\nthey (1) can be influenced by the actions of the center’s\nmanagement, (2) are helpful in measuring support given to the\nresponsibility center, (3) improve comparability, or (4) are used\nin product pricing. Whether the costs are from staff, line, or\nother services has no bearing on whether they should be\nallocated. Furthermore, some organizations encourage the\nuse of services such as consulting or internal audit by not\ncharging their costs to responsibility centers. See SMA 4B,\nAllocation of Service and Administrative Cost.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تحفز تكاليف المسؤولية مديري مراكز المسؤولية على العمل لمصلحة المنشأة. أي الخصائص التالية أقل إقناعًا عند اتخاذ قرار توزيع التكاليف على مراكز المسؤولية؟",
+    "choicesAr": [
+      "اقتصارها على خدمات الموظفين المتخصصين، مثل الاستشارات أو المراجعة الداخلية.",
+      "إمكانية التأثير فيها من خلال إجراءات مدير المركز.",
+      "فائدتها في قياس الدعم الذي يستخدمه مركز المسؤولية.",
+      "استخدامها في تسعير المنتجات."
+    ],
+    "explanationAr": "تهدف تكاليف المسؤولية إلى تحفيز المديرين على العمل بما يحقق مصلحة المنشأة. ولذلك ينبغي توزيع التكاليف إذا كانت (1) قابلة للتأثر بإجراءات إدارة المركز، أو (2) مفيدة في قياس الدعم المقدم إلى مركز المسؤولية، أو (3) تحسن قابلية المقارنة، أو (4) تستخدم في تسعير المنتجات. ولا يؤثر كونها تكاليف خدمات استشارية أو تشغيلية أو غيرها في قرار توزيعها بحد ذاته. كما أن بعض المنشآت تشجع استخدام خدمات مثل الاستشارات أو المراجعة الداخلية بعدم تحميل تكاليفها على مراكز المسؤولية. راجع SMA 4B، توزيع تكاليف الخدمات والإدارة."
   },
   {
     "unit": 16,
@@ -473,7 +673,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The departmental budget contains only revenue amounts, no\ncosts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى مدير فريق مبيعات الاتصالات موازنة القسم التالية:\nفواتير المكالمات بعيدة المدى $350,000\nفواتير بطاقات الهاتف 75,000\nفواتير المكالمات المجانية 265,000\nما الوصف الأنسب لمركز المسؤولية؟",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز إيراد.",
+      "مركز ربح.",
+      "مركز استثمار."
+    ],
+    "explanationAr": "تحتوي موازنة القسم على مبالغ الإيرادات فقط، دون تكاليف."
   },
   {
     "unit": 16,
@@ -490,7 +698,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Responsibility accounting stresses that managers should only\nbe held responsible for factors under their control. To achieve\nthis objective, the operations of the business are broken down\ninto responsibility centers. Costs are classified as controllable\nand noncontrollable to assign responsibility. The assignment\nof responsibility implies that some revenues and costs can be\nchanged through effective management. A responsibility\naccounting system should have certain controls that provide\nfor feedback reports indicating deviations from expectations.\nManagement may then focus on those deviations for either\nreinforcement or correction.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم منشأة نظام تقارير داخلية يزود مديري الأقسام بمعلومات عن الإيرادات والتكاليف المتعلقة فقط بالبنود الخاضعة لرقابتهم. ولا تدرج البنود غير الخاضعة لرقابة المدير في تقارير الأداء. ماذا تسمى هذه الطريقة المحاسبية؟",
+    "choicesAr": [
+      "تقارير هامش المساهمة.",
+      "تقارير القطاعات.",
+      "محاسبة التكاليف بالتحميل الكلي.",
+      "محاسبة المسؤولية."
+    ],
+    "explanationAr": "تؤكد محاسبة المسؤولية أن المديرين ينبغي أن يساءلوا فقط عن العوامل الخاضعة لرقابتهم. ولتحقيق هذا الهدف تقسم عمليات المنشأة إلى مراكز مسؤولية، وتصنف التكاليف إلى قابلة وغير قابلة للرقابة لإسناد المسؤولية. ويعني إسناد المسؤولية إمكانية تغيير بعض الإيرادات والتكاليف من خلال الإدارة الفعالة. وينبغي أن يتضمن النظام ضوابط تتيح تقارير تغذية راجعة تبين الانحرافات عن التوقعات. ويمكن للإدارة التركيز على تلك الانحرافات لتعزيز الأداء أو تصحيحه."
   },
   {
     "unit": 16,
@@ -507,7 +723,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A profit center is responsible for revenues and expenses.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتمثل دور مدير التسويق في قسم التسويق بمجمع رياضي ترفيهي محلي في الإعلان عن الفعاليات ومقابلة العملاء المحتملين والتخطيط للفعاليات المستقبلية. وهو مسؤول عن إيرادات كل فعالية وتكاليفها ويرفع تقاريره إلى مدير المجمع. أي أنواع مراكز المسؤولية يمثل قسم التسويق؟",
+    "choicesAr": [
+      "مركز استثمار.",
+      "مركز تكلفة.",
+      "مركز ربح.",
+      "مركز إيراد."
+    ],
+    "explanationAr": "مركز الربح مسؤول عن الإيرادات والمصروفات."
   },
   {
     "unit": 16,
@@ -524,7 +748,15 @@
     ],
     "answerIndex": 1,
     "explanation": "An investment center is responsible for revenues, expenses,\nand invested capital. Thus, a manager accountable for both\nincome statement and balance sheet items is responsible for\nan investment center since his or her responsibilities include\nrevenues, expenses, and invested capital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "المدير المسؤول عن بنود قائمة الدخل وقائمة المركز المالي معًا يدير:",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز استثمار.",
+      "مركز ربح.",
+      "مركز إيراد."
+    ],
+    "explanationAr": "مركز الاستثمار مسؤول عن الإيرادات والمصروفات ورأس المال المستثمر. لذلك فإن المدير المسؤول عن بنود قائمة الدخل وقائمة المركز المالي يدير مركز استثمار، لأن مسؤولياته تشمل الإيرادات والمصروفات ورأس المال المستثمر."
   },
   {
     "unit": 16,
@@ -541,7 +773,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A revenue center is responsible for revenues only. Since the\nstore managers are only responsible for generating sales,\nassessing based on revenues is appropriate.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "توسع شركة مستحضرات تجميل حضورها التسويقي من خلال إنشاء متاجر داخل سلسلة متاجر وطنية متعددة الأقسام. وتعين الشركة مديري متاجرها المسؤولين عن تحقيق المبيعات، وتدفع إيجارًا لكل قدم مربع للمتجر المضيف. لأغراض تقييم أداء المديرين، ما التصنيف الأنسب لكل متجر مستحضرات تجميل؟",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز إيراد.",
+      "مركز ربح.",
+      "مركز استثمار."
+    ],
+    "explanationAr": "مركز الإيراد مسؤول عن الإيرادات فقط. وبما أن مديري المتاجر مسؤولون فقط عن تحقيق المبيعات، فإن تقييمهم على أساس الإيرادات مناسب."
   },
   {
     "unit": 16,
@@ -558,7 +798,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A cost center is only responsible for costs. The maintenance\ndepartment of a hotel typically only incurs costs and therefore\nwould likely be considered a cost center.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يعد قسم الصيانة في فندق مثالًا على:",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز إيراد.",
+      "مركز ربح.",
+      "مركز استثمار."
+    ],
+    "explanationAr": "مركز التكلفة مسؤول عن التكاليف فقط. ويتحمل قسم الصيانة في الفندق عادةً تكاليف فقط، ولذلك يعد غالبًا مركز تكلفة."
   },
   {
     "unit": 16,
@@ -575,7 +823,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A profit center is responsible for both revenues and expenses\nbut not for the amount of capital invested. The plant manager\nhas control over manufacturing costs (an expense) and prices\nfor products manufactured (a source of revenue). Accordingly,\n(s)he is directing a profit center.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتوقع شركة من مدير مصنعها التحكم في تكاليف التصنيع وتحديد أسعار المنتجات المصنعة. على أي نوع من مراكز المسؤولية يُقيّم مدير المصنع؟",
+    "choicesAr": [
+      "مركز ربح.",
+      "مركز تكلفة.",
+      "مركز إيراد.",
+      "مركز استثمار."
+    ],
+    "explanationAr": "مركز الربح مسؤول عن الإيرادات والمصروفات معًا وليس عن مقدار رأس المال المستثمر. ويتحكم مدير المصنع في تكاليف التصنيع (مصروفات) وأسعار المنتجات المصنعة (مصدر للإيرادات). ولذلك يدير مركز ربح."
   },
   {
     "unit": 16,
@@ -592,7 +848,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A profit center is responsible for revenues and expenses but\nnot for the amount of capital invested. The managers control\nservices offered and hiring. Each office therefore is a profit\ncenter because its manager is responsible for revenues and\nexpenses.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتخصص منشأة Accountants for Hire في تقديم خدمات محاسبية لمجموعة واسعة من العملاء في مناطق جغرافية متعددة. وتتنوع الخدمات والمؤهلات المطلوبة من سوق محلية إلى أخرى. ولكل مكتب جغرافي مدير يتحكم في أنواع الخدمات المحاسبية المقدمة للعملاء وتعيين الموظفين اللازمين لتقديمها. ويحدد الرئيس التنفيذي مراكز المسؤولية المناسبة لإدارة الأداء في المنشأة. بناء على هذا السيناريو، ما أفضل نوع لمركز المسؤولية لكل مكتب جغرافي؟",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز استثمار.",
+      "مركز ربح.",
+      "مركز إيراد."
+    ],
+    "explanationAr": "مركز الربح مسؤول عن الإيرادات والمصروفات، لا مقدار رأس المال المستثمر. ويتحكم المديرون في الخدمات المقدمة والتعيينات. لذلك يعد كل مكتب مركز ربح لأن مديره مسؤول عن الإيرادات والمصروفات."
   },
   {
     "unit": 16,
@@ -609,7 +873,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Common costs are the cost of products, activities, facilities,\nservices, or operations shared by two or more cost objects.\nThey are indirect costs because they cannot be traced to a\nparticular cost object in an economically feasible manner.\nHence, they must be allocated.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "التكاليف المشتركة هي:",
+    "choicesAr": [
+      "تكاليف مباشرة.",
+      "تكاليف جارية.",
+      "تكاليف قابلة للرقابة.",
+      "تكاليف غير مباشرة."
+    ],
+    "explanationAr": "التكاليف المشتركة هي تكاليف المنتجات أو الأنشطة أو المرافق أو الخدمات أو العمليات التي يشترك فيها أكثر من غرض تكلفة. وهي تكاليف غير مباشرة لأنه لا يمكن تتبعها إلى غرض تكلفة معين بطريقة مجدية اقتصاديًا. ولذلك يلزم توزيعها."
   },
   {
     "unit": 16,
@@ -626,7 +898,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A profit center is a segment of a company responsible for both\nrevenues and expenses. A profit center has the authority to\nmake decisions concerning markets (revenues) and sources\nof supply (costs).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تدرج الإيرادات القابلة للرقابة في تقرير أداء أي من المركزين التاليين؟\nمركز الربح | مركز التكلفة",
+    "choicesAr": [
+      "لا | لا",
+      "لا | نعم",
+      "نعم | لا",
+      "نعم | نعم"
+    ],
+    "explanationAr": "مركز الربح قطاع من الشركة مسؤول عن الإيرادات والمصروفات معًا. ويتمتع بصلاحية اتخاذ القرارات المتعلقة بالأسواق (الإيرادات) ومصادر التوريد (التكاليف)."
   },
   {
     "unit": 16,
@@ -643,7 +923,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A cost center is a responsibility center that is responsible for\ncosts only. This allows the management of the cost center to\nscrutinize costs more closely than if they were responsible for\nmore than just costs. As such, this represents an advantage of\na cost center rather than a disadvantage.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي لا يعد عيبًا محتملًا لمركز التكلفة؟",
+    "choicesAr": [
+      "زيادة الرقابة على التكاليف.",
+      "احتمال نقل التكاليف إلى مراكز أخرى.",
+      "احتمال تجاهل القضايا طويلة الأجل.",
+      "تعقيد توزيع تكاليف أقسام الخدمات على مراكز التكلفة."
+    ],
+    "explanationAr": "مركز التكلفة مركز مسؤولية عن التكاليف فقط. ويتيح ذلك لإدارته فحص التكاليف بدقة أكبر مما لو كانت مسؤولة عن أمور أخرى إلى جانب التكاليف. وهذا يمثل ميزة لمركز التكلفة وليس عيبًا."
   },
   {
     "unit": 16,
@@ -660,7 +948,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Investment centers are responsible for revenues, expenses,\nand invested capital. However, due to the fact that they\nusually represent only a subsidiary or division of a company,\nthey are not responsible for the overall firm’s earnings per\nshare.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "مركز الاستثمار مسؤول عن كل ما يلي باستثناء:",
+    "choicesAr": [
+      "الإيرادات.",
+      "ربحية السهم.",
+      "المصروفات.",
+      "رأس المال المستثمر."
+    ],
+    "explanationAr": "مراكز الاستثمار مسؤولة عن الإيرادات والمصروفات ورأس المال المستثمر. ولكنها عادة تمثل شركة تابعة أو قسمًا من الشركة، ولذلك لا تكون مسؤولة عن ربحية سهم المنشأة ككل."
   },
   {
     "unit": 16,
@@ -677,7 +973,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A cost center is responsible for costs only. In this case, cost\ndrivers are the relevant performance measure and the\nmanager is not evaluated on revenue, profit, or invested\ncapital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يُساءل مدير الإنتاج في شركة عن التحكم في التكاليف مع تصنيع منتجات عالية الجودة. كما يقدم توصيات لتحسين المعدات واستبدالها. وفي هذه السوق يتأثر العملاء بدرجة كبيرة بجودة المنتج. ما نوع مركز المسؤولية الذي يديره مدير الإنتاج؟",
+    "choicesAr": [
+      "مركز تكلفة.",
+      "مركز استثمار.",
+      "مركز ربح.",
+      "مركز إيراد."
+    ],
+    "explanationAr": "مركز التكلفة مسؤول عن التكاليف فقط. وفي هذه الحالة تكون محركات التكلفة مقياس الأداء الملائم، ولا يُقيّم المدير على الإيرادات أو الربح أو رأس المال المستثمر."
   },
   {
     "unit": 16,
@@ -694,7 +998,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The difficulty with common costs is that they are indirect costs\nwhose allocation may be arbitrary. A direct cause-and-effect\nrelationship between a common cost and the actions of the\ncost object to which it is allocated is desirable. Such a\nrelationship promotes acceptance of the allocation by\nmanagers who perceive the fairness of the procedure, but\nidentification of cause and effect may not be feasible.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "على أي أساس يرجح أن يتقبل المديرون توزيع التكاليف المشتركة؟",
+    "choicesAr": [
+      "السبب والنتيجة.",
+      "القدرة على تحمل التكلفة.",
+      "العدالة.",
+      "المنافع المتحققة."
+    ],
+    "explanationAr": "تكمن صعوبة التكاليف المشتركة في كونها تكاليف غير مباشرة قد يكون توزيعها اعتباطيًا. ومن المرغوب وجود علاقة سبب ونتيجة مباشرة بين التكلفة المشتركة وإجراءات غرض التكلفة الذي تحمل عليه. وتعزز هذه العلاقة قبول المديرين للتوزيع لإدراكهم عدالة الإجراء، لكن تحديد العلاقة السببية قد لا يكون ممكنًا."
   },
   {
     "unit": 16,
@@ -728,7 +1040,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Budgeted rates and standard hours allowed for output attained\n(i.e., flexible budgeting) for variable costs, and budgeted rates\nand capacity available for fixed costs, are the soundest bases\nfor allocating service department costs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي طرق التوزيع التالية تحقق أفضل حافز لأقسام الإنتاج حتى لا تقلل تقديرات استخدامها المخطط للخدمات في بداية فترة الموازنة، وتدفع أقسام الخدمات إلى كفاءة التكلفة؟",
+    "choicesAr": [
+      "استخدام المعدلات والساعات الفعلية لكل من التكاليف الثابتة والمتغيرة.",
+      "استخدام المعدلات المقدرة والساعات المعيارية المسموح بها للإنتاج المحقق للتكاليف المتغيرة، والمعدلات المقدرة والطاقة المتاحة للتكاليف الثابتة.",
+      "استخدام المعدلات والكميات المبنية على المتوسطات التاريخية طويلة الأجل لكل من التكاليف المتغيرة والثابتة.",
+      "استخدام مبلغ إجمالي مقدر بناء على تقديرات أقسام الإنتاج لكل من التكاليف المتغيرة والثابتة."
+    ],
+    "explanationAr": "تعد المعدلات المقدرة والساعات المعيارية المسموح بها للإنتاج المحقق (أي الموازنة المرنة) للتكاليف المتغيرة، والمعدلات المقدرة والطاقة المتاحة للتكاليف الثابتة، من أكثر الأسس ملاءمة لتوزيع تكاليف أقسام الخدمات."
   },
   {
     "unit": 16,
@@ -745,7 +1065,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Basing the allocation of service department cost on\nanticipated usage forces using department managers to\nrealistically assess their projected needs. Waiting until actual\nusage levels are known unfairly penalizes departments that\nhad unforeseen emergency needs arise.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ركّب مستشفى نظام حاسوب جديدًا صُمم وأُنشئ على أساس ساعات الاستخدام المتوقعة التي تحتاجها أقسام المستشفى المختلفة وفق توقعات مديريها. وجميع تكاليف تشغيل النظام تقريبًا ثابتة. ما الطريقة الأكثر انتظامًا ومنطقية لتوزيع تكاليف النظام الجديد على الأقسام؟",
+    "choicesAr": [
+      "التوزيع بالتساوي على الأقسام.",
+      "حسب عدد ساعات الاستخدام المتوقعة.",
+      "حسب الاستخدام الفعلي لكل قسم.",
+      "حسب الإيرادات التي يحققها كل قسم."
+    ],
+    "explanationAr": "إن توزيع تكاليف قسم الخدمات على أساس الاستخدام المتوقع يدفع مديري الأقسام المستفيدة إلى تقييم احتياجاتهم المتوقعة بواقعية. أما الانتظار حتى معرفة الاستخدام الفعلي فقد يحمّل بصورة غير عادلة الأقسام التي ظهرت لديها احتياجات طارئة غير متوقعة."
   },
   {
     "unit": 16,
@@ -762,7 +1090,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Under the stand-alone method, the common cost is allocated\nto each cost object on a proportionate basis. Because each\ndepartment is going to share the new equipment equally, each\ndepartment should be allocated 50% of the cost.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "اشترى القسم المالي جهاز نسخ ملونًا جديدًا مقابل $10,000 للمساعدة في إعداد التقارير المطلوبة. وكان قسم تقنية المعلومات يخطط لشراء جهاز مماثل مقابل $10,000 إضافية، لكنه أدرك أن موارد الجهاز الذي اشتراه القسم المالي تكفي لاستخدام القسمين بالتساوي. لتوزيع التكلفة المشتركة للمعدات بعدالة، ينبغي للمراقب المالي استخدام:",
+    "choicesAr": [
+      "طريقة التكلفة الإضافية وتحميل $10,000 على القسم المالي.",
+      "طريقة التكلفة المستقلة وتحميل $5,000 على كل قسم.",
+      "طريقة مجمل الربح الثابت وتحميل $5,000 على كل قسم.",
+      "طريقة صافي القيمة القابلة للتحقق وتحميل $10,000 على القسم المالي."
+    ],
+    "explanationAr": "وفق طريقة التكلفة المستقلة توزع التكلفة المشتركة على كل غرض تكلفة على أساس نسبي. ولأن القسمين سيشتركان في استخدام المعدات الجديدة بالتساوي، ينبغي تحميل كل قسم 50% من التكلفة."
   },
   {
     "unit": 16,
@@ -796,7 +1132,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Under the stand-alone method, the common costs are\nallocated by weighting the costs of each user as a separate\nentity. The common cost is allocated to each cost object on a\nproportionate basis.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إذا وزعت شركة التكاليف المشتركة بترجيح تكلفة كل مستخدم كما لو كان كيانًا مستقلًا، فأي طرق توزيع التكاليف تستخدم؟",
+    "choicesAr": [
+      "طريقة التكلفة الإضافية.",
+      "الطريقة التبادلية.",
+      "طريقة التكلفة المستقلة.",
+      "طريقة التوزيع التنازلي."
+    ],
+    "explanationAr": "وفق طريقة التكلفة المستقلة، توزع التكاليف المشتركة بترجيح تكلفة كل مستخدم كما لو كان كيانًا مستقلًا. وتحمل التكلفة المشتركة على كل غرض تكلفة بنسبة محددة."
   },
   {
     "unit": 16,
@@ -813,7 +1157,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Long-term cost per unit is a business metric that represents\nthe average cost per unit of output over the long run. Whether\ncost allocations are included in the calculation of long-term\ncost per unit or not will not affect the fairness of the common\ncost allocation. Therefore, it will not affect the performance\nevaluation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند تقييم الأداء في حالة توزيع التكاليف المشتركة على قطاعات الأعمال، ينبغي مراعاة جميع المسائل التالية باستثناء:",
+    "choicesAr": [
+      "عدم إدراج التكاليف الموزعة في حساب تكلفة الوحدة طويلة الأجل.",
+      "عدم خضوع التكاليف المشتركة لرقابة مديري القطاعات.",
+      "إمكانية تأثر التوزيع بمحركات التكلفة التي تستخدمها قطاعات أخرى.",
+      "احتمال عدم وجود علاقة سبب ونتيجة بين التكلفة الموزعة وعمليات القطاع."
+    ],
+    "explanationAr": "تكلفة الوحدة طويلة الأجل مقياس أعمال يمثل متوسط تكلفة وحدة المخرجات على المدى الطويل. وسواء أدرجت التكاليف الموزعة في حساب تكلفة الوحدة طويلة الأجل أم لا، فإن ذلك في حد ذاته لا يؤثر في عدالة توزيع التكلفة المشتركة. ومن ثم لا يؤثر في تقييم الأداء وفق سياق السؤال."
   },
   {
     "unit": 16,
@@ -830,7 +1182,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Using the incremental cost allocation method, the amount\nallocated to Division 3 would be the costs of Divisions 1 and 2\nsubtracted from the total cost. Therefore, the amount allocated\nto Division 3 would be $10,700 ($480,700 – $325,000 –\n$145,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تدير شركة مراكز ربح منفصلة، يبيع كل منها منتجًا مميزًا. ويستأجر كل قسم حاليًا مستودعه الخاص وفق البيانات التالية:\nالقسم | التكلفة السنوية | المساحة المطلوبة بالقدم المربع\nالقسم 1 | $325,000 | 65,000\nالقسم 2 | 145,000 | 30,000\nالقسم 3 | 30,000 | 5,000\nأمام الشركة فرصة لاستئجار مستودع مساحته 110,000 قدم مربع مقابل $480,700 سنويًا. وستشترك الأقسام جميعها في استخدامه، مع تخصيص المساحة الإضافية غير المستخدمة للنمو المتوقع للقسم 3. إذا استخدمت الشركة طريقة توزيع التكلفة الإضافية لتوزيع تكلفة المستودع الكبير البالغة $480,700، فما المبلغ المحمل على القسم 3؟",
+    "choicesAr": [
+      "$10,700",
+      "$24,035",
+      "$28,842",
+      "$65,550"
+    ],
+    "explanationAr": "باستخدام طريقة توزيع التكلفة الإضافية، يكون المبلغ المحمل على القسم 3 هو إجمالي التكلفة مطروحًا منه تكاليف القسمين 1 و2. وبالتالي يكون المبلغ المحمل على القسم 3 هو $10,700 ($480,700 – $325,000 – $145,000)."
   },
   {
     "unit": 16,
@@ -847,7 +1207,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Controllable costs can be affected by the efforts of a manager.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "التكاليف القابلة للرقابة هي التكاليف التي:",
+    "choicesAr": [
+      "تقرر الإدارة تحملها في الفترة الحالية لتحقيق أهداف بخلاف تنفيذ طلبات العملاء.",
+      "يرجح أن تتأثر بمقدار الاهتمام الذي يوليها إياه مدير محدد.",
+      "تتغير إجمالًا استجابة لتغيرات صغيرة في معدل استخدام الطاقة.",
+      "لا تتأثر بالقرارات الإدارية الحالية."
+    ],
+    "explanationAr": "التكاليف القابلة للرقابة يمكن أن تتأثر بجهود المدير."
   },
   {
     "unit": 16,
@@ -864,7 +1232,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Controllable expenses are directly regulated by a manager of\na responsibility center at a given level of production within a\ngiven time span.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "المصروف القابل للرقابة:",
+    "choicesAr": [
+      "مصروف مستقبلي متوقع يختلف بين البدائل المختلفة.",
+      "مصروف لا يختلف مبلغه الفعلي عادة عن المبلغ المعياري (المقدر).",
+      "مصروف يمكن التأثير فيه مباشرة عند مستوى معين من السلطة الإدارية خلال فترة زمنية محددة.",
+      "مصروف يبقى شبه متغير في مجموعه ضمن النطاق الملائم خلال فترة محددة."
+    ],
+    "explanationAr": "يتحكم مدير مركز المسؤولية مباشرة في المصروفات القابلة للرقابة عند مستوى إنتاج معين وخلال فترة زمنية محددة."
   },
   {
     "unit": 16,
@@ -881,7 +1257,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The most effective way to encourage more use of a service is\nto keep the user from having to bear the cost of the service.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ترغب إدارة شركة في تشجيع جميع الأقسام الأخرى على الاستعانة بالقسم القانوني عندما تستدعي الظروف ذلك. لتحقيق هذا الهدف، ينبغي أن تكون تكاليف القسم القانوني:",
+    "choicesAr": [
+      "موزعة على المستخدمين حسب التكلفة الفعلية للساعات المستخدمة.",
+      "موزعة على المستخدمين حسب التكلفة المقدرة للساعات المستخدمة فعليًا.",
+      "موزعة على المستخدمين حسب التكلفة المعيارية لنوع الخدمة المقدمة.",
+      "متحملة كمصروف عام على مستوى الشركة."
+    ],
+    "explanationAr": "من أكثر الطرق فعالية لتشجيع زيادة استخدام خدمة ما عدم تحميل المستخدم تكلفة تلك الخدمة."
   },
   {
     "unit": 16,
@@ -898,7 +1282,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The Financial Consulting Division has the fewest employees.\nUsing that as the basis for allocation would therefore be the\nmost advantageous.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى منشأة ضريبية أقسام الامتثال والتخطيط الضريبي والاستشارات المالية. بناء على بيانات الأقسام التالية، أي أسس توزيع مصروفات الشركة المشتركة يرجح أن يكون الأقل تأثيرًا سلوكيًا سلبيًا على مدير قسم الاستشارات المالية؟\nالبيان | الامتثال | التخطيط الضريبي | الاستشارات المالية\nالإيرادات | $4,500,000 | $6,000,000 | $4,500,000\nالمصروفات المتغيرة | 1,500,000 | 3,750,000 | 2,250,000\nعدد الموظفين | 68 | 76 | 56",
+    "choicesAr": [
+      "الإيرادات.",
+      "هامش المساهمة.",
+      "التوزيع بالتساوي.",
+      "عدد الموظفين."
+    ],
+    "explanationAr": "يضم قسم الاستشارات المالية أقل عدد من الموظفين. ولذلك يكون استخدام عدد الموظفين أساسًا للتوزيع هو الأكثر ملاءمة لمصلحته."
   },
   {
     "unit": 16,
@@ -915,7 +1307,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Segment margin is the contribution margin for a segment of a\nbusiness minus fixed costs. It is a measure of long-run\nprofitability. Thus, an allocation of the corporate officers’\nsalaries should not be included in segment margin because\nthey are neither variable costs nor fixed costs that can be\nrationally allocated to the segment. Other items that are often\nnot allocated include corporate income taxes, interest,\ncompany-wide R&D expenses, and central administration\ncosts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي ينبغي ألا يدخل ضمن هامش قطاع الأسلاك في شركة صناعية؟",
+    "choicesAr": [
+      "صافي مبيعات قطاع الأسلاك.",
+      "مصروفات البيع الثابتة لقطاع الأسلاك.",
+      "مصروفات البيع المتغيرة لقطاع الأسلاك.",
+      "نصيب قطاع الأسلاك من راتب رئيس الشركة الصناعية."
+    ],
+    "explanationAr": "هامش القطاع هو هامش مساهمة قطاع الأعمال مطروحًا منه تكاليفه الثابتة الخاصة به، وهو مقياس للربحية طويلة الأجل. ولذلك لا ينبغي إدراج حصة من رواتب مسؤولي الإدارة العامة ضمن هامش القطاع؛ لأنها ليست تكاليف متغيرة ولا تكاليف ثابتة يمكن تخصيصها للقطاع على أساس منطقي. ومن البنود الأخرى التي لا توزع غالبًا ضرائب دخل الشركة والفوائد ومصروفات البحث والتطوير على مستوى الشركة وتكاليف الإدارة المركزية."
   },
   {
     "unit": 16,
@@ -932,7 +1332,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The performance of the segment is judged on all costs\nassigned to it, but the segment manager is only judged on\ncosts that (s)he can control. Some fixed costs are imposed on\nsegments by the organization’s upper management, and they\nare thus beyond the segment manager’s control. These direct\ncosts controllable by others make up the difference between\nsegment manager performance and segment performance.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند استخدام نموذج هامش المساهمة لأغراض التقارير الداخلية، ما الفرق الرئيسي بين أداء مدير القطاع وأداء القطاع نفسه؟",
+    "choicesAr": [
+      "التكاليف الثابتة غير الموزعة.",
+      "التكاليف المتغيرة المباشرة لإنتاج المنتج.",
+      "التكاليف الثابتة المباشرة التي يتحكم فيها مدير القطاع.",
+      "التكاليف الثابتة المباشرة التي يتحكم فيها آخرون."
+    ],
+    "explanationAr": "يقيم أداء القطاع على أساس جميع التكاليف المنسوبة إليه، بينما يقيم مديره على أساس التكاليف التي يستطيع التحكم فيها فقط. وتفرض الإدارة العليا بعض التكاليف الثابتة على القطاعات، فتخرج عن نطاق رقابة مدير القطاع. وتمثل هذه التكاليف المباشرة التي يتحكم فيها آخرون الفرق بين أداء المدير وأداء القطاع."
   },
   {
     "unit": 16,
@@ -949,7 +1357,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A profit center is a segment of a company responsible for both\nrevenues and expenses. A profit center has the authority to\nmake decisions concerning markets (revenues) and sources\nof supplies (costs). However, the profit center’s manager does\nnot control his or her salary, investment and the resulting\ncosts (e.g., depreciation of plant assets), or expenses incurred\nat the corporate level. Consequently, profit center No. 12 is\nmost likely to control the $84,000 contribution margin (Sales –\nVariable costs) but not the other items in the summarized\nincome statement.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتضمن قائمة دخل مركز الربح رقم 12 في إحدى المنشآت لشهر أغسطس ما يلي:\nهامش المساهمة $84,000\nراتب المدير 24,000\nإهلاك المرافق 9,600\nمصروفات الشركة الموزعة 6,000\nأي المبالغ التالية يرجح أن يستطيع مدير مركز الربح التحكم فيه؟",
+    "choicesAr": [
+      "$84,000",
+      "$68,400",
+      "$60,000",
+      "$44,400"
+    ],
+    "explanationAr": "مركز الربح قطاع من الشركة مسؤول عن الإيرادات والمصروفات معًا، وله صلاحية اتخاذ القرارات بشأن الأسواق (الإيرادات) ومصادر التوريد (التكاليف). غير أن مدير مركز الربح لا يتحكم في راتبه أو الاستثمار والتكاليف الناتجة عنه (مثل إهلاك أصول المصنع) أو المصروفات المتكبدة على مستوى الشركة. لذلك يرجح أن يكون مركز الربح رقم 12 قادرًا على التحكم في هامش المساهمة البالغ $84,000 (المبيعات – التكاليف المتغيرة)، وليس البنود الأخرى في قائمة الدخل المختصرة."
   },
   {
     "unit": 16,
@@ -966,7 +1382,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A cost center is a responsibility center that is responsible for\ncosts only. Of the alternatives given, variance analysis is the\nonly one that can be used in a cost center. Variance analysis\ninvolves comparing actual costs with predicted or standard\ncosts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الأساليب التالية هو الأنسب لتقييم الأداء الإداري لقسم يعمل بوصفه مركز تكلفة؟",
+    "choicesAr": [
+      "نسبة العائد على الأصول.",
+      "نسبة العائد على الاستثمار.",
+      "طريقة فترة الاسترداد.",
+      "تحليل الانحرافات."
+    ],
+    "explanationAr": "مركز التكلفة مركز مسؤولية عن التكاليف فقط. ومن البدائل المعروضة، فإن تحليل الانحرافات هو الأسلوب المناسب لمركز التكلفة. ويتضمن مقارنة التكاليف الفعلية بالتكاليف المتوقعة أو المعيارية."
   },
   {
     "unit": 16,
@@ -983,7 +1407,15 @@
     ],
     "answerIndex": 3,
     "explanation": "To be effective, a performance measure should be based on a\ncause-and-effect relationship between the outcome being\nmeasured and a driver that is under the supervisor’s control.\nThe supervisor has no control over the number or amount of\nclaims submitted by customers.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يُقيّم أداء مشرف معالجة المطالبات في نظام للرعاية الصحية بمقاييس متنوعة اتفق عليها مسبقًا مع المدير العام. وطلب المدير العام من المشرف اقتراح عدة مقاييس لتقييم أداء وحدته في السنة المقبلة. أي المقاييس التالية يرجح أن يكون الأقل تأثيرًا إيجابيًا في تحفيز المشرف وأدائه؟",
+    "choicesAr": [
+      "تكلفة معالجة المطالبة الواحدة.",
+      "متوسط وقت معالجة المطالبة الواحدة.",
+      "نسبة المطالبات المعالجة بدقة من المرة الأولى.",
+      "إجمالي القيمة النقدية للمطالبات المعالجة شهريًا."
+    ],
+    "explanationAr": "لكي يكون مقياس الأداء فعالًا، ينبغي أن يقوم على علاقة سبب ونتيجة بين النتيجة المقاسة ومحرك يخضع لرقابة المشرف. ولا يتحكم المشرف في عدد المطالبات التي يقدمها العملاء أو قيمتها."
   },
   {
     "unit": 16,
@@ -1000,7 +1432,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Unlike the other choices, the drivers of all three measures are\nunder the control of the shipping manager. Also, each\nmeasure is linked directly to an operational goal of the\nshipping department.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتولى مدير الشحن لدى موزع إدارة العاملين وجميع معدات النقل المرتبطة بتنفيذ طلبات منتجات المخابز الواردة من تجار التجزئة المحليين وتسليمها إليهم. وتحدد معدلات الأجور بموجب عقد نقابي. أي مجموعة من مجموعات مقاييس الأداء الثلاثة التالية يرجح أن تحقق أعلى مستوى من توافق الأهداف؟",
+    "choicesAr": [
+      "تكلفة العمل لكل طلب؛ تكلفة النقل لكل طلب؛ عدد الطلبات المنجزة يوميًا.",
+      "نسبة الطلبات المنفذة في الموعد؛ نسبة الطلبات المنفذة بدقة؛ متوسط تكلفة تنفيذ الطلب وتسليمه.",
+      "رضا العملاء؛ الوقت المستغرق لإنجاز الطلب؛ نسبة الطلبات المنفذة بدقة.",
+      "الطلبات المنجزة لكل موظف يوميًا؛ إصابات الموظفين لكل ساعة عمل؛ عدد حوادث المركبات سنويًا."
+    ],
+    "explanationAr": "بخلاف البدائل الأخرى، فإن محركات المقاييس الثلاثة جميعها تقع ضمن نطاق رقابة مدير الشحن في سياق السؤال. كما يرتبط كل مقياس مباشرة بهدف تشغيلي لقسم الشحن."
   },
   {
     "unit": 16,
@@ -1017,7 +1457,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The level of difficulty experienced by users with a new\nsoftware release is not under the control of the hotline\nmanager.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تنتج شركة برمجيات برامج للمستخدمين الأفراد والمنشآت الصغيرة. ويتولى مدير قسم الخط الساخن للعملاء الإجابة عن استفساراتهم المتعلقة بالبرامج التي تنتجها جميع أقسام الشركة. لتعزيز توافق الأهداف، أي المقاييس التالية هو الأقل ملاءمة لتقييم أداء المدير؟",
+    "choicesAr": [
+      "متوسط الوقت اللازم لتقديم إجابة أو حل للعميل.",
+      "عدد الاتصالات بالخط الساخن لكل إصدار جديد من البرامج.",
+      "متوسط وقت انتظار العميل على الخط.",
+      "عدد شكاوى العملاء الناتجة عن إجابات غير صحيحة قدمت لهم."
+    ],
+    "explanationAr": "لا يخضع مستوى الصعوبة التي يواجهها المستخدمون مع الإصدار الجديد من البرامج لرقابة مدير الخط الساخن."
   },
   {
     "unit": 16,
@@ -1034,7 +1482,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A repair and maintenance function is a service department,\ni.e., a cost center. A nonfinancial measure of performance is\nappropriate.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي ينبغي استخدامه لتقييم أداء قسم الإصلاح والصيانة المسؤول عن إصلاح معدات الإنتاج في منشأة تصنع لوحات مفاتيح الحاسوب؟",
+    "choicesAr": [
+      "الانحراف بين صافي دخل المنشأة المقدر والفعلي.",
+      "إجمالي انحرافات التكاليف الصناعية غير المباشرة.",
+      "انحرافات حجم التكاليف الصناعية غير المباشرة الثابتة.",
+      "سرعة الاستجابة ودرجة رضا أقسام الإنتاج."
+    ],
+    "explanationAr": "تعد وظيفة الإصلاح والصيانة قسم خدمات، أي مركز تكلفة. ومن الملائم استخدام مقياس أداء غير مالي."
   },
   {
     "unit": 16,
@@ -1051,7 +1507,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Using the budgeted rate times actual hours of usage would\nreward those departments who budgeted their computer\nusage carefully while appropriately charging those who\nexceeded their budgets.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كُلّف مدير تقنية المعلومات في قسم خدمات الحوسبة بجامعة بالمساعدة على الحد من مشكلة تجاوز التكاليف المتكررة بسبب استخدام الحاسوب غير المنضبط من جانب المستخدمين، دون الحد من استخدام تقنية المعلومات في البحث والتدريس. لضمان توافق الأهداف، أي قواعد التوزيع التالية ينبغي استخدامها لتحميل تكاليف قسم خدمات الحوسبة على الأقسام الأخرى بالجامعة؟",
+    "choicesAr": [
+      "المعدل الفعلي مضروبًا في ساعات استخدام الحاسوب الفعلية.",
+      "المعدل الفعلي مضروبًا في ساعات استخدام الحاسوب المقدرة.",
+      "المعدل المقدر مضروبًا في ساعات استخدام الحاسوب الفعلية.",
+      "المعدل المقدر مضروبًا في ساعات استخدام الحاسوب المقدرة."
+    ],
+    "explanationAr": "استخدام المعدل المقدر مضروبًا في ساعات الاستخدام الفعلية يحفز الأقسام على ضبط استخدامها للحاسوب وفق الموازنة، مع تحميل الأقسام التي تتجاوز موازناتها بتكلفة استخدامها الإضافي على أساس المعدل المقدر."
   },
   {
     "unit": 16,
@@ -1085,7 +1549,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Customer A has a customer level operating profit of $2.50/unit\n[($100,000 sales – $50,000 cost of goods sold – $10,000\ndelivery cost – $15,000 order taking) ÷ 10,000 units], which is\nthe highest. Customer level operating profit only includes\ndirect customer costs, such as cost of goods sold, order\ntaking, and delivery costs. Allocated costs, such as\ndepreciation, utilities, and administrative costs, are not\nincluded.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي تفاصيل الإيرادات والمصروفات لأربعة عملاء:\nالبيان | العميل A | العميل B | العميل C | العميل D\nالوحدات المباعة | 10,000 | 20,000 | 35,000 | 50,000\nالمبيعات | $100,000 | $150,000 | $200,000 | $250,000\nتكلفة البضاعة المباعة | 50,000 | 60,000 | 70,000 | 75,000\nتكلفة التوصيل | 10,000 | 25,000 | 30,000 | 50,000\nاستلام الطلبات | 15,000 | 20,000 | 25,000 | 30,000\nالمصروفات الإدارية | 30,000 | 30,000 | 30,000 | 30,000\nالإهلاك | 20,000 | 20,000 | 20,000 | 20,000\nالمرافق | 10,000 | 10,000 | 10,000 | 10,000\nالربح/الخسارة | (35,000) | (15,000) | 15,000 | 35,000\nأي العملاء يحقق أكبر ربح تشغيلي على مستوى العميل لكل وحدة مباعة؟",
+    "choicesAr": [
+      "العميل A.",
+      "العميل B.",
+      "العميل C.",
+      "العميل D."
+    ],
+    "explanationAr": "يحقق العميل A ربحًا تشغيليًا على مستوى العميل قدره $2.50 لكل وحدة [($100,000 مبيعات – $50,000 تكلفة البضاعة المباعة – $10,000 تكلفة التوصيل – $15,000 استلام الطلبات) ÷ 10,000 وحدة]، وهو الأعلى. ولا يتضمن الربح التشغيلي على مستوى العميل إلا التكاليف المباشرة المتعلقة به، مثل تكلفة البضاعة المباعة واستلام الطلبات والتوصيل. ولا تدرج التكاليف الموزعة مثل الإهلاك والمرافق والمصروفات الإدارية."
   },
   {
     "unit": 16,
@@ -1102,7 +1574,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Gross profit of Group 2 is $600,000. Operating loss results\nfrom deducting order processing costs and delivery costs. If\nthe company charges a separate fee for delivery of small\nquantities, delivery costs of Group 2 can be reduced or\neliminated.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قسمت شركة عملاءها إلى مجموعتين. تضم المجموعة 1 نسبة 20% من العملاء الأكثر ولاءً واعتمادية، وتضم المجموعة 2 نسبة 80% من العملاء، وهم إما عملاء صغار أو عملاء أكبر يطلبون كميات صغيرة لاختبار المنتج قبل تقديم طلبات أكبر. وتظهر أحدث النتائج أدناه:\nالبيان | المجموعة 1 | المجموعة 2\nالمبيعات | $7,500,000 | $2,000,000\nخصومات المبيعات | 375,000 | 0\nتكلفة المبيعات | 5,250,000 | 1,400,000\nمعالجة الطلبات | 40,000 | 150,000\nالتوصيل | 120,000 | 500,000\nالدخل (الخسارة) | $1,715,000 | $(50,000)\nما أفضل طريقة لتحسين ربحية الشركة؟",
+    "choicesAr": [
+      "فرض رسم منفصل لتوصيل الكميات الصغيرة.",
+      "إيقاف المبيعات لعملاء المجموعة 2.",
+      "إلغاء الخصومات لعملاء المجموعة 1.",
+      "رفع سعر بيع المنتج."
+    ],
+    "explanationAr": "يبلغ مجمل ربح المجموعة 2 مبلغ $600,000. وتنتج الخسارة التشغيلية عن خصم تكاليف معالجة الطلبات والتوصيل. وإذا فرضت الشركة رسمًا منفصلًا لتوصيل الكميات الصغيرة، فقد ينخفض صافي عبء تكاليف توصيل المجموعة 2 أو تتم تغطيته."
   },
   {
     "unit": 16,
@@ -1119,7 +1599,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Residual income is the excess of operating income over a\ntargeted amount equal to an imputed interest charge on\ninvested capital. The rate used ordinarily is set as a target\nreturn by management but is often equal to the weighted\naverage cost of capital. Some entities prefer to measure\nmanagerial performance in terms of the amount of residual\nincome rather than the percentage ROI because the firm will\nbenefit from expansion as long as residual income is earned.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما أفضل وصف لمعدل الفائدة المحتسبة المستخدم في أسلوب الدخل المتبقي لتقييم الأداء؟",
+    "choicesAr": [
+      "متوسط معدل الإقراض للسنة محل التقييم.",
+      "المتوسط المرجح التاريخي لتكلفة رأس مال الشركة.",
+      "العائد المستهدف على الاستثمار الذي تحدده إدارة الشركة.",
+      "متوسط العائد على استثمارات الشركة خلال السنوات الماضية."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة الدخل التشغيلي على المبلغ المستهدف المساوي لتكلفة الفائدة المحتسبة على رأس المال المستثمر. وتحدد الإدارة عادة المعدل باعتباره عائدًا مستهدفًا، وغالبًا ما يساوي المتوسط المرجح لتكلفة رأس المال. وتفضل بعض المنشآت قياس الأداء الإداري بمبلغ الدخل المتبقي بدلًا من نسبة العائد على الاستثمار، لأن المنشأة تستفيد من التوسع ما دام يحقق دخلًا متبقيًا موجبًا."
   },
   {
     "unit": 16,
@@ -1136,7 +1624,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Residual income is the excess of operating income (a pretax\namount) over a targeted amount equal to an imputed interest\ncharge on invested capital. Using assets of $500,000 as the\ninvestment base and a cost of capital of 6%, the computer\nservice center must earn $30,000 on those assets to cover the\ncost of capital. Given that operating income was only $25,000,\nresidual income is $(5,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كانت الإحصاءات التشغيلية التالية لمركز خدمات الحاسوب خلال الشهر:\nالمبيعات $450,000\nالدخل التشغيلي 25,000\nصافي الربح بعد الضرائب 8,000\nإجمالي الأصول 500,000\nحقوق المساهمين 200,000\nتكلفة رأس المال 6%\nبناء على المعلومات السابقة، أي العبارات التالية صحيحة؟ يحقق مركز خدمات الحاسوب:",
+    "choicesAr": [
+      "عائدًا على الاستثمار بنسبة 4%.",
+      "دخلًا متبقيًا قدره $(5,000).",
+      "عائدًا على الاستثمار بنسبة 1.6%.",
+      "دخلًا متبقيًا قدره $(22,000)."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة الدخل التشغيلي (قبل الضريبة) على مبلغ مستهدف يعادل الفائدة المحتسبة على رأس المال المستثمر. باستخدام أصول قدرها $500,000 أساسًا للاستثمار وتكلفة رأس مال 6% للفترة وفق افتراض المسألة، يجب أن يحقق المركز $30,000 على هذه الأصول لتغطية تكلفة رأس المال. وبما أن الدخل التشغيلي بلغ $25,000 فقط، فإن الدخل المتبقي يساوي $(5,000)."
   },
   {
     "unit": 16,
@@ -1153,7 +1649,15 @@
     ],
     "answerIndex": 3,
     "explanation": "ROI equals income divided by invested capital. If a company\nis already profitable, increasing sales and expenses by the\nsame percentage will increase ROI. For example, if a\ncompany has sales of $100 and expenses of $80, its net\nincome is $20. Given invested capital of $100, ROI is 20%\n($20 ÷ $100). If sales and expenses both increase 10% to\n$110 and $88, respectively, net income increases to $22. ROI\nwill then be 22% ($22 ÷ $100).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن لمنشأة تحقق ربحًا أن تزيد عائدها على الاستثمار (ROI) من خلال:",
+    "choicesAr": [
+      "زيادة إيرادات المبيعات والمصروفات التشغيلية بالمبلغ النقدي نفسه.",
+      "خفض إيرادات المبيعات والمصروفات التشغيلية بالنسبة المئوية نفسها.",
+      "زيادة الاستثمار والمصروفات التشغيلية بالمبلغ النقدي نفسه.",
+      "زيادة إيرادات المبيعات والمصروفات التشغيلية بالنسبة المئوية نفسها."
+    ],
+    "explanationAr": "يساوي العائد على الاستثمار الدخل مقسومًا على رأس المال المستثمر. فإذا كانت الشركة تحقق ربحًا بالفعل، فإن زيادة المبيعات والمصروفات بالنسبة المئوية نفسها تزيد العائد على الاستثمار مع ثبات رأس المال المستثمر. فمثلًا، إذا بلغت المبيعات $100 والمصروفات $80، فإن صافي الدخل $20. وإذا كان رأس المال المستثمر $100، فإن العائد على الاستثمار 20% ($20 ÷ $100). وإذا زادت المبيعات والمصروفات كلتاهما بنسبة 10% لتصبحا $110 و$88 على الترتيب، يرتفع صافي الدخل إلى $22، ويصبح العائد على الاستثمار 22% ($22 ÷ $100)."
   },
   {
     "unit": 16,
@@ -1170,7 +1674,15 @@
     ],
     "answerIndex": 3,
     "explanation": "An investment center’s ROI is its operating income divided by\nits average invested capital. The Western Division’s operating\nincome is $400 ($4,000 sales – $3,525 cost of goods sold –\n$75 general expenses). Given average plant and equipment of\n$1,775 and average working capital of $625, the total average\ninvested capital is $2,400. ROI is thus 16.67% ($400 ÷\n$2,400).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي معلومات مالية مختارة للقسم الغربي في إحدى الشركات عن السنة الماضية:\nالحساب | المبلغ (بالآلاف)\nمتوسط رأس المال العامل | $625\nالمصروفات العمومية والإدارية | 75\nصافي المبيعات | 4,000\nمتوسط المصانع والمعدات | 1,775\nتكلفة البضاعة المباعة | 3,525\nإذا عاملت الشركة القسم الغربي بوصفه مركز استثمار لأغراض قياس الأداء، فما العائد على الاستثمار قبل الضريبة للسنة الماضية؟",
+    "choicesAr": [
+      "34.78%",
+      "22.54%",
+      "19.79%",
+      "16.67%"
+    ],
+    "explanationAr": "العائد على استثمار مركز الاستثمار هو دخله التشغيلي مقسومًا على متوسط رأس المال المستثمر. ويبلغ الدخل التشغيلي للقسم الغربي $400 ($4,000 مبيعات – $3,525 تكلفة البضاعة المباعة – $75 مصروفات عمومية). ومع متوسط مصانع ومعدات $1,775 ومتوسط رأس مال عامل $625، يبلغ إجمالي متوسط رأس المال المستثمر $2,400. ومن ثم فإن العائد على الاستثمار 16.67% ($400 ÷ $2,400). جميع المبالغ بالآلاف."
   },
   {
     "unit": 16,
@@ -1187,7 +1699,15 @@
     ],
     "answerIndex": 1,
     "explanation": "An evaluation of an investment center is based upon the\nreturn on the investment base. These assets include plant and\nequipment, inventories, and receivables. However, land not in\nuse will most likely not be included in the investment base.\nTotal assets in use rather than total assets available is\npreferable when the investment center has been forced to\ncarry idle assets.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي البنود التالية يرجح ألا يدخل في حساب أساس الاستثمار للقسم عند استخدام أسلوب الدخل المتبقي لقياس الأداء وتقييمه؟",
+    "choicesAr": [
+      "الأصول الثابتة المستخدمة في عمليات القسم.",
+      "أرض يحتفظ بها القسم لتكون موقعًا لمصنع جديد.",
+      "مخزون القسم عندما تتحكم إدارته في مستويات المخزون.",
+      "الحسابات الدائنة للقسم عندما تتحكم إدارته في مقدار الائتمان قصير الأجل المستخدم."
+    ],
+    "explanationAr": "يعتمد تقييم مركز الاستثمار على العائد على أساس الاستثمار. وتشمل هذه الأصول المصانع والمعدات والمخزون والذمم المدينة. غير أن الأرض غير المستخدمة يرجح ألا تدخل ضمن أساس الاستثمار. ويفضل استخدام إجمالي الأصول المستغلة بدلًا من إجمالي الأصول المتاحة عندما يضطر مركز الاستثمار للاحتفاظ بأصول عاطلة."
   },
   {
     "unit": 16,
@@ -1204,7 +1724,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Residual income is the excess of the amount of the ROI over\na targeted amount equal to an imputed interest charge on\ninvested capital. The advantage of using residual income\nrather than percentage ROI is that the former emphasizes\nmaximizing a dollar amount instead of a percentage.\nManagers of divisions with a high ROI are encouraged to\naccept projects with returns exceeding the cost of capital even\nif those projects reduce the department’s ROI.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لماذا يعد الدخل المتبقي مقياسًا أفضل من العائد على الاستثمار (ROI) لتقييم أداء مدير مركز الاستثمار؟",
+    "choicesAr": [
+      "يلغي المشكلات المرتبطة بقياس أساس الأصول.",
+      "لا تهمل الأقسام ذات العائد المرتفع القرارات الاستثمارية المرغوبة.",
+      "لا يلزم إلا حساب القيمة الدفترية الإجمالية للأصول.",
+      "يلغي الخلافات بشأن تكلفة الفائدة المحتسبة."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة مبلغ العائد المحقق من الاستثمار على المبلغ المستهدف المساوي لتكلفة الفائدة المحتسبة على رأس المال المستثمر. وتتمثل ميزة استخدام الدخل المتبقي بدلًا من نسبة العائد على الاستثمار في أنه يركز على تعظيم مبلغ نقدي بدلًا من نسبة مئوية. ويشجع مديري الأقسام ذات العائد المرتفع على قبول المشروعات التي تزيد عوائدها على تكلفة رأس المال حتى لو خفضت نسبة عائد القسم على الاستثمار."
   },
   {
     "unit": 16,
@@ -1221,7 +1749,15 @@
     ],
     "answerIndex": 1,
     "explanation": "ROI is calculated by dividing a segment’s income by the\ninvested capital. Thus, ROI can be manipulated by falsifying\nincome or invested capital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية المتعلقة بالعائد على الاستثمار (ROI) كمقياس للأداء غير صحيحة؟",
+    "choicesAr": [
+      "قد لا يكون استخدام العائد على الاستثمار ملائمًا عندما يختلف متوسط عمر الأصول جوهريًا بين قطاعات المنشأة.",
+      "يعتمد العائد على الاستثمار على مقاييس مالية يمكن التحقق منها بصورة مستقلة، بينما تكون مقاييس الأداء الأخرى عرضة للتلاعب.",
+      "قد يؤدي استخدام العائد على الاستثمار إلى رفض المديرين مشروعات رأسمالية يمكن تبريرها بنماذج التدفقات النقدية المخصومة.",
+      "قد يجعل استخدام العائد على الاستثمار من غير المرغوب لمدير ماهر تولي مهام معالجة المشكلات، مثل إعادة الأقسام الخاسرة إلى الربحية."
+    ],
+    "explanationAr": "يحسب العائد على الاستثمار بقسمة دخل القطاع على رأس المال المستثمر. ولذلك يمكن التلاعب به من خلال تحريف الدخل أو رأس المال المستثمر."
   },
   {
     "unit": 16,
@@ -1238,7 +1774,15 @@
     ],
     "answerIndex": 3,
     "explanation": "ROI is calculated by dividing income by average invested\ncapital. It is a key performance measure of an investment\ncenter. Invested capital may be defined in various ways, such\nas shareholders’ equity, total assets available, or total assets\nemployed (which excludes idle assets). Total assets available\nis the measure that assumes the manager uses all assets\nwithout regard to financing.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "العائد على الاستثمار (ROI) أحد أساليب قياس أداء الأقسام. ويعبر عنه بالدخل التشغيلي:",
+    "choicesAr": [
+      "مقسومًا على النفقات الرأسمالية للسنة الحالية مضافًا إليها تكلفة رأس المال.",
+      "مطروحًا منه الفائدة المحتسبة على رأس المال المستثمر.",
+      "مقسومًا على متوسط الأصول الثابتة.",
+      "مقسومًا على متوسط إجمالي الأصول."
+    ],
+    "explanationAr": "يحسب العائد على الاستثمار بقسمة الدخل على متوسط رأس المال المستثمر، وهو مقياس رئيسي لأداء مركز الاستثمار. ويمكن تعريف رأس المال المستثمر بطرق مختلفة، مثل حقوق المساهمين أو إجمالي الأصول المتاحة أو إجمالي الأصول المستغلة (مع استبعاد الأصول العاطلة). ويفترض مقياس إجمالي الأصول المتاحة أن المدير يستخدم جميع الأصول دون النظر إلى طريقة تمويلها."
   },
   {
     "unit": 16,
@@ -1306,7 +1850,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Residual income is the excess of the amount of return on\ninvestment (ROI) over a targeted amount equal to an imputed\ninterest charge on invested capital. The rate used to impute\nthe interest is usually the weighted-average cost of capital.\nThe advantage of using residual income rather than\npercentage ROI is that the former emphasizes maximizing an\namount instead of a percentage. Managers are encouraged to\naccept projects with returns exceeding the cost of capital even\nif the investments reduce the percentage ROI.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ماذا يسمى هامش قطاع مركز الاستثمار بعد خصم الفائدة المحتسبة على الأصول المستخدمة فيه؟",
+    "choicesAr": [
+      "العائد على الاستثمار.",
+      "الدخل المتبقي.",
+      "الدخل التشغيلي.",
+      "العائد على الأصول."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة مبلغ العائد المحقق من الاستثمار على المبلغ المستهدف المساوي لتكلفة الفائدة المحتسبة على رأس المال المستثمر. والمعدل المستخدم لاحتساب الفائدة عادة هو المتوسط المرجح لتكلفة رأس المال. وتتمثل ميزة الدخل المتبقي مقارنة بنسبة العائد على الاستثمار في التركيز على تعظيم مبلغ بدلًا من نسبة مئوية. ويشجع المديرين على قبول المشروعات التي يزيد عائدها على تكلفة رأس المال حتى لو خفضت الاستثمارات نسبة العائد على الاستثمار."
   },
   {
     "unit": 16,
@@ -1323,7 +1875,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Normally, management sets a target rate that all managers\nare expected to achieve. Anything above or below this normal\nreturn will catch the attention of higher management.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما أفضل وصف لمعدل الفائدة المحتسبة المستخدم في أسلوب الدخل المتبقي لقياس الأداء وتقييمه؟",
+    "choicesAr": [
+      "المتوسط المرجح التاريخي لتكلفة رأس مال الشركة.",
+      "التكلفة الحدية بعد الضريبة لرأس المال الجديد من حقوق الملكية.",
+      "متوسط العائد على الاستثمار الذي حققته الشركة خلال فترة معينة.",
+      "العائد المستهدف على الاستثمار الذي تحدده الإدارة."
+    ],
+    "explanationAr": "تحدد الإدارة عادة معدلًا مستهدفًا يتوقع من جميع المديرين تحقيقه. ويلفت أي عائد أعلى أو أقل من هذا العائد المعتاد انتباه الإدارة العليا."
   },
   {
     "unit": 16,
@@ -1340,7 +1900,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Residual income is the excess of the amount of the ROI over\na targeted amount equal to an imputed interest charge on\ninvested capital. If a manager has $19,000,000 of invested\ncapital ($17,200,000 of plant and equipment + $1,800,000 of\nworking capital), a 15% imputed interest charge equals\n$2,850,000. Adding $2,000,000 of residual income to the\nimputed interest results in a target profit of $4,850,000. This\nprofit can be achieved if costs are $25,150,000 ($30,000,000\nrevenue – $4,850,000 profit).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقاس أداء المدير العام لقسم المنتجات الصناعية باستخدام طريقة الدخل المتبقي. ويراجع المدير المعلومات المتوقعة التالية للقسم عن السنة المقبلة:\nالبند | المبلغ (بالآلاف)\nرأس المال العامل | $1,800\nالإيرادات | 30,000\nالمصانع والمعدات | 17,200\nإذا كان معدل الفائدة المحتسبة 15% ويريد المدير تحقيق دخل متبقٍ مستهدف قدره $2,000,000، فما مبلغ التكاليف (تكلفة البضاعة المباعة والمصروفات التشغيلية الأخرى) اللازم لتحقيق الهدف؟",
+    "choicesAr": [
+      "$9,000,000",
+      "$10,800,000",
+      "$25,150,000",
+      "$25,690,000"
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة مبلغ العائد المحقق من الاستثمار على المبلغ المستهدف المساوي لتكلفة الفائدة المحتسبة على رأس المال المستثمر. فإذا كان رأس المال المستثمر $19,000,000 ($17,200,000 مصانع ومعدات + $1,800,000 رأس مال عامل)، فإن الفائدة المحتسبة بنسبة 15% تساوي $2,850,000. وبإضافة الدخل المتبقي $2,000,000 إلى الفائدة المحتسبة ينتج ربح مستهدف $4,850,000. ويمكن تحقيق هذا الربح إذا بلغت التكاليف $25,150,000 ($30,000,000 إيرادات – $4,850,000 ربح)."
   },
   {
     "unit": 16,
@@ -1357,7 +1925,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Residual income is the excess of the return on an investment\nover the targeted amount. This amount may be defined as the\nimputed interest on invested capital. Some firms prefer to\nmeasure managerial performance in terms of the amount of\nresidual income rather than the percentage ROI. The principle\nis that the firm is expected to benefit from expansion if residual\nincome is earned. Using a percentage ROI approach,\nexpansion might be rejected if it lowered ROI even though\nresidual income increases.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "الهدف الأساسي من أسلوب الدخل المتبقي لقياس الأداء وتقييمه هو أن يعظم القسم:",
+    "choicesAr": [
+      "معدل العائد على الاستثمار.",
+      "تكلفة الفائدة المحتسبة.",
+      "التدفقات النقدية.",
+      "الدخل الزائد على الحد الأدنى للعائد المطلوب."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة العائد المحقق من الاستثمار على المبلغ المستهدف، والذي يمكن تعريفه بالفائدة المحتسبة على رأس المال المستثمر. وتفضل بعض المنشآت قياس الأداء الإداري بمبلغ الدخل المتبقي بدلًا من نسبة العائد على الاستثمار. ويقوم المبدأ على توقع استفادة المنشأة من التوسع إذا حقق دخلًا متبقيًا موجبًا. وعند استخدام نسبة العائد على الاستثمار قد يرفض التوسع إذا خفض هذه النسبة رغم زيادته الدخل المتبقي."
   },
   {
     "unit": 16,
@@ -1374,7 +1950,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Residual income is the excess of the return on an investment\nover the firm’s cost of capital. If residual income is unchanged,\nthe return on the project must have been the same as the\nfirm’s cost of capital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "بعد الاستثمار في مشروع جديد، اكتشفت شركة أن دخلها المتبقي لم يتغير. أي مما يلي يجب أن يكون صحيحًا بشأن المشروع الجديد، مع ثبات بقية العوامل؟",
+    "choicesAr": [
+      "يجب أن يكون صافي القيمة الحالية للمشروع الجديد سالبًا.",
+      "يجب أن يكون عائد المشروع الجديد على الاستثمار أقل من تكلفة رأس مال المنشأة.",
+      "يجب أن يكون عائد المشروع الجديد على الاستثمار مساويًا لتكلفة رأس مال المنشأة.",
+      "يجب أن يكون صافي القيمة الحالية للمشروع الجديد موجبًا."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة العائد المحقق من الاستثمار على تكلفة رأس مال المنشأة المحتسبة. وإذا لم يتغير الدخل المتبقي، مع ثبات بقية العوامل، فلا بد أن يكون عائد المشروع مساويًا لتكلفة رأس المال."
   },
   {
     "unit": 16,
@@ -1391,7 +1975,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Residual income is income of an investment center minus an\nimputed interest charge for invested capital. Accordingly,\nresidual income is $170,400 [($600,000 sales – $360,000\nvariable costs – $60,000 traceable fixed costs) net income –\n($120,000 average invested capital × 8%) imputed interest].",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتعلق المعلومات التالية بالقسم الشمالي الشرقي:\nالمبيعات $600,000\nالتكاليف المتغيرة 360,000\nالتكاليف الثابتة القابلة للتتبع 60,000\nمتوسط رأس المال المستثمر 120,000\nمعدل الفائدة المحتسبة 8%\nما مقدار الدخل المتبقي؟",
+    "choicesAr": [
+      "$170,400",
+      "$180,000",
+      "$189,600",
+      "$230,400"
+    ],
+    "explanationAr": "الدخل المتبقي هو دخل مركز الاستثمار مطروحًا منه تكلفة الفائدة المحتسبة على رأس المال المستثمر. وبناءً عليه يبلغ الدخل المتبقي $170,400 [($600,000 مبيعات – $360,000 تكاليف متغيرة – $60,000 تكاليف ثابتة قابلة للتتبع) صافي الدخل – ($120,000 متوسط رأس المال المستثمر × 8%) الفائدة المحتسبة]."
   },
   {
     "unit": 16,
@@ -1408,7 +2000,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Return on investment, that is, the amount of return generated\nfor the parent firm per dollar of capital invested, is the simplest\nand generally the soundest measure of divisional performance.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي نتائج أداء أربعة أقسام جغرافية لشركة صناعية:\nالقسم | العائد المستهدف على الاستثمار | العائد الفعلي على الاستثمار | العائد على المبيعات\nA | 18% | 18.1% | 8%\nB | 16 | 20.0 | 8\nC | 14 | 15.8 | 6\nD | 12 | 11.0 | 9\nما القسم الأفضل أداءً وفق البيانات المعروضة؟",
+    "choicesAr": [
+      "القسم A.",
+      "القسم B.",
+      "القسم C.",
+      "القسم D."
+    ],
+    "explanationAr": "العائد على الاستثمار، أي مقدار العائد المتولد للشركة الأم لكل دولار من رأس المال المستثمر، هو من أبسط مقاييس أداء الأقسام وأكثرها ملاءمة عمومًا وفق سياق المسألة."
   },
   {
     "unit": 16,
@@ -1425,7 +2025,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Return on investment (ROI) is one of the two most commonly\nused performance measures for investment centers. If\nsufficient capital is available, as it is in the firm’s case, a firm\nshould invest in any project whose return is expected to\nexceed the cost of capital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تقيّم منشأة متعددة الأقسام مديريها وفق العائد على الاستثمار (ROI) الذي تحققه أقسامهم. وتستخدم خطط التقييم والمكافآت عائدًا مستهدفًا قدره 15% (يساوي تكلفة رأس المال)، ويحصل المديرون على مكافأة بنسبة 5% من التعويض الأساسي عن كل نقطة مئوية يتجاوز بها عائد القسم 15%. وقد أعد مدير قسم المنتجات الاستهلاكية توقعات عمليات القسم وماليته للسنة المقبلة، تشير إلى أن العائد على الاستثمار سيبلغ 24%. كما حدد القسم برامج جديدة قصيرة الأجل، قيّمها الفريق المالي كما يلي:\nالبرنامج | العائد المتوقع على الاستثمار\nA | 13%\nB | 19%\nC | 22%\nD | 31%\nبافتراض عدم وجود قيود على الإنفاق، ما المجموعة المثلى من البرامج الجديدة التي تضيف قيمة للمنشأة؟",
+    "choicesAr": [
+      "A وB وC وD.",
+      "B وC وD فقط.",
+      "C وD فقط.",
+      "D فقط."
+    ],
+    "explanationAr": "العائد على الاستثمار (ROI) أحد أكثر مقياسي أداء مراكز الاستثمار شيوعًا. وإذا توافر رأس مال كافٍ كما في حالة المنشأة، فينبغي وفق افتراضات المسألة الاستثمار في كل مشروع يتوقع أن يتجاوز عائده تكلفة رأس المال."
   },
   {
     "unit": 16,
@@ -1442,7 +2050,15 @@
     ],
     "answerIndex": 2,
     "explanation": "South has an ROI of 50% (Operating income ÷ Assets), which\nis the highest",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لشركة أربعة أقسام إقليمية، وفيما يلي ملخص نتائجها المالية:\nالبيان | الشمال | الشرق | الجنوب | الغرب\nالدخل التشغيلي | $1,000 | $5,000 | $4,000 | $7,500\nالأصول | 2,500 | 15,000 | 8,000 | 25,000\nالالتزامات | 500 | 7,000 | 1,000 | 5,000\nإجمالي حقوق الملكية | 2,000 | 8,000 | 7,000 | 20,000\nأي الأقسام يحقق أعلى عائد على الاستثمار؟",
+    "choicesAr": [
+      "الشمال.",
+      "الشرق.",
+      "الجنوب.",
+      "الغرب."
+    ],
+    "explanationAr": "يحقق الجنوب عائدًا على الاستثمار بنسبة 50% (الدخل التشغيلي ÷ الأصول)، وهو الأعلى."
   },
   {
     "unit": 16,
@@ -1459,7 +2075,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Residual income is equal to [Business unit profit – (Assets of\nbusiness unit × Required rate of return)]. Therefore, residual\nincome is equal to $155,000 [$365,000 – ($1,750,000 × .12)].",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي مقتطف من أحدث القوائم المالية لشركة:\nالأصول المتداولة $120,000\nإجمالي الأصول التشغيلية 1,750,000\nالالتزامات المتداولة 85,000\nإجمالي الالتزامات 985,000\nالمبيعات 1,240,000\nالدخل التشغيلي 365,000\nإذا كان معدل العائد المطلوب للشركة 12%، فما دخلها المتبقي؟",
+    "choicesAr": [
+      "$155,000",
+      "$126,800",
+      "$123,600",
+      "$113,800"
+    ],
+    "explanationAr": "الدخل المتبقي يساوي [ربح وحدة الأعمال – (أصول وحدة الأعمال × معدل العائد المطلوب)]. لذلك يساوي الدخل المتبقي $155,000 [$365,000 – ($1,750,000 × .12)]."
   },
   {
     "unit": 16,
@@ -1476,7 +2100,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Residual income is equal to operating income, minus\ninvestment, multiplied by the cost of capital. As the return will\nbe higher than the cost of capital, residual income will\nincrease. This problem highlights the usefulness of residual\nincome, as if the company simply evaluated projects on return\non investment, this project would be passed up, even if it\nproduces more income.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تدرس شركة إضافة خط منتجات جديد يتوقع أن يحقق عائدًا أعلى من تكلفة رأس المال وأقل من العائد الإجمالي الحالي على الاستثمار (ROI). إذا قررت إضافة خط المنتجات المحتمل، فإن الدخل المتبقي سوف:",
+    "choicesAr": [
+      "يزداد.",
+      "يبقى دون تغيير.",
+      "ينخفض.",
+      "يصبح أعلى من العائد على استثمار المنشأة."
+    ],
+    "explanationAr": "الدخل المتبقي يساوي الدخل التشغيلي مطروحًا منه حاصل ضرب الاستثمار في تكلفة رأس المال. ولأن العائد سيتجاوز تكلفة رأس المال، فسيزداد الدخل المتبقي. وتبرز المسألة فائدة الدخل المتبقي، إذ قد يُرفض المشروع لو اعتمدت الشركة على العائد على الاستثمار وحده، حتى وإن حقق دخلًا إضافيًا."
   },
   {
     "unit": 16,
@@ -1493,7 +2125,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Since the firm opens stores every 2 years, and not all in the\nsame year, the best method of comparing the stores is to\nvalue long-term assets at current values. This will make the\nROIs comparable between the stores at any given moment in\ntime.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تفتتح منشأة متجر تجزئة جديدًا كل 2 سنة وتعمل حاليًا في 24 موقعًا مختلفًا. وتستخدم العائد على الاستثمار (ROI) لتقييم أداء المتاجر. ما أساس تقييم الأصول طويلة الأجل الذي يحقق أفضل مقارنة بين المتاجر؟",
+    "choicesAr": [
+      "القيمة الدفترية.",
+      "القيمة الحالية للأصول.",
+      "التكلفة التاريخية.",
+      "التكلفة التاريخية المعدلة بالتضخم."
+    ],
+    "explanationAr": "نظرًا إلى افتتاح المنشأة متاجر كل 2 سنة، لا في السنة نفسها، فإن أفضل طريقة لمقارنة المتاجر هي تقييم الأصول طويلة الأجل بالقيم الحالية. ويجعل ذلك معدلات العائد على الاستثمار أكثر قابلية للمقارنة بين المتاجر في وقت معين."
   },
   {
     "unit": 16,
@@ -1510,7 +2150,15 @@
     ],
     "answerIndex": 3,
     "explanation": "ROI is equal to business unit profit over average total assets.\nSavannah has a net profit of $475,000 and total assets of\n$3,500,000. Therefore, ROI is equal to 13.6% ($475,000 ÷\n$3,500,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تحاول الإدارة الرئيسية لسلسلة مطاعم وطنية فهم ربحية فرع سافانا بصورة أفضل. ويبلغ إجمالي أصول سافانا $3,500,000، يتكون من أرض بمبلغ $1,000,000، ومبانٍ ومعدات بمبلغ $2,000,000، وأصول غير ملموسة بمبلغ $500,000. ويبلغ صافي الربح $475,000، ومعدل العائد المطلوب 12%. فما عائد سافانا على الاستثمار (ROI)؟",
+    "choicesAr": [
+      "23.7%",
+      "19.0%",
+      "15.8%",
+      "13.6%"
+    ],
+    "explanationAr": "يساوي العائد على الاستثمار ربح وحدة الأعمال مقسومًا على متوسط إجمالي الأصول. ويبلغ صافي ربح سافانا $475,000 وإجمالي أصولها $3,500,000. وباستخدام الأصول المعطاة أساسًا للاستثمار، يساوي العائد 13.6% ($475,000 ÷ $3,500,000)."
   },
   {
     "unit": 16,
@@ -1527,7 +2175,15 @@
     ],
     "answerIndex": 2,
     "explanation": "If two divisions use different inventory flow assumptions,\ncomparability of ROI is significantly reduced, since these two\nmethods will affect both net income (through cost of goods\nsold) and the value of assets on the balance sheet. Although it\nis possible to recalculate amounts to increase comparability,\nthis could be difficult and time-consuming.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة العائد على الاستثمار (ROI) لتقييم أداء الأقسام في نهاية السنة. أي ممارسات المخزون التالية تقلل قابلية المقارنة بين قسمين متماثلين أكثر من غيرها؟",
+    "choicesAr": [
+      "يستخدم أحد القسمين نظام الجرد المستمر والآخر نظام الجرد الدوري.",
+      "يستخدم أحد القسمين الطريقة الصافية لتسجيل المشتريات والآخر الطريقة الإجمالية.",
+      "يستخدم أحد القسمين طريقة الوارد أخيرًا يصرف أولًا (LIFO) والآخر الوارد أولًا يصرف أولًا (FIFO).",
+      "يعرض أحد القسمين بضاعة للبيع بالأمانة بينما لا يفعل الآخر."
+    ],
+    "explanationAr": "إذا استخدم قسمان افتراضات مختلفة لتدفق تكلفة المخزون، تنخفض قابلية مقارنة العائد على الاستثمار بصورة جوهرية؛ لأن الطريقتين تؤثران في صافي الدخل (من خلال تكلفة البضاعة المباعة) وقيمة الأصول في قائمة المركز المالي. ورغم إمكانية إعادة حساب المبالغ لتحسين قابلية المقارنة، فقد يكون ذلك صعبًا ويستغرق وقتًا."
   },
   {
     "unit": 16,
@@ -1561,7 +2217,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Residual income measures performance in dollar terms rather\nthan as a percentage return. It is calculated using the following\nformula: Business unit profit – (Assets of business unit ×\nRequired rate of return). Thus, the company’s residual income\nresulting from the upgrade will equal $50,000 [$200,000 –\n($1,000,000 × 15%)]. The $500,000 sales figure is a distractor\nand should not be used in the calculation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تدرس شركة تجارية تطوير مرافق التجزئة والتخزين بتكلفة $1,000,000 لتمكينها من التعامل مع منتجات أكثر وجذب عملاء أكثر. وتتوقع زيادة المبيعات بمبلغ $500,000 وزيادة الدخل التشغيلي بمبلغ $200,000 سنويًا. إذا كان الحد الأدنى للعائد المطلوب على الاستثمار 15%، فما الدخل المتبقي الناتج عن التطوير؟",
+    "choicesAr": [
+      "$800,000",
+      "$500,000",
+      "$75,000",
+      "$50,000"
+    ],
+    "explanationAr": "يقيس الدخل المتبقي الأداء بمبلغ نقدي بدلًا من نسبة عائد مئوية. ويحسب بالمعادلة: ربح وحدة الأعمال – (أصول وحدة الأعمال × معدل العائد المطلوب). وبالتالي يساوي الدخل المتبقي الناتج عن التطوير $50,000 [$200,000 – ($1,000,000 × 15%)]. ومبلغ المبيعات $500,000 معلومة مشتتة لا تدخل في الحساب."
   },
   {
     "unit": 16,
@@ -1578,7 +2242,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A major problem with using ROI is that an investment center\nwith a high ROI may not accept a profitable investment even\nthough the investment’s return is higher than the center’s\ntarget ROI. For example, an investment center has a 7% ROI,\nand its investors expect 3% (the target return). The decision\nmaker may reject a project earning 5% even though the\nproject exceeds the target.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حددت شركة هدفًا لزيادة العائد على الاستثمار (ROI)، ووضعت برنامج حوافز يكافئ كل قسم على زيادة عائده. ما أحد العيوب المحتملة لهذا البرنامج؟",
+    "choicesAr": [
+      "دفع مديري الأقسام إلى التنافس على أموال الاستثمار بالشركة.",
+      "دفع الشركة إلى اختيار استثمارات عالية المخاطر.",
+      "دفع الشركة إلى صرف الحوافز عند تحقيق الأهداف.",
+      "دفع المديرين إلى رفض مشروعات مربحة."
+    ],
+    "explanationAr": "من المشكلات الرئيسية لاستخدام العائد على الاستثمار أن مركز الاستثمار ذي العائد المرتفع قد يرفض استثمارًا مربحًا رغم أن عائده أعلى من العائد المستهدف للمركز. فمثلًا، يحقق مركز استثمار عائدًا قدره 7%، ويتوقع مستثمروه 3% (العائد المستهدف). وقد يرفض متخذ القرار مشروعًا يحقق 5% رغم تجاوز المشروع للعائد المستهدف."
   },
   {
     "unit": 16,
@@ -1595,7 +2267,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Residual income measures performance in dollar terms and is\ncalculated as follows: Business unit profit – (Assets of\nbusiness unit × Required rate of return). By using the residual\nincome method, managers maximize an absolute amount and\ninvest as long as the required return is earned because\nmanagers make their decisions on whether the residual\nincome is positive or negative. If it is positive, it means that the\nrequired return is being earned.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية تمثل إحدى مزايا الدخل المتبقي (RI) كمقياس للأداء على أفضل وجه؟",
+    "choicesAr": [
+      "يدمج الدخل المتبقي جميع عناصر الربحية في نسبة مئوية يسهل مقارنتها.",
+      "يرجح أن يعزز الدخل المتبقي توافق الأهداف في موقع منخفض الربح مقارنة بالعائد على الاستثمار.",
+      "يمكن للمديرين زيادة الدخل المتبقي بخفض معدل العائد الداخلي.",
+      "يعظم المديرون مبلغًا مطلقًا ويستثمرون ما دام العائد المطلوب متحققًا."
+    ],
+    "explanationAr": "يقيس الدخل المتبقي الأداء بمبلغ نقدي ويحسب كما يلي: ربح وحدة الأعمال – (أصول وحدة الأعمال × معدل العائد المطلوب). وباستخدام الدخل المتبقي، يعظم المديرون مبلغًا مطلقًا ويستثمرون ما دام العائد المطلوب متحققًا، لأن قراراتهم تعتمد على كون الدخل المتبقي موجبًا أو سالبًا. وإذا كان موجبًا فهذا يعني تجاوز العائد المطلوب."
   },
   {
     "unit": 16,
@@ -1629,7 +2309,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The new return on investment is calculated as:\nROI = Business unit profit ÷ Assets of business\nunit\n= ($40,000 + $15,000) ÷ ($400,000 +\n$100,000)\n= 11%\nIncrease in\nresidual = $15,000 additional profit – ($100,000 new\nincome      asset × 8% required rate of return)\n= $15,000 – $8,000\n= $7,000",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تحقق وحدة الأعمال A عائدًا على الاستثمار بنسبة 10% وصافي ربح سنوي قدره $40,000. وتبلغ تكلفة الفرصة البديلة لاستثمارات الوحدة 8%. وتخطط الشركة لشراء آلة جديدة بقيمة $100,000 وتتوقع زيادة صافي الربح بمبلغ $15,000. سيؤدي قرار الشراء الجديد إلى زيادة العائد على الاستثمار:",
+    "choicesAr": [
+      "بمقدار 1% وزيادة الدخل المتبقي بمبلغ $8,000.",
+      "بمقدار 1% وزيادة الدخل المتبقي بمبلغ $15,000.",
+      "إلى 11% وزيادة الدخل المتبقي بمبلغ $7,000.",
+      "إلى 11% وزيادة الدخل المتبقي بمبلغ $15,000."
+    ],
+    "explanationAr": "يحسب العائد الجديد على الاستثمار كما يلي:\nROI = ربح وحدة الأعمال ÷ أصول وحدة الأعمال\n= ($40,000 + $15,000) ÷ ($400,000 + $100,000)\n= 11%\nالزيادة في الدخل المتبقي = $15,000 ربح إضافي – ($100,000 أصل جديد × 8% معدل العائد المطلوب)\n= $15,000 – $8,000\n= $7,000"
   },
   {
     "unit": 16,
@@ -1646,7 +2334,15 @@
     ],
     "answerIndex": 1,
     "explanation": "ROI is calculated by dividing business unit profit by invested\ncapital. The new investment will make a profit of $125,000\n($175,000 contribution margin – $50,000 incremental fixed\ncosts). Hence, ROI = $125,000 ÷ $800,000 = 16%.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تخطط إدارة شركة لاستثمار $800,000 لإطلاق منتج جديد. وفي السنة الأولى يتوقع أن يحقق المنتج مبيعات قدرها $200,000 وهامش مساهمة قدره $175,000. وتبلغ التكاليف الثابتة الإضافية $50,000. ما أقرب نسبة للعائد المتوقع على الاستثمار في السنة الأولى؟",
+    "choicesAr": [
+      "6%.",
+      "16%.",
+      "22%.",
+      "25%."
+    ],
+    "explanationAr": "يحسب العائد على الاستثمار بقسمة ربح وحدة الأعمال على رأس المال المستثمر. ويحقق الاستثمار الجديد ربحًا قدره $125,000 ($175,000 هامش المساهمة – $50,000 التكاليف الثابتة الإضافية). ومن ثم ROI = $125,000 ÷ $800,000 ≈ 16%."
   },
   {
     "unit": 16,
@@ -1663,7 +2359,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The residual income method measures performance in dollar\nterms rather than as a percentage return. The required return\non assets is deducted from the actual income from the asset.\nThus, the calculations for projects A, B, C, and D are as\nfollows:\nRequired Inco\nProje                                     me         Residual\nct     Income       Assets           (at 8%)       Income\nA   $1,250,000 $ 5,000,000         $400,000      $850,000\nB     1,500,000     7,500,000        600,000       900,000\nC       850,000     1,500,000        120,000       730,000\nD         750,000 10,000,000       800,000         (50,000)\nProject B is the best investment because it has the highest\nresidual income.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يبلغ معدل العائد المطلوب لشركة 8%. وتقيّم المشروعات الأربعة التالية المتنافية فيما بينها كاستثمارات محتملة:\nالمشروع | الدخل التشغيلي المقدر | الأصول\nA | $1,250,000 | $5,000,000\nB | 1,500,000 | 7,500,000\nC | 850,000 | 1,500,000\nD | 750,000 | 10,000,000\nباستخدام طريقة الدخل المتبقي، أي المشروعات ينبغي للشركة قبوله؟",
+    "choicesAr": [
+      "المشروع A.",
+      "المشروع B.",
+      "المشروع C.",
+      "المشروع D."
+    ],
+    "explanationAr": "تقيس طريقة الدخل المتبقي الأداء بمبلغ نقدي بدلًا من نسبة عائد. ويخصم العائد المطلوب على الأصول من الدخل الفعلي الناتج عنها. وبذلك تكون حسابات المشروعات A وB وC وD كما يلي:\nالمشروع | الدخل | الأصول | الدخل المطلوب (بمعدل 8%) | الدخل المتبقي\nA | $1,250,000 | $5,000,000 | $400,000 | $850,000\nB | 1,500,000 | 7,500,000 | 600,000 | 900,000\nC | 850,000 | 1,500,000 | 120,000 | 730,000\nD | 750,000 | 10,000,000 | 800,000 | (50,000)\nالمشروع B هو الأفضل وفق هذا المقياس لأنه يحقق أعلى دخل متبقٍ."
   },
   {
     "unit": 16,
@@ -1680,7 +2384,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The investment in Project C has the highest ROI at 18%\n($2,520,000 ÷ $14,000,000), and thus should be accepted.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تدرس شركة ثلاثة مشروعات مستقلة. وفيما يلي المعلومات المالية المتوقعة:\nالبيان | المشروع A | المشروع B | المشروع C\nالمبيعات | $5,000,000 | $7,000,000 | $10,000,000\nهامش المساهمة | 1,440,000 | 1,700,000 | 3,500,000\nالدخل التشغيلي | 1,000,000 | 1,650,000 | 2,520,000\nالاستثمار | 9,000,000 | 10,000,000 | 14,000,000\nالحد الأدنى لمعدل العائد لقبول المشروعات هو 15% والحد الأقصى لإجمالي الاستثمار في المشروعات الجديدة $20,000,000. وتهدف الشركة إلى تعظيم عائدها على الاستثمار. أي المشروعات ينبغي قبولها إذا استخدمت العائد على الاستثمار لقياس المشروعات؟",
+    "choicesAr": [
+      "المشروع A فقط.",
+      "المشروع B فقط.",
+      "المشروعان B وC فقط.",
+      "المشروع C فقط."
+    ],
+    "explanationAr": "يحقق الاستثمار في المشروع C أعلى عائد على الاستثمار بنسبة 18% ($2,520,000 ÷ $14,000,000)، ولذلك ينبغي قبوله."
   },
   {
     "unit": 16,
@@ -1697,7 +2409,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Before the investment, the company’s ROI was 16.72%,\ncalculated by dividing $1,642,000 of operating income by\n$9,818,000 of total assets. Plan 1 will produce a return of\n$218,400 ($3,000,000 in revenue minus expenses of\n$2,781,600). Dividing $218,400 by the additional investment of\n$1,200,000 results in an ROI of 18.2% for Plan 1 by itself.\nAdding the additional Plan 1 asset to the company’s previous\ntotal assets of $9,818,000 results in revised total assets of\n$11,018,000. The new operating income will be $1,860,400\n($218,400 + $1,642,000). Dividing $1,860,400 by the revised\ntotal assets of $11,018,000 results in an ROI of 16.885%.\nAlternatively, Plan 2 has a return of $315,000 on an\ninvestment of $730,000, resulting in a Plan 2 ROI of 43.15%.\nAdding this additional income and assets to the original figures\nproduces a new income of $1,957,000 ($1,642,000 +\n$315,000). The new total for assets is $10,548,000\n($9,818,000 + $730,000). Therefore, the new ROI is 18.6%\n($1,957,000 ÷ $10,548,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي أحدث نتائج التشغيل لشركة:\nالمبيعات $4,370,000\nالمصروفات 2,728,000\nالدخل التشغيلي 1,642,000\nإجمالي الأصول 9,818,000\nإجمالي الالتزامات 7,663,000\nحددت الشركة عائدًا مستهدفًا على الاستثمار (ROI) قدره 18%. افترض أن التغيير الوحيد في الفترة التالية هو اختيار إحدى الخطتين التاليتين:\nالخطة 1: استثمار $1,200,000 في موقع جديد يحقق مبيعات سنوية قدرها $3,000,000. وتزداد المصروفات التشغيلية سنويًا بمبلغ $2,781,600.\nالخطة 2: خفض تكاليف الشركة من خلال تحسين تقنية التصنيع. ويؤدي استثمار في المعدات بقيمة $730,000 إلى خفض التكاليف التشغيلية السنوية بمبلغ $315,000.\nأي الخطتين، إذا نفذت، تحقق للشركة عائدًا يساوي العائد المستهدف أو يتجاوزه؟",
+    "choicesAr": [
+      "الخطة 1، لأنها ترفع عائد الشركة على الاستثمار إلى 18.2%.",
+      "الخطة 1، لأنها ترفع عائد الشركة على الاستثمار إلى 42.1%.",
+      "الخطة 2، لأنها ترفع عائد الشركة على الاستثمار إلى 18.6%.",
+      "الخطة 2، لأنها ترفع عائد الشركة على الاستثمار إلى 43.2%."
+    ],
+    "explanationAr": "قبل الاستثمار بلغ عائد الشركة على الاستثمار 16.72%، بقسمة $1,642,000 من الدخل التشغيلي على $9,818,000 من إجمالي الأصول. وتحقق الخطة 1 عائدًا قدره $218,400 ($3,000,000 إيرادات ناقص مصروفات $2,781,600). وقسمة $218,400 على الاستثمار الإضافي البالغ $1,200,000 تعطي عائدًا بنسبة 18.2% للخطة 1 وحدها.\nبإضافة أصل الخطة 1 إلى إجمالي أصول الشركة السابق البالغ $9,818,000 يصبح الإجمالي $11,018,000. ويبلغ الدخل التشغيلي الجديد $1,860,400 ($218,400 + $1,642,000). وقسمة $1,860,400 على إجمالي الأصول المعدل $11,018,000 تعطي عائدًا بنسبة 16.885% تقريبًا وفق المصدر.\nأما الخطة 2 فتحقق عائدًا قدره $315,000 على استثمار $730,000، أي عائدًا للخطة 2 بنسبة 43.15%. وبإضافة الدخل والأصول الإضافية إلى الأرقام الأصلية يصبح الدخل الجديد $1,957,000 ($1,642,000 + $315,000). ويبلغ إجمالي الأصول الجديد $10,548,000 ($9,818,000 + $730,000). لذلك يصبح العائد الجديد 18.6% ($1,957,000 ÷ $10,548,000)."
   },
   {
     "unit": 16,
@@ -1714,7 +2434,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Both return on investment (ROI) and residual income use\nrevenues and costs to derive the net income and investigate\nthe relationship between net income and the investment in\nassets to generate such income. However, accounting\nelements used in the calculation, such as revenues and\nexpenses, may be subject to manipulation. Potential goal-\ncongruency problems within the organization may arise if ROI\nis used. Decision makers may tend to avoid choosing projects\nwith ROIs lower than the current ROI to avoid reducing future\nROI. Also, both measures have a short-term focus rather than\na long-term focus.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يدرس فريق إدارة شركة استخدام العائد على الاستثمار أو الدخل المتبقي لقياس أداء قطاعات أعمالها. في عرض عن المقياسين، أي العبارات التالية صحيحة؟\nI. يتضمن المقياسان عناصر رئيسية مثل الإيرادات والتكاليف ومستوى الاستثمارات، وهي ضرورية لاتخاذ قرارات الإدارة العليا.\nII. يتجنب المقياسان جميع مشكلات توافق الأهداف المحتملة داخل المنشأة.\nIII. العيب الوحيد للمقياسين هو أن كليهما يركز على الأجل الطويل بدلًا من الأجل القصير.\nIV. يمكن التلاعب بكلا المقياسين بما يخدم أغراض المستخدم لأن الحساب يعتمد على أرقام محاسبية.",
+    "choicesAr": [
+      "I وII فقط.",
+      "II وIII فقط.",
+      "III وIV فقط.",
+      "I وIV فقط."
+    ],
+    "explanationAr": "يستخدم كل من العائد على الاستثمار (ROI) والدخل المتبقي الإيرادات والتكاليف لاشتقاق صافي الدخل ودراسة علاقته بالاستثمار في الأصول المولدة له. ولكن العناصر المحاسبية المستخدمة في الحساب، مثل الإيرادات والمصروفات، قد تخضع للتلاعب. وقد تنشأ مشكلات توافق الأهداف عند استخدام ROI؛ إذ قد يتجنب متخذو القرارات المشروعات ذات العوائد الأقل من العائد الحالي خشية خفضه مستقبلًا. كما أن كلا المقياسين يميل إلى التركيز على الأجل القصير بدلًا من الطويل."
   },
   {
     "unit": 16,
@@ -1731,7 +2459,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Return on investment is equal to the income of the business\nunit divided by the assets of the business unit. Income of\nSegment W is $1,470,000 ($8,000,000 revenue –\n$6,350,000 cost of sales – $180,000 general and\nadministrative expenses). Assets of Segment W equal\n$4,375,000 ($1,200,000 net working capital +\n$3,175,000 PPE). Thus, return on investment is 33.6%\n($1,470,000 ÷ $4,375,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "طبقت شركة مؤخرًا محاسبة المسؤولية في قطاعاتها الـ7. وفيما يلي معلومات القطاع W للربع الأخير:\nصافي رأس المال العامل $1,200,000\nصافي الممتلكات والآلات والمعدات 3,175,000\nالإيرادات 8,000,000\nتكلفة المبيعات 6,350,000\nالمصروفات العمومية والإدارية 180,000\nإذا عاملت الشركة القطاع W بوصفه مركز استثمار، فما العائد على الاستثمار للربع الأخير وفق المعلومات المعطاة؟",
+    "choicesAr": [
+      "33.6%",
+      "37.7%",
+      "46.3%",
+      "74.4%"
+    ],
+    "explanationAr": "يساوي العائد على الاستثمار دخل وحدة الأعمال مقسومًا على أصولها المستخدمة كأساس للاستثمار. ويبلغ دخل القطاع W مبلغ $1,470,000 ($8,000,000 إيرادات – $6,350,000 تكلفة المبيعات – $180,000 مصروفات عمومية وإدارية). ويبلغ أساس الاستثمار للقطاع W مبلغ $4,375,000 ($1,200,000 صافي رأس المال العامل + $3,175,000 صافي الممتلكات والآلات والمعدات). ومن ثم فإن العائد على الاستثمار 33.6% ($1,470,000 ÷ $4,375,000)."
   },
   {
     "unit": 16,
@@ -1748,7 +2484,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Expected net income of the business unit is AED 250,000,\nassets of the business unit equal AED 1,000,000, and the\nrequired rate of return is 10%. Residual income is calculated\nas follows:\nIncome of business unit – (Assets of business unit × Required\nrate of return) = Residual income\n250,000 – (1,000,000 × 0.10) = 150,000",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تخطط إدارة شركة لاستثمار 1,000,000 درهم إماراتي (AED) لإنشاء قسم جديد في الإمارات العربية المتحدة. ويتوقع أن يحقق القسم مبيعات قدرها AED 720,000 وصافي دخل قدره AED 250,000 في السنة 1. إذا كان معدل العائد المطلوب للشركة 10%، فما الدخل المتبقي للقسم في السنة 1؟",
+    "choicesAr": [
+      "AED 100,000",
+      "AED 150,000",
+      "AED 225,000",
+      "AED 620,000"
+    ],
+    "explanationAr": "يبلغ صافي الدخل المتوقع لوحدة الأعمال AED 250,000، وتبلغ أصولها AED 1,000,000، ومعدل العائد المطلوب 10%. ويحسب الدخل المتبقي كما يلي:\nدخل وحدة الأعمال – (أصول وحدة الأعمال × معدل العائد المطلوب) = الدخل المتبقي\n250,000 – (1,000,000 × 0.10) = 150,000"
   },
   {
     "unit": 16,
@@ -1765,7 +2509,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Current cost reflects the current expected economic benefit\nthat may arise from the asset. An ROI based on the current\ncost of assets can best match the income generated and the\nincome-generating ability of the asset.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة العائد على الاستثمار (ROI) لمقارنة أقسامها وتحديد مكافآت مديري الأقسام بناءً على هذا التقييم. أي طرق قياس الأصول توفر أفضل أساس للمقارنة؟",
+    "choicesAr": [
+      "القيمة الدفترية.",
+      "التكلفة الحالية.",
+      "التكلفة التاريخية.",
+      "التكلفة بعد الإهلاك."
+    ],
+    "explanationAr": "تعكس التكلفة الحالية المنفعة الاقتصادية الحالية المتوقعة من الأصل. ويمكن للعائد على الاستثمار المبني على التكلفة الحالية للأصول أن يحقق توافقًا أفضل بين الدخل المتولد وقدرة الأصل على توليد الدخل."
   },
   {
     "unit": 16,
@@ -1782,7 +2534,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Residual income is the excess of the actual ROI in dollars\nover a targeted amount equal to an imputed interest charge on\ninvested capital. The rate used is ordinarily the weighted-\naverage cost of capital. Some entities measure managerial\nperformance in terms of the amount of residual income rather\nthan the percentage ROI. Assuming the investment base is\ndefined as total assets available, the service center’s targeted\namount is $30,000 ($500,000 total assets × 6% cost of\ncapital). Assuming that operating income of $25,000 is the\nROI in dollars, residual income was $(5,000). This result is\nconsistent with defining the numerator of the ROI calculation\n(Income ÷ Investment) as operating income. However, it might\nalso be defined as net profit after taxes (net income).\nMoreover, the ROI denominator may be defined variously,\ne.g., total assets available, total assets employed, working\ncapital plus other assets, or shareholders’ equity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي الإحصاءات التشغيلية لمركز خدمات عن السنة المنتهية:\nالمبيعات $750,000\nالدخل التشغيلي 25,000\nصافي الربح بعد الضرائب 8,000\nإجمالي الأصول المتاحة 500,000\nحقوق المساهمين 200,000\nتكلفة رأس المال 6%\nيحقق مركز الخدمات:",
+    "choicesAr": [
+      "عائدًا على الاستثمار بنسبة 3.33%.",
+      "دخلًا متبقيًا قدره $(5,000).",
+      "عائدًا على الاستثمار بنسبة 6%.",
+      "دخلًا متبقيًا قدره $(20,000)."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة مبلغ العائد الفعلي على الاستثمار على مبلغ مستهدف يساوي الفائدة المحتسبة على رأس المال المستثمر. والمعدل المستخدم عادة هو المتوسط المرجح لتكلفة رأس المال. وتقيس بعض المنشآت الأداء الإداري بمبلغ الدخل المتبقي بدلًا من نسبة ROI. بافتراض تعريف أساس الاستثمار بأنه إجمالي الأصول المتاحة، يبلغ المبلغ المستهدف لمركز الخدمات $30,000 ($500,000 إجمالي الأصول × 6% تكلفة رأس المال). وبافتراض أن الدخل التشغيلي البالغ $25,000 يمثل مبلغ العائد، فإن الدخل المتبقي $(5,000). وتتفق النتيجة مع تعريف بسط معادلة العائد على الاستثمار (الدخل ÷ الاستثمار) بأنه الدخل التشغيلي. ومع ذلك يمكن تعريفه أيضًا بصافي الربح بعد الضرائب (صافي الدخل). كما يمكن تعريف المقام بطرق مختلفة، مثل إجمالي الأصول المتاحة أو المستغلة أو رأس المال العامل مضافًا إليه الأصول الأخرى أو حقوق المساهمين."
   },
   {
     "unit": 16,
@@ -1799,7 +2559,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Residual income is the excess of operating income over a\ntargeted amount equal to an imputed interest charge on\ninvested capital. Residual income may be preferable to ROI\nbecause a firm benefits from expansion if residual income is\nearned. Using an ROI criterion, expansion might be rejected if\nit lowered ROI even though residual income increases. Thus,\nthe residual income method promotes the congruence of a\nmanager’s goal with those of the firm. Actions that tend to\nbenefit the firm also tend to improve the measure of the\nmanager’s performance.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن قياس الأداء الإداري بطرق عديدة، منها العائد على الاستثمار (ROI) والدخل المتبقي. ما أحد الأسباب الوجيهة لاستخدام الدخل المتبقي بدلًا من ROI؟",
+    "choicesAr": [
+      "يمكن حساب الدخل المتبقي دون تحديد أساس الاستثمار.",
+      "يرجح أن يعزز استخدام الدخل المتبقي توافق الأهداف.",
+      "الدخل المتبقي مفهوم جيدًا ويستخدم كثيرًا في الصحافة المالية.",
+      "لا يأخذ العائد على الاستثمار في الاعتبار كلًا من معدل دوران الاستثمار ونسبة العائد على المبيعات."
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة الدخل التشغيلي على مبلغ مستهدف يساوي الفائدة المحتسبة على رأس المال المستثمر. وقد يكون الدخل المتبقي أفضل من ROI لأن المنشأة تستفيد من التوسع إذا حقق دخلًا متبقيًا إضافيًا موجبًا. وقد يرفض التوسع وفق معيار ROI إذا خفض النسبة رغم زيادة الدخل المتبقي. ولذلك تعزز طريقة الدخل المتبقي توافق أهداف المدير مع أهداف المنشأة؛ فالإجراءات التي تحقق منفعة للمنشأة تميل أيضًا إلى تحسين مقياس أداء المدير."
   },
   {
     "unit": 16,
@@ -1816,7 +2584,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Residual income is the excess of the return on an investment\nover a targeted amount, which is equal to an imputed interest\ncharge on invested capital (in this case, 8%). The rate is\nusually the weighted-average cost of capital. Some\nenterprises prefer to measure managerial performance in\nterms of the amount of residual income rather than the\npercentage ROI. The principle is that the enterprise is\nexpected to benefit from expansion as long as residual income\nis earned. Using a percentage ROI approach, expansion might\nbe rejected if it lowered ROI, even though residual income\nwould increase. Using residual income, both Carolina and\nSanders would accept the new project because residual\nincome will increase if a 12% return is earned when the target\nROI is only 8%.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تشترط إيديث كارولينا، رئيسة شركة Deed، حدًا أدنى للعائد على الاستثمار قدره 8% لأي مشروع تنفذه الشركة. وتتبع الشركة اللامركزية وتترك قرارات الاستثمار لتقدير مديري الأقسام ما دام يتوقع تحقيق عائد 8%. وقد حقق مايكل ساندرز، مدير قسم مستحضرات التجميل، عائدًا على الاستثمار بنسبة 14% لقسمه خلال السنوات الـ3 الماضية، ويتوقع استمرار النسبة في السنة المقبلة. ولديه فرصة للاستثمار في خط جديد لمستحضرات التجميل يتوقع أن يحقق عائدًا بنسبة 12%.\nإذا قيّمت الشركة الأداء الإداري باستخدام الدخل المتبقي على أساس الحد الأدنى المطلوب للعائد، فما موقف كل من كارولينا وساندرز من قبول الخط المقترح؟\nكارولينا | ساندرز",
+    "choicesAr": [
+      "قبول | رفض",
+      "رفض | قبول",
+      "قبول | قبول",
+      "رفض | رفض"
+    ],
+    "explanationAr": "الدخل المتبقي هو زيادة العائد المحقق من الاستثمار على مبلغ مستهدف يساوي الفائدة المحتسبة على رأس المال المستثمر (في هذه الحالة 8%). والمعدل عادة هو المتوسط المرجح لتكلفة رأس المال. وتفضل بعض المنشآت قياس الأداء الإداري بمبلغ الدخل المتبقي بدلًا من نسبة ROI. والمبدأ أن المنشأة تستفيد من التوسع ما دام يحقق دخلًا متبقيًا موجبًا. وعند استخدام نسبة ROI قد يرفض التوسع إذا خفض النسبة رغم زيادة الدخل المتبقي. وباستخدام الدخل المتبقي يقبل كل من كارولينا وساندرز المشروع الجديد؛ لأن الدخل المتبقي سيزداد عند تحقيق عائد 12% بينما العائد المستهدف لا يتجاوز 8%."
   },
   {
     "unit": 16,
@@ -1850,7 +2626,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The most effective way to measure performance is to include\nboth financial and nonfinancial measures and to focus on\nmultiple dimensions of the business, such as quality, customer\nsatisfaction, and market performance.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لضمان أن يولي نائب رئيس أحد الأقسام اهتمامًا مناسبًا بأهداف القسم قصيرة وطويلة الأجل، ما أفضل أسلوب لتقييم أدائه؟",
+    "choicesAr": [
+      "العائد على الاستثمار (ROI)، الذي يتيح مقارنة سهلة وسريعة بالأقسام المماثلة.",
+      "الدخل المتبقي، الذي يحد من رفض الاستثمارات الرأسمالية التي يقل عائدها عن العائد الحالي على الاستثمار لكنه يتجاوز تكلفة رأس المال.",
+      "هامش القطاع أو هامش ربح القسم.",
+      "المقاييس المالية وغير المالية، بما في ذلك تقييم الجودة ورضا العملاء والأداء في السوق."
+    ],
+    "explanationAr": "الطريقة الأكثر فعالية لقياس الأداء هي الجمع بين المقاييس المالية وغير المالية والتركيز على أبعاد متعددة للأعمال، مثل الجودة ورضا العملاء والأداء في السوق."
   },
   {
     "unit": 16,
@@ -1867,7 +2651,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Any measure involving the firm’s stock is inappropriate for\nmeasuring segment manager performance. The stock price\nreflects the performance of the company as a whole.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تقيم شركة مديريها باستخدام الإدارة بالأهداف (MBO). تعد جميع الأهداف التالية ملائمة لقياس كفاءة مدير القسم خلال فترة الموازنة، باستثناء:",
+    "choicesAr": [
+      "الدخل التشغيلي المقدر.",
+      "حصة سوقية مستهدفة.",
+      "توقعات ربحية السهم.",
+      "تقليص الهيكل التنظيمي (عدد أقل من الموظفين لإنجاز حجم العمل نفسه)."
+    ],
+    "explanationAr": "لا تعد المقاييس المتعلقة بأسهم المنشأة ملائمة لتقييم أداء مدير القطاع بمفردها. فمقاييس الأسهم، ومنها ربحية السهم على مستوى الشركة، تتأثر بأداء الشركة ككل وليس بأداء قطاع واحد فقط."
   },
   {
     "unit": 16,
@@ -1884,7 +2676,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Since the project will increase residual income, its rate of\nreturn must be higher than the firm’s cost of capital (residual\nincome is the excess of ROI on a project over a targeted\namount equal to an imputed interest charge on invested\ncapital). And, since the project will lower the division’s overall\nrate of return, its own rate of return must be lower than the\ndivision’s current rate.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حافظ القسم الشمالي في شركة على دخل متبقٍ موجب لعدة سنوات. ويدرس حاليًا الاستثمار في مشروع جديد سيخفض العائد الإجمالي للقسم على الاستثمار (ROI) لكنه سيزيد دخله المتبقي. ما العلاقة بين معدل العائد المتوقع على المشروع الجديد وتكلفة رأس مال المنشأة والعائد الحالي للقسم على الاستثمار؟",
+    "choicesAr": [
+      "معدل العائد المتوقع للمشروع الجديد أعلى من العائد الحالي للقسم على الاستثمار، لكنه أقل من تكلفة رأس مال المنشأة.",
+      "تكلفة رأس مال المنشأة أعلى من معدل العائد المتوقع للمشروع الجديد، لكنها أقل من العائد الحالي للقسم على الاستثمار.",
+      "العائد الحالي للقسم على الاستثمار أعلى من معدل العائد المتوقع للمشروع الجديد، لكنه أقل من تكلفة رأس مال المنشأة.",
+      "معدل العائد المتوقع للمشروع الجديد أعلى من تكلفة رأس مال المنشأة، لكنه أقل من العائد الحالي للقسم على الاستثمار."
+    ],
+    "explanationAr": "بما أن المشروع سيزيد الدخل المتبقي، فلا بد أن يتجاوز معدل عائده تكلفة رأس مال المنشأة (الدخل المتبقي هو الدخل المحقق من الاستثمار مطروحًا منه المبلغ المستهدف المساوي للفائدة المحتسبة على رأس المال المستثمر). وبما أن المشروع سيخفض معدل العائد الإجمالي للقسم، فلا بد أن يكون معدل عائده أقل من المعدل الحالي للقسم."
   },
   {
     "unit": 16,
@@ -1901,7 +2701,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A manager who is evaluated on the basis of ROI will tend to\nreject any capital project with an expected rate of return lower\nthan the division’s current ROI. Thus, the Household\nAppliances Division manager will reject his or her project (14%\n< 16%). However, the manager of the Construction Equipment\nDivision will accept the project for his or her division. Residual\nincome is the excess of ROI on a project over a targeted\namount equal to an imputed interest charge on invested\ncapital. Thus, anytime the expected return on a project\nexceeds the cost of capital, a manager judged on residual\nincome will tend to accept it (14% > 12%).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لشركة قسمان: الأجهزة المنزلية ومعدات الإنشاء. يقيم مدير قسم الأجهزة المنزلية على أساس العائد على الاستثمار (ROI)، بينما يقيم مدير قسم معدات الإنشاء على أساس الدخل المتبقي. بلغت تكلفة رأس المال 12% والعائد على الاستثمار 16% للقسمين. ويدرس كل مدير حاليًا مشروعًا يحقق معدل عائد 14%. وفق نظام تقييم المديرين الحالي، أي المديرين لديه حافز لتنفيذ المشروع؟",
+    "choicesAr": [
+      "لدى كلا المديرين حافز لتنفيذ المشروع.",
+      "ليس لدى أي من المديرين حافز لتنفيذ المشروع.",
+      "لدى مدير قسم الأجهزة المنزلية حافز لتنفيذ المشروع، بينما لا يوجد حافز لدى مدير قسم معدات الإنشاء.",
+      "لدى مدير قسم معدات الإنشاء حافز لتنفيذ المشروع، بينما لا يوجد حافز لدى مدير قسم الأجهزة المنزلية."
+    ],
+    "explanationAr": "يميل المدير الذي يقيم على أساس ROI إلى رفض أي مشروع رأسمالي يقل معدل عائده المتوقع عن العائد الحالي للقسم. ولذلك يميل مدير قسم الأجهزة المنزلية إلى رفض مشروعه (14% < 16%). أما مدير قسم معدات الإنشاء فيميل إلى قبول مشروعه. والدخل المتبقي هو الدخل المحقق من المشروع مطروحًا منه مبلغ مستهدف يعادل الفائدة المحتسبة على رأس المال المستثمر. وبالتالي، كلما تجاوز العائد المتوقع للمشروع تكلفة رأس المال، مال المدير الذي يقيم على أساس الدخل المتبقي إلى قبوله (14% > 12%)."
   },
   {
     "unit": 16,
@@ -1918,7 +2726,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Residual income is the excess of the return on investment\nover a targeted amount equal to an imputed interest charge on\ninvested capital. Of the choices presented, this one is the\nmost likely to present the divisional managers with an\nincentive to focus on increasing profitability for the firm as a\nwhole.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تشعر شركة بالقلق من أن مديري أقسامها لا يتخذون قرارات تحقق مصلحة الشركة ككل. للحد من ذلك، ينبغي أن تستخدم نظام تقييم أداء يركز على:",
+    "choicesAr": [
+      "انحرافات الموازنة المرنة.",
+      "الدخل التشغيلي.",
+      "التكاليف القابلة للرقابة.",
+      "الدخل المتبقي."
+    ],
+    "explanationAr": "الدخل المتبقي هو الدخل المحقق من الاستثمار مطروحًا منه مبلغ مستهدف يعادل الفائدة المحتسبة على رأس المال المستثمر. ومن بين البدائل المعروضة، يرجح أن يوفر هذا المقياس أفضل حافز لمديري الأقسام للتركيز على زيادة ربحية المنشأة ككل."
   },
   {
     "unit": 16,
@@ -1935,7 +2751,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Residual income can be calculated as follows:\nResidual income = Operating profit – (Assets of business unit × Required ra\n= $1,000,000 – ($750,000 × 10%)\n= $1,000,000 – $75,000\n= $925,000",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي معلومات مختارة من القوائم المالية للسنة المالية الماضية:\nالأصول المتداولة $500,000\nالأصول الثابتة 250,000\nالالتزامات المتداولة 100,000\nالديون طويلة الأجل 300,000\nحقوق المساهمين 350,000\nالربح التشغيلي 1,000,000\nضرائب الدخل 400,000\nصافي الدخل 600,000\nتبلغ تكلفة رأس مال الشركة 10%. وظلت مبالغ قائمة المركز المالي ثابتة طوال السنة. ما الدخل المتبقي للشركة في السنة الماضية؟",
+    "choicesAr": [
+      "$525,000",
+      "$575,000",
+      "$925,000",
+      "$975,000"
+    ],
+    "explanationAr": "يمكن حساب الدخل المتبقي كما يلي:\nالدخل المتبقي = الربح التشغيلي – (أصول وحدة الأعمال × معدل العائد المطلوب)\n= $1,000,000 – ($750,000 × 10%)\n= $1,000,000 – $75,000\n= $925,000"
   },
   {
     "unit": 16,
@@ -1952,7 +2776,15 @@
     ],
     "answerIndex": 3,
     "explanation": "ROI is calculated by dividing the business unit profit by the\naverage total assets. The ROI for West is 30%, the lowest of\nthe four divisions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي النتائج المالية للأقسام الإقليمية الأربعة:\nالبيان | الشمال | الجنوب | الشرق | الغرب\nصافي الربح | $1,000 | $5,000 | $4,000 | $7,500\nالأصول | 2,500 | 15,000 | 8,000 | 25,000\nالالتزامات | 500 | 7,000 | 1,000 | 5,000\nإجمالي حقوق الملكية | 2,000 | 8,000 | 7,000 | 20,000\nأي الأقسام يحقق أقل عائد على الاستثمار؟",
+    "choicesAr": [
+      "الشمال.",
+      "الجنوب.",
+      "الشرق.",
+      "الغرب."
+    ],
+    "explanationAr": "يحسب العائد على الاستثمار بقسمة ربح وحدة الأعمال على متوسط إجمالي أصولها. ويبلغ العائد على الاستثمار للقسم الغربي 30%، وهو الأقل بين الأقسام الأربعة."
   },
   {
     "unit": 16,
@@ -1969,7 +2801,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The manufacturer will have the most difficulty in comparing\ndivisions that vary significantly in age because depreciation\nwill already have been deducted on older assets for older\ndivisions, so the comparison is not equitable compared to\nnewer divisions that have new investments. The assets of the\nolder divisions will have a lower book value.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقيس مصنع ملابس اقتصادية أداء أقسامه على أساس العائد على الاستثمار. إذا عرف الاستثمار بأنه القيمة الدفترية لجميع الأصول المسجلة في قائمة المركز المالي للقسم، ففي أي الحالات التالية يواجه المصنع أكبر صعوبة في مقارنة الأقسام التي تختلف اختلافًا جوهريًا في:",
+    "choicesAr": [
+      "العمر.",
+      "الموقع الجغرافي.",
+      "أسلوب الإدارة.",
+      "حجم المبيعات."
+    ],
+    "explanationAr": "يواجه المصنع أكبر صعوبة في مقارنة الأقسام التي تختلف جوهريًا في العمر، لأن إهلاك الأصول القديمة في الأقسام الأقدم يكون قد خصم من قيمتها، فلا تكون المقارنة عادلة مع الأقسام الأحدث التي لديها استثمارات جديدة. وتكون القيمة الدفترية لأصول الأقسام الأقدم أقل نتيجة الإهلاك المتراكم، مع ثبات العوامل الأخرى."
   },
   {
     "unit": 16,
@@ -1986,7 +2826,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Return on investment can be calculated by dividing net\nincome (or profit) by net assets. G City has a return on\ninvestment of 32.2% ($294,000 ÷ $914,000), which is the\nhighest return on investment.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لمنشأة أربعة فروع في أنحاء الولاية. وفيما يلي نتائج التشغيل للسنة الماضية:\nالبيان | مدينة K | مدينة G | مدينة W | مدينة S\nمبيعات الفرع | $300,000 | $420,000 | $540,000 | $606,000\nربح الفرع | 120,000 | 294,000 | 318,000 | 104,000\nمتوسط إجمالي الأصول | 805,000 | 914,000 | 1,650,000 | 745,000\nأي الفروع حقق أعلى عائد على الاستثمار؟",
+    "choicesAr": [
+      "مدينة K.",
+      "مدينة G.",
+      "مدينة W.",
+      "مدينة S."
+    ],
+    "explanationAr": "يمكن حساب العائد على الاستثمار بقسمة صافي الدخل (أو الربح) على الأصول المستخدمة كأساس للاستثمار. ويحقق فرع مدينة G عائدًا على الاستثمار قدره 32.2% ($294,000 ÷ $914,000)، وهو أعلى عائد."
   },
   {
     "unit": 16,
@@ -2020,7 +2868,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The residual income method is a variation of ROI that\nmeasures performance in dollar terms rather than as a\npercentage return. Thus, a company will often prefer the\nresidual income method so that it can concentrate on\nmaximizing the amount of income rather than a percentage\nROI.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لماذا يفضل الدخل المتبقي غالبًا على العائد على الاستثمار (ROI) كمقياس لتقييم الأداء؟",
+    "choicesAr": [
+      "معدل الفائدة المحتسبة المستخدم في حساب الدخل المتبقي أسهل في تحديده من المعدل المستهدف الذي يقارن بالعائد المحسوب على الاستثمار.",
+      "يستخدم متوسط الاستثمار مع الدخل المتبقي بينما يستخدم استثمار نهاية السنة مع ROI.",
+      "يركز الدخل المتبقي على تعظيم مبلغ الدخل بدلًا من نسبة العائد كما في ROI.",
+      "الدخل المتبقي مقياس عبر الزمن بينما يمثل ROI نتائج فترة زمنية واحدة."
+    ],
+    "explanationAr": "طريقة الدخل المتبقي أحد أساليب قياس الأداء المرتبطة بالعائد على الاستثمار، لكنها تقيس الأداء بمبلغ نقدي بدلًا من نسبة عائد. ولذلك تفضل الشركة أحيانًا طريقة الدخل المتبقي حتى تركز على تعظيم مبلغ الدخل بدلًا من نسبة العائد على الاستثمار."
   },
   {
     "unit": 16,
@@ -2037,7 +2893,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The residual income method is a variation of ROI that\nmeasures performance in dollar terms, rather than as a\npercentage return. Thus, a company will sometimes use the\nresidual income method so that it can concentrate on\nmaximizing the amount of income rather than a percentage\nROI. The residual income is calculated by deducting the cost\nof capital (Assets × Required rate of return) from the operating\nincome.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يركز العائد على الاستثمار على الدخل كنسبة من الاستثمار، بينما يركز الدخل المتبقي على:",
+    "choicesAr": [
+      "تكلفة رأس المال المحتسبة.",
+      "الدخل التشغيلي مطروحًا منه تكلفة رأس المال المحتسبة.",
+      "قرارات الإدارة.",
+      "تكلفة رأس المال مضروبة في مبلغ الاستثمار."
+    ],
+    "explanationAr": "طريقة الدخل المتبقي أحد أساليب قياس الأداء المرتبطة بالعائد على الاستثمار، لكنها تقيس الأداء بمبلغ نقدي بدلًا من نسبة عائد. ولذلك تستخدمها الشركة أحيانًا للتركيز على تعظيم مبلغ الدخل بدلًا من نسبة ROI. ويحسب الدخل المتبقي بخصم تكلفة رأس المال المحتسبة (الأصول × معدل العائد المطلوب) من الدخل التشغيلي."
   },
   {
     "unit": 16,
@@ -2054,7 +2918,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A typical balanced scorecard classifies critical success factors\nand measures into one of four perspectives on the business:\nfinancial, customer satisfaction, internal business processes,\nand learning and growth.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "توفر بطاقة الأداء المتوازن خطة عمل لتحقيق النجاح التنافسي من خلال تركيز اهتمام الإدارة على عوامل النجاح الحرجة. أي مما يلي ليس من أبعاد الأعمال التي تصنف ضمنها هذه العوامل عادةً في بطاقة الأداء المتوازن؟",
+    "choicesAr": [
+      "استراتيجيات أعمال المنافسين.",
+      "الأداء المالي.",
+      "عمليات الأعمال الداخلية.",
+      "ابتكار الموظفين وتعلمهم."
+    ],
+    "explanationAr": "تصنف بطاقة الأداء المتوازن التقليدية عوامل النجاح الحرجة ومقاييسها ضمن أحد أبعاد الأعمال الأربعة: البعد المالي، ورضا العملاء، وعمليات الأعمال الداخلية، والتعلم والنمو."
   },
   {
     "unit": 16,
@@ -2071,7 +2943,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The trend in managerial performance evaluation is the\nbalanced scorecard approach. Multiple measures of\nperformance permit a determination as to whether a manager\nis achieving certain objectives at the expense of others that\nmay be equally or more important. These measures may be\nfinancial or nonfinancial and usually include items with four\nperspectives: (1) financial; (2) customer satisfaction;\n(3) internal business processes; and (4) learning and growth.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "باستخدام أسلوب بطاقة الأداء المتوازن، تقيم المنشأة الأداء الإداري على أساس:",
+    "choicesAr": [
+      "مقياس نهائي واحد لنتائج التشغيل، مثل الدخل المتبقي.",
+      "مقاييس مالية وغير مالية متعددة.",
+      "مقاييس غير مالية متعددة فقط.",
+      "مقاييس مالية متعددة فقط."
+    ],
+    "explanationAr": "من أساليب تقييم الأداء الإداري استخدام بطاقة الأداء المتوازن. وتتيح مقاييس الأداء المتعددة تحديد ما إذا كان المدير يحقق أهدافًا معينة على حساب أهداف أخرى قد تكون مساوية لها أو أكثر أهمية. وقد تكون هذه المقاييس مالية أو غير مالية، وتشمل عادة أربعة أبعاد: (1) المالي؛ (2) رضا العملاء؛ (3) عمليات الأعمال الداخلية؛ (4) التعلم والنمو."
   },
   {
     "unit": 16,
@@ -2088,7 +2968,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Cycle time is the manufacturing time to complete an order.\nThus, cycle time is strictly related to internal processes.\nProfitability is a combination of internal and external\nconsiderations. Customer satisfaction and market share are\nrelated to how customers perceive a product and how\ncompetitors react.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي المقاييس التالية في بطاقة الأداء المتوازن يرتبط بالعمليات الداخلية أكثر من ارتباطه بالعوامل الخارجية؟",
+    "choicesAr": [
+      "زمن الدورة.",
+      "الربحية.",
+      "رضا العملاء.",
+      "الحصة السوقية."
+    ],
+    "explanationAr": "زمن الدورة هو الوقت اللازم للتصنيع لإكمال الطلب وفق سياق المسألة، ولذلك يرتبط بالعمليات الداخلية. أما الربحية فتجمع بين اعتبارات داخلية وخارجية. ويرتبط رضا العملاء والحصة السوقية بنظرة العملاء إلى المنتج وردود أفعال المنافسين."
   },
   {
     "unit": 16,
@@ -2105,7 +2993,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The four categories of performance measures listed embody\nthe four perspectives on the business contained in the classic\nbalanced scorecard. Any company can benefit from\ngenerating performance measures in all four perspectives.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تأمل الفئات التالية من مقاييس الأداء:\nI. مقاييس الربحية.\nII. مقاييس رضا العملاء.\nIII. مقاييس الكفاءة والجودة والوقت.\nIV. مقاييس الابتكار.\nتعمل شركة للرحلات البحرية على المستوى الوطني في سوق شديدة التنافس. في ضوء هذه المعلومات، ما المقاييس التي ينبغي للشركة استخدامها في تقييم مديريها؟",
+    "choicesAr": [
+      "I فقط.",
+      "I وII.",
+      "II وIII.",
+      "I وII وIII وIV."
+    ],
+    "explanationAr": "تمثل الفئات الأربع المذكورة الأبعاد الأربعة للأعمال في بطاقة الأداء المتوازن التقليدية. ويمكن لأي شركة الاستفادة من وضع مقاييس أداء في جميع الأبعاد الأربعة."
   },
   {
     "unit": 16,
@@ -2122,7 +3018,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Subjective measures, such as customer satisfaction, are\nimprecise. A high level of management judgment and intuition\nare required to successfully implement a balanced scorecard.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية عن بطاقة الأداء المتوازن غير صحيحة؟",
+    "choicesAr": [
+      "تسعى إلى معالجة مشكلات المقاييس المالية التقليدية المستخدمة لتقييم الأداء.",
+      "يؤدي مفهوم تحليل سلسلة القيمة دورًا رئيسيًا في إعداد بطاقة الأداء المتوازن.",
+      "تعتمد على تصورات المستخدمين بشأن الخدمة المقدمة.",
+      "تشتق مباشرة من نظريات الإدارة العلمية."
+    ],
+    "explanationAr": "المقاييس القائمة على التقدير الشخصي، مثل رضا العملاء، ليست دقيقة تمامًا. ويتطلب التطبيق الناجح لبطاقة الأداء المتوازن قدرًا كبيرًا من الحكم المهني والحدس الإداري. لذلك لا تختزل البطاقة في نظريات الإدارة العلمية."
   },
   {
     "unit": 16,
@@ -2139,7 +3043,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Learning and growth (innovation) critical success factors may\ninclude the development of new products, promptness of their\nintroduction, human resource development, morale, and the\ncompetence of the work force. Both employee turnover rates\nand the number of internal process improvements are\nappropriate measures.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل مثالين لمقاييس التعلم والابتكار في بطاقة الأداء المتوازن؟",
+    "choicesAr": [
+      "معدل ترقية الموظفين وعدد الحوادث البيئية.",
+      "ساعات تدريب الموظفين ومعدلات عيوب المنتجات.",
+      "عدد اقتراحات الموظفين والمنتجات التامة يوميًا لكل موظف.",
+      "معدل دوران الموظفين وعدد التحسينات في العمليات الداخلية."
+    ],
+    "explanationAr": "قد تشمل عوامل النجاح الحرجة المتعلقة بالتعلم والنمو (الابتكار) تطوير المنتجات الجديدة وسرعة طرحها وتنمية الموارد البشرية والروح المعنوية وكفاءة القوى العاملة. ويعد معدل دوران الموظفين وعدد التحسينات في العمليات الداخلية مقياسين ملائمين في هذا السياق، عندما يعبر عدد التحسينات عن القدرة على الابتكار والتطوير."
   },
   {
     "unit": 16,
@@ -2156,7 +3068,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Critical success factors are specific, measurable financial and\nnonfinancial elements of a firm’s performance that are vital to\nits competitive advantage.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية تصف تعريف عوامل النجاح الحرجة على أفضل وجه؟",
+    "choicesAr": [
+      "مقاييس مالية تتابع الأداء التنافسي للشركة.",
+      "جوانب مالية وغير مالية للأداء تعد ضرورية لتحقيق ميزة تنافسية.",
+      "مؤشرات الأداء الرئيسية غير المالية في بطاقة الأداء المتوازن.",
+      "جوانب الأعمال التي تركز على قياس التكاليف الرئيسية."
+    ],
+    "explanationAr": "عوامل النجاح الحرجة عناصر مالية وغير مالية محددة وقابلة للقياس في أداء المنشأة، وتعد حيوية لتحقيق ميزتها التنافسية."
   },
   {
     "unit": 16,
@@ -2173,7 +3093,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The balanced scorecard is an accounting report that connects\nthe firm’s critical success factors to measurements of its\nperformance. Key performance indicators are specific,\nmeasurable financial and nonfinancial elements of a firm’s\nperformance that are vital to its competitive advantage. A\ntypical balanced scorecard has four perspectives: financial,\ncustomer satisfaction, internal business processes, and\nlearning and growth.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من علامات التطبيق الناجح لبطاقة الأداء المتوازن وجود علاقات سبب ونتيجة. ومن أمثلة هذا النجاح في فندق تحقيق الهدف المتمثل في:",
+    "choicesAr": [
+      "تقليل وقت تسجيل دخول العميل، مما يؤدي إلى زيادة عدد اقتراحات الموظفين المنفذة.",
+      "زيادة ساعات تدريب الموظفين، مما يؤدي إلى زيادة تعويضاتهم.",
+      "زيادة الربح، مما يؤدي إلى ارتفاع تقييمات رضا الموظفين عن وظائفهم.",
+      "الحصول على مزيد من تقييمات العملاء بدرجة 5 نجوم، مما يؤدي إلى زيادة الربح."
+    ],
+    "explanationAr": "بطاقة الأداء المتوازن تقرير يربط عوامل النجاح الحرجة للمنشأة بمقاييس أدائها. ومؤشرات الأداء الرئيسية عناصر مالية وغير مالية محددة وقابلة للقياس، وتعد حيوية للميزة التنافسية. وتضم البطاقة التقليدية أربعة أبعاد: المالي، ورضا العملاء، وعمليات الأعمال الداخلية، والتعلم والنمو. ويمثل تحسن رضا العملاء الذي يسهم في زيادة الربح رابطًا بين بعد العملاء والبعد المالي، مع ضرورة التحقق من العلاقة السببية عمليًا."
   },
   {
     "unit": 16,
@@ -2207,7 +3135,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Best practice analysis is a method of accomplishing a\nbusiness function or process that is considered to be superior\nto all other known methods. The balanced scorecard facilitates\nbest practice analysis. A lesson learned from one area of a\nbusiness can be passed on to another area of the business or\nbetween businesses. The whole concept of benchmarking is\naimed at identifying best practices.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات التالية غير صحيحة فيما يتعلق بتحليل أفضل الممارسات؟",
+    "choicesAr": [
+      "تسهل بطاقة الأداء المتوازن تحليل أفضل الممارسات.",
+      "تحليل أفضل الممارسات طريقة لإنجاز وظيفة أو عملية أعمال تعد أفضل من الطرق الأخرى المعروفة.",
+      "يفترض تحليل أفضل الممارسات أن الدروس المستفادة من مجال في المنشأة يمكن نقلها إلى مجال آخر أو بين المنشآت.",
+      "مفهوم المقارنة المرجعية لا يتوافق مع تحليل أفضل الممارسات."
+    ],
+    "explanationAr": "تحليل أفضل الممارسات طريقة لإنجاز وظيفة أو عملية أعمال تعد أفضل من الطرق الأخرى المعروفة. وتسهل بطاقة الأداء المتوازن هذا التحليل. ويمكن نقل الدروس المستفادة من مجال في المنشأة إلى مجال آخر أو بين المنشآت. ويهدف مفهوم المقارنة المرجعية أساسًا إلى تحديد أفضل الممارسات."
   },
   {
     "unit": 16,
@@ -2224,7 +3160,15 @@
     ],
     "answerIndex": 0,
     "explanation": "PEST analysis is used to consider external environmental\nfactors, such as political, economic, social, and technological\nfactors, during the strategic planning process.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في التخطيط الاستراتيجي، ما أفضل وصف للعوامل التي يقيمها تحليل PEST؟",
+    "choicesAr": [
+      "العوامل السياسية والاقتصادية والاجتماعية والتكنولوجية.",
+      "الأفراد والبيئة والاستدامة والتكتيكات.",
+      "العمليات والكفاءة والحجم والتوقيت.",
+      "المنتجات والموظفون ونقاط القوة والتهديدات."
+    ],
+    "explanationAr": "يستخدم تحليل PEST لدراسة عوامل البيئة الخارجية، مثل العوامل السياسية والاقتصادية والاجتماعية والتكنولوجية، أثناء عملية التخطيط الاستراتيجي."
   },
   {
     "unit": 16,
@@ -2241,7 +3185,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Economic value-added is an example of a financial measure,\nnot a customer perspective. The customer perspective\nincludes such things as market share, lead time, market\nresearch results, customer retention, and number of customer\ncomplaints.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في بطاقة الأداء المتوازن، تعد جميع البنود التالية أمثلة لمقاييس بعد العملاء، باستثناء:",
+    "choicesAr": [
+      "القيمة الاقتصادية المضافة (EVA).",
+      "الاحتفاظ بالعملاء.",
+      "الوقت المستغرق لتنفيذ الطلبات.",
+      "عدد شكاوى العملاء."
+    ],
+    "explanationAr": "القيمة الاقتصادية المضافة مثال لمقياس مالي، وليست من مقاييس بعد العملاء. ويشمل بعد العملاء أمورًا مثل الحصة السوقية والمهلة الزمنية لتلبية الطلب ونتائج أبحاث السوق والاحتفاظ بالعملاء وعدد شكاوى العملاء."
   },
   {
     "unit": 16,
@@ -2309,7 +3261,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The optimal transfer price of a selling division should be set at\na point that will have the most desirable economic effect on\nthe firm as a whole while at the same time continuing to\nmotivate the management of every division to perform\nefficiently. Setting the transfer price based on actual costs\nrather than standard costs would give the selling division little\nincentive to control costs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من أوجه القصور في أسعار التحويل المبنية على التكلفة الفعلية أنها:",
+    "choicesAr": [
+      "تحمّل أوجه عدم الكفاءة للقسم الذي يحوّل البضائع.",
+      "قد تؤدي إلى قرارات غير مثلى للشركة ككل.",
+      "يجب تعديلها بإضافة هامش ربح.",
+      "تفتقر إلى الوضوح وسهولة الإدارة."
+    ],
+    "explanationAr": "ينبغي تحديد سعر التحويل الأمثل للقسم البائع عند مستوى يحقق أفضل أثر اقتصادي للمنشأة ككل، مع استمرار تحفيز إدارات الأقسام على العمل بكفاءة. ويؤدي تحديد سعر التحويل على أساس التكاليف الفعلية بدلًا من المعيارية إلى إضعاف حافز القسم البائع للرقابة على التكاليف."
   },
   {
     "unit": 16,
@@ -2326,7 +3286,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Transfer prices are often used by profit centers and\ninvestment centers. Profit centers are the more fundamental of\nthese two centers because investment centers are responsible\nnot only for revenues and costs but also for invested capital.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما مركز المسؤولية الأكثر أساسية الذي يتأثر باستخدام أسعار التحويل المبنية على السوق؟",
+    "choicesAr": [
+      "مركز إنتاج.",
+      "مركز استثمار.",
+      "مركز تكلفة.",
+      "مركز ربح."
+    ],
+    "explanationAr": "تستخدم أسعار التحويل غالبًا في مراكز الربح ومراكز الاستثمار. ومراكز الربح هي الأكثر أساسية من هذين النوعين؛ لأن مراكز الاستثمار مسؤولة عن رأس المال المستثمر بالإضافة إلى الإيرادات والتكاليف."
   },
   {
     "unit": 16,
@@ -2343,7 +3311,15 @@
     ],
     "answerIndex": 0,
     "explanation": "An ideal transfer price should permit each division to operate\nindependently and achieve its goals while functioning in the\noverall best interest of the firm. The production capacity of the\nselling division is always a consideration in setting transfer\nprice. If Fabricating had no excess capacity, it would charge\nAssembling the regular market price. However, since\nFabricating has excess capacity of 1,000 units, negotiation is\npossible because any transfer price greater than the variable\ncost of $20 would absorb some of the fixed costs and result in\nincreased divisional profits. Thus, any price between $20 and\n$50 is acceptable to Fabricating. Any price under $50 is\nacceptable to Assembling because that is the price that would\nbe paid to an outside supplier.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن تحديد سعر تحويل مناسب بين قسمين في شركة صناعية من البيانات التالية:\nقسم التصنيع:\nسعر السوق للمكوّن شبه المجمع $50\nالتكلفة المتغيرة للمكوّن $20\nالطاقة الفائضة (بالوحدات) 1,000\nقسم التجميع:\nعدد الوحدات المطلوبة 900\nما نطاق التفاوض الطبيعي بين القسمين؟",
+    "choicesAr": [
+      "بين $20 و$50.",
+      "بين $50 و$70.",
+      "أي مبلغ أقل من $50.",
+      "$50 هو السعر الوحيد المقبول."
+    ],
+    "explanationAr": "ينبغي أن يتيح سعر التحويل المثالي لكل قسم العمل باستقلال وتحقيق أهدافه مع مراعاة المصلحة العامة للمنشأة. وتؤخذ الطاقة الإنتاجية للقسم البائع في الاعتبار عند تحديد السعر. ولو لم تكن لدى قسم التصنيع طاقة فائضة، لكان من المناسب تحميل قسم التجميع سعر السوق المعتاد وفق افتراضات المسألة. لكن لديه طاقة فائضة قدرها 1,000 وحدة، ولذلك يمكن التفاوض؛ فأي سعر تحويل يزيد على التكلفة المتغيرة البالغة $20 يسهم في تغطية بعض التكاليف الثابتة وزيادة أرباح القسم. ومن ثم يكون أي سعر بين $20 و$50 مقبولًا لدى قسم التصنيع. ويقبل قسم التجميع سعرًا أقل من $50 لأنه السعر الذي سيدفعه لمورد خارجي."
   },
   {
     "unit": 16,
@@ -2360,7 +3336,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Full-cost price is the price usually set by an absorption-costing\ncalculation and includes materials, labor, and a full allocation\nof manufacturing O/H. This full-cost price may lead to\ndysfunctional behavior by the supplying and receiving\ndivisions, e.g., purchasing from outside sources at a slightly\nlower price that is substantially above the variable costs of\ninternal production.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قد يستند سعر التحويل المقترح إلى سعر التكلفة الكلية. ما المقصود بسعر التكلفة الكلية؟",
+    "choicesAr": [
+      "السعر في السوق المفتوحة.",
+      "سعر يمثل التدفقات النقدية الخارجة للقسم المورد مضافًا إليها هامش المساهمة الذي كان سيحققه من البيع الخارجي.",
+      "سعر يحدد عادة باستخدام طريقة التكاليف الاستيعابية.",
+      "سعر يحدد بتحميل التكاليف المتغيرة ومبلغ مقطوع أو هامش إضافي، ولكن بأقل من الهامش الكامل."
+    ],
+    "explanationAr": "يحدد سعر التكلفة الكلية عادة باستخدام طريقة التكاليف الاستيعابية، ويشمل المواد والعمل وتحميلًا كاملًا للتكاليف الصناعية غير المباشرة. وقد يؤدي إلى سلوك غير ملائم من القسمين المورد والمتلقي؛ مثل الشراء من مورد خارجي بسعر أقل قليلًا من التكلفة الكلية رغم أنه أعلى بكثير من التكاليف المتغيرة للإنتاج الداخلي."
   },
   {
     "unit": 16,
@@ -2377,7 +3361,15 @@
     ],
     "answerIndex": 0,
     "explanation": "From the seller’s perspective, the price should reflect at least\nits incremental cash outflow (outlay cost) plus the contribution\nfrom an outside sale (opportunity cost). Because A has idle\ncapacity, the opportunity cost is $0. Thus, the minimum price\nDivision A should charge Division B is $7.00.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يعمل القسم A في شركة حاليًا بنسبة 50% من طاقته الإنتاجية، وينتج منتجًا واحدًا ويبيع كامل إنتاجه للعملاء الخارجيين بسعر $13 للوحدة. وتبلغ التكاليف المتغيرة $7 للوحدة والتكاليف الثابتة $6 للوحدة عند مستوى الإنتاج الحالي. ويرغب القسم B، الذي يشتري المنتج حاليًا من مورد خارجي بسعر $12 للوحدة، في شرائه من القسم A. وسيعمل القسم A بنسبة 80% من طاقته لتلبية طلب العملاء الخارجيين والقسم B. ما الحد الأدنى للسعر الذي ينبغي للقسم A تحميله للقسم B؟",
+    "choicesAr": [
+      "$7.00 للوحدة.",
+      "$9.60 للوحدة.",
+      "$12.00 للوحدة.",
+      "$13.00 للوحدة."
+    ],
+    "explanationAr": "من منظور البائع، ينبغي أن يغطي السعر على الأقل التدفق النقدي الخارج الإضافي (التكلفة النقدية) مضافًا إليه هامش المساهمة المفقود من البيع الخارجي (تكلفة الفرصة البديلة). ونظرًا إلى وجود طاقة عاطلة لدى القسم A، فإن تكلفة الفرصة البديلة تساوي $0 وفق معطيات المسألة. ومن ثم فإن الحد الأدنى للسعر الذي ينبغي للقسم A تحميله للقسم B هو $7.00."
   },
   {
     "unit": 16,
@@ -2394,7 +3386,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The calculation of transfer prices in the international arena\nmust be systematic. A scheme for calculating transfer prices\nfor a firm may correctly price the firm’s product in Country A\nbut not in Country B. The product may be overpriced in\nCountry B, causing sales to be lower than anticipated; or, the\nproduct may be underpriced in Country B, and the authorities\nmay allege that the firm is dumping its product there.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي غير صحيح بشأن أسعار التحويل الدولية لمنشأة متعددة الجنسيات؟",
+    "choicesAr": [
+      "تتيح للمنشآت محاولة خفض الضرائب العالمية ضمن الحدود النظامية.",
+      "تتيح للمنشأة تقييم كل قسم.",
+      "توجه كل قسم نحو تحقيق الربح.",
+      "تضمن للمنشآت تسعير المنتجات تسعيرًا صحيحًا في كل دولة تعمل فيها."
+    ],
+    "explanationAr": "يجب أن يكون حساب أسعار التحويل الدولية منهجيًا. فقد تؤدي طريقة تحديد أسعار التحويل إلى تسعير منتج المنشأة بصورة صحيحة في الدولة A ولكن ليس في الدولة B. فقد يكون سعر المنتج مرتفعًا في الدولة B فتقل المبيعات عن المتوقع، أو يكون منخفضًا فيها فتدعي السلطات أن المنشأة تمارس الإغراق. وتظل قواعد التسعير الضريبي والامتثال واجبة المراعاة."
   },
   {
     "unit": 16,
@@ -2411,7 +3411,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Transfer prices are the amounts charged by one segment of\nan organization for goods and services it provides to another\nsegment of the same organization. They are not for\nexchanges with external customers.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي وصف غير صحيح لتسعير التحويل؟",
+    "choicesAr": [
+      "يقيس قيمة السلع أو الخدمات التي يقدمها مركز ربح إلى مراكز مسؤولية أخرى داخل الشركة.",
+      "إذا وجد سعر سوق، فيمكن استخدامه كسعر تحويل.",
+      "يقيس المبادلات بين الشركة والعملاء الخارجيين.",
+      "إذا لم يوجد سعر سوق، فيمكن تحديد سعر التحويل على أساس التكلفة."
+    ],
+    "explanationAr": "أسعار التحويل هي المبالغ التي يحملها قطاع في المنشأة مقابل السلع والخدمات التي يقدمها إلى قطاع آخر في المنشأة نفسها. وهي ليست أسعار المبادلات مع العملاء الخارجيين."
   },
   {
     "unit": 16,
@@ -2428,7 +3436,15 @@
     ],
     "answerIndex": 0,
     "explanation": "For a manufacturing division with excess capacity, variable\ncosts are the only costs that the division can demand be\ncovered by the purchasing division.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لشركة Manhattan عدة أقسام تعمل كمراكز ربح لامركزية. ولدى قسم التصنيع حاليًا طاقة فائضة قدرها 5,000 وحدة من لوحة الدوائر UT-371، وهي منتج شائع في تطبيقات رقمية عديدة. وفيما يلي معلومات اللوحة:\nسعر السوق $48\nتكاليف البيع والتوزيع المتغيرة للمبيعات الخارجية 5\nتكلفة التصنيع المتغيرة 21\nتكلفة التصنيع الثابتة 10\nيرغب قسم التجميع الإلكتروني في الشركة في شراء 4,500 لوحة دوائر من داخل الشركة أو استخدام لوحة مماثلة تباع في السوق بسعر $46. وترى إدارة قسم التجميع الإلكتروني أن تخفيض السعر مبرر عند اختيار البديل الأول؛ لأن القسمين جزء من المنشأة نفسها.\nلتحقيق الأهداف العامة لشركة Manhattan على أفضل وجه، ما الحد الأدنى للسعر الذي ينبغي لقسم التصنيع تحميله لقسم التجميع الإلكتروني مقابل اللوحة؟",
+    "choicesAr": [
+      "$21",
+      "$26",
+      "$31",
+      "$46"
+    ],
+    "explanationAr": "عندما تكون لدى قسم التصنيع طاقة فائضة كافية، تكون التكاليف المتغيرة ذات الصلة بالتحويل الداخلي هي التكاليف التي يجب أن يغطيها سعر التحويل كحد أدنى، وفق معطيات المسألة."
   },
   {
     "unit": 16,
@@ -2445,7 +3461,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Dual pricing promotes goal congruence because both units\ninvolved in the transfer get the price they find most\nadvantageous.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يتعلق بسياسة أسعار التحويل للمنشأة، ما إحدى مزايا استخدام نظام التسعير المزدوج؟",
+    "choicesAr": [
+      "يوفر حافزًا للوحدة الموردة للرقابة على التكاليف.",
+      "يخضع الوحدة الموردة لانضباط أسعار السوق.",
+      "يعزز توافق الأهداف بين الوحدتين الموردة والمشترية في المنشأة.",
+      "يبسط الحسابات الضريبية عندما تخضع الوحدتان المشترية والموردة للضريبة في ولايات قضائية مختلفة."
+    ],
+    "explanationAr": "يعزز التسعير المزدوج توافق الأهداف؛ لأن كلتا الوحدتين المشتركتين في التحويل تحصلان على السعر الذي تراه أكثر ملاءمة لها."
   },
   {
     "unit": 16,
@@ -2479,7 +3503,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The optimal transfer price of a selling division should be set at\na point that will have the most desirable economic effect on\nthe firm as a whole while at the same time continuing to\nmotivate the management of every division to perform\nefficiently. The principal challenge is to determine a price that\nmotivates both the selling and the buying manager to pursue\norganizational goal congruence. In the case of a selling\ndivision, selecting a transfer price based on the quoted\nexternal price (market) would be preferred by Division A.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ينتج القسم A منتجًا يمكن بيعه للعملاء الخارجيين أو للقسم B لمزيد من المعالجة. إذا قيّم أداء المديرين على أساس ربحية الأقسام، فأي طريقة لتسعير التحويل سيطلبها مدير القسم A؟",
+    "choicesAr": [
+      "تسعير التحويل المختلط.",
+      "تسعير التحويل على أساس التكلفة.",
+      "تسعير التحويل على أساس السوق.",
+      "تسعير التحويل المعياري."
+    ],
+    "explanationAr": "ينبغي تحديد سعر التحويل الأمثل للقسم البائع عند مستوى يحقق أفضل أثر اقتصادي للمنشأة ككل، مع استمرار تحفيز إدارة كل قسم على العمل بكفاءة. والتحدي الرئيسي هو تحديد سعر يحفز المدير البائع والمدير المشتري على تحقيق توافق الأهداف التنظيمية. وفي حالة القسم البائع A، يرجح تفضيل تحديد سعر التحويل بناء على السعر الخارجي المعلن (سعر السوق)، وفق افتراضات المسألة."
   },
   {
     "unit": 16,
@@ -2496,7 +3528,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A transfer price is the price charged by one segment of an\norganization for a product or service supplied to another\nsegment of the same organization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ماذا يسمى السعر الذي يحمله أحد أقسام الشركة لقسم آخر مقابل السلع أو الخدمات المقدمة؟",
+    "choicesAr": [
+      "سعر السوق.",
+      "سعر التحويل.",
+      "سعر التكلفة النقدية.",
+      "سعر البيع الاضطراري."
+    ],
+    "explanationAr": "سعر التحويل هو السعر الذي يحمله قطاع في المنشأة مقابل منتج أو خدمة يقدمها لقطاع آخر في المنشأة نفسها."
   },
   {
     "unit": 16,
@@ -2513,7 +3553,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Transfer prices should promote congruence of subunit goals\nwith those of the organization, subunit autonomy, and\nmanagerial effort. Although no rule exists for determining the\ntransfer price that meets these criteria in all situations, a\nstarting point is to calculate the sum of the additional outlay\ncosts and the opportunity cost to the supplier. Given no idle\ncapacity and a competitive external market (all goods\ntransferred internally can be sold externally), the sum of the\noutlay and opportunity costs will be the market price.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من الناحية النظرية، ما الطريقة المثلى لتحديد سعر التحويل وفق ظروف السوق التنافسية وعدم وجود طاقة عاطلة؟",
+    "choicesAr": [
+      "تكلفة الموازنة المرنة.",
+      "التكلفة الإضافية.",
+      "التكلفة المقدرة مع هامش ربح أو بدونه.",
+      "سعر السوق."
+    ],
+    "explanationAr": "ينبغي أن تعزز أسعار التحويل توافق أهداف الوحدات مع أهداف المنشأة واستقلالية الوحدات والجهد الإداري. ولا توجد قاعدة تحقق هذه المعايير في جميع الحالات، لكن نقطة البداية هي مجموع التكاليف النقدية الإضافية وتكلفة الفرصة البديلة للمورد. وعند عدم وجود طاقة عاطلة ووجود سوق خارجية تنافسية (يمكن فيها بيع جميع السلع المحولة داخليًا إلى الخارج)، فإن مجموع التكلفة النقدية وتكلفة الفرصة البديلة يساوي سعر السوق، بافتراض عدم اختلاف تكاليف البيع والنقل."
   },
   {
     "unit": 16,
@@ -2530,7 +3578,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The optimal transfer price of a selling division should be set at\na point that will have the most desirable economic effect on\nthe firm as a whole while at the same time continuing to\nmotivate the management of every division to perform\nefficiently. The market price should be used as the transfer\nprice to avoid waste and maximize efficiency in a competitive\neconomy (an outside market in which all padding produced\ncan be sold). This price also measures the product’s\nprofitability and the division managers’ performance in a\ncompetitive environment.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى مصنع سجاد قسم تجزئة يتكون من متاجر تعرض علامته التجارية وعلامات أخرى، وقسم تصنيع ينتج السجاد والبطانات. وتوجد سوق خارجية لمواد بطانة السجاد يمكن بيع جميع البطانات المنتجة فيها. ما سعر التحويل المناسب للبطانات المحولة من قسم التصنيع إلى قسم التجزئة؟",
+    "choicesAr": [
+      "تكلفة الإنتاج المتغيرة لقسم التصنيع.",
+      "تكلفة الإنتاج المتغيرة لقسم التصنيع مضافًا إليها التكاليف الصناعية غير المباشرة الثابتة الموزعة.",
+      "تكلفة الإنتاج المتغيرة لقسم التصنيع مضافًا إليها تكاليف البيع والإدارة المتغيرة.",
+      "سعر السوق الذي يستطيع قسم التجزئة شراء البطانات به."
+    ],
+    "explanationAr": "ينبغي تحديد سعر التحويل الأمثل للقسم البائع عند مستوى يحقق أفضل أثر اقتصادي للمنشأة ككل مع استمرار تحفيز إدارات الأقسام على الكفاءة. ويستخدم سعر السوق وفق افتراضات المسألة لتجنب الهدر وتعظيم الكفاءة في بيئة تنافسية (سوق خارجية يمكن بيع جميع البطانات المنتجة فيها). كما يقيس هذا السعر ربحية المنتج وأداء مديري الأقسام في بيئة تنافسية."
   },
   {
     "unit": 16,
@@ -2547,7 +3603,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A transfer price is the price charged in an intercompany\ntransaction. Market-based prices provide market discipline\nbecause efficient internal suppliers will tend to prosper,\nthereby enhancing the overall long-term competitiveness of\nthe firm.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يشتري قسم التجميع النهائي في منشأة مكونات فرعية من قسم آخر هو قسم تصنيع المواد. ويجري تحديد السعر الذي سيحمله قسم تصنيع المواد لقسم التجميع النهائي، مع توافر أسعار سوق خارجية للمكونات. أي العبارات التالية أدق بشأن سعر التحويل المبني على السوق؟",
+    "choicesAr": [
+      "توفر أسعار التحويل المبنية على تكلفة الإنتاج الحدية حوافز لاستغلال الطاقة العاطلة.",
+      "توفر أسعار التحويل السوقية حافزًا لاستغلال الطاقة العاطلة.",
+      "تتعزز القدرة التنافسية العامة طويلة الأجل باستخدام سعر تحويل مبني على السوق.",
+      "تؤثر السياسة الداخلية للشركة في سعر التحويل السوقي أكثر من الطرق الأخرى."
+    ],
+    "explanationAr": "سعر التحويل هو السعر المحمل في معاملة بين الوحدات التابعة للمنشأة. وتوفر الأسعار المبنية على السوق انضباطًا تنافسيًا؛ إذ تميل الوحدات الموردة الداخلية الكفؤة إلى النجاح، مما يعزز القدرة التنافسية العامة طويلة الأجل للمنشأة."
   },
   {
     "unit": 16,
@@ -2564,7 +3628,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The optimal transfer price of a selling division should be set at\na point that will have the most desirable economic effect on\nthe firm as a whole while at the same time continuing to\nmotivate the management of every division to perform\nefficiently. Because the $220 transfer price selected is based\non the quoted external price (market), it is an example of\nmarket-based transfer pricing.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يبيع القسم الشرقي بضائع داخليًا للقسم الغربي في الشركة نفسها. ويبلغ السعر الخارجي المعلن في المنشورات الصناعية لمورد قريب من القسم الشرقي $200 للطن بالإضافة إلى النقل. وتبلغ تكلفة نقل البضائع إلى القسم الغربي $20 للطن. وتبلغ تكلفة السوق الفعلية التي يتحملها القسم الشرقي لشراء المواد المباشرة لإنتاج المنتج المحول $100 للطن، والعمل المباشر الفعلي $50 للطن، وتكاليف التخزين والمناولة الفعلية الأخرى $40. اختار رئيس الشركة سعر تحويل قدره $220. ما نوع هذا التسعير؟",
+    "choicesAr": [
+      "تسعير التحويل على أساس السوق.",
+      "تسعير التحويل على أساس التكلفة.",
+      "تسعير التحويل التفاوضي.",
+      "تسعير التحويل بالتكلفة مضافًا إليها 20%."
+    ],
+    "explanationAr": "ينبغي تحديد سعر التحويل الأمثل للقسم البائع عند مستوى يحقق أفضل أثر اقتصادي للمنشأة ككل مع استمرار تحفيز إدارة كل قسم على الكفاءة. ولأن سعر التحويل المختار البالغ $220 مبني على السعر الخارجي المعلن (سعر السوق)، فهو مثال لتسعير التحويل على أساس السوق."
   },
   {
     "unit": 16,
@@ -2581,7 +3653,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The outlay costs represent cash outflows related to the\nproduction and transfer of goods/services. The opportunity\ncosts are the maximum contribution forgone by the supplying\ndivision if the goods/services are sold internally. An\nopportunity cost will exist if the supplier has no idle capacity\nand an external market exists. Thus, this guideline should\npromote goal congruence (actions of the divisional manager\nbenefit the company and the division), a sustained high level\nof managerial effort (exertion toward a goal), and subunit\nautonomy (freedom in decision making). The guideline will\nvary depending on whether an external market exists and\nwhether the supplier has idle capacity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تحتاج الشركات ذات الأقسام اللامركزية المستقلة التي تبيع سلعها وخدماتها داخليًا للأقسام الأخرى وخارجيًا في أسواق تنافسية إلى تحديد أسعار للسلع والخدمات المحولة داخليًا. وتضع الإدارة العليا عادة معايير لإدارة الأقسام، مثل توافق الأهداف واستقلالية الوحدات واستمرار مستوى مرتفع من الجهد الإداري. ما الأسلوب المتسق مع هذه المعايير لتحديد سعر التحويل؟",
+    "choicesAr": [
+      "التكلفة النقدية الإضافية للوحدة حتى نقطة التحويل مضافًا إليها تكلفة الفرصة البديلة للوحدة لدى القسم المورد.",
+      "التكلفة النقدية الإضافية للوحدة حتى نقطة التحويل مضافًا إليها تكلفة الفرصة البديلة للوحدة لدى القسم المشتري.",
+      "التكلفة الكلية للوحدة حتى نقطة التحويل مضافًا إليها نسبة هامش على التكلفة الكلية.",
+      "التكلفة المتغيرة للوحدة حتى نقطة التحويل."
+    ],
+    "explanationAr": "تمثل التكاليف النقدية التدفقات النقدية الخارجة المتعلقة بإنتاج السلع والخدمات وتحويلها. وتمثل تكلفة الفرصة البديلة أقصى هامش مساهمة يفقده القسم المورد عند البيع الداخلي. وتنشأ تكلفة فرصة بديلة إذا لم تتوافر طاقة عاطلة للمورد ووجدت سوق خارجية بديلة. ولذلك يفترض أن تعزز القاعدة توافق الأهداف (تستفيد الشركة والقسم من قرارات المدير) واستمرار الجهد الإداري (السعي نحو الهدف) واستقلالية الوحدات (حرية اتخاذ القرار). ويختلف تطبيق القاعدة بحسب وجود سوق خارجية وطاقة عاطلة لدى المورد."
   },
   {
     "unit": 16,
@@ -2632,7 +3712,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Requiring the manufacturing division to charge a market-\nbased transfer price forces the division to think competitively\nand keep costs under control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة تقارير القطاعات لجميع أقسامها اللامركزية. ولديها عدة منتجات تحول من قسم إلى أقسام أخرى. وترغب في تحفيز مدير القسم البائع على الإنتاج بكفاءة. بافتراض توافر الطرق التالية، ما طريقة تسعير التحويل المثلى لهذا الهدف؟",
+    "choicesAr": [
+      "سعر تحويل مبني على التكلفة باستخدام المبالغ الفعلية.",
+      "سعر تحويل مبني على التكلفة باستخدام المبالغ المقدرة.",
+      "سعر تحويل مبني على التكلفة المتغيرة باستخدام المبالغ الفعلية.",
+      "سعر تحويل مبني على السوق."
+    ],
+    "explanationAr": "إلزام قسم التصنيع بتحميل سعر تحويل مبني على السوق يدفعه إلى التفكير بصورة تنافسية والرقابة على تكاليفه، عند توافر سوق مناسبة."
   },
   {
     "unit": 16,
@@ -2649,7 +3737,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Sales commissions and collection costs on accounts\nreceivable are inevitable results of selling to outside\ncustomers. Without having to factor in these costs, a selling\ndivision has the ability to charge a lower price to an internal\ndivision.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يبيع قسم البلاستيك، وهو مركز ربح، منتجاته للعملاء الخارجيين ولمراكز ربح داخلية أخرى. أي الظروف التالية يبرر بيع منتج داخليًا لمركز ربح آخر بسعر أقل من سعر التحويل المبني على السوق؟",
+    "choicesAr": [
+      "وجود طاقة فائضة لدى الوحدة المشترية.",
+      "عمل الوحدة البائعة بكامل طاقتها.",
+      "إمكانية تجنب عمولات البيع المعتادة وتكاليف التحصيل.",
+      "تقييم مديري مراكز الربح على أساس الدخل التشغيلي للوحدة."
+    ],
+    "explanationAr": "ترتبط عمولات البيع وتكاليف تحصيل الذمم المدينة عادة بالمبيعات الخارجية. وعندما لا يتحمل القسم البائع هذه التكاليف في التحويل الداخلي، يمكنه تحميل القسم الداخلي سعرًا أقل."
   },
   {
     "unit": 16,
@@ -2683,7 +3779,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A cost-based transfer price is easy to implement since the\ncosts are already calculated for in the accounting records.\nThis method would not need negotiations or compromises on\nwhat the price should be set at since it is already determined\nby the full cost of materials, labor, and manufacturing\noverhead.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما إحدى مزايا استخدام سعر تحويل مبني على التكلفة؟",
+    "choicesAr": [
+      "مفيد لتقييم أداء الوحدات.",
+      "يحافظ على استقلالية الوحدات.",
+      "يحقق توافق الأهداف.",
+      "سهل التطبيق."
+    ],
+    "explanationAr": "يسهل تطبيق سعر التحويل المبني على التكلفة لأن التكاليف محسوبة بالفعل في السجلات المحاسبية. ولا تتطلب طريقة التكلفة الكلية تفاوضًا أو تسويات لتحديد السعر، إذ يستند إلى التكلفة الكلية للمواد والعمل والتكاليف الصناعية غير المباشرة."
   },
   {
     "unit": 16,
@@ -2700,7 +3804,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Eastern Division is operating at capacity and selling its\nproducts at the full market price to outsiders. Eastern\nDivision’s profitable work should not be abandoned to produce\nfor Western Division. The minimum price that a selling division\nis willing to accept is the sum of the incremental cost of\nproducing the unit so far plus the opportunity cost of selling\nthe unit internally.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعمل شركة وفق هيكل لامركزي. ويخطط القسم الغربي لشراء مكوّن يحتاج إليه من القسم الشرقي الذي يعمل بكامل طاقته. ويتحمل القسم الشرقي تكاليف ذات صلة قدرها $4 لتصنيع المكوّن و$1 لشحن كل وحدة، ويمكنه بيع الوحدة خارجيًا بسعر $8. ويتحمل القسم الغربي تكاليف $9 للوحدة ويبيع المنتجات التامة بسعر $18 لكل وحدة. وفق القاعدة العامة لتسعير التحويل، ما الحد الأدنى لسعر التحويل للوحدة؟",
+    "choicesAr": [
+      "تكلفة تصنيع القسم الشرقي البالغة $4.",
+      "تكاليف تصنيع وشحن القسم الشرقي البالغة $5.",
+      "$7 لتقسيم الأرباح بالتساوي بين القسمين.",
+      "سعر البيع الخارجي البالغ $8."
+    ],
+    "explanationAr": "يعمل القسم الشرقي بكامل طاقته ويبيع منتجاته بالسعر السوقي الكامل للعملاء الخارجيين. ولا ينبغي التخلي عن نشاطه المربح للإنتاج للقسم الغربي دون تعويض. والحد الأدنى للسعر الذي يقبل به القسم البائع هو مجموع التكلفة الإضافية لإنتاج الوحدة وتحويلها وتكلفة الفرصة البديلة الناتجة عن بيعها داخليًا، بافتراض تساوي تكاليف الشحن في البيع الخارجي والتحويل الداخلي."
   },
   {
     "unit": 16,
@@ -2734,7 +3846,15 @@
     ],
     "answerIndex": 0,
     "explanation": "By allowing the buyer to purchase at the selling division’s\nvariable cost, unused production capacity will be utilized. This\nmethod should only be used when the selling division has\nexcess capacity. The minimum transfer price between the\nmanufacturing division and the assembly division is the unit\nvariable cost of $50.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لشركة قسم تصنيع ينتج لوحات الدوائر المطبوعة وقسم تجميع ينتج المنتجات النهائية. ولدى قسم التصنيع حاليًا طاقة كافية لإنتاج 5,000 لوحة إضافية. وتوجد سوق خارجية للوحات الدوائر. يبلغ سعر السوق للوحة الواحدة $80 وتكلفة البيع $10. وتبلغ تكلفة التصنيع الثابتة للوحة $15 وتكلفة الوحدة المتغيرة $50. ويخطط قسم التجميع لشراء 4,500 لوحة دوائر. وترى إدارة قسم التجميع أنها تستطيع الشراء من قسم التصنيع بسعر أقل لأن القسمين يخضعان لسيطرة الشركة نفسها. ما الحد الأدنى لسعر التحويل بين القسمين؟",
+    "choicesAr": [
+      "$50",
+      "$65",
+      "$70",
+      "$80"
+    ],
+    "explanationAr": "بإتاحة الشراء للمشتري بالتكلفة المتغيرة للقسم البائع، تستغل الطاقة الإنتاجية غير المستخدمة. ولا يستخدم هذا الأساس كحد أدنى إلا عند توافر طاقة فائضة كافية لدى البائع وعدم وجود تكلفة فرصة بديلة. والحد الأدنى لسعر التحويل بين قسمي التصنيع والتجميع هو التكلفة المتغيرة للوحدة البالغة $50."
   },
   {
     "unit": 16,
@@ -2751,7 +3871,15 @@
     ],
     "answerIndex": 0,
     "explanation": "To ensure overall goal congruence and maximize company\nprofitability, the transfer price should be at least equal to the\nvariable cost of production. This assumes that Segment A has\nexcess capacity, which it does.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لشركة قطاعان تشغيليان. ويعمل القطاع A بنسبة 70% من طاقته خلال السنتين الماضيتين. وينتج منتجًا واحدًا يبيعه للعملاء الخارجيين بسعر $17 للوحدة. وتبلغ التكاليف المتغيرة لإنتاج الوحدة $11 والتكاليف الصناعية غير المباشرة الثابتة الموزعة $3 للوحدة. ويشتري القطاع B المنتج نفسه من مورد خارجي بسعر $15. وتدرس الإدارة الحصول عليه من القطاع A. وإذا بدأ القطاع A تصنيع كمية كافية لتلبية احتياجات العملاء الخارجيين والقطاع B، فسيعمل بنسبة 94% من طاقته. ما الحد الأدنى للسعر الذي ينبغي للقطاع A تحميله للقطاع B؟",
+    "choicesAr": [
+      "$11 للوحدة.",
+      "$14 للوحدة.",
+      "$15 للوحدة.",
+      "$17 للوحدة."
+    ],
+    "explanationAr": "لتحقيق توافق الأهداف العامة وتعظيم ربحية الشركة، ينبغي ألا يقل سعر التحويل عن التكلفة المتغيرة للإنتاج في هذه الحالة. ويفترض ذلك توافر طاقة فائضة لدى القطاع A، وهو ما يتحقق وفق معطيات المسألة."
   },
   {
     "unit": 16,
@@ -2768,7 +3896,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The variable-cost-plus price is the price set by charging for\nvariable cost plus either a lump sum or an additional markup\nbut less than the full markup price. This permits top\nmanagement to enter the decision process and dictate that a\ndivision transfer at variable cost plus some appropriate\namount.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قد يكون سعر التحويل المقترح سعرًا مبنيًا على التكلفة مضافًا إليها هامش. ما المقصود بسعر التكلفة المتغيرة مضافًا إليها هامش؟",
+    "choicesAr": [
+      "السعر في السوق المفتوحة.",
+      "سعر يمثل التدفقات النقدية الخارجة للقسم المورد مضافًا إليها هامش المساهمة الذي كان سيحققه القسم من بيع خارجي.",
+      "سعر يحدد عادة باستخدام طريقة التكاليف الاستيعابية.",
+      "سعر يحدد بتحميل التكاليف المتغيرة بالإضافة إلى مبلغ مقطوع أو هامش إضافي، ولكن دون بلوغ الهامش الكامل."
+    ],
+    "explanationAr": "سعر التكلفة المتغيرة مضافًا إليها هامش هو سعر يحدد بتحميل التكلفة المتغيرة بالإضافة إلى مبلغ مقطوع أو هامش إضافي دون بلوغ سعر الهامش الكامل. ويتيح ذلك للإدارة العليا التدخل في عملية القرار وتحديد سعر التحويل بالتكلفة المتغيرة مضافًا إليها مبلغ مناسب."
   },
   {
     "unit": 16,
@@ -2785,7 +3921,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Due to the nature of negotiations, both parties involved in the\ntransfer must discuss options and come to an agreement\nabout the appropriate transfer price. Thus, negotiated transfer\nprices take longer to implement than most other transfer\nprices.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة أسعار تحويل تفاوضية بين الأقسام. أي مما يلي لا يعد ميزة لهذا النموذج؟",
+    "choicesAr": [
+      "تعزز توافق الأهداف.",
+      "بسيطة وسريعة التطبيق.",
+      "مفيدة في تقييم أداء الأقسام منفردة.",
+      "تسمح للأقسام باتخاذ قراراتها بنفسها."
+    ],
+    "explanationAr": "تقتضي طبيعة التفاوض أن يناقش الطرفان المشاركان في التحويل البدائل ويتوصلا إلى اتفاق بشأن سعر التحويل المناسب. ولذلك يستغرق تطبيق أسعار التحويل التفاوضية وقتًا أطول من معظم طرق التسعير الأخرى. ويظل توافق الأهداف ميزة محتملة لا نتيجة مضمونة."
   },
   {
     "unit": 16,

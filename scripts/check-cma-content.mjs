@@ -40,11 +40,275 @@ function check(condition, message) {
 const { CMA_TOPICS, CMA_DOMAINS } = readDataFile("cma-topics");
 const { CMA_TOPIC_GUIDES, CMA_STUDY_UNIT_CASES } = readDataFile("cma-guides");
 const { CMA_LOCAL_QUESTIONS } = readDataFile("cma-question-bank");
+function readPracticeModule(name) {
+  const filename = path.resolve(root, "src/lib", name + ".ts");
+  const module = { exports: {} };
+  const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  vm.runInNewContext(code, { module, exports: module.exports, require: (specifier) => {
+    if (specifier === "./cma-source-review.shared") return readPracticeModule("cma-source-review.shared");
+    if (specifier === "./cma-case-practice.shared") return readPracticeModule("cma-case-practice.shared");
+    if (specifier === "./cma-case-session.shared") return readPracticeModule("cma-case-session.shared");
+    if (specifier === "./cma-mock-exam.shared") return readPracticeModule("cma-mock-exam.shared");
+    throw new Error("Unexpected practice import: " + specifier);
+  } }, { filename });
+  return module.exports;
+}
+const { CMA_PRACTICE_CASES } = readDataFile("cma-interactive-cases");
+const { parseCaseNumber, gradeCaseTask, gradeCase } = readPracticeModule("cma-case-practice.shared");
+const caseExpected = {
+  "p1-budget-01": [8000+1100-700, ((8000+1100-700)*3+2600-2000)*4, 0, 1, [(8000+1100-700)*3,2600,2000,(8000+1100-700)*3+2600-2000]],
+  "p1-controls-01": [400000*.01+100000*.12, 400000*.01+100000*.12-6000, 500000-(400000*.01+100000*.12), 2],
+  "p2-investment-01": [60000*(.9091+.8264), 60000*(.9091+.8264)-100000, Math.round((1+40000/60000)*100)/100, 1],
+  "p2-decision-01": [3, (1000-300)/2, (1000-300)/2*30+300*20, (1000-300)/2*30+300*20-9000],
+  "p1-performance-01": [9000*(50-30)-120000, 468000-279000-125000, (468000-279000-125000)-(9000*(50-30)-120000), 1],
+  "p1-cost-01": [90000/150, 48000/240, 60*(90000/150)+80*(48000/240), 45+(60*(90000/150)+80*(48000/240))/2000],
+  "p1-internal-01": [12+8-3, (12+8-3)/200*100, 2, 0, [2,1,0]],
+  "p1-tech-01": [10000-120-80, 75/300*100, 300-75, 3],
+  "p2-analysis-01": [(40000+90000+120000)/125000, (40000+90000)/125000, 64000/800000*100, 64000/500000*100],
+  "p2-finance-01": [8*(1-.25), .4*8*(1-.25)+.6*12, Math.round(40/60*10000)/100, 1, [0,2,3]],
+  "p2-risk-01": [.1*400000, .03*400000, (.1-.03)*400000-18000, 2],
+  "p2-ethics-01": [0, 1, 2, 3],
+};
+check(CMA_PRACTICE_CASES.length === 12 && new Set(CMA_PRACTICE_CASES.map(c => c.id)).size === 12, "Expected twelve unique interactive cases");
+for (const part of ["part-1", "part-2"]) check(CMA_PRACTICE_CASES.filter(c => c.part === part).length === 6, "Each part must have six cases");
+check(CMA_DOMAINS.every(domain => CMA_PRACTICE_CASES.filter(c => c.domain === domain.id && c.part === domain.part).length === 1), "Every exam domain must have a correctly classified case");
+check(CMA_PRACTICE_CASES.reduce((sum,c) => sum+c.tasks.length,0) === 51, "Expected 51 tasks");
+const correctCaseInput = t => t.kind === "table" ? JSON.stringify(t.rows.map(row => String(row.correct))) : t.kind === "multiple" || t.kind === "match" ? JSON.stringify(t.correct) : String(t.correct);
+for (const c of CMA_PRACTICE_CASES) {
+  check(c.title.en && c.title.ar && c.scenario.en && c.scenario.ar && c.tasks.length === caseExpected[c.id].length, "Incomplete bilingual case: "+c.id);
+  check(new Set(c.tasks.map(t => t.id)).size === c.tasks.length, "Duplicate task IDs: "+c.id);
+  for (const [i,t] of c.tasks.entries()) {
+    check(t.prompt.en && t.prompt.ar && t.explanation.en && t.explanation.ar, "Missing bilingual case task: "+t.id);
+    const expected = caseExpected[c.id][i];
+    if (t.kind === "table") {
+      check(t.rows.length === expected.length && t.rows.every((row,j) => row.label.en && row.label.ar && row.unit.en && row.unit.ar && row.tolerance >= 0 && Math.abs(row.correct-expected[j]) < 1e-7), "Invalid table answer key");
+    } else if (t.kind === "multiple" || t.kind === "match") {
+      check(JSON.stringify(t.correct) === JSON.stringify(expected) && new Set(t.correct).size === t.correct.length && t.correct.every(v => Number.isInteger(v) && v >= 0 && v < t.choices.length) && t.choices.every(v => v.en && v.ar), "Invalid structured answer key");
+      if (t.kind === "match") check(t.rows.length === t.correct.length && t.rows.every(v => v.en && v.ar), "Invalid matching rows");
+    } else {
+      check(Math.abs(t.correct-expected) < 1e-7, "Case answer calculation mismatch: "+c.id+"/"+t.id);
+      if (t.kind === "choice") check(t.choices.length === 4 && Number.isInteger(t.correct) && t.correct >= 0 && t.correct < t.choices.length && t.choices.every(v => v.en && v.ar), "Invalid case options");
+      else check(t.unit.en && t.unit.ar && t.tolerance >= 0, "Invalid numeric task");
+    }
+    check(gradeCaseTask(t, correctCaseInput(t)) === "correct", "Correct answer must score: "+t.id);
+    check(gradeCaseTask(t, "") === "unanswered", "Empty response must remain unanswered");
+  }
+  const full = gradeCase(c.tasks, Object.fromEntries(c.tasks.map(t => [t.id, correctCaseInput(t)])));
+  check(full.correct === c.tasks.length && full.answered === c.tasks.length, "Full case must score all tasks");
+}
+const structured = kind => CMA_PRACTICE_CASES.flatMap(c => c.tasks).find(t => t.kind === kind);
+const multi = structured("multiple"), match = structured("match"), table = structured("table");
+check(gradeCaseTask(multi, "[3,0,2]") === "correct", "Selection order must not affect score");
+check(gradeCaseTask(multi, "[0,2]") === "incorrect" && gradeCaseTask(multi, "[0,1,2,3]") === "incorrect", "Missing or extra choices must not score");
+check(gradeCaseTask(multi, "[0,0,2,3]") === "unanswered" && gradeCaseTask(multi, "[0,99]") === "unanswered", "Reject duplicate or out-of-range choice");
+check(gradeCaseTask(match, "[2,1,0]") === "correct" && gradeCaseTask(match, "[0,1,2]") === "incorrect", "Matching order matters");
+check(gradeCaseTask(match, "[2,null,0]") === "unanswered" && gradeCaseTask(match, "[2,2,0]") === "unanswered", "Reject partial or duplicate matches");
+check(gradeCaseTask(table, '["٢٥٬٢٠٠","2600","2000","25800"]') === "correct", "Worksheet accepts Arabic numeric input");
+check(gradeCaseTask(table, '["25200","2600","2000","25801"]') === "incorrect" && gradeCaseTask(table, '["25200","2600","","25800"]') === "unanswered", "Wrong or incomplete worksheet must not score");
+for (const task of [multi,match,table]) check(gradeCaseTask(task, '{"not":"array"}') === "unanswered" && gradeCaseTask(task, "[") === "unanswered", "Reject malformed structured input");
+check(parseCaseNumber("١٠٣٬٢٠٠") === 103200 && parseCaseNumber("۱٫۶۷") === 1.67 && parseCaseNumber("−1,200.50") === -1200.5, "Arabic and English numeric normalization");
+for (const invalid of ["", "1,2", "1e3", "SAR 100", "NaN", "1.2.3", "1 2"]) check(parseCaseNumber(invalid) === null, "Reject malformed input: "+invalid);
+check(gradeCase(CMA_PRACTICE_CASES[0].tasks, { production: "0", purchase: "1,2" }).answered === 1, "Invalid input must not count as answered");
+console.log("Validated twelve bilingual interactive cases, 51 tasks, numeric and structured grading");
+const caseSession = readPracticeModule("cma-case-session.shared");
+const draftCase = CMA_PRACTICE_CASES.find(c => c.id === "p1-budget-01");
+const draft = { caseId: draftCase.id, revision: caseSession.caseRevision(draftCase), startedAt: 1000, submittedAt: null, answers: {production:"٨٬٤٠٠",purchase:"103,", "budget-table":JSON.stringify(["25200","","","25800"])} };
+const draftState = { session: draft, history: [] };
+const restoredCase = caseSession.readCaseState(JSON.stringify(draftState), CMA_PRACTICE_CASES);
+check(restoredCase.session?.answers.purchase === "103," && restoredCase.session?.answers["budget-table"] === draft.answers["budget-table"], "Incomplete numeric drafts and tables must survive restore");
+check(caseSession.readCaseState(JSON.stringify({...draftState, session:{...draft, revision:"old"}}), CMA_PRACTICE_CASES).session === null, "Reject stale case revision");
+check(caseSession.readCaseState(JSON.stringify({...draftState, session:{...draft, answers:{unknown:"1"}}}), CMA_PRACTICE_CASES).session === null, "Reject unknown task IDs");
+check(caseSession.validCaseDraft(match, "[2,null,0]") && !caseSession.validCaseDraft(match, "[2,2,0]"), "Preserve partial matches, reject duplicates");
+check(caseSession.validCaseDraft(multi, "[0,2]") && !caseSession.validCaseDraft(multi, "[0,null]"), "Preserve partial selections, reject malformed selections");
+check(!caseSession.validCaseDraft(table, '["25200"]') && !caseSession.validCaseDraft(table, '["25200",1,"2000","25800"]'), "Reject malformed table drafts");
+const completedCase = caseSession.finishCaseState(restoredCase, CMA_PRACTICE_CASES, 2000);
+check(completedCase.history.length === 1 && completedCase.history[0].correct === 1 && completedCase.history[0].answered === 1 && completedCase.history[0].total === 5, "Snapshot actual case result once");
+check(caseSession.finishCaseState(completedCase, CMA_PRACTICE_CASES, 3000) === completedCase, "Repeated submit must not duplicate history");
+check(caseSession.readCaseState(JSON.stringify(completedCase), CMA_PRACTICE_CASES).session?.submittedAt === 2000, "Restore submitted case");
+const revised = CMA_PRACTICE_CASES.map(c => c.id === draftCase.id ? {...c, title:{...c.title,en:c.title.en+" revised"}} : c);
+const historicalCase = caseSession.readCaseState(JSON.stringify(completedCase), revised);
+check(historicalCase.session === null && historicalCase.history.length === 1, "Changed content invalidates active session but retains historical score");
+check(caseSession.readCaseState(JSON.stringify({...completedCase, history:[{...completedCase.history[0],correct:6}]}), CMA_PRACTICE_CASES).history.length === 0, "Reject invalid history totals");
+check(caseSession.finishCaseState({...restoredCase, history:Array(30).fill(completedCase.history[0])}, CMA_PRACTICE_CASES, 2000).history.length === 30, "Limit history to 30");
+console.log("Validated case draft restoration, content revision guard, partial structured answers and one-time result history");
+
+const fullExamLogic = readPracticeModule("cma-full-exam.shared");
+const fullTopicDomains = new Map(CMA_TOPICS.map(t => [t.id,t.domain]));
+const fullMockLogic = readPracticeModule("cma-mock-exam.shared");
+for (const part of ["part-1","part-2"]) {
+  const now = 10000;
+  const exam = fullExamLogic.createFullExam(CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains,part,now,()=>.5);
+  const preview = fullMockLogic.buildMockDeck(CMA_LOCAL_QUESTIONS,fullTopicDomains,CMA_DOMAINS.filter(d=>d.part===part),100,()=>.5);
+  if (!preview.questions.length) {
+    check(exam === null,"Reject insufficient bank rather than silently changing blueprint");
+    continue;
+  }
+  check(exam && exam.ids.length===100 && new Set(exam.ids).size===100 && exam.caseIds.length===2 && new Set(exam.caseIds).size===2,"Full exam requires 100 unique scored questions and two unique cases");
+  const restore = value => fullExamLogic.readFullExam(JSON.stringify(value),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(restore(exam)?.mcqDeadline===now+fullExamLogic.MCQ_DURATION,"Restore original MCQ deadline");
+  check(fullExamLogic.advanceFullExam(exam,exam.mcqDeadline-1)===exam,"Do not advance early");
+  check(restore({...exam,mcqDeadline:exam.mcqDeadline+1})===null,"Reject altered MCQ deadline");
+  check(restore({...exam,caseAnswers:{[exam.caseIds[0]]:{}}})===null,"Reject case answers before case stage");
+  check(restore({...exam,answers:{unknown:0}})===null,"Reject unknown MCQ answer");
+  check(restore({...exam,ids:[...exam.ids.slice(1),exam.ids[1]]})===null,"Reject repeated MCQ IDs");
+  const q=preview.questions[0];
+  const marked={...exam,answers:{[q.id]:q.answerIndex},flags:[q.id],index:3};
+  check(restore(marked)?.answers[q.id]===q.answerIndex,"Restore selected answer");
+  const early=fullExamLogic.advanceFullExam(marked,now+5000,true);
+  check(fullExamLogic.fullExamPhase(early)==="cases" && early.caseDeadline===now+5000+fullExamLogic.CASE_DURATION && early.finishedAt===null,"Early MCQ submit starts fixed 60-minute case stage");
+  const chosen=CMA_PRACTICE_CASES.find(c=>c.id===early.caseIds[0]);
+  const task=chosen.tasks[0];
+  const answered={...early,caseAnswers:{[chosen.id]:{[task.id]:correctCaseInput(task)}}};
+  check(restore(answered)?.caseAnswers[chosen.id][task.id]===correctCaseInput(task),"Restore case response");
+  const ended=fullExamLogic.advanceFullExam(answered,early.caseDeadline+1000);
+  check(ended.finishedAt===early.caseDeadline && fullExamLogic.advanceFullExam(ended,early.caseDeadline+5000,true)===ended,"Expire and lock final result");
+  const result=fullExamLogic.summarizeFullExam(ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
+  check(result.mcq.correct===1 && result.mcq.answered===1 && result.mcq.total===100 && result.cases.reduce((sum,c)=>sum+c.correct,0)===1,"Separate raw MCQ and case scores");
+  const history=fullExamLogic.recordFullResult([],ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains);
+  check(history.length===1 && history[0].mcq.correct===1 && history[0].cases.reduce((sum,c)=>sum+c.correct,0)===1,"Snapshot separate full exam scores");
+  check(fullExamLogic.recordFullResult(history,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Repeated completion must not duplicate history");
+  check(fullExamLogic.recordFullResult(history,early,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===1,"Unfinished exams must not enter history");
+  const restoredStorage=fullExamLogic.readFullExamStorage(JSON.stringify({exam:ended,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(restoredStorage.exam?.finishedAt===ended.finishedAt && restoredStorage.history.length===1,"Restore completed exam and score snapshot");
+  const historyOnly=fullExamLogic.readFullExamStorage(JSON.stringify({exam:null,history}),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(historyOnly.exam===null && historyOnly.history.length===1,"New practice must preserve past results");
+  const legacy=fullExamLogic.readFullExamStorage(JSON.stringify(ended),CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,CMA_DOMAINS,fullTopicDomains);
+  check(legacy.exam?.finishedAt===ended.finishedAt && legacy.history.length===0,"Restore legacy direct exam storage");
+  const invalidHistory=[{...history[0],mcq:{...history[0].mcq,correct:2}},history[0],history[0]];
+  check(fullExamLogic.readFullHistory(invalidHistory,CMA_DOMAINS,CMA_PRACTICE_CASES).length===1,"Reject impossible totals and duplicates");
+  const nextHistory={...history[0],startedAt:history[0].startedAt+1,caseStartedAt:history[0].caseStartedAt+1,finishedAt:history[0].finishedAt+1,mcq:{...history[0].mcq,correct:2}};
+  const trend=fullExamLogic.summarizeFullHistory([nextHistory,history[0]],part);
+  check(trend.attempts===2 && trend.mcqChange===1 && trend.mcqWeighted===1.5,"Chronological MCQ change and weighted accuracy");
+  check(fullExamLogic.summarizeFullHistory(history,part==="part-1"?"part-2":"part-1").attempts===0,"Do not mix exam parts");
+  check(fullExamLogic.summarizeFullHistory(history,part).mcqChange===null,"Do not invent change from one result");
+  const priorities=fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(priorities.attempts===1 && priorities.rows.length===6,"Review analysis covers all six domains");
+  check(priorities.rows.reduce((s,d)=>s+d.total,0)===100 && priorities.rows.reduce((s,d)=>s+d.unanswered,0)===99 && priorities.rows.reduce((s,d)=>s+d.wrong,0)===0,"Distinguish unanswered items from incorrect responses");
+  check(priorities.rows.every(d=>d.action==="more-evidence"),"Do not diagnose a knowledge gap from fewer than ten answers");
+  check(priorities.rows.every((d,i,rows)=>i===0||rows[i-1].lostPerAttempt>=d.lostPerAttempt),"Rank by actual weighted question losses without double weighting");
+  check(priorities.rows.reduce((s,d)=>s+d.caseCorrect,0)===1 && priorities.rows.reduce((s,d)=>s+d.caseTotal,0)===result.cases.reduce((s,c)=>s+c.total,0),"Report case evidence separately under primary domains");
+  check(fullExamLogic.fullReviewPriorities(history,CMA_DOMAINS,CMA_PRACTICE_CASES,part==="part-1"?"part-2":"part-1").rows.every(d=>d.action==="no-evidence"&&d.accuracy===null),"Do not mix parts or assign accuracy without evidence");
+  const complete={...history[0],mcq:{...history[0].mcq,answered:100,correct:100,domains:history[0].mcq.domains.map(d=>({...d,answered:d.total,correct:d.total}))}};
+  const completeHistory=Array.from({length:4},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i}));
+  const recent=fullExamLogic.fullReviewPriorities(completeHistory,CMA_DOMAINS,CMA_PRACTICE_CASES,part);
+  check(recent.attempts===3 && recent.rows.reduce((s,d)=>s+d.total,0)===300 && recent.rows.every(d=>d.action==="maintain"&&d.accuracy===100),"Use at most three recent attempts and preserve complete correct evidence");
+  const errorRows=complete.mcq.domains.map((d,i)=>i===0?{...d,correct:d.total-1}:d);
+  const incompleteRows=complete.mcq.domains.map((d,i)=>i===0?{...d,answered:d.total-1,correct:d.total-1}:d);
+  const target=errorRows[0].id;
+  const synth=rows=>Array.from({length:3},(_,i)=>({...complete,startedAt:complete.startedAt+i,finishedAt:complete.finishedAt+i,mcq:{total:100,answered:rows.reduce((s,d)=>s+d.answered,0),correct:rows.reduce((s,d)=>s+d.correct,0),domains:rows}}));
+  check(fullExamLogic.fullReviewPriorities(synth(errorRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-errors","Sufficient observed errors trigger error review");
+  check(fullExamLogic.fullReviewPriorities(synth(incompleteRows),CMA_DOMAINS,CMA_PRACTICE_CASES,part).rows.find(d=>d.id===target).action==="review-completion","Sufficient correct responses with omissions trigger completion review");
+
+  const many=Array.from({length:40},(_,i)=>({...history[0],startedAt:history[0].startedAt+i+1,caseStartedAt:history[0].caseStartedAt+i+1,finishedAt:history[0].finishedAt+i+1}));
+  check(fullExamLogic.recordFullResult(many,ended,CMA_LOCAL_QUESTIONS,CMA_PRACTICE_CASES,fullTopicDomains).length===30,"Cap completed history");
+
+  const late=fullExamLogic.advanceFullExam(exam,exam.mcqDeadline+fullExamLogic.CASE_DURATION+1000);
+  check(late.caseStartedAt===exam.mcqDeadline && late.finishedAt===exam.mcqDeadline+fullExamLogic.CASE_DURATION,"Closed page must not extend either phase");
+  check(restore({...early,caseDeadline:early.caseDeadline+1})===null,"Reject altered case deadline");
+  const altered=CMA_PRACTICE_CASES.map(c=>c.id===chosen.id?{...c,title:{...c.title,en:c.title.en+" revision"}}:c);
+  check(fullExamLogic.readFullExam(JSON.stringify(early),CMA_LOCAL_QUESTIONS,altered,CMA_DOMAINS,fullTopicDomains)===null,"Reject changed case revision");
+}
+console.log("Validated comprehensive practice sampling, deadlines, phase expiry, restoration, separate scoring and revision guard");
+
+
+
+const practice = readPracticeModule("cma-practice-progress.shared");
+const sample = { id: "sample", answerIndex: 1, choices: { en: ["A", "B"], ar: ["أ", "ب"] } };
+const held = { ...sample, id: "held", sourceLayoutReview: true };
+const untried = { ...sample, id: "untried" };
+let practiceRecords = practice.recordPracticeAnswer({}, sample, 0);
+practiceRecords = practice.recordPracticeAnswer(practiceRecords, sample, 1);
+check(practice.recordPracticeAnswer(practiceRecords, held, 1) === practiceRecords, "Provisional question must not enter practice statistics");
+check(practice.recordPracticeAnswer(practiceRecords, sample, 99) === practiceRecords, "Invalid choice must not enter practice statistics");
+const restored = practice.readPracticeProgress(JSON.stringify({ ...practiceRecords, held: { first: 1, latest: 1, attempts: 1 }, untried: { first: 0, latest: 1, attempts: 1 }, unknown: { first: 1, latest: 1, attempts: 1 } }), [sample, held, untried]);
+const practiceSummary = practice.summarizePracticeProgress([sample, held, untried], restored);
+check(Object.keys(restored).length === 1 && restored.sample.attempts === 2, "Reject unknown, held and inconsistent saved records");
+check(practiceSummary.eligible === 2 && practiceSummary.answered === 1 && practiceSummary.attempts === 2 && practiceSummary.firstCorrect === 0 && practiceSummary.latestCorrect === 1 && practiceSummary.needsReview === 0, "Retakes must not inflate unique coverage or first accuracy");
+check(practice.summarizePracticeProgress([sample], practice.recordPracticeAnswer(restored, sample, 0)).needsReview === 1, "Latest wrong answer must return to review");
+const mistakeRecords = practice.recordPracticeAnswer(restored, sample, 0);
+check(practice.listPracticeMistakes([sample, held, untried], { ...mistakeRecords, held: { first: 0, latest: 0, attempts: 8 } }).map(q => q.id).join(",") === "sample", "Mistake queue must exclude held and unanswered questions");
+check(practice.listPracticeMistakes([sample], restored).length === 0, "Correct retry must remove mistake");
+const otherWrong = practice.recordPracticeAnswer(practice.recordPracticeAnswer(practice.recordPracticeAnswer(mistakeRecords, untried, 0), untried, 0), untried, 0);
+const rankedMistakes = practice.listPracticeMistakes([sample, untried], practice.recordPracticeAnswer(otherWrong, untried, 0));
+check(rankedMistakes.map(q => q.id).join(",") === "untried,sample", "Mistakes must prioritize higher attempt count without duplicating records");
+console.log("Validated topic practice first/latest accuracy, retry accounting and source-review exclusion");
+const activeSession = { session: { ids: ["sample", "untried"], answers: { sample: 1 }, index: 1, complete: false }, history: [] };
+const resumedSession = practice.readPersonalizedState(JSON.stringify(activeSession), [sample, untried, held]);
+check(resumedSession.session?.index === 1 && resumedSession.session.answers.sample === 1, "Restore frozen deck and previous answers");
+check(practice.readPersonalizedState(JSON.stringify(activeSession), [sample, held]).session === null, "Missing question invalidates saved session");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, ids: ["sample", "held"] } }), [sample, held]).session === null, "Held question invalidates saved session");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, answers: {} } }), [sample, untried]).session === null, "Reject skipped answers");
+check(practice.readPersonalizedState(JSON.stringify({ ...activeSession, session: { ...activeSession.session, answers: { sample: 99 } } }), [sample, untried]).session === null, "Reject invalid answer index");
+check(practice.finishPersonalizedSession(resumedSession, [sample, untried], 1000) === resumedSession, "Cannot complete unanswered deck");
+const answeredSession = { ...resumedSession, session: { ...resumedSession.session, answers: { sample: 1, untried: 0 } } };
+const completedSession = practice.finishPersonalizedSession(answeredSession, [sample, untried], 1000);
+check(completedSession.session.complete && completedSession.history.length === 1 && completedSession.history[0].correct === 1 && completedSession.history[0].total === 2, "Save completed result once");
+check(practice.finishPersonalizedSession(completedSession, [sample, untried], 2000) === completedSession, "Do not duplicate completed results");
+const cappedSession = practice.finishPersonalizedSession({ ...answeredSession, history: Array(30).fill({ finishedAt: 500, total: 2, correct: 1 }) }, [sample, untried], 2000);
+check(cappedSession.history.length === 30 && cappedSession.history[0].finishedAt === 2000, "Bound result history to latest 30");
+check(practice.readPersonalizedState(JSON.stringify(completedSession), [sample, untried]).session.complete, "Restore completed session");
+console.log("Validated personalized session restore, invalid data rejection, completion and bounded history");
+const historyStats = practice.summarizePersonalizedHistory([{ finishedAt: 2000, total: 10, correct: 9 }, { finishedAt: 1000, total: 2, correct: 1 }]);
+check(historyStats.sessions === 2 && historyStats.total === 12 && historyStats.correct === 10, "History counts must use actual question totals");
+check(Math.abs(historyStats.weightedAccuracy - 100 * 10 / 12) < 1e-9 && historyStats.latestChange === 40, "Weighted history accuracy and latest score difference must be distinct");
+check(historyStats.points[0].finishedAt === 1000 && historyStats.points[1].finishedAt === 2000, "Trend must run oldest to newest");
+check(practice.summarizePersonalizedHistory([]).weightedAccuracy === null && practice.summarizePersonalizedHistory([{ finishedAt: 1, total: 2, correct: 1 }]).latestChange === null, "Do not calculate trends with insufficient history");
+console.log("Validated weighted history accuracy and chronological score comparison");
+
+
+
 const { CMA_GLEIM_2025_VOL1_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol1");
 const { CMA_GLEIM_2025_VOL2_QUESTIONS } = readDataFile("cma-questions-gleim-2025-vol2");
+
+// Inventory of unresolved source-review records, derived from the actual
+// mapped questions (not merely the list of untranslated rows). The queue
+// intentionally contains metadata only; no publisher question text or keys.
+const reviewQueue = [];
+const reviewSummary = [];
+for (const [volume, questions] of [[1,CMA_GLEIM_2025_VOL1_QUESTIONS],[2,CMA_GLEIM_2025_VOL2_QUESTIONS]]) {
+  let englishOnly=0, gated=0, translatedGated=0, inferred=0, layout=0;
+  for (const q of questions) {
+    const missingArabic=q.sourceLanguage === "en";
+    check(q.sourceArabicStatus === (missingArabic ? undefined : "draft"),
+      "Imported Arabic draft review status missing or misleading: "+q.id);
+    const inferredAnswer=q.answerStatus === "inferred";
+    const reconstructed=q.sourceTextStatus === "reconstructed" || q.sourceTextStatus === "table-reflowed";
+    const held=q.sourceLayoutReview === true;
+    if (missingArabic) englishOnly++;
+    if (inferredAnswer) inferred++;
+    if (reconstructed) layout++;
+    if (held) gated++;
+    if (held && !missingArabic) translatedGated++;
+    // This imported bank's outstanding initial-review records are quarantined.
+    // A missing translation alone is not a universal scoring rule for other banks.
+    check(!(missingArabic || inferredAnswer || reconstructed) || held,
+      "Unresolved imported source record escaped review gate: "+q.id);
+    if (!held) continue;
+    const reasons=[];
+    if (missingArabic) reasons.push("arabic-incomplete");
+    if (inferredAnswer) reasons.push("inferred-answer");
+    if (reconstructed) reasons.push(q.sourceTextStatus);
+    reasons.push("source-review-gate");
+    check(Number.isInteger(q.sourcePage) && q.sourcePage>0,
+      "Source review needs a page locator: "+q.id);
+    reviewQueue.push({volume,unit:q.studyUnit,id:q.id,page:q.sourcePage,
+      arabicComplete:!missingArabic,answerStatus:q.answerStatus,reasons});
+  }
+  reviewSummary.push({volume,total:questions.length,englishOnly,gated,translatedGated,inferred,layout});
+}
+check(new Set(reviewQueue.map(q=>q.id)).size===reviewQueue.length,"Duplicate source-review queue IDs");
+reviewQueue.sort((a,b)=>a.volume-b.volume || a.page-b.page || a.id.localeCompare(b.id));
+if (process.argv.includes("--source-review-queue")) {
+  console.log(JSON.stringify({scope:"Imported Gleim 2025 records; not visual certification",
+    summary:reviewSummary,records:reviewQueue},null,2));
+  process.exit(0);
+}
+console.log("Validated source-review gates: "+reviewQueue.length+" imported records, including translated holds");
+
 const { CMA_PART2_QUESTIONS_1_7 } = readDataFile("cma-part2-questions-1-7");
 const { CMA_PART2_PRACTICE_1_7 } = readDataFile("cma-part2-practice-1-7");
 const { CMA_PART2_DEEP_DIVE_1_7 } = readDataFile("cma-part2-deep-dive-1-7");
+const { CMA_PART2_DEEP_DIVE_8_15 } = readDataFile("cma-part2-deep-dive-8-15");
 const { CMA_PART2_QUESTIONS_8_15 } = readDataFile("cma-part2-questions-8-15");
 const { CMA_PART2_PRACTICE_8_15 } = readDataFile("cma-part2-practice-8-15");
 const { CMA_PART2_2019_OUTLINE_ORIGINAL_QUESTIONS } = readDataFile("cma-part2-2019-outline-original");
@@ -55,7 +319,9 @@ const { CMA_PART2_EXTENDED_WORKED } = readDataFile("cma-part2-extended-worked");
 const { CMA_PART1_FURTHER_WORKED } = readDataFile("cma-part1-further-worked");
 const { CMA_PART1_FINAL_WORKED } = readDataFile("cma-part1-final-worked");
 const { CMA_PART2_FINAL_WORKED } = readDataFile("cma-part2-final-worked");
-const { CMA_DOMAIN_GLOSSARY } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_GLOSSARY, groupCmaGlossaryTerms } = readDataFile("cma-learning-glossary");
+const { CMA_DOMAIN_REVISION } = readDataFile("cma-domain-revision");
+const { CMA_DOMAIN_FLASHCARDS } = readDataFile("cma-domain-flashcards");
 const { CMA_EDITORIAL_CLARIFICATIONS } = readDataFile("cma-editorial-clarifications");
 const { CMA_ANSWER_WALKTHROUGHS } = readDataFile("cma-answer-walkthroughs");
 const { CMA_PDF_AUDIT_WALKTHROUGHS } = readDataFile("cma-pdf-audit-walkthroughs");
@@ -69,20 +335,200 @@ const newOutlineQuestions = [7, 8, 9, 10, 11, 12, 13, 14].flatMap(
 const ids = new Set(CMA_TOPICS.map((topic) => topic.id));
 const domainSet = new Set(CMA_DOMAINS.map((domain) => domain.id));
 check(domainSet.size === 12, "Expected 12 unique CMA domains");
+check(Object.keys(CMA_DOMAIN_REVISION).length === domainSet.size, "Expected quick reviews for all CMA domains");
+for (const domainId of domainSet) {
+  const revision = CMA_DOMAIN_REVISION[domainId];
+  check(revision && Object.keys(revision).length === 6, "Incomplete domain quick review: "+domainId);
+  for (const field of ["principle", "rule", "trap", "prompt", "answer"]) {
+    const entry = revision[field];
+    check(typeof entry?.ar === "string" && typeof entry?.en === "string" &&
+      entry.ar.trim().length >= 20 && entry.en.trim().length >= 20,
+      "Missing bilingual quick review "+field+" in "+domainId);
+  }
+}
+for (const domainId of domainSet) {
+  const comparison = CMA_DOMAIN_REVISION[domainId].comparison;
+  check(comparison?.first && comparison?.second && comparison?.distinction,
+    "Missing concept comparison: "+domainId);
+  for (const field of [comparison.first.title, comparison.second.title, comparison.first.description, comparison.second.description, comparison.distinction]) {
+    check(typeof field?.ar === "string" && typeof field?.en === "string" &&
+      field.ar.trim().length >= 4 && field.en.trim().length >= 4,
+      "Incomplete bilingual comparison: "+domainId);
+  }
+  check(comparison.first.title.ar !== comparison.second.title.ar &&
+    comparison.first.title.en !== comparison.second.title.en,
+    "Identical compared concepts: "+domainId);
+}
+console.log("Validated 60 bilingual domain quick-review items and 12 concept comparisons");
+check(Object.keys(CMA_DOMAIN_FLASHCARDS).length === domainSet.size, "Flashcard domain coverage mismatch");
+const flashcardIds = new Set();
+for (const domainId of domainSet) {
+  const cards = CMA_DOMAIN_FLASHCARDS[domainId];
+  check(Array.isArray(cards) && cards.length >= 8, "Missing domain flashcards: "+domainId);
+  for (const card of cards) {
+    check(typeof card.id === "string" && card.id.startsWith(domainId+"-") && !flashcardIds.has(card.id), "Invalid or duplicate flashcard ID");
+    flashcardIds.add(card.id);
+    for (const lang of ["ar", "en"]) {
+      check(typeof card.front?.[lang] === "string" && card.front[lang].trim().length >= 10 &&
+        typeof card.back?.[lang] === "string" && card.back[lang].trim().length >= 20 &&
+        card.front[lang].trim() !== card.back[lang].trim(), "Incomplete bilingual flashcard: "+card.id);
+    }
+  }
+}
+check(flashcardIds.size >= 96, "Expected at least 96 recall cards");
+console.log("Validated "+flashcardIds.size+" bilingual recall cards");
+
+const revisionNumericChecks = [
+  ["planning-budgeting", 3000 + 650 - 450, "3,200"],
+  ["performance-mgmt", (950 - 500 * 2) * 12, "−600"],
+  ["cost-mgmt", 36000 / 180 * 25, "5,000"],
+  ["financial-statement-analysis", 45 + 35 - 55, "25"],
+  ["corporate-finance", 0.75 * 12 + 0.25 * 4, "10%"],
+  ["decision-analysis", 50000 / (70 - 45), "2,000"],
+  ["risk-mgmt", 0.05 * 80000, "4,000"],
+  ["investment-decisions", Math.round(23100 / 1.1 - 20000), "1,000"],
+];
+for (const [domain, computed, expected] of revisionNumericChecks) {
+  check(computed === Number(expected.replace(/[, %]/g, "").replace("−", "-")),
+    "Incorrect quick review calculation: "+domain);
+  const answer = CMA_DOMAIN_REVISION[domain].answer;
+  check(answer.ar.includes(expected) && answer.en.includes(expected),
+    "Missing bilingual quick review result: "+domain);
+}
+
+
 check(Object.keys(CMA_DOMAIN_GLOSSARY).length === domainSet.size,
   "Expected bilingual terminology for all 12 CMA exam domains");
 for (const domainId of domainSet) {
   const terms = CMA_DOMAIN_GLOSSARY[domainId];
-  check(terms?.length === 4, `Expected four key terms for domain ${domainId}`);
-  check(new Set(terms.map((t) => t.en.toLowerCase())).size === 4,
-    `Duplicate glossary terms in domain ${domainId}`);
+  const groups = groupCmaGlossaryTerms(terms ?? []);
+  check(groups.length >= 8, "Expected at least eight unique key terms for domain "+domainId);
+  check(new Set(groups.map(group => group.key)).size === groups.length, "Duplicate glossary group IDs in "+domainId);
+  check(new Set(groups.map(group => group.primary.en.trim().toLowerCase())).size === groups.length, "Duplicate canonical English glossary terms in "+domainId);
+  check(new Set(groups.map(group => group.primary.ar.trim())).size === groups.length, "Duplicate canonical Arabic glossary terms in "+domainId);
+  const arabicOwners = new Map();
+  const remaining = new Map();
+  for (const term of terms) remaining.set(term, (remaining.get(term) ?? 0) + 1);
+  for (const group of groups) {
+    check(new Set(group.variants.map(variant => variant.key)).size === group.variants.length, "Duplicate variant IDs for "+group.key);
+    for (const term of [group.primary, ...group.variants.map(variant => variant.term)]) {
+      check(term.en.trim().toLowerCase() === group.key, "Glossary variant grouped under the wrong term: "+term.en);
+      check((remaining.get(term) ?? 0) > 0, "Glossary presentation added or duplicated a source entry: "+term.en);
+      remaining.set(term, remaining.get(term) - 1);
+      const label = term.ar.trim();
+      check(!arabicOwners.has(label) || arabicOwners.get(label) === group.key, "Arabic glossary label spans different terms in "+domainId+": "+label);
+      arabicOwners.set(label, group.key);
+    }
+  }
+  check([...remaining.values()].every(count => count === 0), "Glossary presentation omitted a source entry in "+domainId);
   for (const term of terms) {
     check(term.ar.length > 3 && term.en.length > 3 &&
       term.meaningAr.length > 35 && term.meaningEn.length > 35,
     `Unclear bilingual glossary entry in ${domainId}`);
   }
 }
-console.log("Validated 48 bilingual glossary terms across all 12 CMA domains");
+const glossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + terms.length, 0);
+const canonicalGlossaryCount = Object.values(CMA_DOMAIN_GLOSSARY).reduce((sum, terms) => sum + groupCmaGlossaryTerms(terms).length, 0);
+check(canonicalGlossaryCount >= 96, "Expected at least 96 unique bilingual CMA glossary terms");
+console.log("Validated "+glossaryCount+" bilingual glossary terms across all 12 CMA domains");
+
+let glossaryExamples = 0;
+for (const [domainId, terms] of Object.entries(CMA_DOMAIN_GLOSSARY)) {
+  check(terms.every(t => t.exampleAr && t.exampleEn), "Missing bilingual applied examples in "+domainId);
+  for (const term of terms) {
+    if (term.exampleAr === undefined && term.exampleEn === undefined) continue;
+    check(typeof term.exampleAr === "string" && typeof term.exampleEn === "string" &&
+      term.exampleAr.length > 35 && term.exampleEn.length > 35,
+      "Incomplete bilingual applied example: "+term.en);
+    glossaryExamples++;
+  }
+}
+check(glossaryExamples === glossaryCount && glossaryExamples >= 96, "Every glossary term must have a bilingual applied example");
+console.log("Validated "+glossaryExamples+" bilingual glossary examples");
+
+const glossaryNumericChecks = [
+  ["Depreciation", (50000 - 5000) / 5, "9,000"],
+  ["Direct materials price variance", 800 * (6 - 5), "800"],
+  ["Joint costs", 12000 - 9000, "3,000"],
+  ["Cash conversion cycle", 50 + 30 - 40, "40"],
+  ["Cost of equity", 4 + 1.2 * 5, "10%"],
+  ["Margin of safety", 150000 - 120000, "30,000"],
+  ["Margin of safety", (150000 - 120000) / 150000 * 100, "20%"],
+  ["Incremental cash flows", 40000 - 25000, "15,000"],
+  ["Net realizable value (NRV)", 115 - 10 - 8, "97"],
+  ["Net realizable value (NRV)", 100 - (115 - 10 - 8), "3"],
+  ["Flexible budget", 6000 + 4 * 2000, "14,000"],
+  ["Return on investment (ROI)", 60000 / 300000 * 100, "20%"],
+  ["Applied overhead", 12 * 500, "6,000"],
+  ["Current ratio", 180000 / 120000, "1.5"],
+  ["Weighted average cost of capital (WACC)", 0.6 * 10 + 0.4 * 5, "8%"],
+  ["Break-even point", 40000 / (50 - 30), "2,000"],
+  ["Expected loss", 0.1 * 50000, "5,000"],
+  ["Net present value (NPV)", Math.round(12100 / 1.1 - 10000), "1,000"],
+  ["Cash budget", 15000 + 40000 - 48000, "7,000"],
+  ["Cash budget", 10000 - (15000 + 40000 - 48000), "3,000"],
+  ["Residual income", 90000 - 500000 * 0.12, "30,000"],
+  ["Activity-based costing (ABC)", 24000 / 120, "200"],
+  ["Activity-based costing (ABC)", 24000 / 120 * 15, "3,000"],
+  ["Regression", 2000 + 3 * 1000, "5,000"],
+  ["Inventory turnover", 360000 / 60000, "6"],
+  ["Operating leverage", 120000 / 40000, "3"],
+  ["Operating leverage", 120000 / 40000 * 5, "15%"],
+  ["Sensitivity analysis", 20000 - 8000, "12,000"],
+  ["Payback period", 60000 / 15000, "4"],
+  ["Carrying amount", 80000 - 25000, "55,000"],
+  ["Cash collections", 100000 * 0.7, "70,000"],
+  ["Cash collections", 100000 * 0.3, "30,000"],
+  ["Labor rate variance", 400 * (22 - 20), "800"],
+  ["Variable cost", 7 * 1500, "10,500"],
+  ["Working capital", 250000 - 170000, "80,000"],
+  ["Financial leverage", 90000 - 30000, "60,000"],
+  ["Financial leverage", 90000 / (90000 - 30000), "1.5"],
+  ["Contribution margin", 80 - 50, "30"],
+  ["Contribution margin", (80 - 50) / 80 * 100, "37.5%"],
+  ["Profitability index", 25000 / 20000, "1.25"],
+  ["Profitability index", 25000 - 20000, "5,000"],
+  ["Operating cash flows", 120000 - 85000, "35,000"],
+  ["Standard cost", 3 * 8, "24"],
+  ["Efficiency variance", (430 - 200 * 2) * 15, "450"],
+  ["Fixed cost", 12000 / 2000, "6"],
+  ["Fixed cost", 12000 / 3000, "4"],
+  ["Profit margin", 45000 / 300000 * 100, "15%"],
+  ["Capital structure", 400000 / (400000 + 600000) * 100, "40%"],
+  ["Capital structure", 600000 / (400000 + 600000) * 100, "60%"],
+  ["Terminal cash flow", (12000 - 8000) * 0.25, "1,000"],
+  ["Terminal cash flow", 12000 - (12000 - 8000) * 0.25 + 5000, "16,000"],
+  ["Impairment", 90000 - 70000, "20,000"],
+  ["Static budget", 1000 * 8 + 4000, "12,000"],
+  ["Cost driver", 18000 / 300, "60"],
+  ["Cost driver", 18000 / 300 * 20, "1,200"],
+  ["Descriptive analytics", (110000 - 100000) / 100000 * 100, "10%"],
+  ["Liquidity", 50000 - 30000, "20,000"],
+  ["Relevant cost", 28 + 4, "32"],
+  ["Relevant cost", 35 - (28 + 4), "3"],
+  ["Internal rate of return (IRR)", Math.round((11500 / 10000 - 1) * 100), "15%"],
+  ["Internal rate of return (IRR)", Math.round(11500 / 1.15), "10,000"],
+  ["Master budget", 5000 + 800 - 600, "5,200"],
+  ["Variance", 52000 - 48000, "4,000"],
+  ["Solvency", 540000 / 900000 * 100, "60%"],
+  ["Yield", 600 / 10000 * 100, "6%"],
+  ["Avoidable cost", 50000 - 18000, "32,000"],
+  ["Discount rate", Math.round(11000 / 1.1), "10,000"],
+  ["Budget", 2500 * 40, "100,000"],
+  ["Earnings quality", 100000 - 40000, "60,000"],
+  ["Differential cost", 45000 - 38000, "7,000"],
+  ["Discounted payback period", Math.round(5500 / 1.1), "5,000"],
+  ["Discounted payback period", Math.round(6050 / (1.1 ** 2)), "5,000"],
+  ["Discounted payback period", Math.round(5500 / 1.1 + 6050 / (1.1 ** 2)), "10,000"],
+];
+for (const [name, computed, expected] of glossaryNumericChecks) {
+  check(computed === Number(expected.replace(/[, %]/g, "")), "Incorrect example calculation: "+name);
+  const term = Object.values(CMA_DOMAIN_GLOSSARY).flat().find(t => t.en === name);
+  check(term?.exampleAr?.includes(expected) && term?.exampleEn?.includes(expected),
+    "Expected numeric example result missing from either language: "+name);
+}
+
+
 
 const editorialEntries = Object.entries(CMA_EDITORIAL_CLARIFICATIONS);
 check(editorialEntries.length === 18, "Expected 18 targeted editorial clarifications");
@@ -201,9 +647,47 @@ check(new Set([...Object.keys(CMA_PART2_EXTENDED_WORKED), ...Object.keys(CMA_PAR
   "Part 2 supplementary examples must cover separate topics");
 console.log(`Validated ${part1WorkedCount} CMA Part 1 and 56 Part 2 fully illustrated lessons, one bilingual case per topic`);
 
+// Independently recompute selected site-authored worked examples; check both
+// displayed languages, not just the presence of an example on each topic.
+const workedCalculationCases = [
+  ["su1-income-comprehensive", 80000+10000, 90000],
+  ["su3-equity-securities", 54000-50000, 4000],
+  ["su3-debt-securities", 100000*0.05, 5000],
+  ["su4-contingencies-warranties", 1000*0.04*200, 8000],
+  ["su10-erp-outsourcing", 80000-65000-10000, 5000],
+  ["su12-learning-curve", 4*10*0.8**2, 25.6],
+  ["su14-other-operating-budgets", 400*2*20, 16000],
+  ["su15-overhead-variance", 102000-100000, 2000],
+  ["su16-cost-revenue-profit", 100000-75000, 25000],
+  ["p2-su2-reported-profit", 120000-20000*(1-0.25), 105000],
+  ["p2-su4-stock", 500000-350000-100000, 50000],
+  ["p2-su4-dividends", 100000+30000-15000, 115000],
+  ["p2-su5-portfolio", (0.6*0.1+0.4*0.02)*100, 6.8],
+  ["p2-su6-new-capital", 300000/0.6, 500000],
+  ["p2-su6-derivatives", Math.max(0,120-100)-6, 14],
+  ["p2-su7-working-capital", 350000-220000, 130000],
+  ["p2-su7-cash", Math.max(0,20000-(30000+100000-115000)), 5000],
+  ["p2-su7-marketable", 100000*0.05*3/12, 1250],
+  ["p2-su8-mergers", 2000000+400000-100000, 2300000],
+  ["p2-su8-fx-risk", 100000*4.1, 410000],
+  ["p2-su8-fx-effects", 20000*(3.8-3.75), 1000],
+  ["p2-su13-risk-real-options", 100000*0.6-50000*0.4, 40000],
+  ["p2-su13-integrated-decisions", Math.round((-120000+50000/1.1+100000/1.1**2)/100)*100, 8100],
+];
+for (const [id, computed, expected] of workedCalculationCases) {
+  check(Math.abs(computed-expected)<1e-6, "Independent example arithmetic mismatch: "+id);
+  const note = id.startsWith("p2-") ? CMA_PART2_BEGINNER_NOTES[id] : CMA_PART1_BEGINNER_NOTES[id];
+  const resultToken = expected.toLocaleString("en-US",{maximumFractionDigits:4});
+  for (const lang of ["ar","en"]) {
+    const numericTokens = note?.example?.steps?.[lang]?.join(" ").match(/\d+(?:,\d{3})*(?:\.\d+)?/g) ?? [];
+    check(numericTokens.includes(resultToken), "Worked example result missing in "+lang+": "+id);
+  }
+}
+console.log("Independently recomputed "+workedCalculationCases.length+" bilingual worked-example results");
+
 check(CMA_GLEIM_2025_VOL1_QUESTIONS.length === 1060, "Expected all 1,060 questions from Volume 1");
 check(CMA_GLEIM_2025_VOL2_QUESTIONS.length === 1383, "Expected all 1,383 questions from Volume 2");
-check(CMA_LOCAL_QUESTIONS.length === 3771, "Expected 860 bilingual originals + 80 Part 2 English independent + 2,443 Part 1 publisher + 369 ICMA 2024 Part 2 publisher + 19 IMA 2020 sample questions");
+check(CMA_LOCAL_QUESTIONS.length === 3783, "Expected 872 bilingual originals + 80 Part 2 English independent + 2,443 Part 1 publisher + 369 ICMA 2024 Part 2 publisher + 19 IMA 2020 sample questions");
 check(new Set(CMA_LOCAL_QUESTIONS.map((q) => q.id)).size === CMA_LOCAL_QUESTIONS.length, "CMA question IDs must be unique");
 check(CMA_PART2_2026_INDEPENDENT_QUESTIONS.length === 36, "Expected 36 independent CMA Part 2 questions");
 
@@ -264,8 +748,8 @@ for (const [section, count] of Object.entries(officialSectionCounts)) {
 }
 // Each clearance requires a visually inspected source PDF page, its printed
 // question/choice table and the official answer key. A mere text match is insufficient.
-check(CMA_VERIFIED_ICMA_LAYOUTS.length === 20,
-  "Expected 20 visually reviewed, source-key-verified retired questions");
+check(CMA_VERIFIED_ICMA_LAYOUTS.length === 36,
+  "Expected 36 visually reviewed, source-key-verified retired questions");
 const auditedIds = new Set();
 for (const audit of CMA_VERIFIED_ICMA_LAYOUTS) {
   check(!auditedIds.has(audit.id), `Duplicate source review: ${audit.id}`);
@@ -290,13 +774,13 @@ check(secondAudit.length === 12, "Expected exactly 12 second-batch visual review
 check(new Set(secondAudit.map((a) => a.id)).size === 12, "Duplicate new visual reviews");
 check(secondAudit.every((a) => a.pdfPage >= 185 && a.answerPdfPage >= 219),
   "PDF source and answer page provenance missing");
-check(officialLayoutReviewCount === 51, "Expected 51 outstanding table/layout reviews after 20 verified clearances");
-console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 20 visually verified complex cases, 51 still flagged");
+check(officialLayoutReviewCount === 35, "Expected 35 outstanding table/layout reviews after 36 verified clearances");
+console.log("Validated 369 retired ICMA 2024 Part 2 MCQs: 36 visually verified complex cases, 35 still flagged");
 
 // The independently authored walkthroughs are supplements; original source keys
 // and source explanations are verified unchanged above and must stay preserved.
 const reviewedWalkthroughs = Object.entries(CMA_ANSWER_WALKTHROUGHS);
-check(reviewedWalkthroughs.length === 39, "Expected 39 question-specific teaching walkthroughs");
+check(reviewedWalkthroughs.length === 56, "Expected 56 question-specific teaching walkthroughs");
 check(Object.keys(CMA_PDF_AUDIT_WALKTHROUGHS).length === 12, "Expected 12 PDF-audited walkthroughs");
 for (const [id, steps] of Object.entries(CMA_PDF_AUDIT_WALKTHROUGHS)) {
   check(CMA_VERIFIED_ICMA_LAYOUTS.some((q) => q.id === id && q.auditedDate === "2026-11-15"),
@@ -309,6 +793,71 @@ check(CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-006"].steps.en.join(" ").includes("7
 check(CMA_ICMA_2024_PART2_RAW.find((q) => q.id === "IMA2024-P2-B-076")?.explanation.includes("78,833") &&
   CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-B-076"].steps.en.join(" ").includes("70,833"),
   "Source September-interest typo must be disclosed without editing the original explanation");
+check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-034")?.explanation.includes("$36 - $3") &&
+  CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-034"].steps.en.join(" ").includes("3 instead of 30") &&
+  CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-034"].steps.ar.join(" ").includes("3 بدلًا من 30"),
+  "Plan X source typo must remain visible with bilingual clarification");
+for (const [id, answerPage, topicId] of [["IMA2024-P2-C-033",315,"p2-su10-relevant-costs"],["IMA2024-P2-C-034",316,"p2-su11-pricing"]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId===topicId && raw?.answerIndex===2 && site?.answerIndex===2 &&
+    audit?.pdfPage===281 && audit?.answerPdfPage===answerPage && audit?.auditedDate==="2026-12-07",
+    "Controlled scoring clearance must retain verified provenance and key: "+id);
+}
+for (const [id, pdfPage] of [["IMA2024-P2-C-035",282],["IMA2024-P2-C-037",283]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId==="p2-su10-relevant-costs" && raw?.answerIndex===1 && site?.answerIndex===1 &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===316 && audit?.auditedDate==="2026-12-07",
+    "Controlled cost-table clearance must retain verified provenance and key: "+id);
+}
+for (const [id, pdfPage, key] of [["IMA2024-P2-C-044",286,0],["IMA2024-P2-C-047",287,1],["IMA2024-P2-C-049",288,0]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId==="p2-su10-special-orders" && raw?.answerIndex===key && site?.answerIndex===key &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===317 && audit?.auditedDate==="2026-12-07",
+    "Controlled special-order clearance must retain verified provenance and key: "+id);
+}
+for (const [id, pdfPage, key, topicId] of [["IMA2024-P2-C-051",289,1,"p2-su10-special-orders"],["IMA2024-P2-C-053",291,2,"p2-su10-make-buy"],["IMA2024-P2-C-054",292,2,"p2-su10-make-buy"]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId===topicId && raw?.answerIndex===key && site?.answerIndex===key &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===318,
+    "Controlled make-buy clearance must retain provenance and key: "+id);
+}
+check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-052")?.layoutCheckRecommended===true &&
+  CMA_LOCAL_QUESTIONS.find(q=>q.id==="IMA2024-P2-C-052")?.sourceLayoutReview===true &&
+  CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-052"].steps.en.join(" ").includes("6,000"),
+  "Commission omission must remain documented and held");
+check(CMA_ICMA_2024_PART2_RAW.find(q=>q.id==="IMA2024-P2-C-051")?.explanation.includes("1m000") &&
+  CMA_ANSWER_WALKTHROUGHS["IMA2024-P2-C-051"].steps.en.join(" ").includes("1,000"),
+  "Preserve and disclose the source denominator typo");
+for (const [id, pdfPage, key] of [["IMA2024-P2-C-057",293,1],["IMA2024-P2-C-058",294,0],["IMA2024-P2-C-059",294,3]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId==="p2-su10-make-buy" && raw?.answerIndex===key && site?.answerIndex===key &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===319,
+    "Controlled make-buy clearance must retain provenance and key: "+id);
+}
+for (const [id, pdfPage, answerPage, key] of [["IMA2024-P2-C-060",295,319,2],["IMA2024-P2-C-062",296,320,2],["IMA2024-P2-C-063",296,320,1]]) {
+  const raw = CMA_ICMA_2024_PART2_RAW.find(q=>q.id===id);
+  const site = CMA_LOCAL_QUESTIONS.find(q=>q.id===id);
+  const audit = CMA_VERIFIED_ICMA_LAYOUTS.find(q=>q.id===id);
+  check(raw?.layoutCheckRecommended===false && site?.sourceLayoutReview===false &&
+    site?.topicId==="p2-su10-process-further" && raw?.answerIndex===key && site?.answerIndex===key &&
+    audit?.pdfPage===pdfPage && audit?.answerPdfPage===answerPage,
+    "Controlled process-further clearance must retain provenance and key: "+id);
+}
 for (const [id, note] of reviewedWalkthroughs) {
   check(officialQuestionIds.has(id), `Answer walkthrough must link to an existing ICMA question: ${id}`);
   const original = CMA_ICMA_2024_PART2_RAW.find((item) => item.id === id);
@@ -323,6 +872,29 @@ for (const [id, note] of reviewedWalkthroughs) {
 }
 // Independently recalculated fixtures for the reviewed numeric answers.
 const answerFixtures = [
+  ["IMA2024-P2-C-060", Math.max(10-8,12-9,18-14,20-17), 4],
+  ["IMA2024-P2-C-062", 70000*(12.5-10.25)-140000, 17500],
+  ["IMA2024-P2-C-062", 20000*(8-5.5)-60000, -10000],
+  ["IMA2024-P2-C-063", 60000*(18-15)-115000, 65000],
+  ["IMA2024-P2-C-063", 40000*(10-7)-125000, -5000],
+  ["IMA2024-P2-C-057", 1000000-50000, 950000],
+  ["IMA2024-P2-C-058", 4500000-300000-(17+16+4.5+6*.7)*100000, 30000],
+  ["IMA2024-P2-C-059", 21*30000-((8+4+3)*30000+45000+54000), 81000],
+  ["IMA2024-P2-C-051", 750*62/1000+27+12+6+5, 96.5],
+  ["IMA2024-P2-C-052", 280000-66000-120000-48000-12000-28000, 6000],
+  ["IMA2024-P2-C-053", 5000*6+4500*8, 66000],
+  ["IMA2024-P2-C-053", 2000*6+6000*8, 60000],
+  ["IMA2024-P2-C-054", (7+12+5+6)*20000, 600000],
+  ["IMA2024-P2-C-054", 28*20000-80000*.4, 528000],
+  ["IMA2024-P2-C-044", 40+30+24+6+20000/1000, 120],
+  ["IMA2024-P2-C-047", 500+20*12+2*12+8, 772],
+  ["IMA2024-P2-C-049", 50000/5000, 10],
+  ["IMA2024-P2-C-035", (2000+550)/3, 850],
+  ["IMA2024-P2-C-037", (2000+1250)-(2000+1040), 210],
+  ["IMA2024-P2-C-033", (7+12+5+6)*20000, 600000],
+  ["IMA2024-P2-C-034", (36-30-36*.1)*10000, 24000],
+  ["IMA2024-P2-C-034", (38-30-38*.1)*12000-30000, 20400],
+  ["IMA2024-P2-C-034", (32-30)*14000, 28000],
   ["IMA2024-P2-A-002", (120000 / 600000) * 100, 20],
   ["IMA2024-P2-A-006", (531000 + 439000 + 200000) / 500000, 2.34],
   ["IMA2024-P2-A-074", ((135 * 1.25 / (450 + 50)) / (135 / 450) - 1) * 100, 12.5],
@@ -363,7 +935,7 @@ for (const [id, actual, expected] of answerFixtures) {
   check(CMA_ANSWER_WALKTHROUGHS[id],
     `Numeric audit fixture without an explanatory walkthrough: ${id}`);
 }
-console.log("Validated 39 independent bilingual answer walkthroughs and 33 numerical fixtures");
+console.log("Validated 56 independent bilingual answer walkthroughs and 56 numerical fixtures");
 
 
 check(CMA_PART2_2019_OUTLINE_ORIGINAL_QUESTIONS.length === 44, "Expected 44 original questions from the 11 study-unit concepts");
@@ -602,6 +1174,51 @@ const staticArabicVol2 = new Set([
   ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34].map(n=>"14.5."+n),
   ...[1,2,8,9,11,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30].map(n=>"14.6."+n),
   ...[5,6,7,12].map(n=>"14.6."+n),
+  ...Array.from({length:16},(_,i)=>"15.1."+(i+1)),
+  ...Array.from({length:24},(_,i)=>"15.2."+(i+1)),
+  ...Array.from({length:6},(_,i)=>"15.2."+(i+26)),
+  ...Array.from({length:7},(_,i)=>"15.2."+(i+33)),
+  ...Array.from({length:26},(_,i)=>"15.3."+(i+1)),
+  ...[27,28,29,30,31,33,34,35,36,40,41,42,43,44,45,46].map(n=>"15.3."+n),
+  ...[3,4,5,6,7,8,11,13,14,15,16,17,18,20,21,22,23,25,26,27,28,29,30,31,33,34,35].map(n=>"15.4."+n),
+  ...[1,4,8,9,10,11,12].map(n=>"15.5."+n),
+  ...Array.from({length:67},(_,i)=>i+1).filter(n=>![28,53,58,61].includes(n)).map(n=>"15.6."+n),
+  ...[14,15,16,17,18].map(n=>"15.7."+n),
+  ...[1,3,4,5,12,13,14,15,16,17,18,19,20,21,22,24,25,27,28,29].map(n=>"15.8."+n),
+  ...Array.from({length:53},(_,i)=>i+1).filter(n=>![4,19,42,46].includes(n)).map(n=>"16.1."+n),
+  ...Array.from({length:12},(_,i)=>i+1).filter(n=>n!==10).map(n=>"16.2."+n),
+  ...Array.from({length:55},(_,i)=>i+1).filter(n=>![9,10,11,26,30,43,53].includes(n)).map(n=>"16.3."+n),
+  ...Array.from({length:12},(_,i)=>i+1).filter(n=>n!==9).map(n=>"16.4."+n),
+  ...Array.from({length:34},(_,i)=>i+1).filter(n=>![1,2,3,13,21,22,25,28,33,34].includes(n)).map(n=>"16.5."+n),
+  ...[7,8,9,13,15,16,17,19,21,23,24,25,27,28].map(n=>"17.1."+n),
+  ...Array.from({length:16},(_,i)=>i+1).filter(n=>![2,15].includes(n)).map(n=>"17.2."+n),
+  ...Array.from({length:14},(_,i)=>i+17).filter(n=>![21,25].includes(n)).map(n=>"17.2."+n),
+  ...Array.from({length:16},(_,i)=>i+31).filter(n=>![37,43,46].includes(n)).map(n=>"17.2."+n),
+  ...Array.from({length:19},(_,i)=>i+47).filter(n=>n!==55).map(n=>"17.2."+n),
+  ...Array.from({length:14},(_,i)=>i+1).filter(n=>![1,10].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+15).filter(n=>![17,21,24].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+30).filter(n=>![35,43,44].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+45).filter(n=>![46,55].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+60).filter(n=>![63,64,65,68,72,74].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+75).filter(n=>![82,83].includes(n)).map(n=>"18.1."+n),
+  ...Array.from({length:15},(_,i)=>i+1).filter(n=>![4,10,15].includes(n)).map(n=>"18.2."+n),
+  ...Array.from({length:13},(_,i)=>i+16).filter(n=>![25,26,28].includes(n)).map(n=>"18.2."+n),
+  ...Array.from({length:11},(_,i)=>i+29).filter(n=>![33,35,36].includes(n)).map(n=>"18.2."+n),
+  ...Array.from({length:21},(_,i)=>i+1).filter(n=>![5,8,11,12,14,17,21].includes(n)).map(n=>"18.3."+n),
+  ...Array.from({length:12},(_,i)=>i+1).filter(n=>![3,6,7,9].includes(n)).map(n=>"19.1."+n),
+  ...Array.from({length:15},(_,i)=>i+13).filter(n=>![26,27].includes(n)).map(n=>"19.1."+n),
+  ...Array.from({length:19},(_,i)=>i+28).filter(n=>![28,29,32,35,40].includes(n)).map(n=>"19.1."+n),
+  ...Array.from({length:15},(_,i)=>i+1).filter(n=>![6,7,11,12,13].includes(n)).map(n=>"19.2."+n),
+  ...Array.from({length:13},(_,i)=>i+16).filter(n=>![19,25,27,28].includes(n)).map(n=>"19.2."+n),
+  ...Array.from({length:11},(_,i)=>i+29).filter(n=>![33,36,37,38,39].includes(n)).map(n=>"19.2."+n),
+  ...Array.from({length:13},(_,i)=>i+1).filter(n=>![1,5,7,8].includes(n)).map(n=>"19.3."+n),
+  ...Array.from({length:12},(_,i)=>i+14).filter(n=>![21,22,25].includes(n)).map(n=>"19.3."+n),
+  ...Array.from({length:13},(_,i)=>i+1).filter(n=>![1,3,13].includes(n)).map(n=>"20.1."+n),
+  ...Array.from({length:18},(_,i)=>i+14).filter(n=>![16,18,19,23,25,27,30,31].includes(n)).map(n=>"20.1."+n),
+  ...Array.from({length:15},(_,i)=>i+1).filter(n=>![4,8,12,13,14].includes(n)).map(n=>"20.2."+n),
+  ...Array.from({length:15},(_,i)=>i+16).filter(n=>![16,18,19,21,25,26,29,30].includes(n)).map(n=>"20.2."+n),
+  ...Array.from({length:15},(_,i)=>i+31).filter(n=>![31,32,34,38,40,42,44].includes(n)).map(n=>"20.2."+n),
+  ...Array.from({length:14},(_,i)=>i+46).filter(n=>![46,53,55,56,58].includes(n)).map(n=>"20.2."+n),
 ]);
 const vol2QuestionById = new Map(CMA_GLEIM_2025_VOL2_QUESTIONS.map(q=>[q.id,q]));
 for (const [key, original] of vol2Records) {
@@ -663,6 +1280,287 @@ for (const [key, expectedPage] of pendingOriginalSourcePages) {
 console.log("Review gate: 19 unverified Unit 12 questions retain PDF page locators and English-only labels.");
 console.log("Verified Unit 13 Arabic educational drafts: 43/44 §1, 14/14 §2, 33/34 §3, 31/31 §4 (121/123 total); source-flagged §1 Q34 and §3 Q23 remain English-first.");
 console.log("Unit 14 source Arabic drafts: §1 5/8, §2 41/43, §3 18/19, §4 36/40, §5 34/34, §6 26/31; 160/175 Arabic educational drafts. Ten review-held drafts and 15 English-first records remain outside scored practice.");
+console.log("Unit 15 Arabic source drafts: §1 16/16, §2 37/39, §3 42/46, §4 27/35, §5 7/12, §6 63/67, §7 5/18, §8 20/31; 217/264 (82.2%) complete Arabic educational drafts. Remaining 47 English-first, all source review holds (39 explicit and 8 existing source-status holds).");
+for (const [key,page,needle] of [
+  ["15.2.25",596,"$1.360 U"],
+  ["15.2.32",607,"Budgete\n"],
+]) {
+  const original=vol2Records.get(key);
+  const [unit,section,number]=key.split(".");
+  const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su"+unit+"-s"+section+"-q"+String(number).padStart(3,"0"));
+  check(original?.page===page && original.stem.includes(needle) &&
+    !original.stemAr && !original.choicesAr && !original.explanationAr &&
+    mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+    mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+    "Unit 15 broken PDF table must stay English-first and unscored: "+key);
+}
+console.log("Unit 15 source review gate: §2 Q25 (p596) and §2 Q32 (p607) require authorized original-page inspection.");
+// Quarantine newly discovered Unit 15 §3 extraction and variance-classification
+// anomalies. They must remain English-first and never count as scored source items.
+for (const [key, expectedPage, anomaly] of [
+  ["15.3.32",645,"Material Price Variance"],
+  ["15.3.37",652,"Standard Price"],
+  ["15.3.38",652,"Standard Price"],
+  ["15.3.39",654,"Sta"],
+]) {
+  const original=vol2Records.get(key);
+  const [unit,section,number]=key.split(".");
+  const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su"+unit+"-s"+section+"-q"+String(number).padStart(3,"0"));
+  check(!!original && original.page===expectedPage && original.stem.includes(anomaly) &&
+    !original.stemAr && !original.choicesAr && !original.explanationAr &&
+    mapped?.sourcePage===expectedPage &&
+    mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+    mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+    "Unit 15 §3 ambiguous material variance source must remain English-only and unscored: "+key);
+}
+console.log("Unit 15 §3 source review gate: Q32, Q37, Q38, Q39 require original licensed 2025 page comparison and are unscored.");
+// §4 PDF table and variance-algebra quarantine. Source notes and answer keys
+// are preserved; the shared sourceLayoutReview property blocks graded use.
+for (const [number,page] of [[1,663],[2,663],[9,671],[10,671],
+                             [12,673],[19,680],[24,685],[32,693]]) {
+  const key="15.4."+number;
+  const original=vol2Records.get(key);
+  const mapped=vol2QuestionById.get(
+    "cma-gleim-2025-vol2-su15-s4-q"+String(number).padStart(3,"0"));
+  check(!!original && original.page===page &&
+    !original.stemAr && !original.choicesAr && !original.explanationAr &&
+    mapped?.sourcePage===page && mapped?.sourceLayoutReview===true &&
+    mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined &&
+    mapped?.answerIndex===original.answerIndex,
+    "Unit 15 labor source layout/variance algebra must remain unscored: "+key);
+}
+console.log("Unit 15 §4 review holds: Q1 Q2 Q9 Q10 Q12 Q19 Q24 Q32; requires original source page inspection.");
+// Preserve §5 original publisher table integrity: side-by-side source
+// inputs on Mack Fuels Q2/Q3 and multi-DRG hospital Q5/Q6/Q7 are mangled.
+// Do not issue scored exams from these records pending original page review.
+for(const [n,page] of [[2,700],[3,702],[5,706],[6,707],[7,709]]) {
+  const key="15.5."+n;
+  const original=vol2Records.get(key);
+  const mapped=vol2QuestionById.get(
+    "cma-gleim-2025-vol2-su15-s5-q"+String(n).padStart(3,"0"));
+  check(!!original && original.page===page &&
+    original.stemAr===undefined && original.choicesAr===undefined &&
+    original.explanationAr===undefined &&
+    mapped?.sourcePage===page && mapped?.sourceLayoutReview===true &&
+    mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined &&
+    mapped?.answerIndex===original.answerIndex,
+    "Unit 15 §5 source PDF table must remain English-only and unscored: "+key);
+}
+console.log("Unit 15 §5 source review holds: Q2 Q3 Q5 Q6 Q7; require original publisher input-table inspection.");
+
+
+// Q58 lacks a management-by-exception investigation criterion; Q61 does not specify that flexible costs are actual variable costs.
+for(const [n,page,index] of [[58,776,0],[61,780,0]]) {
+ const original=vol2Records.get("15.6."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su15-s6-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index &&
+  original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===index,
+  "Unit 15 §6 ambiguous question must remain unscored: "+n);
+}
+
+
+// Section 7/8 source review inventory: newly identified interleaved tables plus existing source-status holds.
+for(const [section,n,page,status] of [
+ [7,1,788],[7,2,789],[7,3,789],[7,4,790],[7,5,792],[7,6,793],[7,7,793],[7,8,794],[7,9,794],
+ [7,10,799,"table-reflowed"],[7,11,800,"table-reflowed"],[7,12,801,"table-reflowed"],[7,13,802,"table-reflowed"],
+ [8,2,810],[8,6,814],[8,7,815],[8,8,815],
+ [8,9,817,"table-reflowed"],[8,10,817,"table-reflowed"],[8,11,822,"table-reflowed"],[8,23,835,"reconstructed"],[8,26,839],[8,30,844],[8,31,844],
+]) {
+ const original=vol2Records.get("15."+section+"."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su15-s"+section+"-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.sourceTextStatus===status &&
+  original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 15 §7/8 source table hold must stay English-first and unscored: "+section+"."+n);
+}
+// Unit 16 responsibility accounting: broken option, inferred answer, ambiguous rationale and truncated solution remain unscored.
+for(const [n,page,status] of [[4,849,"source"],[19,862,"inferred"],[42,880,"source"],[46,884,"source"]]){
+ const original=vol2Records.get("16.1."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s1-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerStatus===status &&
+  original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 source hold must remain unscored: "+n);
+}
+{
+ const original=vol2Records.get("16.2.10");
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s2-q010");
+ check(original?.page===899 && original.answerIndex===3 && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §2 Q10 corrupted customer table must remain unscored.");
+}
+for(const [n,page,index] of [[9,913,3],[10,914,3],[11,915,3]]){
+ const original=vol2Records.get("16.3."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s3-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §3 ROI assumption hold must remain unscored: "+n);
+}
+for(const [n,page,index] of [[26,928,1],[30,932,1]]){
+ const original=vol2Records.get("16.3."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s3-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §3 inventory-financing or table hold must remain unscored: "+n);
+}
+{
+ const original=vol2Records.get("16.3.43");
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s3-q043");
+ check(original?.page===949 && original.answerIndex===0 && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §3 Q43 corporate ROI assumption hold must remain unscored.");
+}
+{
+ const original=vol2Records.get("16.3.53");
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s3-q053");
+ check(original?.page===960 && original.answerIndex===0 && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §3 Q53 inflation assumption hold must remain unscored.");
+}
+{
+ const original=vol2Records.get("16.4.9");
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s4-q009");
+ check(original?.page===969 && original.answerIndex===0 && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §4 Q9 overlapping customer/process metrics must remain unscored.");
+}
+for(const [n,page,index] of [[1,974,2],[2,975,3],[3,976,1],[13,984,1],[21,993,2],[22,994,3],[25,996,0],[28,999,0],[33,1003,1],[34,1005,2]]){
+ const original=vol2Records.get("16.5."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su16-s5-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 16 §5 source layout/compliance hold must remain unscored: "+n);
+}
+console.log("Unit 16 Wave 11: 143/166 Arabic drafts (86.1%), §1 49/53, §2 11/12, §3 48/55, §4 11/12, §5 24/34, 23 held and zero unreviewed.");
+for(const [n,page,index] of [[1,1008,0],[2,1009,0],[3,1010,3],[4,1010,3],[5,1012,3],[6,1012,2],[10,1016,0],[11,1017,3],[12,1018,3],[14,1020,2],[18,1023,0],[20,1024,3],[22,1027,3],[26,1031,1]]){
+ const original=vol2Records.get("17.1."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su17-s1-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 17 jurisdiction/scope review hold must remain unscored: "+n);
+}
+for(const [n,page,index] of [[2,1034,0],[15,1045,3],[21,1051,0],[25,1055,1],[37,1065,2],[43,1070,0],[46,1073,3],[55,1079,1]]){
+ const original=vol2Records.get("17.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su17-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 17 risk/control reference or source hold must remain unscored: "+n);
+}
+console.log("Unit 17 Wave 6: 71/93 Arabic drafts; governance 14/28, risk/control 57/65; 22 held, zero unreviewed.");
+for(const [n,page,index] of [[1,1088,0],[10,1096,3],[17,1101,0],[21,1105,3],[24,1108,1],[35,1116,0],[43,1124,3],[44,1125,3],[46,1127,0],[55,1135,2],[63,1141,1],[64,1142,2],[65,1143,1],[68,1145,3],[72,1148,0],[74,1150,3],[82,1155,1],[83,1156,0]]){
+ const original=vol2Records.get("18.1."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su18-s1-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 18 control classification/accrual review hold: "+n);
+}
+for(const [n,page,index,status] of [[4,1164,2,"inferred"],[10,1169,1,"source"],[15,1172,3,"source"],[25,1181,3,"source"],[26,1182,2,"source"],[28,1183,0,"source"],[33,1187,2,"source"],[35,1189,2,"source"],[36,1189,3,"source"]]){
+ const original=vol2Records.get("18.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su18-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus===status && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 18 systems security hold: "+n);
+}
+for(const [n,page,index,status] of [[5,1195,3,"inferred"],[8,1197,1,"source"],[11,1200,3,"source"],[12,1201,2,"source"],[14,1202,3,"source"],[17,1205,1,"source"],[21,1207,3,"source"]]){
+ const original=vol2Records.get("18.3."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su18-s3-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus===status && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 18 continuity hold: "+n);
+}
+console.log("Unit 18 Wave 10: 115/149 Arabic drafts; control procedures 71/89; systems security 30/39; continuity 14/21; 34 reviewed holds, zero unreviewed.");
+for(const [n,page,index] of [[3,1211,1],[6,1213,3],[7,1214,3],[9,1215,3],[26,1228,0],[27,1229,1],[28,1230,0],[29,1231,1],[32,1233,3],[35,1236,2],[40,1240,1]]){
+ const original=vol2Records.get("19.1."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su19-s1-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus==="source" && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 19 accounting systems hold: "+n);
+}
+for(const [n,page,index,status,layout] of [[6,1249,1,"source",null],[7,1250,2,"source",null],[11,1253,0,"source",null],[12,1254,0,"source","reconstructed"],[13,1255,2,"source",null],[19,1258,1,"source",null],[25,1262,0,"source",null],[27,1263,2,"source",null],[28,1264,3,"inferred",null],[33,1267,1,"source",null],[36,1269,3,"source",null],[37,1269,0,"source",null],[38,1270,1,"source",null],[39,1271,0,"source",null]]){
+ const original=vol2Records.get("19.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su19-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus===status && (original.sourceTextStatus??null)===layout && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 19 data governance hold: "+n);
+}
+for(const [n,page,index,status,layout] of [[1,1273,0,"source",null],[5,1276,1,"source",null],[7,1278,3,"source",null],[8,1279,3,"source",null],[21,1289,3,"source",null],[22,1290,1,"source",null],[25,1292,2,"source",null]]){
+ const original=vol2Records.get("19.3."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su19-s3-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus===status && (original.sourceTextStatus??null)===layout && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 19 COSO hold: "+n);
+}
+console.log("Unit 19 Wave 8: 78/110 Arabic drafts; accounting systems 35/46; data governance 25/39; COSO and data 18/25; 32 reviewed holds, zero unreviewed.");
+for(const [n,page,index] of [[1,1294,3],[3,1296,1],[13,1304,1],[16,1306,3],[18,1308,1],[19,1309,2],[23,1312,1],[25,1314,3],[27,1316,0],[30,1318,1],[31,1319,3]]){
+ const original=vol2Records.get("20.1."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su20-s1-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus==="source" && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 20 finance transformation hold: "+n);
+}
+for(const [n,page,index] of [[4,1323,1],[8,1327,3],[12,1330,2],[13,1331,2],[14,1331,3]]){
+ const original=vol2Records.get("20.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su20-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus==="source" && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 20 data analytics hold: "+n);
+}
+for(const [n,page,index,status] of [[18,1334,0,"source"],[25,1339,2,"source"],[26,1340,3,"inferred"],[29,1343,3,"source"],[30,1344,1,"source"],[16,1333,0,"source"],[19,1335,2,"source"],[21,1337,0,"source"]]){
+ const original=vol2Records.get("20.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su20-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus===status && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 20 data analytics Wave 4 hold: "+n);
+}
+for(const [n,page,index] of [[31,1345,2],[32,1346,3],[34,1348,1],[38,1351,2],[40,1352,3],[42,1354,2],[44,1356,0]]){
+ const original=vol2Records.get("20.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su20-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus==="source" && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 20 Wave 5 hold: "+n);
+}
+for(const [n,page,index] of [[46,1357,0],[53,1363,1],[55,1365,3],[56,1365,3],[58,1368,0]]){
+ const original=vol2Records.get("20.2."+n);
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su20-s2-q"+String(n).padStart(3,"0"));
+ check(original?.page===page && original.answerIndex===index && original.answerStatus==="source" && original.stemAr===undefined && original.choicesAr===undefined && original.explanationAr===undefined && mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" && mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,"Unit 20 Wave 6 hold: "+n);
+}
+console.log("Unit 20 Wave 6: 54/90 Arabic drafts; finance transformation 20/31; data analytics 34/59; 36 reviewed holds, zero unreviewed.");
+const unit15ReviewRows=[...vol2Records.entries()].filter(([id])=>id.startsWith("15.")).filter(([id])=>{
+ const [,section,n]=id.split(".");
+ return vol2QuestionById.get("cma-gleim-2025-vol2-su15-s"+section+"-q"+String(n).padStart(3,"0"))?.sourceLayoutReview===true;
+});
+check(unit15ReviewRows.length===47,"Unit 15 complete source review inventory must include all 47 holds.");
+check([...vol2Records.entries()].filter(([id,r])=>id.startsWith("15.")&&!r.stemAr).every(([id])=>unit15ReviewRows.some(([held])=>held===id)),"Every untranslated Unit 15 record must be explicitly held after the full review.");
+
+// Q53 Valyn's planned and actual tables are interleaved, including split monetary amounts.
+{
+ const original=vol2Records.get("15.6.53");
+ const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su15-s6-q053");
+ check(original?.page===771 && original.stem.includes("$1,680,00") &&
+  original.answerIndex===0 && original.stemAr===undefined &&
+  original.choicesAr===undefined && original.explanationAr===undefined &&
+  mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+  mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+  "Unit 15 §6 Q53 corrupt table must remain unscored.");
+}
+
+// Q28 volume variance determines standard allowed hours, not actual machine hours.
+{
+  const original=vol2Records.get("15.6.28");
+  const mapped=vol2QuestionById.get("cma-gleim-2025-vol2-su15-s6-q028");
+  check(original?.page===743 && original.stem.includes("actual") &&
+    original.answerIndex===3 && original.stemAr===undefined &&
+    original.choicesAr===undefined && original.explanationAr===undefined &&
+    mapped?.sourceLayoutReview===true && mapped?.sourceLanguage==="en" &&
+    mapped?.sourceArabicStatus===undefined && mapped?.answerIndex===original.answerIndex,
+    "Unit 15 §6 Q28 cannot infer actual hours from volume variance; keep unscored.");
+}
+
+
+
+
 // Original page layouts remain unverified: some explanations or stems contain
 // visibly broken PDF-extraction fragments. Keep records unchanged and unscored.
 for(const [id,page,field,needle] of [
@@ -940,13 +1838,16 @@ for (const [unit, expected] of [4, 3, 2, 3, 5, 4, 5].entries()) {
     check(CMA_PART2_DEEP_DIVE_1_7[topic.id]?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
   }
 }
+check(Object.keys(CMA_PART2_DEEP_DIVE_8_15).length === 30, "Expected one deep dive for every Part 2 Unit 8–15 section");
 for (const [offset, expected] of [5, 3, 6, 3, 2, 6, 3, 2].entries()) {
   const unit = offset + 8;
   const topics = CMA_TOPICS.filter((topic) => topic.studyUnit === `p2-${unit}`);
   check(topics.length === expected, `Part 2 Unit ${unit}: missing sections`);
   for (const topic of topics) {
     const guide = CMA_TOPIC_GUIDES[topic.id];
-    check(topic.guidePages && guide?.lessonSections?.length === 3, `Missing three lessons: ${topic.id}`);
+    const deepDive = CMA_PART2_DEEP_DIVE_8_15[topic.id];
+    check(deepDive?.length === 1, `Part 2 deep dive missing: ${topic.id}`);
+    check(topic.guidePages && guide?.lessonSections?.length === 4 && guide.lessonSections[3] === deepDive[0], `Expected three core lessons and the mapped deep dive: ${topic.id}`);
     check(guide.lessonSections.every((lesson) => lesson.heading.ar && lesson.heading.en && lesson.body.ar && lesson.body.en), `Incomplete lessons: ${topic.id}`);
     check(guide.practicalCase.scenarioAr && guide.practicalCase.scenarioEn && guide.practicalCase.solutionAr && guide.practicalCase.solutionEn, `Incomplete example: ${topic.id}`);
     check(CMA_PART2_QUESTIONS_8_15.filter((question) => question.topicId === topic.id).length === 4, `Missing questions: ${topic.id}`);
@@ -960,10 +1861,14 @@ for (const q of CMA_LOCAL_QUESTIONS) {
     `Question/unit mismatch: ${q.id}`,
   );
   check(!questionIds.has(q.id), `Duplicate question ID: ${q.id}`);
+  // A publisher can repeat a short lead-in such as "Flexible budgets"
+  // across distinct questions. Deduplicate by the complete English stem
+  // AND all four original ordered choices, not by stem alone.
+  const englishQuestionSignature = JSON.stringify([q.question.en, q.choices.en]);
   if (q.sourceLanguage !== "en")
-    check(!questionTexts.has(q.question.en), `Duplicate English question: ${q.id}`);
+    check(!questionTexts.has(englishQuestionSignature), `Duplicate English question with identical options: ${q.id}`);
   questionIds.add(q.id);
-  if (q.sourceLanguage !== "en") questionTexts.add(q.question.en);
+  if (q.sourceLanguage !== "en") questionTexts.add(englishQuestionSignature);
   check(
     q.track === "CMA" &&
       q.choices.ar.length === 4 &&
@@ -1224,6 +2129,91 @@ for (const [index, expected] of extraKeys.entries()) {
     `Incorrect extra Part 2 key: ${question?.id ?? index}`);
 }
 console.log(`Checked ${extraKeys.length} advanced Part 2 answer keys`);
+const { studyRecommendation } = readPracticeModule("cma-study-priority.shared");
+const noEvidence = studyRecommendation(20, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 });
+check(noEvidence.action === "collect-evidence" && noEvidence.firstAccuracy === null && noEvidence.sampleTarget === 10, "Unanswered domains must not be treated as weak");
+check(studyRecommendation(20, { eligible: 100, answered: 3, firstCorrect: 0, latestCorrect: 0, needsReview: 3 }).action === "collect-evidence", "Small samples require more evidence");
+check(studyRecommendation(20, { eligible: 100, answered: 10, firstCorrect: 6, latestCorrect: 8, needsReview: 2 }).action === "review-mistakes", "Current mistakes need targeted review");
+check(studyRecommendation(20, { eligible: 100, answered: 10, firstCorrect: 3, latestCorrect: 10, needsReview: 0 }).action === "consolidate", "Corrected answers must not erase first-attempt evidence");
+check(studyRecommendation(20, { eligible: 3, answered: 3, firstCorrect: 3, latestCorrect: 3, needsReview: 0 }).action === "maintain", "Small complete bank uses actual available sample");
+check(studyRecommendation(20, { eligible: 0, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).action === "no-bank", "No scored bank must not imply failure");
+check(studyRecommendation(25, { eligible: 100, answered: 0, firstCorrect: 0, latestCorrect: 0, needsReview: 0 }).priority > noEvidence.priority, "Higher exam weight increases priority for equal evidence");
+console.log("Validated study priority evidence thresholds, current errors, coverage and exam weight");
+const { createDailyStudyPlan, DAILY_STUDY_MINUTES } = readPracticeModule("cma-study-priority.shared");
+const dailyTasks = [
+  { id: "a", weight: 25, priority: 20, action: "review-mistakes" },
+  { id: "b", weight: 20, priority: 10, action: "collect-evidence" },
+  { id: "c", weight: 15, priority: 5, action: "consolidate" },
+  { id: "d", weight: 10, priority: 0, action: "maintain" },
+];
+for (const minutes of DAILY_STUDY_MINUTES) {
+  const plan = createDailyStudyPlan(dailyTasks, minutes);
+  check(plan.reduce((sum, row) => sum + row.minutes, 0) === minutes, "Daily plan must allocate exact budget");
+  check(plan.length <= 3 && plan.every(row => row.minutes >= 15 && row.minutes % 5 === 0), "Daily plan must respect time blocks");
+  check(plan[0].id === "a" && plan.every(row => row.id !== "d"), "Prioritize active study needs");
+}
+check(createDailyStudyPlan(dailyTasks, 17).length === 0 && createDailyStudyPlan([], 60).length === 0, "Reject unsupported budget or empty domains");
+check(createDailyStudyPlan(dailyTasks.map(row => ({ ...row, priority: 0 })), 60).reduce((sum, row) => sum + row.minutes, 0) === 60, "Maintenance plan uses exam weight if no active priorities");
+console.log("Validated daily study allocation across all six time budgets");
+const { createWeeklyStudyPlan, localStudyWeek, readWeeklyStudyPlan } = readPracticeModule("cma-study-priority.shared");
+const weekDates = localStudyWeek(new Date(2026, 10, 29, 12));
+check(weekDates.join(",") === "2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-03,2026-12-04,2026-12-05", "Local week must cross month boundaries correctly");
+const weekBudgets = [15, 30, 45, 60, 90, 0, 120];
+const weekly = createWeeklyStudyPlan(dailyTasks, weekDates, weekBudgets);
+check(weekly.length === 7 && weekly.every((day, index) => day.tasks.reduce((sum, task) => sum + task.minutes, 0) === weekBudgets[index]), "Weekly plan must respect every daily budget and rest day");
+check(new Set(weekly.flatMap(day => day.tasks.map(task => task.id))).size === 4, "Weekly rotation should include lower-priority domains when sufficient time is available");
+weekly[0].tasks[0].done = true;
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, dailyTasks.map(task => task.id))?.[0].tasks[0].done === true, "Restore manual completion");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), weekDates, ["b"]) === null, "Reject unknown domain");
+check(readWeeklyStudyPlan(JSON.stringify(weekly), localStudyWeek(new Date(2026, 11, 6, 12)), dailyTasks.map(task => task.id)) === null, "Reject wrong week");
+console.log("Validated weekly planning, local week boundaries, rotation and saved task validation");
+const { createExamReviewTasks } = readPracticeModule("cma-study-priority.shared");
+const examRows=[
+  {id:"a",weight:20,total:40,answered:30,wrong:6,unanswered:10,lostPerAttempt:8,caseTotal:5,caseAnswered:5,caseCorrect:1},
+  {id:"b",weight:30,total:60,answered:8,wrong:2,unanswered:52,lostPerAttempt:27,caseTotal:0,caseAnswered:0,caseCorrect:0},
+  {id:"c",weight:10,total:20,answered:18,wrong:0,unanswered:2,lostPerAttempt:1,caseTotal:0,caseAnswered:0,caseCorrect:0},
+];
+check(createExamReviewTasks(examRows,0).length===0,"No exam plan without completed evidence");
+const examTasks=createExamReviewTasks(examRows,2);
+check(examTasks[0].priority===8 && examTasks[0].action==="review-exam-errors" && examTasks[1].priority===27 && examTasks[1].action==="collect-exam-evidence" && examTasks[2].action==="review-exam-completion","Distinguish knowledge errors, small samples and omissions; use losses without double weighting");
+const caseOnly=createExamReviewTasks(examRows.map(r=>({...r,answered:r.total,wrong:0,unanswered:0,lostPerAttempt:0})),2);
+check(caseOnly[0].priority===2 && caseOnly[0].action==="practice-case-tasks" && caseOnly[1].priority===0,"Use case losses separately only if no MCQ loss");
+for(const minutes of DAILY_STUDY_MINUTES){
+  const plan=createDailyStudyPlan(examTasks,minutes);
+  check(plan.reduce((s,t)=>s+t.minutes,0)===minutes&&plan[0].id==="b","Exam-driven daily plan respects budget and priority");
+}
+const examWeek=createWeeklyStudyPlan(examTasks,weekDates,weekBudgets);
+check(readWeeklyStudyPlan(JSON.stringify(examWeek),weekDates,examTasks.map(t=>t.id))!==null,"Persist new remediation actions in weekly plan");
+check(examWeek.every((day,i)=>day.tasks.reduce((s,t)=>s+t.minutes,0)===weekBudgets[i]),"Exam-driven week respects rest days and budgets");
+console.log("Validated exam-driven remediation plan, separate scoring scales, and weekly action persistence");
+const {summarizeWeeklyCompletion,summarizeFlashcards}=readPracticeModule("cma-central-progress.shared");
+check(summarizeWeeklyCompletion(null)===null,"Missing schedule is not a zero-percent schedule");
+const emptyWeek=summarizeWeeklyCompletion([{date:"2026-11-29",tasks:[]}]);
+check(emptyWeek.planned===0&&emptyWeek.percent===null,"Rest-only schedule has no completion denominator");
+const overviewWeek=summarizeWeeklyCompletion([{date:"2026-11-29",tasks:[{id:"a",minutes:15,done:true},{id:"b",minutes:45,done:false}]}]);
+check(overviewWeek.completed===15&&overviewWeek.planned===60&&overviewWeek.percent===25&&overviewWeek.tasks===2&&overviewWeek.done===1,"Use completed planned minutes, not task count or recorded timer time");
+const overviewFlash=summarizeFlashcards(JSON.stringify({reviewed:["a","a","unknown"],difficult:["b","unknown"],due:{a:2000,b:1000,c:500,unknown:2000}}),["a","b","c"],1000);
+check(overviewFlash.total===3&&overviewFlash.reviewed===1&&overviewFlash.difficult===1&&overviewFlash.due===2,"Count known unique cards and treat exact deadline as due");
+check(summarizeFlashcards(null,["a","b"],1000).due===2,"New cards are due, not reviewed");
+console.log("Validated independent overview metrics, rest-day denominators and flashcard counts");
+
+
+const timerLogic = readPracticeModule("cma-study-timer.shared");
+const sampleTimer = { domain: "a", elapsedMs: 60000, startedAt: 1000 };
+check(timerLogic.studyElapsed(sampleTimer, 31000) === 90000, "Running timer uses elapsed timestamps");
+check(timerLogic.studyElapsed({ ...sampleTimer, startedAt: null }, 50000) === 60000, "Paused timer does not accumulate time");
+check(timerLogic.studyElapsed(sampleTimer, 0) === 60000, "Backward clock must not subtract saved time");
+check(timerLogic.studyElapsed(sampleTimer, 999999999) === timerLogic.MAX_STUDY_MS, "Cap unattended timer duration");
+const savedTimer = timerLogic.finishStudyTimer({ timer: sampleTimer, log: [] }, 31000);
+check(savedTimer.timer === null && savedTimer.log.length === 1 && savedTimer.log[0].durationMs === 90000, "Save timer once and clear active session");
+check(timerLogic.finishStudyTimer(savedTimer, 32000) === savedTimer, "Do not save a cleared timer again");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["a"]).log.length === 1, "Restore saved study log");
+check(timerLogic.readStudyTimer(JSON.stringify(savedTimer), ["b"]).log.length === 0, "Reject unknown study domains");
+check(timerLogic.sumStudyLog(savedTimer.log, [savedTimer.log[0].date], ["a"]) === 90000 && timerLogic.sumStudyLog(savedTimer.log, ["9999-01-01"], ["a"]) === 0, "Aggregate logged time by local date and domain");
+console.log("Validated study timer elapsed calculation, cap, save, restore and weekly aggregation");
+
+
+
 check(CMA_STUDY_UNIT_CASES.length === 37, "Expected 20 Part 1 and 15 Part 2 linked cases + 2 IMA 2020 sample essays");
 check(
   new Set(CMA_STUDY_UNIT_CASES.map((item) => item.studyUnit)).size === 35,
@@ -1246,5 +2236,5 @@ for (const item of CMA_STUDY_UNIT_CASES) {
   );
 }
 console.log(
-  `CMA content valid: ${CMA_TOPICS.length} sections, ${Object.keys(CMA_TOPIC_GUIDES).length} guides, ${CMA_LOCAL_QUESTIONS.length} MCQs (860 bilingual originals + 80 English original Part 2 + 369 ICMA 2024 Part 2 + 2,443 English Part 1 source + 19 IMA 2020 samples), ${CMA_STUDY_UNIT_CASES.length} linked cases`,
+  `CMA content valid: ${CMA_TOPICS.length} sections, ${Object.keys(CMA_TOPIC_GUIDES).length} guides, ${CMA_LOCAL_QUESTIONS.length} MCQs (872 bilingual originals + 80 English original Part 2 + 369 ICMA 2024 Part 2 + 2,443 English Part 1 source + 19 IMA 2020 samples), ${CMA_STUDY_UNIT_CASES.length} linked cases`,
 );

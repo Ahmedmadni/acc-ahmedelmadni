@@ -32,13 +32,17 @@ import { Route as KnowledgeBookmarksRouteImport } from './routes/knowledge.bookm
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
 import { Route as LibraryArticlesRouteImport } from './routes/library.articles'
 import { Route as LibraryBooksRouteImport } from './routes/library.books'
+import { Route as LibraryCertificationsRouteImport } from './routes/library.certifications'
 import { Route as LibraryCmaRouteImport } from './routes/library.cma'
 import { Route as LibraryCoursesRouteImport } from './routes/library.courses'
+import { Route as LibraryDipifrExamsRouteImport } from './routes/library.dipifr-exams'
+import { Route as LibraryGlossaryRouteImport } from './routes/library.glossary'
 import { Route as LibraryStandardsRouteImport } from './routes/library.standards'
 import { Route as LibraryTemplatesRouteImport } from './routes/library.templates'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsToolIdRouteImport } from './routes/tools.$toolId'
 import { Route as ToolsStudyCompanionRouteImport } from './routes/tools.study-companion'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminDebugRouteImport } from './routes/_authenticated/admin.debug'
 import { Route as AuthenticatedAdminKnowledgeRouteImport } from './routes/_authenticated/admin.knowledge'
 import { Route as AuthenticatedAdminLibraryRouteImport } from './routes/_authenticated/admin.library'
@@ -48,12 +52,13 @@ import { Route as KnowledgeCategorySlugIndexRouteImport } from './routes/knowled
 import { Route as KnowledgeCategorySlugArticleSlugRouteImport } from './routes/knowledge.$categorySlug.$articleSlug'
 import { Route as LibraryStandardsStandardSlugRouteImport } from './routes/library.standards_.$standardSlug'
 import { Route as ApiPublicHooksGenerateArticlesRouteImport } from './routes/api/public/hooks/generate-articles'
+import { Route as ApiPublicTemplatesIdDownloadRouteImport } from './routes/api/public/templates/$id.download'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -92,7 +97,9 @@ const RequestServiceRoute = RequestServiceRouteImport.update({
   id: '/request-service',
   path: '/request-service',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() =>
+  import('./routes/request-service.lazy').then((d) => d.Route),
+)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -164,6 +171,11 @@ const LibraryBooksRoute = LibraryBooksRouteImport.update({
   path: '/books',
   getParentRoute: () => LibraryRoute,
 } as any)
+const LibraryCertificationsRoute = LibraryCertificationsRouteImport.update({
+  id: '/certifications',
+  path: '/certifications',
+  getParentRoute: () => LibraryRoute,
+} as any)
 const LibraryCmaRoute = LibraryCmaRouteImport.update({
   id: '/cma',
   path: '/cma',
@@ -172,6 +184,16 @@ const LibraryCmaRoute = LibraryCmaRouteImport.update({
 const LibraryCoursesRoute = LibraryCoursesRouteImport.update({
   id: '/courses',
   path: '/courses',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryDipifrExamsRoute = LibraryDipifrExamsRouteImport.update({
+  id: '/dipifr-exams',
+  path: '/dipifr-exams',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryGlossaryRoute = LibraryGlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
   getParentRoute: () => LibraryRoute,
 } as any)
 const LibraryStandardsRoute = LibraryStandardsRouteImport.update({
@@ -198,6 +220,11 @@ const ToolsStudyCompanionRoute = ToolsStudyCompanionRouteImport.update({
   id: '/tools/study-companion',
   path: '/tools/study-companion',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAdminDebugRoute = AuthenticatedAdminDebugRouteImport.update({
   id: '/admin/debug',
@@ -252,6 +279,12 @@ const ApiPublicHooksGenerateArticlesRoute =
     path: '/api/public/hooks/generate-articles',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicTemplatesIdDownloadRoute =
+  ApiPublicTemplatesIdDownloadRouteImport.update({
+    id: '/api/public/templates/$id/download',
+    path: '/api/public/templates/$id/download',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -274,8 +307,11 @@ export interface FileRoutesByFullPath {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -290,8 +326,10 @@ export interface FileRoutesByFullPath {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -313,8 +351,11 @@ export interface FileRoutesByTo {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -329,8 +370,10 @@ export interface FileRoutesByTo {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -355,8 +398,11 @@ export interface FileRoutesById {
   '/knowledge/bookmarks': typeof KnowledgeBookmarksRoute
   '/library/articles': typeof LibraryArticlesRoute
   '/library/books': typeof LibraryBooksRoute
+  '/library/certifications': typeof LibraryCertificationsRoute
   '/library/cma': typeof LibraryCmaRoute
   '/library/courses': typeof LibraryCoursesRoute
+  '/library/dipifr-exams': typeof LibraryDipifrExamsRoute
+  '/library/glossary': typeof LibraryGlossaryRoute
   '/library/standards': typeof LibraryStandardsRoute
   '/library/templates': typeof LibraryTemplatesRoute
   '/tools/$toolId': typeof ToolsToolIdRoute
@@ -371,8 +417,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/knowledge/$categorySlug/$articleSlug': typeof KnowledgeCategorySlugArticleSlugRoute
   '/library/standards_/$standardSlug': typeof LibraryStandardsStandardSlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/knowledge/$categorySlug/': typeof KnowledgeCategorySlugIndexRoute
   '/api/public/hooks/generate-articles': typeof ApiPublicHooksGenerateArticlesRoute
+  '/api/public/templates/$id/download': typeof ApiPublicTemplatesIdDownloadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -397,8 +445,11 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -413,8 +464,10 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards/$standardSlug'
+    | '/admin/'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -436,8 +489,11 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -452,8 +508,10 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards/$standardSlug'
+    | '/admin'
     | '/knowledge/$categorySlug'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   id:
     | '__root__'
     | '/'
@@ -477,8 +535,11 @@ export interface FileRouteTypes {
     | '/knowledge/bookmarks'
     | '/library/articles'
     | '/library/books'
+    | '/library/certifications'
     | '/library/cma'
     | '/library/courses'
+    | '/library/dipifr-exams'
+    | '/library/glossary'
     | '/library/standards'
     | '/library/templates'
     | '/tools/$toolId'
@@ -493,8 +554,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/templates'
     | '/knowledge/$categorySlug/$articleSlug'
     | '/library/standards_/$standardSlug'
+    | '/_authenticated/admin/'
     | '/knowledge/$categorySlug/'
     | '/api/public/hooks/generate-articles'
+    | '/api/public/templates/$id/download'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -522,6 +585,7 @@ export interface RootRouteChildren {
   KnowledgeCategorySlugArticleSlugRoute: typeof KnowledgeCategorySlugArticleSlugRoute
   KnowledgeCategorySlugIndexRoute: typeof KnowledgeCategorySlugIndexRoute
   ApiPublicHooksGenerateArticlesRoute: typeof ApiPublicHooksGenerateArticlesRoute
+  ApiPublicTemplatesIdDownloadRoute: typeof ApiPublicTemplatesIdDownloadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -687,6 +751,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryBooksRouteImport
       parentRoute: typeof LibraryRoute
     }
+    '/library/certifications': {
+      id: '/library/certifications'
+      path: '/certifications'
+      fullPath: '/library/certifications'
+      preLoaderRoute: typeof LibraryCertificationsRouteImport
+      parentRoute: typeof LibraryRoute
+    }
     '/library/cma': {
       id: '/library/cma'
       path: '/cma'
@@ -699,6 +770,20 @@ declare module '@tanstack/react-router' {
       path: '/courses'
       fullPath: '/library/courses'
       preLoaderRoute: typeof LibraryCoursesRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/dipifr-exams': {
+      id: '/library/dipifr-exams'
+      path: '/dipifr-exams'
+      fullPath: '/library/dipifr-exams'
+      preLoaderRoute: typeof LibraryDipifrExamsRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/glossary': {
+      id: '/library/glossary'
+      path: '/glossary'
+      fullPath: '/library/glossary'
+      preLoaderRoute: typeof LibraryGlossaryRouteImport
       parentRoute: typeof LibraryRoute
     }
     '/library/standards': {
@@ -735,6 +820,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tools/study-companion'
       preLoaderRoute: typeof ToolsStudyCompanionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/debug': {
       id: '/_authenticated/admin/debug'
@@ -799,6 +891,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksGenerateArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/templates/$id/download': {
+      id: '/api/public/templates/$id/download'
+      path: '/api/public/templates/$id/download'
+      fullPath: '/api/public/templates/$id/download'
+      preLoaderRoute: typeof ApiPublicTemplatesIdDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -810,6 +909,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminLibraryRoute: typeof AuthenticatedAdminLibraryRoute
   AuthenticatedAdminProfileRoute: typeof AuthenticatedAdminProfileRoute
   AuthenticatedAdminTemplatesRoute: typeof AuthenticatedAdminTemplatesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -820,6 +920,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminLibraryRoute: AuthenticatedAdminLibraryRoute,
   AuthenticatedAdminProfileRoute: AuthenticatedAdminProfileRoute,
   AuthenticatedAdminTemplatesRoute: AuthenticatedAdminTemplatesRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -828,8 +929,11 @@ const AuthenticatedRouteRouteWithChildren =
 interface LibraryRouteChildren {
   LibraryArticlesRoute: typeof LibraryArticlesRoute
   LibraryBooksRoute: typeof LibraryBooksRoute
+  LibraryCertificationsRoute: typeof LibraryCertificationsRoute
   LibraryCmaRoute: typeof LibraryCmaRoute
   LibraryCoursesRoute: typeof LibraryCoursesRoute
+  LibraryDipifrExamsRoute: typeof LibraryDipifrExamsRoute
+  LibraryGlossaryRoute: typeof LibraryGlossaryRoute
   LibraryStandardsRoute: typeof LibraryStandardsRoute
   LibraryTemplatesRoute: typeof LibraryTemplatesRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
@@ -839,8 +943,11 @@ interface LibraryRouteChildren {
 const LibraryRouteChildren: LibraryRouteChildren = {
   LibraryArticlesRoute: LibraryArticlesRoute,
   LibraryBooksRoute: LibraryBooksRoute,
+  LibraryCertificationsRoute: LibraryCertificationsRoute,
   LibraryCmaRoute: LibraryCmaRoute,
   LibraryCoursesRoute: LibraryCoursesRoute,
+  LibraryDipifrExamsRoute: LibraryDipifrExamsRoute,
+  LibraryGlossaryRoute: LibraryGlossaryRoute,
   LibraryStandardsRoute: LibraryStandardsRoute,
   LibraryTemplatesRoute: LibraryTemplatesRoute,
   LibraryIndexRoute: LibraryIndexRoute,
@@ -875,6 +982,7 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeCategorySlugArticleSlugRoute: KnowledgeCategorySlugArticleSlugRoute,
   KnowledgeCategorySlugIndexRoute: KnowledgeCategorySlugIndexRoute,
   ApiPublicHooksGenerateArticlesRoute: ApiPublicHooksGenerateArticlesRoute,
+  ApiPublicTemplatesIdDownloadRoute: ApiPublicTemplatesIdDownloadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

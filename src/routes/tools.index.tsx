@@ -351,11 +351,6 @@ function ToolCard({
             <CategoryPattern cat={tool.category} />
           </span>
         )}
-        {tool.official && (
-          <span className="absolute end-4 top-4 z-10 inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">
-            ZATCA · {lang === "ar" ? "رسمي" : "Official"}
-          </span>
-        )}
 
         <div className={`relative flex flex-col ${isWide ? "sm:w-1/2 sm:pe-6" : ""}`}>
           <div className="flex items-center gap-3">

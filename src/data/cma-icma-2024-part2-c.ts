@@ -598,7 +598,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The relevant unit cost to manufacture the ice-makers is $30 each for a total relevant cost\n     of $600,000. Under either alternative, there would be $4 per unit of fixed cost remaining, therefore, this $4\n    becomes irrelevant to the decision and can be deducted from the total unit cost of $34 leaving $30 of\n      relevant cost.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-034",
@@ -616,7 +616,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Plan Z is the most profitable ($28,000), Plan X is next ($24,000) with Plan Y the least\n      profitable ($20,400).\n\n                           Plan Z: ($32 - $30) x 14,000   =  $28,000\n                Plan X: [$36 - $3 – ($36 x .1)] x 10,000   =  $24,000\n               Plan Y: [$38 - $30 – ($38 x .1)] x 12,000   = A + $30,000\n                                           $50,400   = A + $30,000\n                               A   =  $20,400",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-035",
@@ -634,7 +634,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s average total cost at an output level of three units is $850 as shown below.\n\n                     Average total cost   =  ($2,000 ÷ 3) + ($550 ÷ 3)\n                                 =  $850",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-036",
@@ -670,7 +670,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Auburn’s marginal cost for the 7th unit is $210 as shown below.\n\n     Marginal cost        =   $1,250 - $1,040\n                      =   $210",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-038",
@@ -796,7 +796,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Incremental or relevant costs include the variable costs of $100 ($40 direct materials + $30 direct\n     labor + $24 variable overhead + $6 variable selling costs). Furthermore, if the company does not\n     have idle capacity, the unit price must cover the opportunity costs as well as the variable costs.\n     Given that the alternative use will generate a $20,000 contribution, the 1,000 special order units will\n     have to generate at least $20 per unit ($20,000/1,000 units) above their variable costs, a total of $120\n     per unit.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-045",
@@ -850,7 +850,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "BCC should submit a bid of $772 per unit as this price covers all incremental costs.\n\n                           Material                $500\n                           Direct labor              240       ($20 x 12)\n                          Variable overhead          24       ($2 x 12)\n                          Administrative costs         8\n                          Bid price             $772",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-048",
@@ -886,7 +886,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Since Raymund has idle capacity, the company needs to cover only the incremental\n      variable costs of $10 ($50,000 ÷ 5,000) per unit so this should be the bid price to gain a new customer.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-050",
@@ -922,7 +922,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "The minimum price that Gardner should charge for the special order is $96.50 per unit.\n     This price covers the variable cost of KT-6500 plus the forgone contribution from Product XR-2000 as\n    shown below.\n\n           Hours required for 1,000 units of KT-6500            3,000 hours\n            Units of XR-2000 not produced: 3,000 hours ÷ 4     750 units\n          XR-2000 contribution: $105 - $24 - $10 - $5 - $4      $62 per unit\n          KT-6500 bid price:          =  [(750 x $62) ÷ 1m000] + $27 +12 +$6 + $5\n                                 =  $46.50 + $27 + $12 + $6 + $5\n                                 =  $96.50",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-052",
@@ -958,7 +958,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The option (a) of purchasing externally is more costly the manufacturing internally,\n     because Fixed OH costs are not avoidable. The option (b) is not possible due to the capacity restrictions.\n     This leaves options (c) and (d), with option (d) being more costly than (c).",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-054",
@@ -976,7 +976,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "The relevant cost to make the ice-makers is $600,000; to buy the units, the relevant cost\n       is $528,000 as shown below.\n\n               Make:    20,000 x ($34 - $4*)           =   $600,000\n               Buy:      ($28 x 20,000) – ($80,000 x .4)   =   $528,000\n     *The $4 of remaining fixed overhead applies to both alternatives and there irrelevant to the decision.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-055",
@@ -1030,7 +1030,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "The $50,000 trade-in allowance is relevant to Verla’s decision as it decreases the cash\n     outflow at time zero when the machine is purchased.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-058",
@@ -1048,7 +1048,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 0,
     "explanation": "Solution: For the fixed costs, the 30% that remains is not relevant to the decision. Only the 70% that\n       is avoidable is relevant to the decision.\n     Relevant cost to make 17 + 16 + 4.50 = 37.50 plus the fixed portion that is relevant (6 x 70%) 4.20 =\n     41.70 x 100,000 units = 4,170,000\n     Cost to buy 45 x 100,000 = 4,500,000\n     Less opportunity cost of profit from alternative use (300,000)\n    =Net cost to buy 4,200,000\n    Compare make 4,170,000 to buy 4,200,000. If the company buys from outside supplier, the net\n     income will decrease 30,000",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-059",
@@ -1066,7 +1066,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 3,
     "explanation": "The relevant costs of making the motors are direct materials, direct labor, variable\n     manufacturing overhead, rentals costs of the special machinery and the rental costs of the new\n     warehouse. The fixed manufacturing overhead and the costs of the current warehouse space are not\n      relevant because they will be incurred regardless of whether the motor is made or bought. Buying\n      the motor will cost $630,000 ($21 x 30,000). Making the motor will cost $549,000 {[($8 DM + $4\n   DL + $3 VOH) x 30,000] + $54,000 + $45,000}. Hence, making the motor saves $81,000 ($630,000\n       - $549,000).",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-060",
@@ -1084,7 +1084,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Option C is correct. Processing the product up to Shaping stage will yield a marginal income of\n      $4/unit. This is computed as $18.00 (selling price after Shaping) minus the costs up to Shaping\n     ($8.00 + $1.00 + $5.00). Alternatively, Shaping is the last stage where the marginal revenue is\n     higher than the marginal cost. After the painting stage, the incremental revenue is just $2.00, but the\n     incremental cost of painting is $3.00.",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-061",
@@ -1120,7 +1120,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 2,
     "explanation": "Jones should process Product C further because the incremental revenue exceeds the\n     incremental cost. Product B should be sold at split-off as the incremental revenue is less than the\n     incremental cost.\n\n                 Product C: [70,000 x ($12.50 - $10.25)] - $140,000   =  $17,500\n                 Product B: [20,000 x ($8.00 - $5.50)] - $60,000      =  ($10,000)",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-063",
@@ -1138,7 +1138,7 @@ export const ICMA_2024_PART2_C: IcmaPart2RawQuestion[] = [
     ],
     "answerIndex": 1,
     "explanation": "Oakes should continue to process Beracyl as the incremental revenue exceeds the\n     incremental cost of processing; Mononate should be sold at split-off as the incremental revenue is less\n     than the incremental cost of further processing.\n\n     Beracyl: [60,000 x ($18 - $15)] - $115,000                  =  $65,000\n     Mononate: [40,000 x ($10 - $7)] - $125,000                  =  ($5,000)",
-    "layoutCheckRecommended": true
+    "layoutCheckRecommended": false
   },
   {
     "id": "IMA2024-P2-C-064",

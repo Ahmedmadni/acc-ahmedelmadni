@@ -387,7 +387,7 @@ export default function CertsShowcase({ lang }: { lang: Lang }) {
   const directions: (1 | -1)[] = [-1, 1];
 
   return (
-    <section id="certifications" className="relative overflow-hidden py-14">
+    <section className="relative overflow-hidden py-14">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -409,6 +409,9 @@ export default function CertsShowcase({ lang }: { lang: Lang }) {
         >
           {t.certs.title[lang]}
         </motion.h2>
+        <motion.p variants={m.staggerChild} className="mt-2 text-sm font-semibold text-[var(--fg)]">
+          {lang === "ar" ? "شهادة CMA: قيد الدراسة" : "CMA certification: in progress"}
+        </motion.p>
         <motion.p
           variants={m.staggerChild}
           className="mx-auto mt-2 max-w-2xl text-sm"

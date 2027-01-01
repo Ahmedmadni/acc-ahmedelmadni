@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { ifrsGroupTopicWorkbooks as workbooks } from "../../src/components/library/ifrs-group-topic-workbooks.ts";
+
+test("18 original bilingual cases; journal and worksheet entries balance, reconciliations do not invent entries",()=>{
+ let cases=0,journals=0,reconciliations=0,reports=0;const ids=new Set();
+ for(const topics of Object.values(workbooks)){assert.equal(topics.length,8);for(const {sheet,review} of topics){assert.ok(!ids.has(sheet.id));ids.add(sheet.id);for(const x of [sheet.title,sheet.summary,review.exam,review.lens.why,review.lens.trap])assert.ok(x.ar&&x.en);assert.equal(sheet.cases.length,review.entryModes.length);assert.equal(sheet.cases.length,review.entryUnits.length);assert.equal(sheet.cases.length,review.reports.length);sheet.cases.forEach((c,i)=>{cases++;assert.ok(c.prompt.ar&&c.prompt.en);assert.equal(c.calculation.filter(x=>"math" in x).length,review.working[i].steps.length);const d=c.journals.reduce((a,r)=>a+r.debit,0),cr=c.journals.reduce((a,r)=>a+r.credit,0);assert.equal(d,cr);if(review.entryModes[i]==="reconciliation"){assert.equal(c.journals.length,0);reconciliations++;}else{assert.ok(d>0);journals++;}const report=review.reports[i];if(report){reports++;for(const row of report.rows)assert.equal(row.values.length,report.columns.length);}});}}
+ assert.equal(ids.size,16);assert.equal(cases,18);assert.equal(journals,12);assert.equal(reconciliations,6);assert.equal(reports,3);
+});
+test("Independent arithmetic for acquisition, group statements, eliminations and disposal",()=>{
+ assert.equal(1050*3/5,630);assert.equal(1050*2/5,420);assert.equal(300+400+200+50,950);assert.equal(200*.1,20);assert.equal(700+200+50+100-40-87.5,922.5);assert.equal((20+20+50)*.25,22.5);assert.equal(90-22.5,67.5);assert.equal(900*.2,180);assert.equal(780+180-900,60);assert.equal(780+240-900,120);assert.equal(200-100+25,125);assert.equal(500-460,40);assert.equal(125-40,85);assert.equal(120*.6,72);assert.equal(120*.4,48);assert.equal(1080+2380,3460);assert.equal(1350-770,580);assert.equal(330-70,260);assert.equal(248+12,260);assert.equal(38+2,40);assert.equal(286+14,300);assert.equal(60-50,10);assert.equal(150-100-10,40);assert.equal(40*.2,8);assert.equal(2130+300+40-44,2426);assert.equal(1000+1140+88+198,2426);
+ const reports=workbooks["IFRS 10"].flatMap(t=>t.review.reports).filter(Boolean);assert.equal(reports.length,3);const flat=reports.flatMap(r=>r.rows.flatMap(row=>row.values));for(const n of [3460,1080,2380,1350,770,260,248,12,40,38,2,300,286,14,2426,198])assert.ok(flat.includes(n)||flat.includes(-n),"report contains "+n);
+});

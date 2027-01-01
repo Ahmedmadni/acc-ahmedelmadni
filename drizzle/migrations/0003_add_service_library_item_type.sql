@@ -1,0 +1,1 @@
+ALTER TYPE public.library_item_type ADD VALUE IF NOT EXISTS 'service';

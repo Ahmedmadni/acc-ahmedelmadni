@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "public/dipifr-transcripts/**"
+      - "public/dipifr-source-facsimiles/**"
       - "scripts/**"
       - "docs/ifrs-book2-audit-progress.md"
       - "package.json"
@@ -16,6 +18,8 @@ on:
       - main
     paths:
       - "src/**"
+      - "public/dipifr-transcripts/**"
+      - "public/dipifr-source-facsimiles/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -40,6 +44,18 @@ jobs:
           cache: npm
       - name: Clean npm install from committed lockfile
         run: npm ci --no-audit --no-fund
+      - name: DipIFR mock exam engine and original model verification
+        run: node --test scripts/tests/dipifr-mock-engine.test.mjs scripts/tests/dipifr-mock-paper-01.test.mjs scripts/tests/dipifr-mock-batch-02-05.test.mjs scripts/tests/dipifr-mock-paper-0[2-5].test.mjs scripts/tests/dipifr-mock-batch-06-10.test.mjs scripts/tests/dipifr-mock-paper-0[6-9].test.mjs scripts/tests/dipifr-mock-paper-10.test.mjs scripts/tests/dipifr-mock-batch-11-15.test.mjs scripts/tests/dipifr-mock-paper-1[1-5].test.mjs scripts/tests/dipifr-mock-polish-06-10.test.mjs scripts/tests/dipifr-mock-batch-16-20.test.mjs scripts/tests/dipifr-mock-paper-1[6-9].test.mjs scripts/tests/dipifr-mock-paper-20.test.mjs scripts/tests/dipifr-mock-batch-21-25.test.mjs scripts/tests/dipifr-mock-paper-2[1-5].test.mjs scripts/tests/dipifr-mock-polish-16-20.test.mjs scripts/tests/dipifr-mock-batch-26-30.test.mjs scripts/tests/dipifr-mock-paper-2[6-9].test.mjs scripts/tests/dipifr-mock-paper-30.test.mjs scripts/tests/dipifr-standard-practice.test.mjs
+      - name: Typing EXPLAIN catalogue and scoring regression
+        run: node --test scripts/tests/typing-explain.test.mjs
+      - name: Original editorial article batch validation
+        run: node --test scripts/tests/article-editorial-batch.test.mjs
+      - name: Financial calculation regression
+        run: node --test scripts/tests/financial-regression.test.mjs scripts/tests/zakat-period.test.mjs
+      - name: DipIFR review corrections and immutable original exam content
+        run: node --test scripts/tests/dipifr-mock-review-fixes.test.mjs
+      - name: IAS 23 worksheet workings and bilingual parity
+        run: node --test scripts/tests/ias23-working-parity.test.mjs
       - name: IFRS content integrity
         run: npm run ifrs:check-content
       - name: IFRS source catalogue, permission-aware importer and examples
@@ -48,22 +64,74 @@ jobs:
           node --test scripts/tests/ifrsquiz-import.test.mjs
       - name: Original IFRS bilingual exam-practice batch
         run: node scripts/check-ifrs-original-practice.mjs
-      - name: English-first CMA and IFRS library language regression
+      - name: Independent CMA English-first and IFRS Arabic-first language regression
         run: node --test scripts/tests/library-study-language.test.mjs
       - name: Offline CMA/IFRS side notebook, paper and handwriting regression
         run: node --test scripts/tests/study-notebook.test.mjs
       - name: CMA content integrity
         run: npm run cma:check-content
+      - name: Academy coverage audit
+        run: node scripts/audit-academy-content.mjs > academy-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-content-audit
+          path: academy-audit.json
       - name: CMA translation validation
         run: node --test scripts/tests/cma-translation.test.mjs
+      - name: Exam extraction answer and review gates
+        run: node --test scripts/tests/exam-extraction.test.mjs
+      - name: CMA Unit 14 source review and release hold inventory
+        run: node --test scripts/tests/cma-unit14-review.test.mjs
+      - name: CMA Unit 15 variance analysis Arabic release tests
+        run: node --test scripts/tests/cma-unit15-arabic-wave1.test.mjs
+      - name: CMA Unit 15 flexible budgets Arabic wave 2 release tests
+        run: node --test scripts/tests/cma-unit15-arabic-wave2.test.mjs
+      - name: CMA Unit 15 flexible budgeting wave 3 and source review regression
+        run: node --test scripts/tests/cma-unit15-arabic-wave3.test.mjs
+      - name: CMA Unit 15 wave 4 Arabic flexible-budget numerical release checks
+        run: node --test scripts/tests/cma-unit15-arabic-wave4.test.mjs
+      - name: CMA Unit 15 wave 5 direct material variance Arabic checks
+        run: node --test scripts/tests/cma-unit15-arabic-wave5.test.mjs
+      - name: CMA Unit 15 wave 6 direct material accounting and Arabic source checks
+        run: node --test scripts/tests/cma-unit15-arabic-wave6.test.mjs
+      - name: CMA Unit 15 wave 7 direct material arithmetic and source holds
+        run: node --test scripts/tests/cma-unit15-arabic-wave7.test.mjs
+      - name: CMA Unit 15 wave 8 direct labor variance Arabic source and calculations
+        run: node --test scripts/tests/cma-unit15-arabic-wave8.test.mjs
+      - name: CMA Unit 15 wave 9 completed direct labor and mix-yield Arabic release checks
+        run: node --test scripts/tests/cma-unit15-arabic-wave9.test.mjs
+      - name: CMA Unit 16 responsibility accounting Arabic source checks
+        run: node --test scripts/tests/cma-unit16-arabic-wave1.test.mjs
+      - name: Test CMA Unit 17 Arabic drafts
+        run: node --test scripts/tests/cma-unit17-arabic-wave1.test.mjs
+      - name: Test CMA Unit 18 Arabic drafts
+        run: node --test scripts/tests/cma-unit18-arabic-wave1.test.mjs
+      - name: Test CMA Unit 19 Arabic drafts
+        run: node --test scripts/tests/cma-unit19-arabic-wave1.test.mjs
+      - name: Test CMA Unit 20 Arabic drafts
+        run: node --test scripts/tests/cma-unit20-arabic-wave1.test.mjs
+      - name: Audit CMA Part 1 bilingual source coverage
+        run: node scripts/audit-cma-source-coverage.mjs
+      - name: Test CMA Unit 1 cash flow Arabic drafts
+        run: node --test scripts/tests/cma-unit1-arabic-resume-wave1.test.mjs
       - name: CMA browser-only translation and external fallback tests
         run: node --test scripts/tests/cma-translation-browser.test.mjs
       - name: CMA on-site Part 2 bank regression tests
         run: node --test scripts/tests/cma-online-bank.test.mjs
+      - name: CMA readable table layout regression
+        run: node --test scripts/tests/cma-text-layout.test.mjs
+      - name: Exam batch duplicate and answer validation
+        run: node --test scripts/tests/exam-batch-integrity.test.mjs
+      - name: Exam fingerprint audit read-only contract
+        run: node --test scripts/tests/exam-hash-audit.test.mjs
       - name: Part 2 intake audit self-test
         run: node scripts/audit-cma-part2-intake.mjs --self-test
+      - name: CMA formula direction regression
+        run: node --test scripts/tests/cma-formula-text.test.mjs
       - name: Public CV download contract
         run: npm run cv:check
+      - name: Portfolio operations and navigation contracts
+        run: npm run portfolio:check
       - name: Production build (also regenerates TanStack routes)
         run: npm run build
       - name: TypeScript type checking
@@ -73,3 +141,4 @@ jobs:
       - name: ESLint code-quality rules
         run: |
           npx eslint . --rule 'prettier/prettier: off'
+

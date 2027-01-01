@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CmaFormulaText } from "@/components/library/CmaFormulaText";
 import type { CmaLocalQuestion } from "@/data/cma-question-bank";
 import { CMA_ANSWER_WALKTHROUGHS } from "@/data/cma-answer-walkthroughs";
 import { CMA_PART1_BEGINNER_NOTES } from "@/data/cma-part1-beginner-notes";
@@ -8,6 +9,18 @@ type Language = "ar" | "en";
 
 /** Source-publication quirks are disclosed separately from ICMA's own explanation. */
 const SOURCE_PRECISION_NOTES: Record<string, { ar: string; en: string }> = {
+  "IMA2024-P2-C-051": {
+    ar: "تنبيه: المقام المطبوع 1m000 في حل المصدر يعني 1,000؛ الناتج ومفتاح الإجابة صحيحان.",
+    en: "Source note: the printed denominator 1m000 means 1,000; the published result and key are correct.",
+  },
+  "IMA2024-P2-C-052": {
+    ar: "تنبيه: الحل المنشور أغفل عمولة البيع البالغة 28,000. الربح الإضافي 6,000 إذا كانت التكاليف الإدارية إضافية. يبقى السؤال معلقًا للمراجعة.",
+    en: "Source note: the published solution omits the 28,000 sales commission. Incremental profit is 6,000 assuming incremental administration. This item remains held.",
+  },
+  "IMA2024-P2-C-034": {
+    ar: "تنبيه توثيقي: معادلة الخطة X في المصدر تطبع 3 بدلًا من 30 لتكلفة التصنيع. الناتج المنشور 24,000 صحيح عند استخدام 30؛ مفتاح الإجابة محفوظ.",
+    en: "Source correction note: Plan X prints 3 instead of 30 for manufacturing cost. The published 24,000 result is correct when 30 is used; the original key is preserved.",
+  },
   "IMA2024-P2-B-076": {
     ar: "تنبيه توثيقي: في حل المصدر رقم فائدة سبتمبر مطبوع خطأ (78,833 بدل 70,833). إجمالي المقارنة المنشور يعتمد على الحساب الصحيح؛ راجع الشرح الإضافي أدناه.",
     en: "Source correction note: September interest is printed as 78,833 instead of 70,833. The published comparison total uses the correct calculation; see the independent walkthrough.",
@@ -44,7 +57,7 @@ export function CmaAnswerSupport({
   const [expanded, setExpanded] = useState(!isCorrect && Boolean(verifiedWalkthrough));
   const precisionNote = SOURCE_PRECISION_NOTES[question.id];
 
-  if (!verifiedWalkthrough && !note) return null;
+  if (!verifiedWalkthrough && !note && !precisionNote) return null;
 
   return (
     <>
@@ -53,7 +66,7 @@ export function CmaAnswerSupport({
           {precisionNote[lang]}
         </p>
       )}
-      <details
+      {(verifiedWalkthrough || note) && <details
       className="mt-4 rounded-xl border border-[#A88765]/30 bg-white p-4 text-[#40382F]"
       dir={lang === "ar" ? "rtl" : "ltr"}
       open={expanded}
@@ -77,7 +90,7 @@ export function CmaAnswerSupport({
           </p>
           <ol className="mt-3 list-decimal space-y-3 ps-6 text-sm leading-8">
             {verifiedWalkthrough.steps[lang].map((step, index) => (
-              <li key={index}>{step}</li>
+              <li key={index}><CmaFormulaText text={step} /></li>
             ))}
           </ol>
         </>
@@ -92,7 +105,7 @@ export function CmaAnswerSupport({
               <p className="mt-2 text-sm leading-8">{note.example.scenario[lang]}</p>
               <ol className="mt-3 list-decimal space-y-2 ps-6 text-sm leading-8">
                 {note.example.steps[lang].map((step, index) => (
-                  <li key={index}>{step}</li>
+                  <li key={index}><CmaFormulaText text={step} /></li>
                 ))}
               </ol>
               <p className="mt-3 text-sm font-semibold leading-8">{note.example.takeaway[lang]}</p>
@@ -100,7 +113,7 @@ export function CmaAnswerSupport({
           )}
         </>
       )}
-      </details>
+      </details>}
     </>
   );
 }

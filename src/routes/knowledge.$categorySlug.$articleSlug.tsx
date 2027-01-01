@@ -45,7 +45,8 @@ type Ref = { label?: string; title?: string; url: string };
 
 export const Route = createFileRoute("/knowledge/$categorySlug/$articleSlug")({
   loader: async ({ params }) => {
-    const { data } = await supabase
+    const { supabase: loaderClient } = await import("@/integrations/supabase/client");
+    const { data } = await loaderClient
       .from("kb_articles")
       .select("title_ar, excerpt_ar, featured_image, published_at, updated_at, faq")
       .eq("slug", params.articleSlug)

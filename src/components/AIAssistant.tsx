@@ -43,6 +43,10 @@ function useClearOfText(ref: React.RefObject<HTMLElement | null>) {
       const el = ref.current;
       if (!el || typeof document.elementsFromPoint !== "function") return;
       const r = el.getBoundingClientRect();
+      if (!window.matchMedia("(min-width: 640px)").matches) {
+        setClear(true);
+        return;
+      }
       if (r.width === 0 || r.height === 0) return;
       const points: [number, number][] = [
         [r.left + r.width * 0.5, r.top + r.height * 0.5],
@@ -139,10 +143,8 @@ export function AIAssistant({ lang }: { lang: Lang }) {
       <div
         id="ai-mascot-runner"
         ref={runnerRef}
-        className="fixed z-40 transition-opacity duration-300 motion-reduce:transition-none"
+        className="transition-opacity duration-300 motion-reduce:transition-none sm:fixed sm:bottom-[86px] sm:left-[10px] sm:z-40"
         style={{
-          left: 10,
-          bottom: 86,
           opacity: clearOfText || open ? 1 : 0.16,
           pointerEvents: clearOfText || open ? "auto" : "none",
         }}
@@ -184,11 +186,11 @@ export function AIAssistant({ lang }: { lang: Lang }) {
                down on narrow viewports keeps the desktop size (112px, lg+)
                unchanged and shrinks the mobile/tablet footprint enough that
                it clears ordinary paragraph and heading text. */
-            className="relative size-16 object-contain drop-shadow-[0_8px_24px_rgba(168,135,101,0.4)] sm:size-20 lg:size-28"
+            className="relative size-11 object-contain drop-shadow-[0_8px_24px_rgba(168,135,101,0.4)] sm:size-20 lg:size-28"
             animate={reduce ? undefined : { y: [0, -8, 0, -4, 0], rotate: [0, -5, 5, -2, 0] }}
             transition={reduce ? undefined : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
           />
-          <span className="sr-only">{lang === "ar" ? "اسأل المساعد" : "Ask AI"}</span>
+          <span className="pe-2 text-xs font-bold text-[#F8EEE1] sm:sr-only">{title}</span>
         </motion.button>
       </div>
 

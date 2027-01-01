@@ -5,7 +5,7 @@ import {
   getStandardReferenceNotes,
   type StandardReferenceNotes,
 } from "./ifrs-standard-reference-notes";
-import { IFRS_LOCAL_QUESTION_COUNTS } from "./ifrs-question-bank";
+import { IFRS_LOCAL_QUESTION_COUNTS } from "./ifrs-question-metadata";
 import { IFRS_CONTENT_SOURCES, type IfrsContentSource } from "./ifrs-standard-enrichment";
 import {
   getStandardStudyExpansion,

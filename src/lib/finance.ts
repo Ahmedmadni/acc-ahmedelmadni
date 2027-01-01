@@ -30,67 +30,90 @@ export const fmtNum = (n: number, locale = "ar-SA", d = 2) =>
 
 /** Present Value of a single future amount: PV = FV / (1+r)^n */
 export function pv(fv: number, ratePct: number, periods: number): number {
+  if (![fv, ratePct, periods].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   return fv / Math.pow(1 + r, periods);
 }
 
 /** Present Value of an ordinary annuity (payments at period end) */
 export function pvAnnuity(pmt: number, ratePct: number, periods: number): number {
+  if (![pmt, ratePct, periods].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   if (r === 0) return pmt * periods;
-  return pmt * ((1 - Math.pow(1 + r, -periods)) / r);
+  return pmt * (-Math.expm1(-periods * Math.log1p(r)) / r);
 }
 
 /** Future Value of a single present amount + optional annuity */
 export function fv(pv0: number, ratePct: number, periods: number, pmt = 0): number {
+  if (![pv0, ratePct, periods, pmt].every(Number.isFinite) || ratePct <= -100 || periods < 0) return NaN;
   const r = ratePct / 100;
   const fvLump = pv0 * Math.pow(1 + r, periods);
-  const fvAnn = r === 0 ? pmt * periods : pmt * ((Math.pow(1 + r, periods) - 1) / r);
+  const fvAnn = r === 0 ? pmt * periods : pmt * (Math.expm1(periods * Math.log1p(r)) / r);
   return fvLump + fvAnn;
 }
 
 /** NPV given an initial outflow (cashflows[0] typically negative) */
 export function npv(ratePct: number, cashflows: number[]): number {
+  // A discount rate at or below -100% has no valid discount factor.
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return NaN;
+  }
   const r = ratePct / 100;
-  return cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t), 0);
+  const result = cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t), 0);
+  return Number.isFinite(result) ? result : NaN;
 }
 
 /** IRR via Newton-Raphson with bisection fallback. Returns percent. */
 export function irr(cashflows: number[], guessPct = 10): number | null {
-  if (cashflows.length < 2) return null;
-  const f = (r: number) => cashflows.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
-  const df = (r: number) => cashflows.reduce((a, c, t) => a - (t * c) / Math.pow(1 + r, t + 1), 0);
-
+  if (
+    cashflows.length < 2 ||
+    !cashflows.every(Number.isFinite) ||
+    !cashflows.some((c) => c > 0) ||
+    !cashflows.some((c) => c < 0)
+  ) {
+    return null;
+  }
+  const scale = cashflows.reduce((max, c) => Math.max(max, Math.abs(c)), 0);
+  const flows = cashflows.map((c) => c / scale);
+  const f = (r: number) => flows.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
+  const df = (r: number) =>
+    flows.reduce((a, c, t) => (t === 0 ? a : a - (t * c) / Math.pow(1 + r, t + 1)), 0);
+  const valid = (r: number) => {
+    if (!Number.isFinite(r) || r <= -1) return false;
+    const magnitude = flows.reduce((a, c, t) => a + Math.abs(c) / Math.pow(1 + r, t), 0);
+    return Number.isFinite(magnitude) && magnitude > 0 && Math.abs(f(r)) <= 1e-9 * magnitude;
+  };
   let r = guessPct / 100;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 100 && Number.isFinite(r) && r > -1; i++) {
+    if (valid(r)) return r * 100;
     const v = f(r);
     const d = df(r);
     if (!Number.isFinite(v) || !Number.isFinite(d) || d === 0) break;
-    const nr = r - v / d;
-    if (!Number.isFinite(nr)) break;
-    if (Math.abs(nr - r) < 1e-8) return nr * 100;
-    r = nr;
-    if (r <= -0.999) r = -0.99;
+    const next = r - v / d;
+    if (next === r) break;
+    r = next;
   }
-  // bisection fallback
-  let lo = -0.99,
-    hi = 10;
+  let lo = -0.99;
+  let hi = 10;
   let flo = f(lo);
-  let fhi = f(hi);
-  if (flo * fhi > 0) return null;
+  const fhi = f(hi);
+  if (valid(lo)) return lo * 100;
+  if (valid(hi)) return hi * 100;
+  if (!Number.isFinite(flo) || !Number.isFinite(fhi) || Math.sign(flo) === Math.sign(fhi))
+    return null;
   for (let i = 0; i < 200; i++) {
     const mid = (lo + hi) / 2;
+    if (valid(mid)) return mid * 100;
     const fm = f(mid);
-    if (Math.abs(fm) < 1e-7) return mid * 100;
-    if (flo * fm < 0) {
+    if (!Number.isFinite(fm) || mid === lo || mid === hi) break;
+    if (Math.sign(flo) !== Math.sign(fm)) {
       hi = mid;
-      fhi = fm;
     } else {
       lo = mid;
       flo = fm;
     }
   }
-  return ((lo + hi) / 2) * 100;
+  return null;
 }
 
 /** Monthly amortization schedule for an installment loan */
@@ -109,7 +132,10 @@ export function amortize(
 ): { payment: number; rows: AmortRow[]; totalInterest: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
-  const payment = r === 0 ? principal / n : (principal * r) / (1 - Math.pow(1 + r, -n));
+  if (![principal, annualRatePct, years, paymentsPerYear].every(Number.isFinite) || principal < 0 || years <= 0 || !Number.isSafeInteger(paymentsPerYear) || paymentsPerYear <= 0 || !Number.isSafeInteger(n) || n <= 0 || n > 100000 || r <= -1) {
+    return { payment: NaN, rows: [], totalInterest: NaN };
+  }
+  const payment = r === 0 ? principal / n : (principal * r) / -Math.expm1(-n * Math.log1p(r));
   const rows: AmortRow[] = [];
   let balance = principal;
   let totalInterest = 0;
@@ -125,10 +151,21 @@ export function amortize(
 
 /** VAT calculations. mode = "exclusive" (base→total) or "inclusive" (total→base) */
 export function vat(amount: number, ratePct: number, mode: "exclusive" | "inclusive") {
+  const invalid = { base: NaN, tax: NaN, total: NaN };
+  if (
+    !Number.isFinite(amount) ||
+    !Number.isFinite(ratePct) ||
+    ratePct < 0 ||
+    ratePct > 100 ||
+    (mode !== "exclusive" && mode !== "inclusive")
+  ) {
+    return invalid;
+  }
   const r = ratePct / 100;
   if (mode === "exclusive") {
     const tax = amount * r;
-    return { base: amount, tax, total: amount + tax };
+    const total = amount + tax;
+    return Number.isFinite(total) ? { base: amount, tax, total } : invalid;
   }
   const base = amount / (1 + r);
   return { base, tax: amount - base, total: amount };
@@ -138,17 +175,24 @@ export function vat(amount: number, ratePct: number, mode: "exclusive" | "inclus
 
 /** DCF with terminal value (Gordon growth) */
 export function dcf(ratePct: number, cashflows: number[], terminalGrowthPct = 0) {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !Number.isFinite(terminalGrowthPct) || terminalGrowthPct <= -100 || !cashflows.every(Number.isFinite)) {
+    return { pvCashflows: NaN, terminalValue: NaN, pvTerminal: NaN, enterpriseValue: NaN };
+  }
   const r = ratePct / 100;
   const g = terminalGrowthPct / 100;
   const pvCashflows = cashflows.reduce((acc, c, t) => acc + c / Math.pow(1 + r, t + 1), 0);
   const lastCf = cashflows[cashflows.length - 1] ?? 0;
-  const terminalValue = r > g ? (lastCf * (1 + g)) / (r - g) : 0;
+  // Gordon growth requires the discount rate to exceed perpetual growth.
+  const terminalValue = r > g ? (lastCf * (1 + g)) / (r - g) : NaN;
   const pvTerminal = terminalValue / Math.pow(1 + r, cashflows.length);
   return { pvCashflows, terminalValue, pvTerminal, enterpriseValue: pvCashflows + pvTerminal };
 }
 
 /** Discounted Payback */
 export function payback(cashflows: number[], ratePct = 0) {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return { years: null, cumulative: [] };
+  }
   const r = ratePct / 100;
   let cum = 0;
   const cumulative: number[] = [];
@@ -168,6 +212,9 @@ export function payback(cashflows: number[], ratePct = 0) {
 
 /** Profitability Index */
 export function profitabilityIndex(ratePct: number, cashflows: number[]): number {
+  if (!Number.isFinite(ratePct) || ratePct <= -100 || !cashflows.every(Number.isFinite)) {
+    return NaN;
+  }
   if (cashflows.length === 0) return 0;
   const initial = cashflows[0];
   const r = ratePct / 100;
@@ -177,8 +224,9 @@ export function profitabilityIndex(ratePct: number, cashflows: number[]): number
 
 /** Effective Annual Rate */
 export function effectiveRate(nominalPct: number, periodsPerYear: number): number {
+  if (!Number.isFinite(nominalPct) || !Number.isSafeInteger(periodsPerYear) || periodsPerYear <= 0 || nominalPct / 100 / periodsPerYear <= -1) return NaN;
   const r = nominalPct / 100;
-  return (Math.pow(1 + r / periodsPerYear, periodsPerYear) - 1) * 100;
+  return Math.expm1(periodsPerYear * Math.log1p(r / periodsPerYear)) * 100;
 }
 
 /** Bond price (clean) */
@@ -192,7 +240,7 @@ export function bondPrice(
   const n = Math.round(years * freq);
   const c = (face * couponPct) / 100 / freq;
   const y = yieldPct / 100 / freq;
-  const pvCoupons = y === 0 ? c * n : c * ((1 - Math.pow(1 + y, -n)) / y);
+  const pvCoupons = y === 0 ? c * n : pvAnnuity(c, yieldPct / freq, n);
   const pvFace = face / Math.pow(1 + y, n);
   return { price: pvCoupons + pvFace, coupon: c, pvCoupons, pvFace };
 }
@@ -212,10 +260,13 @@ export function leaseLiability(
   years: number,
   paymentsPerYear = 12,
   timing: "end" | "begin" = "end",
-): { initialLiability: number; rows: LeaseRow[]; totalInterest: number } {
+): { initialLiability: number; rows: LeaseRow[]; totalInterest: number; commencementLiability: number; commencementPayment: number } {
   const n = Math.round(years * paymentsPerYear);
   const r = annualRatePct / 100 / paymentsPerYear;
-  const pvOrdinary = r === 0 ? payment * n : payment * ((1 - Math.pow(1 + r, -n)) / r);
+  if (![payment, annualRatePct, years, paymentsPerYear].every(Number.isFinite) || payment < 0 || years <= 0 || !Number.isSafeInteger(paymentsPerYear) || paymentsPerYear <= 0 || !Number.isSafeInteger(n) || n <= 0 || n > 100000 || r <= -1) {
+    return { initialLiability: NaN, rows: [], totalInterest: NaN, commencementLiability: NaN, commencementPayment: NaN };
+  }
+  const pvOrdinary = pvAnnuity(payment, annualRatePct / paymentsPerYear, n);
   const initialLiability = timing === "begin" ? pvOrdinary * (1 + r) : pvOrdinary;
   const rows: LeaseRow[] = [];
   let balance = initialLiability;
@@ -236,25 +287,35 @@ export function leaseLiability(
     totalInterest += interest;
     rows.push({ period: i, opening, payment, interest, principal, closing: balance });
   }
-  return { initialLiability, rows, totalInterest };
+  // IFRS 16: payments made at commencement are excluded from the liability.
+  // Keep initialLiability as the pre-payment schedule opening for compatibility.
+  const commencementPayment = timing === "begin" ? payment : 0;
+  const commencementLiability = timing === "begin"
+    ? pvAnnuity(payment, annualRatePct / paymentsPerYear, n - 1)
+    : initialLiability;
+  return { initialLiability, rows, totalInterest, commencementLiability, commencementPayment };
 }
 
 /** Saudi Zakat */
 export function zakat(base: number, ratePct = 2.5775): number {
+  if (!Number.isFinite(base) || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return NaN;
   return Math.max(0, base) * (ratePct / 100);
 }
 /** Withholding Tax */
 export function wht(amount: number, ratePct: number) {
+  if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return { tax: NaN, net: NaN };
   const tax = amount * (ratePct / 100);
   return { tax, net: amount - tax };
 }
 /** Corporate Tax */
 export function corporateTax(profit: number, ratePct = 20) {
+  if (!Number.isFinite(profit) || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return { tax: NaN, profitAfterTax: NaN };
   const tax = Math.max(0, profit) * (ratePct / 100);
   return { tax, profitAfterTax: profit - tax };
 }
 /** Deferred Tax — IAS 12 */
 export function deferredTax(carryingAmount: number, taxBase: number, ratePct: number) {
+  if (![carryingAmount, taxBase, ratePct].every(Number.isFinite) || ratePct < 0 || ratePct > 100) return { temporaryDifference: NaN, deferredTaxLiability: NaN, deferredTaxAsset: NaN };
   const td = carryingAmount - taxBase;
   const dt = td * (ratePct / 100);
   return {
@@ -277,6 +338,9 @@ export function depreciation(
   life: number,
   method: "SL" | "DDB" | "SYD",
 ): DepRow[] {
+  if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || salvage < 0 || salvage > cost || !Number.isSafeInteger(life) || life <= 0 || life > 100000) {
+    return [];
+  }
   const rows: DepRow[] = [];
   let book = cost;
   let acc = 0;
@@ -290,7 +354,8 @@ export function depreciation(
   } else if (method === "DDB") {
     const rate = 2 / life;
     for (let i = 1; i <= life; i++) {
-      let exp = book * rate;
+      // Allocate the remaining depreciable amount in the final year.
+      let exp = i === life ? book - salvage : book * rate;
       if (book - exp < salvage) exp = book - salvage;
       if (exp < 0) exp = 0;
       acc += exp;
@@ -317,6 +382,17 @@ export interface InvTxn {
   price: number;
 }
 export function inventory(txns: InvTxn[], method: "FIFO" | "LIFO" | "WA") {
+  let available = 0;
+  for (const t of txns) {
+    if (!Number.isFinite(t.qty) || t.qty < 0 || !Number.isFinite(t.price) || t.price < 0 ||
+        (t.type !== "buy" && t.type !== "sell")) {
+      return { cogs: NaN, endingQty: NaN, endingValue: NaN };
+    }
+    available += t.type === "buy" ? t.qty : -t.qty;
+    if (!Number.isFinite(available) || available < -1e-10) {
+      return { cogs: NaN, endingQty: NaN, endingValue: NaN };
+    }
+  }
   let cogs = 0;
   if (method === "WA") {
     let qty = 0,
@@ -374,7 +450,11 @@ export interface RatiosInput {
   payables: number;
 }
 export function ratios(i: RatiosInput) {
-  const safe = (a: number, b: number) => (b === 0 ? 0 : a / b);
+  const safe = (a: number, b: number) => {
+    if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return NaN;
+    const result = a / b;
+    return Number.isFinite(result) ? result : NaN;
+  };
   return {
     currentRatio: safe(i.currentAssets, i.currentLiabilities),
     quickRatio: safe(i.currentAssets - i.inventory, i.currentLiabilities),
@@ -402,16 +482,19 @@ export interface BreakEvenInput {
   actualUnits: number;
 }
 export function breakEven(i: BreakEvenInput) {
+  if (![i.fixedCosts, i.pricePerUnit, i.variableCostPerUnit, i.targetProfit, i.actualUnits].every(Number.isFinite) || i.fixedCosts < 0 || i.pricePerUnit < 0 || i.variableCostPerUnit < 0 || i.actualUnits < 0) {
+    return { contributionMargin: NaN, contributionMarginRatio: NaN, breakEvenUnits: NaN, breakEvenRevenue: NaN, targetProfitUnits: NaN, targetProfitRevenue: NaN, marginOfSafetyUnits: NaN, marginOfSafetyRevenue: NaN, marginOfSafetyPct: NaN };
+  }
   const contributionMargin = i.pricePerUnit - i.variableCostPerUnit;
-  const contributionMarginRatio = i.pricePerUnit === 0 ? 0 : contributionMargin / i.pricePerUnit;
-  const breakEvenUnits = contributionMargin === 0 ? 0 : i.fixedCosts / contributionMargin;
+  const contributionMarginRatio = i.pricePerUnit === 0 ? NaN : contributionMargin / i.pricePerUnit;
+  const breakEvenUnits = contributionMargin <= 0 ? NaN : i.fixedCosts / contributionMargin;
   const breakEvenRevenue = breakEvenUnits * i.pricePerUnit;
   const targetProfitUnits =
-    contributionMargin === 0 ? 0 : (i.fixedCosts + i.targetProfit) / contributionMargin;
+    contributionMargin <= 0 ? NaN : (i.fixedCosts + i.targetProfit) / contributionMargin;
   const targetProfitRevenue = targetProfitUnits * i.pricePerUnit;
   const marginOfSafetyUnits = i.actualUnits - breakEvenUnits;
   const marginOfSafetyRevenue = marginOfSafetyUnits * i.pricePerUnit;
-  const marginOfSafetyPct = i.actualUnits === 0 ? 0 : marginOfSafetyUnits / i.actualUnits;
+  const marginOfSafetyPct = i.actualUnits === 0 ? NaN : marginOfSafetyUnits / i.actualUnits;
   return {
     contributionMargin,
     contributionMarginRatio,
@@ -433,6 +516,9 @@ export interface WaccInput {
   taxRatePct: number;
 }
 export function wacc(i: WaccInput) {
+  if (![i.equityValue, i.debtValue, i.costOfEquityPct, i.costOfDebtPct, i.taxRatePct].every(Number.isFinite) || i.equityValue < 0 || i.debtValue < 0 || i.taxRatePct < 0 || i.taxRatePct > 100 || !Number.isFinite(i.equityValue + i.debtValue) || i.equityValue + i.debtValue <= 0) {
+    return { totalValue: i.equityValue + i.debtValue, equityWeight: NaN, debtWeight: NaN, afterTaxCostOfDebt: NaN, waccPct: NaN };
+  }
   const totalValue = i.equityValue + i.debtValue;
   const equityWeight = totalValue === 0 ? 0 : i.equityValue / totalValue;
   const debtWeight = totalValue === 0 ? 0 : i.debtValue / totalValue;
@@ -455,14 +541,14 @@ export type AltmanZone = "safe" | "grey" | "distress";
 /** Original 1968 Altman Z-Score model, for publicly-traded manufacturing
  * companies. Zones: Z > 2.99 safe, 1.81-2.99 grey, Z < 1.81 distress. */
 export function altmanZScore(i: AltmanZInput) {
-  const safe = (a: number, b: number) => (b === 0 ? 0 : a / b);
+  const safe = (a: number, b: number) => (Number.isFinite(a) && Number.isFinite(b) && b > 0 ? a / b : NaN);
   const x1 = safe(i.workingCapital, i.totalAssets);
   const x2 = safe(i.retainedEarnings, i.totalAssets);
   const x3 = safe(i.ebit, i.totalAssets);
   const x4 = safe(i.marketValueEquity, i.totalLiabilities);
   const x5 = safe(i.sales, i.totalAssets);
   const z = 1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5;
-  const zone: AltmanZone = z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
+  const zone: AltmanZone | "undefined" = !Number.isFinite(z) ? "undefined" : z > 2.99 ? "safe" : z >= 1.81 ? "grey" : "distress";
   return { x1, x2, x3, x4, x5, z, zone };
 }
 
@@ -481,6 +567,9 @@ export interface VatPenaltyInput {
  * month or part-month of delay); always verify current amounts with
  * ZATCA. */
 export function vatPenalty(i: VatPenaltyInput) {
+  if (![i.taxDue, i.registrationPenalty, i.lateFilingRatePct, i.latePaymentMonths, i.latePaymentRatePctPerMonth].every(Number.isFinite) || i.taxDue < 0 || i.registrationPenalty < 0 || i.lateFilingRatePct < 0 || i.lateFilingRatePct > 100 || i.latePaymentMonths < 0 || i.latePaymentRatePctPerMonth < 0 || i.latePaymentRatePctPerMonth > 100) {
+    return { registrationAmount: NaN, filingAmount: NaN, paymentAmount: NaN, total: NaN };
+  }
   const registrationAmount = i.lateRegistration ? i.registrationPenalty : 0;
   const filingAmount = i.taxDue * (i.lateFilingRatePct / 100);
   const paymentAmount =
@@ -497,7 +586,10 @@ export interface CommissionTier {
  * each tier's rate applies only to the slice of sales within that tier. */
 export function tieredCommission(salesAmount: number, tiers: CommissionTier[]) {
   const sorted = [...tiers].sort((a, b) => a.upTo - b.upTo);
-  let remaining = Math.max(0, salesAmount);
+  if (!Number.isFinite(salesAmount) || salesAmount < 0 || sorted.some((tier, index) => !(tier.upTo > (index === 0 ? 0 : sorted[index - 1].upTo)) || !Number.isFinite(tier.ratePct) || tier.ratePct < 0 || tier.ratePct > 100)) {
+    return { commission: NaN, breakdown: [], effectiveRatePct: NaN };
+  }
+  let remaining = salesAmount;
   let prevThreshold = 0;
   let commission = 0;
   const breakdown: { from: number; to: number; amount: number; commission: number }[] = [];
@@ -535,6 +627,9 @@ export interface GoodwillImpairmentInput {
  * assets (shown here as a single remainder, since the split across
  * individual assets depends on their carrying amounts). */
 export function goodwillImpairment(i: GoodwillImpairmentInput) {
+  if (![i.cguCarryingAmount, i.goodwillCarryingAmount, i.recoverableAmount].every(Number.isFinite) || i.cguCarryingAmount < 0 || i.goodwillCarryingAmount < 0 || i.goodwillCarryingAmount > i.cguCarryingAmount || i.recoverableAmount < 0) {
+    return { totalImpairment: NaN, goodwillImpairmentAmount: NaN, otherAssetsImpairment: NaN, remainingGoodwill: NaN };
+  }
   const totalImpairment = Math.max(0, i.cguCarryingAmount - i.recoverableAmount);
   const goodwillImpairmentAmount = Math.min(i.goodwillCarryingAmount, totalImpairment);
   const otherAssetsImpairment = totalImpairment - goodwillImpairmentAmount;
@@ -551,9 +646,12 @@ export interface InventoryNrvItem {
 /** IAS 2: inventory is carried at the lower of cost and net realizable
  * value (estimated selling price less costs to complete and sell). */
 export function inventoryNrv(item: InventoryNrvItem) {
-  const nrv = Math.max(0, item.sellingPrice - item.costToComplete - item.sellingCosts);
-  const carryingValue = Math.min(item.cost, nrv);
-  const writeDown = Math.max(0, item.cost - nrv);
+  if (![item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].every(Number.isFinite) || [item.cost, item.sellingPrice, item.costToComplete, item.sellingCosts].some(v => v < 0)) {
+    return { nrv: NaN, carryingValue: NaN, writeDown: NaN };
+  }
+  const nrv = item.sellingPrice - item.costToComplete - item.sellingCosts;
+  const carryingValue = Math.max(0, Math.min(item.cost, nrv));
+  const writeDown = item.cost - carryingValue;
   return { nrv, carryingValue, writeDown };
 }
 
@@ -575,7 +673,7 @@ export function marketMultiplesValuation(i: MarketMultiplesInput) {
   const equityViaEvEbitda = i.ebitda * i.evEbitdaMultiple - i.netDebt;
   const equityViaPB = i.bookValue * i.pbMultiple;
   const averageEquityValue = (equityViaPE + equityViaEvEbitda + equityViaPB) / 3;
-  const perShare = (v: number) => (i.sharesOutstanding === 0 ? 0 : v / i.sharesOutstanding);
+  const perShare = (v: number) => (Number.isFinite(v) && Number.isFinite(i.sharesOutstanding) && i.sharesOutstanding > 0 ? v / i.sharesOutstanding : NaN);
   return {
     equityViaPE,
     equityViaEvEbitda,

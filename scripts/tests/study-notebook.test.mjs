@@ -1073,7 +1073,10 @@ test("Rich-note overflow UI offers deliberate continuation without moving ink an
   assert.match(pdf,/data-notebook-print-text/);
   assert.match(pdf,/content\.scrollHeight > content\.clientHeight \+ 2/);
   assert.match(pdf,/throw new NotebookPdfOverflowError\(index \+ 1, page\.direction\)/);
-  assert.match(paper,/error instanceof NotebookPdfOverflowError/);
+  assert.match(paper,/pdfModule && error instanceof pdfModule\.NotebookPdfOverflowError/);
+  assert.doesNotMatch(paper,/import\s*\{[^}]*exportStudyNotebookPdf[^}]*\}\s*from\s*"@\/lib\/study-notebook-pdf"/);
+  assert.match(paper,/pdfModule = await import\("@\/lib\/study-notebook-pdf"\)/);
+  assert.match(paper,/const \{ exportStudyNotebookPdf \} = pdfModule/);
   const exporter=await loadTypeScript("src/lib/study-notebook-pdf.ts", {
     "@/lib/study-notebook":notebook,
     "@/lib/study-notebook-widgets":notebookWidgets,
@@ -1244,4 +1247,49 @@ test("Linked journal PDF snapshots show whole-entry totals and fail safely witho
   assert.match(app,/journalReviews=\{journalReviews\}/);
   assert.match(app,/journalGroupId: undefined, journalPart: undefined/);
   assert.match(source,/journalContextPages: readonly NotebookPage\[\] = pages/);
+});
+
+test("Notebook flushes latest committed edits on navigation and mobile backgrounding", async () => {
+  const source = await readFile("src/components/library/StudyNotebook.tsx","utf8");
+  const start = source.indexOf("// The delayed autosave");
+  assert.ok(start > 0);
+  const end = source.indexOf("}, [hydrated, storageWritable]);",start);
+  assert.ok(end > start);
+  const lifecycle = source.slice(start,end);
+  assert.match(source.slice(start-100,start),/if \(!hydrated \|\| !storageWritable\) return;/);
+  assert.match(lifecycle,/JSON\.stringify\(latest\.current\)/);
+  assert.match(lifecycle,/document\.visibilityState === "hidden"/);
+  assert.match(lifecycle,/window\.addEventListener\("pagehide", onPageHide\)/);
+  assert.match(lifecycle,/window\.removeEventListener\("pagehide", onPageHide\)/);
+  assert.match(lifecycle,/document\.addEventListener\("visibilitychange", onVisibilityChange\)/);
+  assert.match(lifecycle,/document\.removeEventListener\("visibilitychange", onVisibilityChange\)/);
+  assert.match(lifecycle,/setSaveError\(!flush\(\)\)/);
+  const update = source.slice(source.indexOf("function updatePage("),source.indexOf("function undoInk("));
+  assert.match(update,/page\.id === current\.id/);
+  assert.doesNotMatch(update,/page\.id === \(prior\.activePage/);
+});
+
+test("PDF rasterization waits for mounted-page fonts and loaded images, then releases each canvas", async () => {
+  const source = await readFile("src/lib/study-notebook-pdf.ts","utf8");
+  const mount = source.indexOf("printRoot.appendChild(node)");
+  const layout = source.indexOf("node.getBoundingClientRect()",mount);
+  const fonts = source.indexOf("await document.fonts.ready",layout);
+  const measure = source.indexOf("content.scrollHeight > content.clientHeight",fonts);
+  const decode = source.indexOf("await img.decode()",measure);
+  const raster = source.indexOf("await html2canvas(node",decode);
+  const release = source.indexOf("canvas.width = 0",raster);
+  assert.ok(mount >= 0 && mount < layout && layout < fonts && fonts < measure &&
+    measure < decode && decode < raster && raster < release);
+  assert.match(source,/else if \(!img\.complete\)/);
+  assert.match(source,/img\.removeEventListener\("load", onLoad\)/);
+  assert.match(source,/if \(!img\.naturalWidth\) throw/);
+  assert.match(source,/canvas\.height = 0/);
+  assert.match(source,/node\.remove\(\)/);
+});
+
+test("Tablet split view caps the notebook width to preserve room for the lesson", async () => {
+  const source = await readFile("src/routes/library.tsx","utf8");
+  assert.ok(source.includes('minmax(0, 1fr) min(${notebookWidth}px, 42vw)'));
+  assert.match(source,/className="min-w-0" data-study-main/);
+  assert.match(source,/min-w-0 items-center justify-between gap-2/);
 });

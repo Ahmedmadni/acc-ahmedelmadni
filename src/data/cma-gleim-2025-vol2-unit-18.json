@@ -31,7 +31,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A prelisting of cash receipts in the form of checks is a\npreventive control. It is intended to deter undesirable events\nfrom occurring. Because fraud involving cash is most likely to\noccur before receipts are recorded, either remittance advices\nor a prelisting of checks should be prepared in the mail room\nso as to establish recorded accountability for cash as soon as\npossible. A cash register tape is a form of prelisting for cash\nreceived over the counter. One copy of a prelisting will go to\naccounting for posting to the cash receipts journal, and\nanother is sent to the cashier for reconciliation with checks\nand currency received.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "الإجراء الذي يتطلب إعداد كشف أولي بالمقبوضات النقدية الواردة، وإرسال نسخة منه إلى أمين الصندوق وأخرى إلى المحاسبة، يعد مثالًا لأي نوع من الرقابة؟",
+    "choicesAr": [
+      "وقائية.",
+      "تصحيحية.",
+      "كاشفة.",
+      "توجيهية."
+    ],
+    "explanationAr": "يعد إعداد كشف أولي بالشيكات الواردة إجراءً وقائيًا يهدف إلى ردع وقوع أحداث غير مرغوبة. ونظرًا إلى أن خطر اختلاس النقد يرتفع قبل تسجيل المقبوضات، ينبغي إعداد إشعارات التحويل أو كشف أولي بالشيكات في غرفة البريد لإثبات المسؤولية عنها في أقرب وقت. ويعد شريط تسجيل مبيعات الصندوق صورة من الكشف الأولي للمقبوضات المباشرة. ترسل نسخة إلى المحاسبة للقيد في يومية المقبوضات ونسخة إلى أمين الصندوق للمطابقة مع الشيكات والنقد المستلم. ويؤدي إجراء المطابقة نفسه وظيفة كاشفة."
   },
   {
     "unit": 18,
@@ -48,7 +56,15 @@
     ],
     "answerIndex": 3,
     "explanation": "One person should not be responsible for all phases of a\ntransaction, i.e., for authorization, recording, and\ncustodianship of the related assets. These duties should be\nperformed by separate individuals to reduce the opportunities\nfor any person to be in a position of both perpetrating and\nconcealing errors or fraud in the normal course of his or her\nduties. For instance, an employee who receives and lists cash\nreceipts should not be responsible for comparing the recorded\naccountability for cash with existing amounts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتطلب الفصل السليم بين الواجبات أن يكون الشخص الذي:",
+    "choicesAr": [
+      "يعتمد المعاملة هو من يسجلها.",
+      "يعتمد المعاملة هو من يحتفظ بعهدة الأصل الناتج عنها.",
+      "يحتفظ بعهدة الأصل مخولًا بالوصول إلى سجلاته المحاسبية.",
+      "يسجل المعاملة غير مسؤول عن مطابقة سجل الأصل المحاسبي مع الأصل الفعلي."
+    ],
+    "explanationAr": "ينبغي ألا يتولى شخص واحد جميع مراحل المعاملة، أي الاعتماد والتسجيل وحيازة الأصول ذات الصلة. ويقلل إسناد هذه الواجبات إلى أشخاص مستقلين من فرص ارتكاب الأخطاء أو الغش وإخفائها أثناء أداء العمل. فالموظف الذي يستلم المقبوضات النقدية ويعد كشفها لا ينبغي أن يتولى المطابقة المستقلة بين الرصيد المسجل والمبالغ الموجودة فعليًا."
   },
   {
     "unit": 18,
@@ -65,7 +81,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The cashier is an assistant to the treasurer and thus performs\nan asset custody function. Individuals with custodial functions\nshould not have access to the accounting records. If the\ncashier were allowed to post the receipts to the accounts\nreceivable subsidiary ledger, an opportunity for embezzlement\nwould arise that could be concealed by falsifying the books.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في نظام رقابة داخلية مصمم جيدًا يستلم فيه أمين الصندوق التحويلات الواردة من غرفة البريد، أي المهام الآتية لا ينبغي أن يؤديها؟",
+    "choicesAr": [
+      "تظهير الشيكات.",
+      "إعداد قسيمة الإيداع البنكي.",
+      "إيداع التحويلات يوميًا في بنك محلي.",
+      "ترحيل المقبوضات إلى بطاقات الأستاذ المساعد للذمم المدينة."
+    ],
+    "explanationAr": "يعاون أمين الصندوق أمين الخزانة ويؤدي وظيفة حيازة الأصول. لذا ينبغي الفصل بين حيازة الأصول وإمكانية تعديل سجلاتها المحاسبية. فإذا سُمح لأمين الصندوق بترحيل المقبوضات إلى الأستاذ المساعد للذمم المدينة نشأت فرصة للاختلاس وإخفائه بتزوير السجلات."
   },
   {
     "unit": 18,
@@ -82,7 +106,15 @@
     ],
     "answerIndex": 2,
     "explanation": "An accounting control is concerned with the safeguarding of\nassets and the reliability of financial records, whereas an\noperational or administrative control is concerned with\noperational efficiency and effectiveness. Thus, compliance\nwith methods and procedures ensuring operational efficiency\nand adherence to managerial policies is an objective of an\noperational control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تهتم الضوابط المحاسبية بحماية الأصول وموثوقية السجلات المالية. ولذلك تصمم لتوفير تأكيد معقول بشأن تحقق جميع ما يأتي ما عدا:",
+    "choicesAr": [
+      "السماح بالوصول إلى الأصول وفق تفويض الإدارة.",
+      "تنفيذ المعاملات وفق التفويض العام أو المحدد من الإدارة.",
+      "الالتزام بالأساليب والإجراءات التي تضمن الكفاءة التشغيلية والتقيد بالسياسات الإدارية.",
+      "مطابقة الأصول المسجلة بالأصول الموجودة فعليًا على فترات دورية واتخاذ الإجراء المناسب بشأن الفروق."
+    ],
+    "explanationAr": "في التصنيف التقليدي المستخدم في السؤال، تتعلق الرقابة المحاسبية بحماية الأصول وموثوقية السجلات المالية، بينما تهتم الرقابة التشغيلية أو الإدارية بالكفاءة والفعالية التشغيلية. لذلك يعد الالتزام بإجراءات الكفاءة والسياسات الإدارية هدفًا رقابيًا تشغيليًا في هذا التصنيف. وقد تتداخل هذه الأهداف في أطر الرقابة الداخلية المتكاملة."
   },
   {
     "unit": 18,
@@ -99,7 +131,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Paychecks should not be distributed by supervisors because\nan unscrupulous person could terminate an employee and fail\nto report the termination. The supervisor could then clock in\nand out for the employee and keep the paycheck. A person\nunrelated to either payroll recordkeeping or the operating\ndepartment should distribute checks.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الحالات الآتية تمثل نقطة ضعف في الرقابة الداخلية بقسم الرواتب؟",
+    "choicesAr": [
+      "تدوير المهام بين موظفي قسم الرواتب.",
+      "توزيع شيكات الرواتب بواسطة المشرف المباشر على الموظفين.",
+      "مطابقة سجلات الرواتب مع التقارير الضريبية ربع السنوية.",
+      "استقلال وظيفة تسجيل أوقات العمل عن قسم الرواتب."
+    ],
+    "explanationAr": "ينبغي ألا يوزع المشرفون شيكات الرواتب، لأن المشرف غير الأمين قد يخفي انتهاء خدمة أحد الموظفين ويزيف سجلات حضوره للاستيلاء على راتبه. والأفضل أن يتولى توزيع الشيكات شخص مستقل عن تسجيل الرواتب والقسم التشغيلي المعني."
   },
   {
     "unit": 18,
@@ -116,7 +156,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A completeness assertion concerns whether all transactions\nand accounts that should be presented in the financial\nstatements are so presented. The exclusive use of\nsequentially numbered documents facilitates control over\nexpenditures. An unexplained gap in the sequence alerts the\nauditor to the possibility that not all transactions have been\nrecorded. A failure to use prenumbered checks would\ntherefore suggest a higher assessment of control risk. If a\ncompany uses prenumbered checks, it should be easy to\ndetermine exactly which checks were used during a period.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يوثق المراجعون فهمهم للرقابة الداخلية باستخدام الاستبيانات وخرائط التدفق والأوصاف السردية. ويتضمن الاستبيان أسئلة عن الضوابط اللازمة لمنع الأخطاء والغش أو اكتشافهما. أي الموضوعات الآتية أنسب لفهم إقرار الاكتمال في دورة المصروفات (المشتريات والذمم الدائنة)؟",
+    "choicesAr": [
+      "التحقق الداخلي من كميات فواتير المبيعات وأسعارها ودقتها الحسابية.",
+      "استخدام الشيكات المرقمة مسبقًا والمساءلة عنها.",
+      "كيفية التصرف في المقبوضات النقدية.",
+      "مؤهلات موظفي المحاسبة."
+    ],
+    "explanationAr": "يتعلق إقرار الاكتمال بإدراج جميع المعاملات والحسابات الواجب عرضها في القوائم المالية. ويسهل استخدام المستندات ذات الأرقام المتسلسلة الرقابة على المدفوعات؛ إذ تنبه الفجوات غير المبررة المراجع إلى احتمال وجود معاملات غير مسجلة. وقد يرفع غياب الشيكات المرقمة مسبقًا تقدير مخاطر الرقابة. ويساعد استخدامها على تحديد الشيكات المستعملة خلال الفترة. وهذا الضابط لا يكفي وحده لإثبات اكتمال الالتزامات غير المسددة."
   },
   {
     "unit": 18,
@@ -133,7 +181,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Allowing a sales department to approve a credit memo without\na receiving report would be dangerous. Sales personnel could\noverstate sales in one period and then reverse them in\nsubsequent periods. Thus, a copy of the receiving report for\nreturned goods should be sent to the billing department for\npreparation of a credit memo after approval by a responsible\nsupervisor who is independent of the Sales Department.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتطلب الحفاظ على الرقابة الداخلية استقلال الوظائف التنظيمية عند معالجة طلبات العملاء. أي الحالات الآتية لا تمثل فصلًا سليمًا بين الواجبات؟",
+    "choicesAr": [
+      "اعتماد قسم الائتمان أمر بيع أعده قسم المبيعات.",
+      "شحن قسم الشحن لبضاعة صرفها قسم مخزن المنتجات التامة.",
+      "إعداد الفاتورة بواسطة قسم الفوترة وترحيلها إلى حساب العميل بواسطة قسم الذمم المدينة.",
+      "اعتماد قسم المبيعات إشعارًا دائنًا بسبب إرجاع منتج، ثم ترحيله إلى حساب العميل بواسطة قسم الذمم المدينة."
+    ],
+    "explanationAr": "يشكل السماح لقسم المبيعات باعتماد إشعار دائن دون تقرير استلام خطرًا رقابيًا؛ فقد تُضخم المبيعات في فترة ثم تعكس في فترات لاحقة. ينبغي إرسال نسخة من تقرير استلام المرتجعات إلى قسم الفوترة لإعداد الإشعار الدائن بعد اعتماد مسؤول مستقل عن قسم المبيعات."
   },
   {
     "unit": 18,
@@ -150,7 +206,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Proper segregation of duties and responsibilities reduces the\nopportunity for an individual to both perpetrate and conceal an\nerror or fraud in the normal course of his or her duties. Hence,\ndifferent people should be assigned the responsibilities for\nauthorizing transactions, recordkeeping, and asset custody.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقلل الفصل السليم بين الواجبات فرص وجود أشخاص في مواقع تتيح لهم القيام بالأمرين الآتيين معًا:",
+    "choicesAr": [
+      "تسجيل قيود اليومية وإعداد القوائم المالية.",
+      "تسجيل المقبوضات والمدفوعات النقدية.",
+      "إنشاء الرقابة الداخلية واعتماد المعاملات.",
+      "ارتكاب الأخطاء أو الغش وإخفاؤها."
+    ],
+    "explanationAr": "يقلل الفصل السليم بين الواجبات والمسؤوليات فرصة تمكن الفرد من ارتكاب خطأ أو غش وإخفائه أثناء أداء واجباته. لذلك ينبغي توزيع اعتماد المعاملات وحفظ السجلات وحيازة الأصول على أشخاص مستقلين."
   },
   {
     "unit": 18,
@@ -184,7 +248,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Assets should be compared with the recorded accountability\nas frequently as the nature and amount of the assets require,\nwithin the limits of acceptable costs of comparison. The costs\nof safeguarding assets should not exceed the expected\nbenefits.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "على أي أساس ينبغي تحديد دورية مطابقة الأصول الفعلية بالأرصدة المسجلة بهدف حماية الأصول؟",
+    "choicesAr": [
+      "مبلغ الأصول بصرف النظر عن تكلفة المطابقة.",
+      "طبيعة الأصل وقيمته وتكلفة إجراء المطابقة.",
+      "تكلفة المطابقة وما إذا كان احتمال الخسارة ناتجًا عن الأخطاء أو الغش.",
+      "قرار المراجع بالتشاور مع إدارة العميل."
+    ],
+    "explanationAr": "ينبغي مطابقة الأصول الفعلية بالأرصدة المسجلة بالتواتر الذي تتطلبه طبيعة الأصول وقيمتها، ضمن حدود التكلفة المقبولة للمطابقة. وينبغي مراعاة التناسب بين تكاليف حماية الأصول والمنافع المتوقعة."
   },
   {
     "unit": 18,
@@ -201,7 +273,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Access to stock certificates by the controller is a breakdown of\nthe fundamental segregation of duties needed for effective\ninternal control. The controller, who performs the accounting\nfunction, should not have access to the assets.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند دراسة الرقابة الداخلية على الأوراق المالية، أي الحالات الآتية تثير قلق المراجع بصورة خاصة؟",
+    "choicesAr": [
+      "إمكانية وصول المراقب المالي للشركة إلى شهادات الأسهم.",
+      "إمكانية وصول أمين الخزانة للشركة إلى شهادات الأسهم.",
+      "إعداد المراقب المالي تسويات الاستحقاق الخاصة بالسندات.",
+      "اعتماد أمين الخزانة أو رئيس الشركة شراء استثمارات مؤقتة في الأسهم."
+    ],
+    "explanationAr": "تعد إتاحة حيازة شهادات الأسهم للمراقب المالي إخلالًا بمبدأ الفصل بين الواجبات اللازم للرقابة الفعالة. فالمراقب المالي يتولى الوظيفة المحاسبية، وينبغي ألا يجمع بينها وبين حيازة الأصول محل التسجيل."
   },
   {
     "unit": 18,
@@ -218,7 +298,15 @@
     ],
     "answerIndex": 1,
     "explanation": "In the usual retail cash sales situation, the sales clerk\nauthorizes and records the transactions and takes custody of\nassets. However, management ordinarily employs other\ncompensating controls to minimize the effects of the failure to\nsegregate functions. The cash receipts function is closely\nsupervised, cash registers provide limited access to assets,\nand an internal recording function maintains control over cash\nreceipts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في بيئة مبيعات التجزئة النقدية، أي الضوابط الآتية غالبًا ما يكون غائبًا؟",
+    "choicesAr": [
+      "وجود موظفين أكفاء.",
+      "الفصل بين الوظائف.",
+      "الإشراف.",
+      "قصر الوصول إلى الأصول على الأشخاص المخولين."
+    ],
+    "explanationAr": "في مبيعات التجزئة النقدية المعتادة قد يتولى موظف البيع اعتماد المعاملات وتسجيلها وحيازة الأصول. وتستخدم الإدارة عادة ضوابط تعويضية للحد من آثار عدم الفصل، مثل الإشراف على المقبوضات، وتقييد الوصول إلى النقد باستخدام أجهزة تسجيل المبيعات، ووجود وظيفة تسجيل مستقلة تساعد في الرقابة على المقبوضات."
   },
   {
     "unit": 18,
@@ -235,7 +323,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Canceling vouchers and supporting papers (with perforations,\nink, etc.) upon payment prevents the payment of a duplicate\nvoucher. If the person signing the check does the canceling,\nthe documents cannot be recycled for duplicate payments.\nSecuring the paid-voucher file from access by the accounts\npayable clerk is another effective control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الإجراءات الآتية أفضل في الحد من إعادة تقديم فواتير الموردين بعد سدادها؟",
+    "choicesAr": [
+      "اشتراط التظهير المزدوج للشيكات.",
+      "إلغاء صلاحية مستندات الصرف بواسطة موظفي المحاسبة.",
+      "إلغاء صلاحية مستندات الصرف بواسطة موظفي الخزانة.",
+      "إرسال المدفوعات مباشرة إلى المستفيدين بواسطة موظفي المحاسبة."
+    ],
+    "explanationAr": "يساعد وسم مستندات الصرف والمستندات المؤيدة بما يفيد السداد عند الدفع، باستخدام ختم أو تأشير مناسب، على منع إعادة استخدامها في مدفوعات مكررة. وإذا تولى موقع الشيك ذلك الإجراء، تعذر إعادة تدوير المستندات بالطريقة المعتادة. ويعد أيضًا تقييد وصول موظفي الذمم الدائنة إلى ملفات المستندات المسددة ضابطًا فعالًا. وفي الأنظمة الرقمية يتحقق الهدف ذاته بضوابط حالة السداد ومنع إعادة المعالجة."
   },
   {
     "unit": 18,
@@ -252,7 +348,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Most companies have their payrolls prepared by the same\nindividuals who maintain the year-to-date records. There is no\nneed for this functional separation because both duties involve\nrecordkeeping.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتحقق الاستقلال التنظيمي عند معالجة الرواتب من خلال الفصل بين الوظائف داخل النظام. أي أوجه الفصل الوظيفي الآتية ليس مطلوبًا بحد ذاته لأغراض الرقابة الداخلية؟",
+    "choicesAr": [
+      "الفصل بين تسجيل أوقات العمل وإعداد الرواتب.",
+      "الفصل بين شؤون الموظفين وإعداد الرواتب.",
+      "الفصل بين إعداد الرواتب وتوزيع شيكاتها.",
+      "الفصل بين إعداد الرواتب وحفظ سجلاتها التراكمية منذ بداية السنة."
+    ],
+    "explanationAr": "في كثير من المنشآت يتولى الأشخاص الذين يعدون الرواتب حفظ سجلاتها التراكمية منذ بداية السنة أيضًا. ولا يلزم الفصل بين هاتين الوظيفتين لمجرد اجتماعهما لأن كلتيهما تتعلق بحفظ السجلات، مع ضرورة وجود ضوابط اعتماد ومراجعة مستقلة مناسبة."
   },
   {
     "unit": 18,
@@ -269,7 +373,15 @@
     ],
     "answerIndex": 0,
     "explanation": "No control should require disposal of fully depreciated assets.\nThey may still be productive and used in the business and\nshould remain on the books until disposal",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية غير مناسب للممتلكات والآلات والمعدات؟",
+    "choicesAr": [
+      "التخلص من الأصول المهلكة بالكامل.",
+      "وجود صلاحيات اعتماد مناسبة لاقتناء الأصول واستبعادها.",
+      "وجود سجلات تفصيلية للأصول وضوابط مادية عليها.",
+      "وجود سياسات مكتوبة للرسملة والإنفاق ومراجعة تطبيق طرق الإهلاك."
+    ],
+    "explanationAr": "لا ينبغي أن يفرض الضابط التخلص من الأصل لمجرد إهلاكه بالكامل؛ فقد يظل منتجًا ومستخدمًا في النشاط. ويظل الأصل وتراكم إهلاكه ضمن السجلات حتى استبعاده وفق شروط إلغاء الاعتراف المحاسبي."
   },
   {
     "unit": 18,
@@ -303,7 +415,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Recording of cash establishes accountability for assets. The\nbank reconciliation compares that recorded accountability with\nactual assets. The recording of cash receipts and preparation\nof bank reconciliations should therefore be performed by\ndifferent individuals since the preparer of a reconciliation could\nconceal a cash shortage. For example, if a cashier both\nprepares the bank deposit and performs the reconciliation,\n(s)he could embezzle cash and conceal the theft by falsifying\nthe reconciliation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إذا كانت الرقابة الداخلية مصممة جيدًا، فأي مهمتين ينبغي أن يؤديهما شخصان مختلفان؟",
+    "choicesAr": [
+      "اعتماد شطب الديون المعدومة ومطابقة الأستاذ المساعد للذمم الدائنة مع حساب الرقابة.",
+      "توزيع شيكات الرواتب واعتماد مرتجعات المبيعات لإصدار إشعارات دائنة.",
+      "ترحيل المبالغ من يوميتي المقبوضات والمدفوعات النقدية إلى الأستاذ العام.",
+      "تسجيل المقبوضات النقدية وإعداد التسويات البنكية."
+    ],
+    "explanationAr": "يثبت تسجيل النقدية المسؤولية عن الأصول، وتقارن التسوية البنكية الأرصدة المسجلة بالأرصدة الفعلية لدى البنك. لذلك ينبغي فصل تسجيل المقبوضات عن إعداد التسويات حتى لا يتمكن معد التسوية من إخفاء عجز نقدي. فالجمع بين إعداد الإيداع وإعداد التسوية يتيح إخفاء الاختلاس عن طريق تحريف التسوية."
   },
   {
     "unit": 18,
@@ -320,7 +440,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The payroll department is responsible for assembling payroll\ninformation (recordkeeping). The personnel department is\nresponsible for authorizing employee transactions such as\nhiring, firing, and changes in pay rates and deductions.\nSegregating the recording and authorization functions helps\nprevent fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الأنشطة الآتية يمثل وظيفة مناسبة لقسم شؤون الموظفين ويساعد في ردع الغش في الرواتب؟",
+    "choicesAr": [
+      "توزيع شيكات الرواتب.",
+      "اعتماد ساعات العمل الإضافية.",
+      "اعتماد إضافة الموظفين إلى كشوف الرواتب وحذفهم منها.",
+      "جمع شيكات الرواتب التي لم يتسلمها أصحابها والاحتفاظ بها."
+    ],
+    "explanationAr": "يتولى قسم الرواتب تجميع معلومات الرواتب وتسجيلها، بينما يعتمد قسم شؤون الموظفين معاملات الموظفين مثل التعيين وإنهاء الخدمة وتغييرات معدلات الأجور والاستقطاعات وفق الصلاحيات. ويساعد الفصل بين التسجيل والاعتماد على منع الغش."
   },
   {
     "unit": 18,
@@ -337,7 +465,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Physical control of assets is a preventive control that reduces\nthe likelihood of theft or other loss. Keeping the vehicles at a\nsecure location and restricting access establishes\naccountability by the custodian and allows for proper\nauthorization of their use.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى شركة مرافق استثمارات كبيرة في مركبات الصيانة. أي ضابط داخلي يُرجح تطبيقه لتقليل خطر سرقة المركبات أو فقدانها؟",
+    "choicesAr": [
+      "مراجعة كفاية التغطية التأمينية.",
+      "حصر جميع أوامر أعمال الصيانة بطريقة منظمة.",
+      "الجرد الفعلي للمركبات ومطابقة نتائجه بالسجلات المحاسبية.",
+      "حفظ المركبات في موقع مؤمن وإخضاع تسليمها وإعادتها لاعتماد مسؤول العهدة."
+    ],
+    "explanationAr": "تمثل الحماية المادية للأصول ضابطًا وقائيًا يقلل احتمال السرقة أو الفقد. ويساعد حفظ المركبات في موقع مؤمن وتقييد الوصول إليها على تحديد مسؤولية العهدة وضبط التصريح باستخدامها وفق الصلاحيات المعتمدة."
   },
   {
     "unit": 18,
@@ -371,7 +507,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The risk of favoritism is increased when buyers have long-term\nrelationships with specific vendors. Periodic rotation of buyer\nassignments will limit the opportunity to show favoritism. This\nrisk is also reduced if buyers are required to take vacations.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لتقليل خطر استغلال موظفي المشتريات لمناصبهم لتحقيق مكاسب شخصية، ينبغي للمنشأة أن:",
+    "choicesAr": [
+      "تدوّر مهام ومسؤوليات موظفي المشتريات دوريًا.",
+      "تطلب من المراجعين الداخليين تأكيد مشتريات وذمم دائنة مختارة.",
+      "تشترط خضوع جميع المشتريات لمراجعات القيمة مقابل وحدة التكلفة.",
+      "توجه قسم المشتريات إلى حفظ سجلات الأسعار المدفوعة ومراجعتها كل 6 أشهر."
+    ],
+    "explanationAr": "يزداد خطر المحاباة عندما تنشأ علاقات طويلة بين موظفي الشراء وموردين محددين. ويحد التدوير الدوري للمهام من فرص المحاباة، كما يساعد إلزام موظفي الشراء بأخذ إجازاتهم على تقليل هذا الخطر. ولا يغني ذلك عن الإفصاح عن تعارض المصالح والمراجعة المستقلة."
   },
   {
     "unit": 18,
@@ -388,7 +532,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The most effective control over off-site inventory is the periodic\ncomparison of the recorded accountability with the actual\nphysical inventory.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كيف يمكن للإدارة تعزيز الرقابة الداخلية على عهدة المخزون المحفوظ في مستودع خارج مقر المنشأة على أفضل وجه؟",
+    "choicesAr": [
+      "مطابقة مستندات التحويل من المستودع وإليه مع سجلات المخزون.",
+      "زيادة التغطية التأمينية.",
+      "المطابقة الدورية للجرد الفعلي للمخزون مع السجلات المحاسبية.",
+      "التأكيد الدوري للكميات الموجودة مع أمين عهدة المستودع."
+    ],
+    "explanationAr": "أفضل ضابط ضمن البدائل هو المقارنة الدورية بين الكميات المثبتة في السجلات والمخزون الموجود فعليًا، على أن تتم المطابقة باستقلال مناسب عن وظيفة الحيازة."
   },
   {
     "unit": 18,
@@ -422,7 +574,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Having an independent third party prepare the bank\nreconciliations would reveal any discrepancies between\nrecorded deposits and the bank statements. A bank\nreconciliation compares the bank statement with company\nrecords and resolves differences caused by deposits in transit,\noutstanding checks, NSF checks, bank charges, errors, etc.\nThe other answer choices are controls implemented before\ndeposits are prepared and recorded in the company’s books.\nThe problem here is the detection of the diversion of funds\nthat have been properly recorded upon receipt.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية يمكن استخدامه لاكتشاف الإيداعات البنكية المسجلة في الدفاتر التي لم تُنفذ فعليًا؟",
+    "choicesAr": [
+      "إثبات المسؤولية عن المقبوضات في أقرب وقت ممكن.",
+      "ربط المقبوضات بالسجلات الأخرى مثل ربط التحصيلات بالذمم المدينة أو المبيعات.",
+      "تجميع نقاط استلام النقد.",
+      "إسناد إعداد التسويات البنكية إلى طرف مستقل."
+    ],
+    "explanationAr": "يكشف إعداد التسويات البنكية بواسطة طرف مستقل الفروق بين الإيداعات المسجلة وكشوف البنك. وتقارن التسوية كشف البنك بسجلات المنشأة وتفسر الفروق الناتجة عن الإيداعات بالطريق والشيكات القائمة والشيكات المرتجعة لعدم كفاية الرصيد والرسوم البنكية والأخطاء وغيرها. أما البدائل الأخرى فتتعلق بضوابط تسبق إعداد الإيداعات وتسجيلها. والمطلوب هنا اكتشاف تحويل أموال سُجلت بصورة صحيحة عند استلامها دون إيداعها فعليًا."
   },
   {
     "unit": 18,
@@ -439,7 +599,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Segregation of duties and other control procedures serve to\nprevent or detect a fraud committed by an employee acting\nalone. One employee may not have the ability to engage in\nwrongdoing or may be subject to detection by other\nemployees in the course of performing their assigned duties.\nHowever, collusion may circumvent controls. For example,\ncomparison of recorded accountability with assets may fail to\ndetect fraud if persons having custody of assets collude with\nrecord keepers.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من المرجح أن يكتشف نظام رقابة داخلية ملائم الغش الذي يرتكبه:",
+    "choicesAr": [
+      "مجموعة موظفين متواطئين.",
+      "موظف منفرد.",
+      "مجموعة مديرين متواطئين.",
+      "مدير منفرد."
+    ],
+    "explanationAr": "يساعد الفصل بين الواجبات وغيره من الضوابط على منع غش الموظف الذي يعمل منفردًا أو اكتشافه، إذ قد لا يتمكن من تجاوز جميع الضوابط أو قد يكتشفه زملاؤه أثناء أداء مهامهم. لكن التواطؤ قد يتجاوز هذه الضوابط؛ فقد تفشل مطابقة الأرصدة المسجلة بالأصول الفعلية في كشف الغش إذا تواطأ حائزو الأصول مع مسؤولي السجلات."
   },
   {
     "unit": 18,
@@ -456,7 +624,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Attendance data are accumulated by the timekeeping function.\nPreparing the payroll is a payroll department function. For\ncontrol purposes, these two functions should be separated to\navoid the perpetration and concealment of fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من أهداف مراجعة الرواتب التحقق من سلامة الفصل بين الواجبات. أي الأنشطة الآتية غير متوافقة رقابيًا؟",
+    "choicesAr": [
+      "تعيين الموظفين واعتماد تغييرات معدلات أجورهم.",
+      "إعداد الرواتب وتقديم نماذج ضرائب الرواتب.",
+      "توقيع شيكات الرواتب وتوزيعها.",
+      "إعداد بيانات الحضور وإعداد الرواتب."
+    ],
+    "explanationAr": "تجمع وظيفة تسجيل أوقات العمل بيانات الحضور، بينما يعد قسم الرواتب كشوف الرواتب. ولأغراض الرقابة ينبغي فصل الوظيفتين للحد من ارتكاب الغش وإخفائه."
   },
   {
     "unit": 18,
@@ -473,7 +649,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Since auditors, storekeepers, etc., may not have the requisite\nexpertise to determine whether materials are usable, that\ndecision must often be made by a designated independent\nauthority. To provide effective control of materials, this\ndetermination, asset custody, and authorization for disposal\nare functions that should be segregated.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتطلب الرقابة الملائمة على المواد المتقادمة أن:",
+    "choicesAr": [
+      "تبقى مثبتة بالتكلفة في السجلات المحاسبية حتى التصرف الفعلي فيها.",
+      "تفرز وتعالج وتعبأ قبل التصرف فيها لتحقيق أفضل سعر بيع.",
+      "تقرر جهة معتمدة عدم صلاحيتها للاستخدام المعتاد.",
+      "تبقى في منطقة التخزين المعتادة."
+    ],
+    "explanationAr": "قد لا يمتلك المراجعون أو أمناء المخازن الخبرة الفنية اللازمة للحكم على صلاحية المواد للاستخدام. ولذلك ينبغي عند الحاجة إسناد هذا التقييم إلى جهة مختصة مستقلة ومعتمدة. ويتطلب تعزيز الرقابة الفصل بين تقييم الصلاحية وحيازة الأصول واعتماد التصرف فيها. أما القياس المحاسبي للمواد المتقادمة فلا يتوقف بالضرورة على تاريخ التصرف فيها."
   },
   {
     "unit": 18,
@@ -490,7 +674,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The accounts receivable manager has the ability to perpetrate\nirregularities because (s)he performs incompatible functions.\nAuthorization and recording of transactions should be\nseparate. Thus, someone outside the accounts receivable\ndepartment should authorize write-offs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لاحظ مراجع أن قسم الذمم المدينة مستقل عن الأنشطة المحاسبية الأخرى، وأن قسم ائتمان مستقل يعتمد الائتمان. وتتم مطابقة حسابات الرقابة مع الأستاذ المساعد شهريًا، كما يعد تحليل أعمار الذمم شهريًا. ويشطب مدير الذمم المدينة الحسابات المتأخرة بعد 1 سنة، أو قبل ذلك في حالة الإفلاس أو ظروف استثنائية أخرى. والإشعارات الدائنة مرقمة مسبقًا ويجب ربطها بتقارير الاستلام. أي المجالات الآتية يمثل نقطة ضعف رقابية محتملة؟",
+    "choicesAr": [
+      "شطب الحسابات المتأخرة.",
+      "اعتماد الائتمان.",
+      "تحليل أعمار الذمم المدينة شهريًا.",
+      "معالجة الإشعارات الدائنة."
+    ],
+    "explanationAr": "يجمع مدير الذمم المدينة بين وظائف غير متوافقة، مما يزيد فرص حدوث مخالفات. وينبغي فصل اعتماد المعاملات عن تسجيلها، وبالتالي ينبغي اعتماد شطب الذمم من مسؤول مستقل عن قسم الذمم المدينة وفق الصلاحيات المعتمدة."
   },
   {
     "unit": 18,
@@ -507,7 +699,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The control objective of authorization concerns the proper\nexecution of transactions in accordance with management’s\nwishes. One means of achieving this control objective is the\nestablishment of policies as guides to action. When a decision\naffects the capitalization of the entity, a policy should be in\nforce requiring review at the highest level.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من أهداف الرقابة في دورة التمويل والخزانة ضمان الاعتماد السليم لمعاملات الشركة المتعلقة بأدوات الدين وحقوق الملكية. أي الضوابط الآتية يحقق هذا الهدف على أفضل وجه؟",
+    "choicesAr": [
+      "فصل مسؤولية حيازة الأموال عن تسجيل المعاملة.",
+      "وجود سياسات مكتوبة للشركة تلزم بعرض مقترحات التمويل والسداد الرئيسية على مجلس الإدارة للمراجعة.",
+      "الاستعانة بمتعهد تغطية في جميع حالات الإصدار الجديد لأدوات الدين أو حقوق الملكية.",
+      "قيام الشركة بنفسها بوظائف مسجل الأوراق المالية ووكيل نقل الملكية."
+    ],
+    "explanationAr": "يتعلق هدف الاعتماد بتنفيذ المعاملات بصورة سليمة وفق توجيهات الإدارة. ومن وسائل تحقيقه وضع سياسات ترشد التصرفات. وعندما يؤثر القرار في هيكل رأس مال المنشأة، ينبغي أن تنص السياسة على مراجعته على المستوى الإداري أو الحوكمي المختص وفق الصلاحيات المعتمدة."
   },
   {
     "unit": 18,
@@ -524,7 +724,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Separating cash receipts and recordkeeping prevents an\nemployee from misappropriating cash and altering the records\nto conceal the irregularity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ينبغي فصل وظيفة استلام المقبوضات النقدية عن وظيفة حفظ السجلات المتعلقة بها في المنشأة بهدف:",
+    "choicesAr": [
+      "الحماية المادية للمقبوضات النقدية.",
+      "إثبات المسؤولية عن النقد عند استلامه لأول مرة.",
+      "منع سداد المدفوعات النقدية من المقبوضات.",
+      "تقليل حالات اختلاس المقبوضات النقدية التي لا يتم اكتشافها."
+    ],
+    "explanationAr": "يقلل الفصل بين استلام النقد وحفظ السجلات قدرة الموظف على اختلاس النقد وتعديل السجلات لإخفاء المخالفة. ولا يلغي هذا الفصل جميع مخاطر الاختلاس."
   },
   {
     "unit": 18,
@@ -541,7 +749,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Purchasing from parties related to buyers or other company\nofficials is a risk factor because it suggests the possibility of\nfraud. Such conflicts of interest may result in transactions\nunfavorable to the company.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند مراجعة قسم المشتريات، أي مما يلي يعد عادةً عامل خطر؟",
+    "choicesAr": [
+      "يضع القسم الطالب للمواد مواصفات الشراء.",
+      "تُنفذ مشتريات بعض الأصناف بموجب أوامر شراء شاملة أو مفتوحة.",
+      "تتم المشتريات من أطراف ذات صلة بموظفي الشراء أو مسؤولي الشركة الآخرين.",
+      "عدم تدوير المشتريات بين الموردين المدرجين في قائمة الموردين المعتمدين."
+    ],
+    "explanationAr": "يعد الشراء من أطراف ذات صلة بموظفي الشراء أو مسؤولي الشركة عامل خطر لأنه قد يشير إلى احتمال وجود غش أو تعارض مصالح، وقد يؤدي إلى معاملات غير مواتية للشركة. ولا يعني وجود العلاقة وحده ثبوت الغش."
   },
   {
     "unit": 18,
@@ -558,7 +774,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Salespeople should be responsible for generating sales and\nproviding service to customers. For effective control purposes,\nthe finance department should be responsible for monitoring\nthe financial condition of prospective and continuing\ncustomers in the credit approval process.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي إجراءات اعتماد الائتمان الآتية يمثل أساسًا لإثبات قصور رقابي لدى تاجر جملة؟",
+    "choicesAr": [
+      "تراجع اللجنة المالية التابعة لمجلس الإدارة معايير الائتمان التجاري وتعتمدها.",
+      "لا تُشحن البضائع للعملاء الذين لا يستوفون معايير الائتمان التجاري إلا مقابل الدفع عند التسليم.",
+      "يتولى موظفو المبيعات تقييم الحالة المالية للعملاء المحتملين والحاليين ومتابعتها.",
+      "يظهر توقيع معتمد من قسم الائتمان يفيد الموافقة على ائتمان العميل في جميع أوامر البيع الآجل."
+    ],
+    "explanationAr": "تتمثل مسؤولية موظفي المبيعات في تحقيق المبيعات وتقديم الخدمة للعملاء. ولتحقيق رقابة فعالة ينبغي أن تتولى الوظيفة المالية أو الائتمانية المستقلة متابعة الحالة المالية للعملاء المحتملين والحاليين ضمن عملية اعتماد الائتمان، بما يقلل تعارض المصالح."
   },
   {
     "unit": 18,
@@ -575,7 +799,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Review and approval of time cards by line supervisors is\nappropriate because they should know whether work has\nbeen performed. Also, because they do not distribute\npaychecks, they are not in a position to divert falsely\nauthorized checks.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد وسيلة للتحقق من أن شيكات الرواتب محررة بمبالغ معتمدة بصورة سليمة؟",
+    "choicesAr": [
+      "إجراء تحقق ميداني دوري من وجود الموظفين المدرجين في كشوف الرواتب.",
+      "اشتراط إعادة الشيكات غير المسلمة إلى أمين الصندوق.",
+      "اشتراط اعتماد المشرف لبطاقات تسجيل أوقات عمل الموظفين.",
+      "حضور عملية توزيع شيكات الرواتب بصفة شاهد."
+    ],
+    "explanationAr": "تعد مراجعة بطاقات أوقات العمل واعتمادها بواسطة المشرفين المباشرين إجراءً مناسبًا لأنهم على علم بما إذا كان العمل قد أُنجز. كما أن عدم توليهم توزيع شيكات الرواتب يقلل فرص الاستيلاء على الشيكات المعتمدة بصورة غير سليمة. ويجب كذلك التحقق من معدلات الأجور والحسابات وفق الصلاحيات."
   },
   {
     "unit": 18,
@@ -609,7 +841,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Requiring all members of the internal auditing department to\nbe CIAs is a directive control. The control is designed to\nencourage a desirable event to occur, i.e., to enhance the\nprofessionalism and level of expertise of the internal auditing\ndepartment.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن تصنيف الضوابط حسب الوظيفة المقصودة منها، مثل اكتشاف وقوع حدث غير مرغوب فيه (رقابة كاشفة)، أو تجنب وقوعه (رقابة وقائية)، أو دعم وقوع حدث مرغوب فيه (رقابة توجيهية). أي مما يلي ضابط توجيهي؟",
+    "choicesAr": [
+      "إعداد التسويات البنكية شهريًا.",
+      "اشتراط توقيعين على جميع المدفوعات التي تتجاوز مبلغًا نقديًا محددًا.",
+      "تسجيل كل معاملة في يوم وقوعها.",
+      "اشتراط حصول جميع أعضاء قسم المراجعة الداخلية على شهادة المراجع الداخلي المعتمد (CIA)."
+    ],
+    "explanationAr": "يمثل اشتراط حصول جميع أعضاء قسم المراجعة الداخلية على شهادة CIA ضابطًا توجيهيًا، إذ يستهدف تعزيز السلوك المرغوب فيه ورفع مستوى المهنية والخبرة داخل القسم. وهذا مثال تعليمي على التصنيف وليس اشتراطًا مهنيًا عامًا على جميع المراجعين الداخليين."
   },
   {
     "unit": 18,
@@ -626,7 +866,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The payroll department is responsible for assembling payroll\ninformation (recordkeeping). The personnel department is\nresponsible for authorizing and executing employee\ntransactions such as hiring, firing, and changes in pay rates\nand deductions. Segregating these functions helps prevent\nfraud. Thus, the payroll for each period should be compared\nwith the active employment files of the personnel department.\nAuthorization by the personnel department is the only control\nplaced in the transaction flow early enough to prevent the\naddition of bogus employees to the payroll.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كشفت مراجعة وظيفة الرواتب عن حالات أضاف فيها أحد موظفي الرواتب موظفين وهميين إلى الكشوف وأودع الشيكات في حسابات أقاربه. أي ضابط كان ينبغي أن يمنع هذه التصرفات؟",
+    "choicesAr": [
+      "استخدام بطاقات الوقت وسجلات الحضور في حساب إجمالي أجور الموظفين.",
+      "وضع سياسة للتعامل مع الأقارب الذين يعملون في القسم نفسه.",
+      "إسناد توقيع شيكات الرواتب إلى مكتب أمين الخزانة.",
+      "قصر اعتماد التغييرات في كشوف الرواتب على قسم شؤون الموظفين."
+    ],
+    "explanationAr": "يتولى قسم الرواتب تجميع المعلومات وحفظ السجلات، بينما يعتمد قسم شؤون الموظفين معاملات التعيين وإنهاء الخدمة وتغييرات معدلات الأجور والاستقطاعات. ويساعد الفصل بين الاعتماد والتسجيل على منع الغش. كما ينبغي مطابقة كشوف الرواتب في كل فترة مع ملفات الموظفين الذين ما زالوا على رأس العمل. ومن بين البدائل، يمثل اعتماد شؤون الموظفين الضابط المبكر الأنسب لمنع إضافة موظفين وهميين."
   },
   {
     "unit": 18,
@@ -643,7 +891,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The receiving department should maintain a file of properly\nauthorized purchase orders so that unauthorized shipments\nare not accepted. However, prices and quantities should be\nomitted from these copies of the orders. If the receiving clerk\ndoes not know the quantity ordered, an independent count can\nbe ensured.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كشفت مراجعة وظيفة الاستلام في مركز توزيع الشركة عن ضعف الرقابة على الواردات. أي الضوابط الآتية مناسب لوظيفة الاستلام؟",
+    "choicesAr": [
+      "ضمان عمل موظف الاستلام في المستودع باستقلال عن مدير المستودع لتحقيق الفصل الكافي بين الواجبات.",
+      "تزويد قسم الاستلام بالمستودع بنسخة من أمر الشراء تتضمن وصف الأصناف دون الأسعار والكميات.",
+      "اشتراط اعتماد مدير المستودع لجميع الواردات.",
+      "تزويد قسم الاستلام بنسخة مطابقة لأمر الشراء الأصلي."
+    ],
+    "explanationAr": "ينبغي أن يحتفظ قسم الاستلام بملف لأوامر الشراء المعتمدة حتى لا يقبل شحنات غير مصرح بها. ويمكن حذف الأسعار والكميات من نسخ الاستلام لتشجيع العد المستقل؛ فعدم معرفة الموظف بالكمية المطلوبة يقلل احتمال الاكتفاء بنقلها من أمر الشراء دون عد فعلي. وتظل المطابقة المستقلة لاحقًا ضرورية."
   },
   {
     "unit": 18,
@@ -660,7 +916,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Internal control over accounts receivable begins with a proper\nseparation of duties. Hence, the cashier, who performs an\nasset custody function, should not be involved in\nrecordkeeping. Accounts should be periodically confirmed by\nan auditor, and delinquent accounts should be reviewed by\nthe head of accounts receivable and the credit manager.\nCustomer statements should be mailed monthly by the\naccounts receivable department without allowing access to the\nstatements by employees of the cashier’s department. The\nsales manager should not be the only person to review\ndelinquent accounts because (s)he may have an interest in\nnot declaring an account uncollectible.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الحالات الآتية تمثل ضعفًا في الرقابة الداخلية على الذمم المدينة؟",
+    "choicesAr": [
+      "يؤكد المراجعون الداخليون أرصدة حسابات العملاء دوريًا.",
+      "يتولى مدير المبيعات وحده مراجعة الحسابات المتأخرة.",
+      "يُمنع أمين الصندوق من الوصول إلى سجلات العملاء وكشوف حساباتهم الشهرية.",
+      "يرسل قسم الذمم المدينة كشوف حسابات العملاء شهريًا."
+    ],
+    "explanationAr": "تبدأ الرقابة على الذمم المدينة بالفصل السليم بين الواجبات؛ فلا ينبغي أن يتولى أمين الصندوق، الذي يحوز الأصول، حفظ سجلاتها. ويمكن تأكيد أرصدة العملاء دوريًا ومراجعة المتأخرات بواسطة مسؤولي الذمم والائتمان وإرسال كشوف الحسابات دون تدخل موظفي الصندوق. ولا ينبغي أن ينفرد مدير المبيعات بمراجعة المتأخرات لاحتمال تعارض مصلحته في تحقيق المبيعات مع تقييم قابلية التحصيل."
   },
   {
     "unit": 18,
@@ -677,7 +941,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The payroll department is responsible for assembling payroll\ninformation (recordkeeping). The personnel department is\nresponsible for authorizing employee transactions such as\nhiring, firing, and changes in pay rates and deductions.\nSegregating the recording and authorization functions helps\nprevent fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "مخاطر الرقابة هي احتمال عدم منع تحريف جوهري في أحد الحسابات أو اكتشافه في الوقت المناسب بواسطة سياسات وإجراءات الرقابة الداخلية لدى العميل. ما أفضل إجراء رقابي لمنع معاملات الرواتب الوهمية أو اكتشافها؟",
+    "choicesAr": [
+      "استخدام شيكات رواتب مرقمة مسبقًا وحصرها.",
+      "اعتماد قسم شؤون الموظفين للتعيين ومعدل الأجر والوضع الوظيفي وإنهاء الخدمة.",
+      "التحقق الداخلي من معدلات الأجور المعتمدة والحسابات والمطابقة مع سجل الرواتب.",
+      "إجراء تسويات بنكية دورية ومستقلة لحساب الرواتب البنكي."
+    ],
+    "explanationAr": "يتولى قسم الرواتب تجميع المعلومات وحفظ السجلات، في حين يتولى قسم شؤون الموظفين اعتماد معاملات التعيين وإنهاء الخدمة وتغييرات معدلات الأجر والاستقطاعات. ويساعد الفصل بين وظيفتي التسجيل والاعتماد على منع الغش. وفي مفهوم مخاطر الرقابة يُراعى كذلك تصحيح التحريف المكتشف في الوقت المناسب."
   },
   {
     "unit": 18,
@@ -694,7 +966,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The policies and procedures most likely to be relevant to a\nfinancial statement audit pertain to the entity’s ability to record,\nprocess, summarize, and report financial data consistent with\nthe assertions embodied in the financial statements.\nMaintenance of control over unused checks is an example of a\nrelevant procedure because the objective is to safeguard\ncash. The auditor must understand the ICS policies and\nprocedures relevant to the assertions about cash in the\nfinancial statements. (S)he must then assess control risk for\nthose assertions; that is, (s)he must evaluate the effectiveness\nof the ICS in preventing or detecting material misstatements in\nthe assertions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتكون هيكل الرقابة الداخلية للمنشأة (ICS) من السياسات والإجراءات الموضوعة لتوفير تأكيد معقول بشأن تحقيق أهداف محددة. ويرتبط بعض هذه الأهداف والسياسات والإجراءات بمراجعة القوائم المالية. أي مما يلي يُرجح أن يؤخذ في الاعتبار في هذه المراجعة؟",
+    "choicesAr": [
+      "إعداد تقارير نتائج مراقبة الجودة ومراجعتها في الوقت المناسب.",
+      "المحافظة على الرقابة على الشيكات غير المستخدمة.",
+      "التحليل التسويقي للمبيعات الناتجة عن الحملات الإعلانية.",
+      "الاحتفاظ بالتحليلات الإحصائية للإنتاج."
+    ],
+    "explanationAr": "تتعلق السياسات والإجراءات الأوثق صلة بمراجعة القوائم المالية بقدرة المنشأة على تسجيل البيانات المالية ومعالجتها وتلخيصها وعرضها بما يتسق مع إقرارات القوائم المالية. وتمثل الرقابة على الشيكات غير المستخدمة مثالًا مباشرًا لأن هدفها حماية النقدية. ويفهم المراجع الضوابط ذات الصلة بإقرارات النقدية ويقيّم مخاطر الرقابة وفق منهج المراجعة المعمول به. وقد تصبح الضوابط التشغيلية الأخرى ذات صلة تبعًا لطبيعة المخاطر والإقرارات."
   },
   {
     "unit": 18,
@@ -711,7 +991,15 @@
     ],
     "answerIndex": 1,
     "explanation": "“A control is any action taken by management to enhance the\nlikelihood that established goals and objectives will be\nachieved. Management plans, organizes, and directs the\nperformance of sufficient actions to provide reasonable\nassurance that objectives and goals will be achieved. Thus,\ncontrol is the result of proper planning, organizing, and\ndirecting by management.”",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقيّم المراجعون الضوابط بصورة منتظمة. أي العبارات الآتية يصف مفهوم الرقابة لدى المراجعين الداخليين على أفضل وجه؟",
+    "choicesAr": [
+      "تستغني الإدارة بصورة منتظمة عن الموظفين الذين لا يحققون الأداء المتوقع.",
+      "تتخذ الإدارة إجراءات تزيد احتمال تحقيق الأهداف والغايات المحددة.",
+      "تمثل الرقابة إجراءات محددة يصممها المحاسبون والمراجعون لضمان صحة المعالجة.",
+      "ينبغي تصميم إجراءات الرقابة من أسفل إلى أعلى لضمان الاهتمام بالتفاصيل."
+    ],
+    "explanationAr": "الرقابة في سياق السؤال هي إجراء تتخذه الإدارة لتعزيز احتمال تحقيق الأهداف المحددة. وتخطط الإدارة وتنظم وتوجه تنفيذ إجراءات كافية لتوفير تأكيد معقول بشأن تحقيق الأهداف. ولا يقتصر مفهوم الرقابة على الإجراءات المحاسبية؛ كما أن مجلس الإدارة والعاملين الآخرين يؤدون أدوارًا رقابية بحسب مسؤولياتهم."
   },
   {
     "unit": 18,
@@ -762,7 +1050,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Internal control is a process designed to provide reasonable\nassurance regarding the achievement of organizational\nobjectives. Because of inherent limitations, however, no\nsystem can be designed to eliminate all fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لا يمكن تصميم الرقابة الداخلية لتوفير تأكيد معقول بشأن تحقيق أي من الأهداف الآتية؟",
+    "choicesAr": [
+      "موثوقية التقارير المالية.",
+      "القضاء على جميع حالات الغش.",
+      "الالتزام بالقوانين واللوائح المعمول بها.",
+      "فعالية العمليات وكفاءتها."
+    ],
+    "explanationAr": "الرقابة الداخلية عملية مصممة لتوفير تأكيد معقول بشأن تحقيق أهداف المنشأة. ولكن بسبب القيود الملازمة للرقابة الداخلية، لا يمكن تصميم نظام يضمن القضاء على جميع حالات الغش."
   },
   {
     "unit": 18,
@@ -796,7 +1092,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Inherent limitations of internal control arise from faulty\njudgment in decision making, simple error or mistake, and the\npossibility of collusion and management override. Thus, a\ncontrol (use of security guards) based on segregation of\nfunctions may be overcome by collusion among two or more\nemployees.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يدرك المراجع الداخلي وجود قيود ملازمة لأي نظام رقابة داخلية. أي الحالات الآتية تمثل أثرًا لأحد هذه القيود؟",
+    "choicesAr": [
+      "يتولى المراقب المالي تنفيذ الإيداعات النقدية وتسجيلها.",
+      "يسمح حارس الأمن لأحد موظفي المستودع بإخراج أصول الشركة دون تصريح.",
+      "تبيع المنشأة للعملاء بالأجل دون اعتماد الائتمان.",
+      "يُكلّف موظف لا يستطيع القراءة بحيازة مكتبة أشرطة الحاسوب وأدلة التشغيل المستخدمة في الوردية الثالثة."
+    ],
+    "explanationAr": "تنشأ القيود الملازمة للرقابة الداخلية من أخطاء الحكم والتقدير والأخطاء البشرية واحتمال التواطؤ وتجاوز الإدارة للضوابط. وقد يتم تجاوز ضابط الحراسة القائم على الفصل بين الوظائف بسبب تواطؤ موظفين أو أكثر. ولا يثبت وصف الواقعة وحده وجود تواطؤ؛ فقد يكون الإخفاق أيضًا نتيجة خطأ بشري في تطبيق الضابط، بخلاف غياب الضابط من الأساس."
   },
   {
     "unit": 18,
@@ -813,7 +1117,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Independent reconciliation of bank accounts is necessary for\neffective internal control. Persons involved in making\ndisbursements or receiving payments should not reconcile the\nbank statement with the accounting records. Segregating\nthese functions reduces the opportunity for perpetrating and\nconcealing fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتولى أمين الخزانة إجراء المدفوعات بالشيكات ومطابقة كشوف البنك الشهرية مع السجلات المحاسبية. أي مما يلي يصف الأثر الرقابي لهذا الترتيب على أفضل وجه؟",
+    "choicesAr": [
+      "تتعزز الرقابة الداخلية لأن هذه المهام ينبغي أن يؤديها أمين الخزانة.",
+      "يصبح أمين الخزانة في وضع يسمح له بإجراء مدفوعات غير مصرح بها وإخفائها.",
+      "يتمكن أمين الخزانة من إجراء تعديلات غير مصرح بها على حساب النقدية.",
+      "تتعزز الرقابة لأن أمين الخزانة تتاح له فرصتان لاكتشاف المدفوعات غير الملائمة."
+    ],
+    "explanationAr": "تعد التسوية المستقلة للحسابات البنكية ضرورية للرقابة الداخلية الفعالة. وينبغي ألا يتولى الأشخاص المسؤولون عن إجراء المدفوعات أو استلام المقبوضات مطابقة كشف البنك مع السجلات المحاسبية. ويقلل الفصل بين هذه الوظائف فرص ارتكاب الغش وإخفائه."
   },
   {
     "unit": 18,
@@ -830,7 +1142,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Independent reconciliation of bank accounts is necessary for\neffective internal control. Persons involved in making\ndisbursements or receiving payments should not reconcile the\nbank statement with the accounting records. Segregating\nthese functions reduces the opportunity for perpetrating and\nconcealing fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى شركة متعددة الجنسيات مكتب في فرع أجنبي تتوافر فيه إمكانية تحويل الأموال. تتطلب الرقابة الداخلية الفعالة أن:",
+    "choicesAr": [
+      "لا يتولى الشخص الذي ينفذ التحويلات البنكية تسوية كشف البنك.",
+      "لا يسلم مدير الفرع شيكات الرواتب للموظفين.",
+      "يحسب موظفان في القسم نفسه بالفرع أسعار تحويل العملات الأجنبية كلٌ بصورة مستقلة.",
+      "يعتمد المقر الرئيسي تعيين كل موظف في الفرع."
+    ],
+    "explanationAr": "تعد التسوية المستقلة للحسابات البنكية ضرورية للرقابة الداخلية الفعالة. وينبغي ألا يتولى المسؤولون عن المدفوعات أو المقبوضات مطابقة كشف البنك بالسجلات المحاسبية. ويقلل الفصل بين هذه الوظائف فرص ارتكاب الغش وإخفائه."
   },
   {
     "unit": 18,
@@ -847,7 +1167,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A common form of payroll fraud involves failure to remove\nterminated employees from the payroll and the diversion of the\npayments intended to be made to them. Reconciling time\ncards, job time tickets, and the payroll may detect this fraud.\nHowever, the perpetrator, who may be a supervisor, may be\nable to falsify the time-keeping records. In that case, a\nsurprise observation of the distribution of payroll may be\nnecessary to detect the fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية يعد الأنسب من بين البدائل للتحقق من حذف الموظفين الذين انتهت خدماتهم من كشوف الرواتب؟",
+    "choicesAr": [
+      "إرسال الشيكات بالبريد إلى مساكن الموظفين.",
+      "وضع إجراءات للإيداع المباشر في الحسابات البنكية للموظفين.",
+      "مطابقة سجلات الرواتب مع سجلات أوقات العمل.",
+      "إنشاء ضوابط آلية للتحقق من حدود معدلات الأجور."
+    ],
+    "explanationAr": "من صور غش الرواتب الشائعة عدم حذف الموظفين الذين انتهت خدماتهم والاستيلاء على المدفوعات المخصصة لهم. وقد تكشف مطابقة بطاقات الوقت وسجلات ساعات العمل مع كشف الرواتب هذا الغش، ولكن قد يتمكن مرتكب الغش، مثل المشرف، من تحريف سجلات الوقت. وفي بيئة توزيع الشيكات قد تلزم ملاحظة التوزيع بصورة مفاجئة. ومن الضوابط المكملة المهمة المطابقة المستقلة مع سجل الموظفين النشطين وإشعارات إنهاء الخدمة الصادرة عن الموارد البشرية."
   },
   {
     "unit": 18,
@@ -864,7 +1192,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Accounting for payables is a recording function. The matching\nof the supplier’s invoice, the purchase order, and the receiving\nreport (and usually the purchase requisition) should be the\nresponsibility of the accounting department. These are the\nprimary supporting documents for the payment voucher\nprepared by the accounts payable section that will be relied\nupon by the treasurer in making payment.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الملاحظات الآتية خلال المسح الأولي لدورة المدفوعات في متجر محلي متعدد الأقسام يعكس نقطة قوة رقابية؟",
+    "choicesAr": [
+      "يستخدم مديرو الأقسام نماذج مرقمة مسبقًا لطلب البضائع من الموردين.",
+      "يُزود قسم الاستلام بنسخة من أمر الشراء تتضمن وصف البضاعة والكمية المطلوبة وإجمالي السعر لكل بند.",
+      "يعد مكتب أمين الخزانة شيكات الموردين بناء على مستندات الصرف التي يعدها قسم الذمم الدائنة.",
+      "يتولى مديرو الأقسام نقل البضائع من منصة الاستلام إلى مناطق التخزين أو البيع حسب الحاجة."
+    ],
+    "explanationAr": "محاسبة الذمم الدائنة وظيفة تسجيل. وينبغي أن يتولى قسم المحاسبة مطابقة فاتورة المورد مع أمر الشراء وتقرير الاستلام، وعادةً طلب الشراء أيضًا. وتمثل هذه المستندات الأساس المؤيد لمستند الصرف الذي يعده قسم الذمم الدائنة وتعتمد عليه الخزانة في تنفيذ الدفع، وفق الصلاحيات المعتمدة."
   },
   {
     "unit": 18,
@@ -881,7 +1217,15 @@
     ],
     "answerIndex": 2,
     "explanation": "First-line supervisors are in a position to determine whether\nemployees have actually worked the hours indicated on their\ntime cards. Accordingly, the supervisor’s approval is a\nnecessary control to prevent unearned payments.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "وجد مراجع داخلي أن بطاقات تسجيل أوقات عمل الموظفين في أحد الأقسام لا يعتمدها المشرف بصورة سليمة. أي مما يلي قد ينتج عن ذلك؟",
+    "choicesAr": [
+      "قد تصدر شيكات رواتب مكررة.",
+      "قد يستخدم معدل أجر خاطئ بالساعة لحساب إجمالي الأجر.",
+      "قد يتقاضى الموظفون أجورًا عن ساعات لم يعملوها.",
+      "قد لا توزع شيكات الرواتب على المستفيدين الصحيحين."
+    ],
+    "explanationAr": "يستطيع المشرفون المباشرون التحقق مما إذا كان الموظفون قد عملوا فعليًا الساعات المسجلة في بطاقات الوقت. لذلك يعد اعتماد المشرف ضابطًا مهمًا لمنع دفع أجور غير مستحقة، مع مراعاة استقلال المراجعة."
   },
   {
     "unit": 18,
@@ -898,7 +1242,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Specifications for materials purchased provide an objective\nmeans of determining that the materials meet the minimum\nquality level required for production. Deviations should be\nauthorized at higher levels of management.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية يُرجح أن يقلل عيوب المنتجات التامة الناتجة عن رداءة جودة المواد الخام؟",
+    "choicesAr": [
+      "المناولة السليمة للمخزون تحت التشغيل لمنع تلفه.",
+      "تطبيق مواصفات محددة للمشتريات.",
+      "المتابعة في الوقت المناسب لانحرافات الاستخدام غير المواتية.",
+      "تحديد التالف في نهاية عملية التصنيع."
+    ],
+    "explanationAr": "توفر مواصفات المواد المشتراة أساسًا موضوعيًا للتحقق من استيفائها الحد الأدنى للجودة المطلوبة للإنتاج. وينبغي أن تعتمد المستويات الإدارية الأعلى المختصة أي استثناءات من هذه المواصفات وفق الصلاحيات."
   },
   {
     "unit": 18,
@@ -915,7 +1267,15 @@
     ],
     "answerIndex": 1,
     "explanation": "By segregating duties, organizations make it more difficult for\none person to perpetrate a fraud. When custody of the asset\nand recordkeeping for the asset are invested in different\npersons, a fraud generally cannot be executed by one of the\ntwo parties. However, if they collude, the internal control\naspect of the segregation is nullified.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يعد الفصل بين الواجبات مفهومًا أساسيًا في نظام الرقابة الداخلية الفعال. ومع ذلك يجب أن يدرك المراجع الداخلي أن هذه الحماية قد تتعرض للتجاوز بسبب:",
+    "choicesAr": [
+      "نقص تدريب الموظفين.",
+      "التواطؤ بين الموظفين.",
+      "عدم انتظام تقييم الموظفين.",
+      "غياب المراجعة الداخلية."
+    ],
+    "explanationAr": "يجعل الفصل بين الواجبات ارتكاب الغش بواسطة فرد واحد أكثر صعوبة. فعندما يتولى أشخاص مختلفون حيازة الأصل وحفظ سجلاته، تقل قدرة أي منهما على ارتكاب الغش منفردًا وإخفائه. لكن تواطؤهما قد يعطل فعالية هذا الفصل الرقابي."
   },
   {
     "unit": 18,
@@ -949,7 +1309,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The Accounts Payable Department should receive a copy of\nthe purchase order for internal control purposes to ensure that\nall invoices paid are for properly authorized items. The\nReceiving Department should receive a copy (with the quantity\nomitted to encourage an honest count) so that its employees\nwill know that incoming shipments were authorized and should\nbe accepted. In addition, the department issuing the\npurchasing requisition (the Inventory Control Department)\nshould receive a copy as a notification that the order has been\nplaced.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تُعد عدة نسخ من أمر الشراء لأغراض حفظ السجلات والتوزيع، فترسل نسخة إلى المورد ويحتفظ قسم المشتريات بأخرى. ولضمان تدفق المعلومات والرقابة الداخلية المناسبة، إلى أي الأقسام توزع نسخ أخرى من أمر الشراء؟",
+    "choicesAr": [
+      "الذمم الدائنة والاستلام ورقابة المخازن.",
+      "الذمم الدائنة والاستلام ورقابة المخزون.",
+      "الذمم الدائنة والذمم المدينة والاستلام.",
+      "الذمم الدائنة والاستلام وتخطيط الإنتاج."
+    ],
+    "explanationAr": "يتلقى قسم الذمم الدائنة نسخة للتحقق من أن الفواتير المدفوعة تتعلق بأصناف معتمدة. ويتلقى قسم الاستلام نسخة تُحذف منها الكمية لتشجيع العد المستقل والتحقق من اعتماد الشحنات الواردة. كما يتلقى القسم الذي أصدر طلب الشراء، وهو قسم رقابة المخزون في التنظيم المفترض في هذه المسألة، نسخة لإخطاره بإصدار الأمر. وقد يختلف توزيع النسخ حسب الهيكل التنظيمي والنظام الإلكتروني."
   },
   {
     "unit": 18,
@@ -966,7 +1334,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The Purchasing Department is in the best position to follow up\non purchase orders because it is the department closest to the\nvendors. In effect, the Purchasing Department is fully\nresponsible for all communications with the vendor from the\ntime a purchase order is issued until the goods are received.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إلى أي قسم تُسند مسؤولية متابعة المشكلات المتعلقة بأوامر شراء مواد ومستلزمات الإنتاج، مثل عدم تلقي تأكيد الطلب أو تأخره أو تسليمه جزئيًا أو استلام بضائع تالفة أو دون المواصفات؟",
+    "choicesAr": [
+      "قسم رقابة المخزون.",
+      "قسم رقابة المخازن.",
+      "قسم تخطيط الإنتاج.",
+      "قسم المشتريات."
+    ],
+    "explanationAr": "يعد قسم المشتريات الأنسب لمتابعة أوامر الشراء لأنه الأقرب إلى الموردين. وفي التنظيم المفترض يتولى هذا القسم التواصل مع المورد منذ إصدار أمر الشراء حتى استلام البضاعة، بالتنسيق مع جهات الاستلام والفحص والمخزون عند وجود مشكلات."
   },
   {
     "unit": 18,
@@ -983,7 +1359,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The Accounts Payable Department prepares a voucher from a\nvendor’s invoice only after examining supporting documents.\nThese include a properly authorized purchase order and a\nreceiving report stating quantities received and their condition.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما المستندات التي يجب أن يراجعها قسم الذمم الدائنة قبل اعتماد صرف قيمة مشتريات المواد والمستلزمات وفق دورة المشتريات المفترضة؟",
+    "choicesAr": [
+      "فاتورة المورد وطلب الشراء وإقرار استلام أمر الشراء.",
+      "فاتورة المورد وإقرار استلام أمر الشراء وتقرير الاستلام.",
+      "كشف حساب المورد الشهري وأمر الشراء ومستند الصرف.",
+      "فاتورة المورد وأمر الشراء وتقرير الاستلام."
+    ],
+    "explanationAr": "يعد قسم الذمم الدائنة مستند الصرف بناء على فاتورة المورد بعد فحص المستندات المؤيدة، ومنها أمر شراء معتمد وتقرير استلام يوضح الكميات المستلمة وحالتها. وتمثل هذه المستندات أساس المطابقة الثلاثية قبل اعتماد الدفع، وفق الصلاحيات المعتمدة، دون أن يعني ذلك تأجيل إثبات الالتزام المستحق."
   },
   {
     "unit": 18,
@@ -1000,7 +1384,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Before ordering an item, the purchasing department should\nhave on hand a purchase requisition reflecting an authorized\nrequest by inventory control. Before a voucher is prepared for\npaying an invoice, the accounts payable department should\nhave the purchase requisition, a purchase order (to be certain\nthe items were indeed ordered), the vendor’s invoice, and a\nreceiving report (to be certain the items were received).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "للرقابة على المشتريات والذمم الدائنة يجب أن يتضمن نظام المعلومات مستندات مصدرية معينة. أي مجموعة تمثل المستندات المناسبة لمنشأة صناعية؟",
+    "choicesAr": [
+      "أوامر الشراء وتقارير الاستلام وفواتير الموردين.",
+      "تقارير الاستلام وفواتير الموردين.",
+      "طلبات الشراء وأوامر الشراء وتقارير الاستلام وفواتير الموردين.",
+      "طلبات الشراء وأوامر الشراء وتقارير المخزون عن البضائع المطلوبة وفواتير الموردين."
+    ],
+    "explanationAr": "قبل طلب الصنف، ينبغي أن يكون لدى قسم المشتريات طلب شراء يعكس احتياجًا معتمدًا صادرًا عن الجهة المختصة، وهي رقابة المخزون في النموذج المفترض. وقبل إعداد مستند صرف الفاتورة ينبغي أن تتوافر لدى قسم الذمم الدائنة المستندات المؤيدة، ومنها طلب الشراء وأمر الشراء للتحقق من الطلب الفعلي وفاتورة المورد وتقرير الاستلام للتحقق من استلام البضائع. ويمكن تنفيذ هذه الضوابط بمستندات إلكترونية مكافئة."
   },
   {
     "unit": 18,
@@ -1017,7 +1409,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Sound internal control requires that cash be deposited every\nday.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الوظائف الآتية التي تؤدى في المنشأة تمثل مخالفة لمبادئ الرقابة الداخلية السليمة؟",
+    "choicesAr": [
+      "يقارن موظف البريد عند فتح المراسلات الشيك المستلم بالمستند المرفق بالدفع، ويؤكد المبلغ المدفوع أو يسجله، ثم يرسل الشيكات يوميًا مع كشف المقبوضات إلى أمين الصندوق لإيداعها.",
+      "يقارن موظف البريد الشيك المستلم بالمستند المرفق ويؤكد المبلغ أو يسجله، ثم يرسل المستندات المؤيدة للمدفوعات مع كشف المقبوضات يوميًا إلى قسم الذمم المدينة للترحيل إلى الأستاذ المساعد.",
+      "يعد أمين الصندوق في نهاية الأسبوع قسيمة إيداع بجميع المقبوضات النقدية الواردة خلال الأسبوع.",
+      "يقارن قسم الأستاذ العام قيد اليومية المجمع الوارد من أمين الصندوق للمقبوضات المتعلقة بالحسابات القائمة مع إجمالي دفعة القيود المرحلة إلى الأستاذ المساعد بواسطة قسم الذمم المدينة."
+    ],
+    "explanationAr": "في دورة المقبوضات المفترضة في السؤال، يقتضي الضبط السليم إيداع النقدية يوميًا بدلًا من تجميعها حتى نهاية الأسبوع، بما يحد من مدة الاحتفاظ بالنقد ومخاطر الفقد. وتحدد السياسة الفعلية وتيرة الإيداع بحسب المخاطر وإمكانية الوصول إلى الخدمات البنكية."
   },
   {
     "unit": 18,
@@ -1034,7 +1434,15 @@
     ],
     "answerIndex": 1,
     "explanation": "With direct deposit, the possibility of diversion of physical\nchecks, either accidentally or fraudulently, is eliminated.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي وسائل توزيع أجور الموظفين الآتية يوفر أفضل رقابة داخلية للمنشأة من بين البدائل؟",
+    "choicesAr": [
+      "تسليم شيكات الرواتب إلى مشرف كل قسم ليتولى توزيعها على موظفي قسمه.",
+      "الإيداع المباشر في الحساب البنكي الشخصي لكل موظف.",
+      "تسليم شيكات الرواتب لكل موظف مباشرة بواسطة ممثل قسم الموارد البشرية.",
+      "تسليم شيكات الرواتب لكل موظف مباشرة بواسطة مدير الرواتب."
+    ],
+    "explanationAr": "يلغي الإيداع المباشر الحاجة إلى تداول الشيكات الورقية، ومن ثم يزيل خطر تحويل تلك الشيكات المادية عن مستحقيها سواء بالخطأ أو بالغش. لكنه لا يلغي مخاطر الرواتب الإلكترونية، ولذلك تظل ضوابط اعتماد الحسابات البنكية وتغييرات بيانات الموظفين ومراجعة التحويلات ضرورية."
   },
   {
     "unit": 18,
@@ -1051,7 +1459,15 @@
     ],
     "answerIndex": 1,
     "explanation": "In this arrangement, there is no issue with segregation of\nduties, as the employee is simply taking custody of the asset\nand does not authorize or record anything related to the\nsituation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقيّم المراقب المالي الجديد للشركة الفصل بين الواجبات داخل قسمه. أي مجموعة من المهام الآتية يمكن لموظف واحد القيام بها مع المحافظة على الفصل السليم بين الواجبات؟",
+    "choicesAr": [
+      "استلام إيداعات الشركة وتسجيل المعاملة.",
+      "تحصيل النقد والشيكات ونقل الإيداع إلى البنك.",
+      "قيد المصروفات في الأستاذ العام وسداد فواتير بطاقات الائتمان.",
+      "اعتماد المدفوعات النقدية وتسليمها."
+    ],
+    "explanationAr": "في الترتيب الوارد في الإجابة الصحيحة يؤدي الموظف مهام حيازة الأصل ونقله دون اعتماد المعاملة أو تسجيلها. ولذلك يمكن الجمع بين التحصيل والإيداع في حدود هذا النموذج، مع وجود ضوابط مستقلة لحصر المقبوضات ومطابقتها والتحقق من الإيداع."
   },
   {
     "unit": 18,
@@ -1119,7 +1535,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A lockbox system for collecting cash receipts from a customer\nis a safeguarding control that limits access to an\norganization’s assets to authorized personnel.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الإجراءات الآتية يعالج بصورة أكثر فعالية خطر الرقابة الداخلية المتعلق بحيازة المقبوضات النقدية؟",
+    "choicesAr": [
+      "إنشاء نظام صندوق تحصيل بنكي لدى بنك إقليمي (Lockbox).",
+      "تكليف موظف واحد باستلام المقبوضات وترحيلها إلى حسابات العملاء.",
+      "إعداد إجمالي رقابي للمقبوضات فور فتح المدفوعات الواردة.",
+      "تركيب نظام مراقبة لمتابعة معالجة المقبوضات وحيازة النقد."
+    ],
+    "explanationAr": "يعد نظام صندوق التحصيل البنكي وسيلة لحماية المقبوضات؛ إذ يتلقى البنك مدفوعات العملاء لحساب المنشأة وفق الترتيب المتفق عليه، مما يقلل تداولها داخل المنشأة ويحد من الوصول غير المصرح به إلى الأصول. وتبقى المطابقة المستقلة لسجلات البنك وحسابات العملاء لازمة."
   },
   {
     "unit": 18,
@@ -1136,7 +1560,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Approval of credit sales transactions should be performed\nbefore they are processed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ينبغي أن توفر الضوابط المحاسبية المحيطة بدورة الإيرادات تأكيدًا معقولًا بشأن جميع ما يأتي ما عدا:",
+    "choicesAr": [
+      "دقة تسجيل وشحن وفوترة جميع معاملات البيع الصحيحة.",
+      "اعتماد جميع معاملات البيع الآجل بعد معالجتها.",
+      "الاعتماد السليم لجميع معاملات مردودات المبيعات ومسموحاتها.",
+      "دقة تسجيل حسابات العملاء ومخزون المنتجات التامة."
+    ],
+    "explanationAr": "ينبغي اعتماد معاملات البيع الآجل قبل معالجتها، وفق سياسة الائتمان والصلاحيات المعتمدة، لا بعد تنفيذها. ويمكن تطبيق الاعتماد آليًا ضمن حدود الائتمان المصرح بها."
   },
   {
     "unit": 18,
@@ -1170,7 +1602,15 @@
     ],
     "answerIndex": 2,
     "explanation": "When a supervisor can both approve a vendor as well as\ninitiate a transaction, segregation of duties is not properly\nenforced. The two functions must either be separated or\nmonitored.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "خصص مشرف الذمم الدائنة في شركة رمز مورد لمنشأة تخزين يملكها، ثم وجّه النظام المحاسبي للشركة إلى دفع إيجار شهري لوحدة تخزين يُزعم استئجارها من تلك المنشأة. تمثل هذه الحالة إخفاقًا رقابيًا ناتجًا عن غياب:",
+    "choicesAr": [
+      "الالتزام بالكفاءة في المهارات والمعارف الوظيفية.",
+      "وظيفة مراجعة داخلية فعالة.",
+      "الفصل الملائم بين الواجبات.",
+      "الضوابط المادية الملائمة."
+    ],
+    "explanationAr": "عندما يستطيع المشرف اعتماد المورد وبدء المعاملة معًا، لا يكون الفصل بين الواجبات مطبقًا بصورة سليمة. وينبغي فصل الوظيفتين أو إخضاعهما لرقابة مستقلة فعالة. كما تستدعي العلاقة بالمورد الإفصاح عن تعارض المصالح والتحقق من حقيقة الخدمة واعتمادها."
   },
   {
     "unit": 18,
@@ -1187,7 +1627,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Authorization of transactions (write-offs of receivables) and\ncustody of assets (cash) are incompatible duties.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي صور الغش الآتية يُرجح وقوعها نتيجة غياب الرقابة الداخلية الفعالة في دورة الإيرادات؟",
+    "choicesAr": [
+      "عدم مطابقة البضائع المستلمة في الوقت المناسب بملف أوامر الشراء القائمة.",
+      "ندرة تخفيض قيمة الأصناف المتقادمة المدرجة في أرصدة المخزون إلى الأقل من التكلفة أو القيمة السوقية.",
+      "تمكين الموظفين الذين يستلمون النقد من شطب الذمم المدينة، بما يتيح اختلاس النقد.",
+      "تسجيل معاملات وهمية تؤدي إلى تخفيض الإيرادات والمبالغة في الذمم المدينة."
+    ],
+    "explanationAr": "اعتماد المعاملات، مثل شطب الذمم المدينة، وحيازة الأصول، مثل النقدية، وظيفتان غير متوافقتين رقابيًا. وقد يؤدي الجمع بينهما إلى إخفاء مبالغ محصلة من العملاء عبر شطب أرصدتهم. أما صياغة قياس المخزون في أحد البدائل فهي من سياق السؤال الأصلي وليست قاعدة عامة للقياس وفق جميع الأطر المحاسبية."
   },
   {
     "unit": 18,
@@ -1204,7 +1652,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The sequential numbering of documents provides a standard\ncontrol over transactions. The numerical sequence should be\naccounted for by an independent party. A major objective is to\ndetect unrecorded and unauthorized transactions. Moreover,\ncomparing shipments with the sales journal also will detect\nunrecorded transactions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية يُرجح أن يساعد على ضمان تسجيل جميع معاملات البيع الآجل للمنشأة؟",
+    "choicesAr": [
+      "يرسل مشرف قسم الفوترة نسخًا من أوامر البيع المعتمدة إلى قسم الائتمان لمقارنتها بحدود الائتمان المعتمدة والأرصدة الحالية للعملاء.",
+      "يطابق مشرف المحاسبة بصورة مستقلة الأستاذ المساعد للذمم المدينة مع حساب الرقابة شهريًا.",
+      "يشرف مشرف المحاسبة على إرسال كشوف الحساب الشهرية للعملاء ويحقق في الفروق التي يبلغون عنها.",
+      "يطابق مشرف الفوترة مستندات الشحن المرقمة مسبقًا مع القيود في يومية المبيعات."
+    ],
+    "explanationAr": "يوفر ترقيم المستندات بالتسلسل ضابطًا على المعاملات، وينبغي أن يحصر طرف مستقل التسلسل ويحقق في الفجوات. ومن أهداف ذلك اكتشاف المعاملات غير المسجلة وغير المصرح بها. كما تساعد مطابقة مستندات الشحن بيومية المبيعات على اكتشاف الشحنات غير المسجلة، أي دعم إقرار الاكتمال."
   },
   {
     "unit": 18,
@@ -1238,7 +1694,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Payroll preparation and payment to employees should be\nsegregated because they are incompatible recordkeeping and\ncustodianship functions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من خصائص هيكل الرقابة الداخلية الفعال الفصل السليم بين الواجبات. أي الحالات الآتية تمثل مخالفة للفصل بين المسؤوليات الوظيفية؟",
+    "choicesAr": [
+      "تعيين الموظفين واعتماد تغييرات معدلات الأجور.",
+      "اعتماد بطاقات الحضور وسجلات أوقات العمل بواسطة مشرف الإنتاج.",
+      "توقيع شيكات الرواتب وتوزيعها.",
+      "إعداد شيكات الرواتب وتوزيعها."
+    ],
+    "explanationAr": "ينبغي فصل إعداد الرواتب عن دفعها للموظفين لأنهما يمثلان وظيفتي حفظ السجلات وحيازة الأصول، وهما غير متوافقتين. وتظل الصلاحيات والرقابة المستقلة على توقيع الشيكات وتسليمها ضرورية بحسب تصميم النظام."
   },
   {
     "unit": 18,
@@ -1272,7 +1736,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Detective controls alert the proper people after an unwanted\nevent. They are known as “after-the-fact” controls. A stock\ncount is a detective control because it can identify inventory\nshortages after inventory shrinkage has occurred.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يتعين على شركة تجزئة إجراء جرد للمخزون مرة واحدة على الأقل شهريًا لتحديد العجز. ما نوع هذا الضابط؟",
+    "choicesAr": [
+      "رقابة وقائية.",
+      "رقابة كاشفة.",
+      "رقابة تصحيحية.",
+      "رقابة توجيهية."
+    ],
+    "explanationAr": "تنبه الضوابط الكاشفة الأشخاص المختصين بعد وقوع حدث غير مرغوب فيه، ولذلك تسمى ضوابط لاحقة للحدث. ويعد جرد المخزون ضابطًا كاشفًا لأنه يساعد على تحديد العجز بعد حدوث الفقد في المخزون."
   },
   {
     "unit": 18,
@@ -1289,7 +1761,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Complete segregation may not be feasible due to cost-benefit\nrestraints. Compensating controls most likely are established\nwhen segregation of duties is not feasible. Typical\ncompensating controls may include more management\noversight.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد أفضل وسيلة للتعويض عن عدم كفاية الفصل بين الواجبات في منشأة صغيرة؟",
+    "choicesAr": [
+      "الإفصاح للمراجعين الخارجيين عن عدم الفصل بين الواجبات أثناء المراجعة السنوية.",
+      "استبدال الموظفين كل 3 أو 4 سنوات.",
+      "اشتراط اجتياز المحاسبين فحصًا سنويًا لخلفياتهم.",
+      "تعزيز إشراف الإدارة على الأنشطة غير المتوافقة رقابيًا."
+    ],
+    "explanationAr": "قد يتعذر الفصل الكامل بين الواجبات بسبب اعتبارات التكلفة والمنفعة. وفي هذه الحالة تستخدم الضوابط التعويضية، ومنها تعزيز إشراف الإدارة. وينبغي أن يكون هذا الإشراف مستقلًا عن الأنشطة محل المراجعة، موثقًا ومتناسبًا مع المخاطر."
   },
   {
     "unit": 18,
@@ -1306,7 +1786,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Preventive controls are measures taken in advance so that\nanticipated problems associated with performance of an\nactivity will not occur. Creating a security awareness manual\ninvolves anticipating problems.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعتمد منشأة بصورة كبيرة على التجارة الإلكترونية في معاملاتها. يمثل وجود دليل للتوعية بأمن المعلومات لدى المنشأة مثالًا لأي من أنواع الضوابط الآتية؟",
+    "choicesAr": [
+      "وقائية.",
+      "كاشفة.",
+      "تصحيحية.",
+      "رقابة الامتثال."
+    ],
+    "explanationAr": "الضوابط الوقائية تدابير تُتخذ مسبقًا للحد من احتمال وقوع المشكلات المتوقعة أثناء أداء النشاط. ويستهدف إعداد دليل للتوعية بأمن المعلومات استباق هذه المشكلات، ولذلك يعد مثالًا للرقابة الوقائية ضمن البدائل المعروضة. وقد يكون للدليل أيضًا دور توجيهي، ولا يثبت مجرد وجوده أن الموظفين يطبقونه أو أن الضابط يعمل بفعالية."
   },
   {
     "unit": 18,
@@ -1323,7 +1811,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Four common methods of testing are inquiry, observation,\ninspection, and re-performance. Re-performance involves\nperforming the internal control again to assess its accuracy\nand effectiveness.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل إحدى وسائل اختبار كفاية الرقابة الداخلية؟",
+    "choicesAr": [
+      "الأتمتة الروبوتية للعمليات.",
+      "إعادة الأداء.",
+      "التحليل الاستكشافي للبيانات.",
+      "التوثيق."
+    ],
+    "explanationAr": "من الطرق الشائعة لاختبار الرقابة الاستفسار والملاحظة والفحص وإعادة الأداء. وتعني إعادة الأداء أن ينفذ المراجع الضابط بصورة مستقلة مرة أخرى لتقييم دقته وفعاليته."
   },
   {
     "unit": 18,
@@ -1340,7 +1836,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The severity of the deficiency must be assessed to determine\nits possible effects. The severity and magnitude of the\npossible effects indicate the urgency of the response.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات الآتية غير صحيحة بشأن معالجة أوجه القصور في الرقابة الداخلية؟",
+    "choicesAr": [
+      "الخطوة الأولى هي تحديد السبب الجذري للقصور.",
+      "ليس من الضروري تقييم جسامة القصور.",
+      "قد تتضمن خطة معالجة أوجه القصور تدريبًا إضافيًا للموظفين.",
+      "قد يساعد الاستثمار في تقنية جديدة على معالجة أوجه القصور."
+    ],
+    "explanationAr": "يجب تقييم جسامة القصور لتحديد آثاره المحتملة. وتساعد جسامة هذه الآثار وحجمها على تحديد مدى إلحاح المعالجة وأولوياتها. وقد يلزم اتخاذ إجراء احتواء عاجل بالتوازي مع تحليل الأسباب الجذرية، ثم إعادة اختبار الضابط بعد المعالجة."
   },
   {
     "unit": 18,
@@ -1357,7 +1861,15 @@
     ],
     "answerIndex": 3,
     "explanation": "System flowcharts provide an overall view of the inputs,\nprocesses, and outputs of a system. If internal control is\ncomplex, the auditor may use flowcharts, questionnaires, or\ndecision tables to document the understanding of internal\ncontrol. However, tests of controls (tests of operating\neffectiveness) are concerned with (1) the manner in which\ncontrols were applied, (2) the consistency of application, (3) by\nwhom or by what means they were applied, (4) whether the\ncontrols depend on other controls (indirect controls), and\n(5) the time or period for which the auditor intends to rely on\nthe controls.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يوفر عادة أقل قدر من التأكيد بشأن الفعالية التشغيلية لنشاط رقابي داخلي؟",
+    "choicesAr": [
+      "الاستفسار من موظفي العميل.",
+      "فحص المستندات والتقارير.",
+      "ملاحظة موظفي العميل.",
+      "إعداد خرائط تدفق النظام."
+    ],
+    "explanationAr": "تعرض خرائط تدفق النظام صورة عامة للمدخلات والعمليات والمخرجات، وقد يستخدم المراجع الخرائط أو الاستبيانات أو جداول القرارات لتوثيق فهمه للرقابة الداخلية المعقدة. لكن اختبارات الرقابة المتعلقة بالفعالية التشغيلية تهتم بما يلي: (1) كيفية تطبيق الضوابط، (2) اتساق تطبيقها، (3) من نفذها أو الوسيلة المستخدمة في تنفيذها، (4) اعتمادها على ضوابط أخرى غير مباشرة، (5) الوقت أو الفترة التي ينوي المراجع الاعتماد فيها عليها. ومجرد إعداد خريطة تدفق ليس دليلًا كافيًا على تشغيل الضابط فعليًا."
   },
   {
     "unit": 18,
@@ -1374,7 +1886,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Observation is looking at a process or procedure (control\nactivities) being performed to identify weaknesses, if any. One\npossible weakness may be a simple failure to apply a properly\ndesigned control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي وسائل الاختبار الآتية يُرجح أن تساعد على تحديد ما إذا كانت ضوابط المنشأة مصممة بصورة سليمة ويجري اتباعها لمنع الأحداث غير المرغوب فيها أو اكتشافها وتصحيحها؟",
+    "choicesAr": [
+      "الاستفسار من موظفي المنشأة عن الضوابط.",
+      "إجراء إجراءات تحليلية باستخدام بيانات مجمعة بدرجة كبيرة.",
+      "فحص المستندات المؤيدة لعينة من المعاملات.",
+      "ملاحظة موظفي المنشأة أثناء تطبيق الضوابط."
+    ],
+    "explanationAr": "الملاحظة هي مشاهدة عملية أو إجراء رقابي أثناء تنفيذه لتحديد أوجه الضعف إن وجدت، ومنها عدم تطبيق ضابط مصمم بصورة سليمة. وتعد الملاحظة أفضل البدائل في هذه المسألة لأنها ترتبط بالتطبيق الفعلي، لكنها بمفردها لا تثبت استمرار الفعالية طوال الفترة ولا تغني عن تقييم التصميم وأدلة الاختبار الأخرى."
   },
   {
     "unit": 18,
@@ -1425,7 +1945,15 @@
     ],
     "answerIndex": 0,
     "explanation": "To test the effectiveness of controls, common methods are\ninquiry, observation, inspection, recalculation, and\nreperformance of a control. Thus, observing an entity’s\nemployee prepare the schedule of past due accounts\nreceivable provides evidence of the effectiveness of certain\ncontrols over accounts receivable.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي اختبارات الذمم المدينة الآتية يُرجح أن يساعد على تحديد فعالية الضوابط المتعلقة بها؟",
+    "choicesAr": [
+      "ملاحظة أحد موظفي المنشأة أثناء إعداد جدول الذمم المدينة المتأخرة.",
+      "إرسال طلبات تأكيد إلى عملاء المنشأة الرئيسيين للتحقق من وجود الذمم المدينة.",
+      "فحص تحليل الذمم المدينة بحثًا عن الأرصدة غير المعتادة.",
+      "مقارنة مصروف الديون غير القابلة للتحصيل بالذمم التي تعذر تحصيلها فعليًا."
+    ],
+    "explanationAr": "تشمل الطرق الشائعة لاختبار فعالية الضوابط الاستفسار والملاحظة والفحص وإعادة الحساب وإعادة أداء الضابط. وتوفر ملاحظة الموظف أثناء إعداد جدول الذمم المتأخرة دليلًا يتعلق بتشغيل الضوابط المعنية. أما تأكيد أرصدة العملاء فهو في الأصل إجراء للتحقق من الأرصدة، ولا يثبت وحده الفعالية التشغيلية للضابط."
   },
   {
     "unit": 18,
@@ -1442,7 +1970,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Other tests should be used in combination with inquiry to\ndetermine the operating effectiveness of controls. Thus,\ninquiry by itself is not sufficient. Accordingly, inquiry combined\nwith inspection, recalculation, or reperformance may be\npreferable to inquiry and observation. An observation is\nrelevant only at a moment in time. Reperformance is\nperforming a control again to assess its accuracy and\neffectiveness.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قد تشمل اختبارات فعالية الضوابط أيًا مما يلي؟",
+    "choicesAr": [
+      "التحليل.",
+      "المصادقات الخارجية.",
+      "إعادة الأداء.",
+      "المقارنة."
+    ],
+    "explanationAr": "ينبغي الجمع بين الاستفسار واختبارات أخرى لتحديد الفعالية التشغيلية للضوابط؛ فالاستفسار وحده غير كافٍ. وقد يكون الجمع بين الاستفسار والفحص أو إعادة الحساب أو إعادة الأداء أنسب من الاقتصار على الاستفسار والملاحظة. وتعكس الملاحظة لحظة تنفيذ محددة. أما إعادة الأداء فهي تنفيذ الضابط بصورة مستقلة مرة أخرى لتقييم دقته وفعاليته."
   },
   {
     "unit": 18,
@@ -1459,7 +1995,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Tests of controls are directed toward operating effectiveness.\nThey include (1) inquiries of entity personnel (e.g., a\nquestionnaire completed by an employee in the receiving\ndepartment); (2) inspection of documents, reports, and\nelectronic files indicating performance of the controls;\n(3) observation of the application of the controls; and\n(4) reperformance of the controls.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يُرجح أخذه في الاعتبار ضمن إجراءات تحديد ما إذا كانت الضوابط الداخلية تعمل بفعالية؟",
+    "choicesAr": [
+      "خطاب إقرارات الإدارة الذي يؤيد تسعير المخزون.",
+      "استبيان تكمله موظفة في قسم الاستلام عن واجباتها ومسؤولياتها.",
+      "ردود المحامين على استفسارات المراجع.",
+      "مصادقات الذمم المدينة التي تتحقق من أرصدة الحسابات."
+    ],
+    "explanationAr": "تستهدف اختبارات الرقابة تقييم الفعالية التشغيلية، وتشمل: (1) الاستفسار من موظفي المنشأة، مثل استبيان موظفة الاستلام؛ (2) فحص المستندات والتقارير والملفات الإلكترونية التي تدل على تنفيذ الضوابط؛ (3) ملاحظة تطبيق الضوابط؛ (4) إعادة أداء الضوابط. والاستبيان وسيلة للاستفسار، لكنه لا يكفي بمفرده لإثبات الفعالية التشغيلية، بل ينبغي دعمه بأدلة مناسبة أخرى."
   },
   {
     "unit": 18,
@@ -1476,7 +2020,15 @@
     ],
     "answerIndex": 1,
     "explanation": "When documentary evidence does not exist, tests of the\neffectiveness of the operation of controls may involve such\nmethods as observation, inquiry, or computer-assisted\ntechniques. Inquiry alone, however, does not ordinarily\nprovide sufficient appropriate evidence to support the\nconclusion that the control is operating effectively.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قد لا تتوافر أدلة مستندية لبعض الضوابط، مثل توزيع الصلاحيات والمسؤوليات. بأي الوسائل الآتية يُرجح أن يختبر المراجع هذه الضوابط؟",
+    "choicesAr": [
+      "الوسائل المعانة بالحاسوب والحصول على أدلة مؤيدة.",
+      "الملاحظة والاستفسار.",
+      "الفحص والتحقق من المستندات المؤيدة.",
+      "المصادقة وإعادة الحساب."
+    ],
+    "explanationAr": "عند غياب الأدلة المستندية، قد تشمل اختبارات الفعالية التشغيلية للضوابط الملاحظة والاستفسار أو التقنيات المعانة بالحاسوب بحسب طبيعة الضابط. لكن الاستفسار وحده لا يوفر عادة أدلة مراجعة كافية ومناسبة تدعم الاستنتاج بأن الضابط يعمل بفعالية."
   },
   {
     "unit": 18,
@@ -1493,7 +2045,15 @@
     ],
     "answerIndex": 1,
     "explanation": "When documentary evidence does not exist, tests of the\neffectiveness of the operation of controls may involve such\nmethods as observation, inquiry, or computer-assisted\ntechniques. Inquiry alone, however, does not ordinarily\nprovide sufficient appropriate evidence to support the\nconclusion that the control is operating effectively.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ترغب منشأة في تقييم تصميم الضوابط واختبارها فيما يتعلق بإجراءات المدفوعات النقدية. إذا لم تترك هذه الضوابط مسارًا من الأدلة المستندية، فما وسائل الاختبار الأكثر احتمالًا؟",
+    "choicesAr": [
+      "المصادقة والملاحظة.",
+      "الملاحظة والاستفسار.",
+      "الإجراءات التحليلية والمصادقة.",
+      "الاستفسار والإجراءات التحليلية."
+    ],
+    "explanationAr": "عند غياب الأدلة المستندية، قد تستخدم الملاحظة والاستفسار أو التقنيات المعانة بالحاسوب لاختبار الفعالية التشغيلية للضوابط بحسب طبيعتها. ولا يكفي الاستفسار وحده عادة لتوفير أدلة كافية ومناسبة تدعم الاستنتاج بأن الضابط يعمل بفعالية."
   },
   {
     "unit": 18,
@@ -1510,7 +2070,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The following tests of control activities are presented in the\norder of their efficacy in determining effectiveness (least to\nmost): (1) inquiry, (2) observation, (3) inspection of relevant\ndocumentation, and (4) reperformance of a control. Inquiry\nalone cannot provide sufficient support for a conclusion about\nthe effectiveness of a control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي إجراءات المراجعة الآتية ينبغي الجمع بينه وبين إجراءات مراجعة أخرى عند استخدامه لاختبار الفعالية التشغيلية للضوابط؟",
+    "choicesAr": [
+      "الملاحظة.",
+      "الفحص.",
+      "الاستفسار.",
+      "إعادة الأداء."
+    ],
+    "explanationAr": "يعرض المصدر ترتيبًا تعليميًا لوسائل اختبار أنشطة الرقابة من الأقل إلى الأكثر قوة في الاستدلال على الفعالية: (1) الاستفسار، (2) الملاحظة، (3) فحص المستندات ذات الصلة، (4) إعادة أداء الضابط. ولا يوفر الاستفسار وحده دعمًا كافيًا للاستنتاج بشأن فعالية الضابط. وتعتمد قوة كل دليل ومدى كفايته على طبيعة الضابط والمخاطر والفترة محل الاختبار، وليس على ترتيب ثابت في جميع الحالات."
   },
   {
     "unit": 18,
@@ -1527,7 +2095,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A hash total of employee numbers would detect such a\nsubstitution although the termination had not yet been\nrecorded. A hash total is an otherwise meaningless control\ntotal, such as the total of employee numbers or invoice\nnumbers, that is used to verify data. Thus, the hash total for\nthe employee listing by the personnel department could be\ncompared with the total generated during the payroll run.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في بيئة معالجة الرواتب الآلية، استبدل مدير قسم بطاقة وقت لموظف انتهت خدمته ببطاقة لموظف وهمي له معدل الأجر نفسه وساعات العمل نفسها. ما أفضل تقنية رقابية لاكتشاف هذا التصرف باستخدام أرقام تعريف الموظفين؟",
+    "choicesAr": [
+      "إجمالي الدفعة.",
+      "عدد السجلات.",
+      "إجمالي رقابي لأرقام التعريف (Hash Total).",
+      "فحص لاحق."
+    ],
+    "explanationAr": "قد يكشف جمع أرقام تعريف الموظفين هذا الاستبدال حتى لو لم يسجل انتهاء الخدمة بعد، بشرط اختلاف الرقمين ووجود كشف مرجعي مستقل. وإجمالي Hash Total هو مجموع رقابي لأرقام لا يكون لمجموعها معنى مالي، مثل أرقام الموظفين أو الفواتير. ويمكن مقارنة مجموع أرقام كشف الموارد البشرية بالمجموع الناتج عن معالجة الرواتب. ولا يضمن هذا الأسلوب اكتشاف جميع التغييرات المتعددة، ولا يقصد به دالة التجزئة التشفيرية."
   },
   {
     "unit": 18,
@@ -1544,7 +2120,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A control total is an application control that may consist of a\ncount of the number of records processed at different stages\nof the operation. Comparison of the counts indicates whether\nall records have been processed or some have been added. A\ncontrol total might also consist of a total of one information\nfield for all records processed, such as the total sales dollars\nfor a batch of sales invoices. A limit or reasonableness check\ntests whether the value of a field falls outside a prescribed\nrange. The range may be stated in terms of an upper limit,\nlower limit, or both. The loss, addition, etc., of data may result\nin an unreasonable value. A sequence test verifies the\nordering of records and may therefore detect various\nanomalies.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من خطوات تقييم مخاطر الرقابة في نظام معلومات محوسب تحديد الضوابط اللازمة لمنع فقد البيانات أو إضافتها أو تكرارها أو تعديلها أثناء المعالجة. أي مما يلي يمثل مثالًا لهذه الضوابط؟",
+    "choicesAr": [
+      "اعتماد البيانات والموافقة عليها في أقسام المستخدمين وفحصها بواسطة مجموعات رقابة البيانات.",
+      "مراجعة مخرجات البيانات بواسطة مجموعات رقابة البيانات.",
+      "استخدام تسميات الملفات الخارجية والداخلية.",
+      "استخدام المجاميع الرقابية واختبارات الحدود والمعقولية والتسلسل."
+    ],
+    "explanationAr": "قد يتكون الإجمالي الرقابي، وهو ضابط تطبيقي، من عدد السجلات المعالجة في مراحل مختلفة. وتساعد مقارنة الأعداد على تحديد ما إذا كانت السجلات قد عولجت بالكامل أو أضيفت إليها سجلات. وقد يكون الإجمالي مجموع قيم حقل محدد، مثل قيمة مبيعات دفعة من الفواتير. ويفحص اختبار الحدود أو المعقولية ما إذا كانت قيمة الحقل تقع خارج نطاق محدد بحد أعلى أو أدنى أو كليهما. وقد يؤدي فقد البيانات أو إضافتها إلى قيمة غير معقولة. ويتحقق اختبار التسلسل من ترتيب السجلات وقد يكشف حالات غير طبيعية. وتختلف وظيفة الضابط الوقائية أو الكاشفة بحسب توقيت تطبيقه وكيفيته."
   },
   {
     "unit": 18,
@@ -1561,7 +2145,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Trojan horses and worms are threats to computerized\nsystems. Data theft is a threat to any system. Serendipity is\nessentially a nonsense answer in that the word means the\nfortunate discovery of something good.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي لا يمثل تهديدًا لنظم المعلومات؟",
+    "choicesAr": [
+      "برامج حصان طروادة.",
+      "الديدان الحاسوبية.",
+      "سرقة البيانات.",
+      "الاكتشاف السعيد بالمصادفة."
+    ],
+    "explanationAr": "تمثل برامج حصان طروادة والديدان تهديدات للنظم المحوسبة، كما تمثل سرقة البيانات تهديدًا لأي نظام. أما الاكتشاف السعيد بالمصادفة (Serendipity) فلا يشير في هذا السياق إلى تهديد أمني."
   },
   {
     "unit": 18,
@@ -1595,7 +2187,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A database management system’s software includes security\nfeatures. Thus, a specified user’s access may be limited to\ncertain data fields or logical views depending on the\nindividual’s assigned duties. A logical view consists of the\nfields available to a given user, function, or application. It may\ninclude all or part of a physical data file or a combination of\nfields from multiple physical data files.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "للرقابة السليمة على الوصول إلى ملفات قواعد البيانات المحاسبية، ينبغي لمسؤول قاعدة البيانات ضمان وجود خصائص تتيح:",
+    "choicesAr": [
+      "الوصول إلى ملفات قاعدة البيانات للقراءة فقط.",
+      "التحديث من خلال أدوات ذات امتيازات مرتفعة.",
+      "الوصول فقط إلى طرق العرض المنطقية المصرح بها.",
+      "تحديث المستخدمين لملفات تعريف صلاحياتهم."
+    ],
+    "explanationAr": "تتضمن نظم إدارة قواعد البيانات خصائص أمنية تتيح قصر وصول مستخدم معين على حقول أو طرق عرض منطقية محددة وفق واجباته. وتشمل طريقة العرض المنطقية الحقول المتاحة لمستخدم أو وظيفة أو تطبيق، وقد تتضمن جزءًا من ملف بيانات فعلي أو كله أو تجمع حقولًا من ملفات متعددة. وينبغي تطبيق مبدأ الحد الأدنى من الصلاحيات وإنفاذ القيود على مستوى قاعدة البيانات أو طبقة الوصول الموثوقة."
   },
   {
     "unit": 18,
@@ -1612,7 +2212,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Input controls provide assurance that data submitted for\nprocessing are authorized, complete, and accurate. A hash\ntotal is an example of a data input validation routine for batch\nprocessing. A hash total is a control total without a defined\nmeaning, such as the total of employee numbers or invoice\nnumbers, that is used to verify the completeness of data.\nThus, the hash total for the employee listing by the personnel\ndepartment could be compared with the total generated during\nthe processing run.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يدخل ضمن إجراءات التحقق من صحة مدخلات البيانات في معالجة الدفعات؟",
+    "choicesAr": [
+      "سجلات الأجهزة الطرفية.",
+      "كلمات المرور.",
+      "المجاميع الرقابية لأرقام التعريف (Hash Totals).",
+      "ضوابط النسخ الاحتياطي."
+    ],
+    "explanationAr": "تساعد ضوابط المدخلات على توفير تأكيد معقول بأن البيانات المقدمة للمعالجة معتمدة وكاملة ودقيقة. ومن أمثلتها المجموع الرقابي لأرقام التعريف، وهو مجموع لا يحمل معنى ماليًا في ذاته، مثل مجموع أرقام الموظفين أو الفواتير، ويستخدم للتحقق من اكتمال البيانات. ويمكن مقارنة مجموع أرقام كشف الموارد البشرية بمجموع الأرقام الناتج عن تشغيل المعالجة. ولا يثبت تطابق المجموع وحده خلو البيانات من جميع الأخطاء."
   },
   {
     "unit": 18,
@@ -1629,7 +2237,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A completeness test checks that all data elements are entered\nbefore processing. An interactive system can be programmed\nto notify the user to enter the number before accepting the\nreceiving report.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أدخل موظف قسم الاستلام بيانات شحنة من جهاز طرفي بعيد، لكنه أغفل عن غير قصد رقم أمر الشراء. ما أفضل ضابط آلي لاكتشاف هذا الخطأ؟",
+    "choicesAr": [
+      "إجمالي الدفعة.",
+      "اختبار الاكتمال.",
+      "اختبار التسلسل.",
+      "اختبار المعقولية."
+    ],
+    "explanationAr": "يتحقق اختبار الاكتمال من إدخال جميع عناصر البيانات المطلوبة قبل المعالجة. ويمكن برمجة النظام التفاعلي لإشعار المستخدم بضرورة إدخال رقم أمر الشراء قبل قبول تقرير الاستلام."
   },
   {
     "unit": 18,
@@ -1646,7 +2262,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Input controls provide reasonable assurance that processing\nhas been performed as intended for the particular application.\nA hash total is an input control. A hash total is a control total\nwithout a defined meaning, such as the total of employee\nnumbers or invoice numbers, that is used to verify the\ncompleteness of data.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي مثال لضابط مدخلات في تطبيق يعمل بمعالجة الدفعات؟",
+    "choicesAr": [
+      "مجاميع الرقابة بين عمليات التشغيل المتتابعة.",
+      "قوائم الأخطاء.",
+      "إجراءات الكتابة المزدوجة.",
+      "المجاميع الرقابية لأرقام التعريف (Hash Totals)."
+    ],
+    "explanationAr": "توفر ضوابط المدخلات تأكيدًا معقولًا بشأن سلامة البيانات الداخلة للمعالجة وفق متطلبات التطبيق. ومن أمثلتها المجموع الرقابي لأرقام التعريف، مثل مجموع أرقام الموظفين أو الفواتير، وهو مجموع لا يحمل معنى ماليًا ويستخدم للتحقق من اكتمال البيانات. ولا يكفي وحده لإثبات صحتها الكاملة."
   },
   {
     "unit": 18,
@@ -1663,7 +2287,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A functional separation of EDP activities is necessary. A\nprogrammer designs program flowcharts and writes the\ncomputer programs as required by the system. Once the\nprogram has been debugged and the documentation\nprepared, the programmer should have no further access to it\nor to data files. A librarian is responsible for permitting only\ncomputer operators, not programmers, to have access to\nprograms.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الحالات الآتية تمثل ضعفًا في الرقابة الداخلية لنظام محوسب؟",
+    "choicesAr": [
+      "تخضع جميع تغييرات البرامج التطبيقية لاعتماد الإدارة وموافقتها.",
+      "توجد ضوابط لضمان دقة معالجة الملفات والتقارير وسلامتها.",
+      "توجد ضوابط لحماية ملفات البيانات من الوصول أو التعديل أو الإتلاف غير المصرح به.",
+      "يملك المبرمجون صلاحية تغيير البرامج وملفات البيانات عند اكتشاف خطأ."
+    ],
+    "explanationAr": "يتطلب الضبط السليم فصل وظائف معالجة البيانات الإلكترونية. يصمم المبرمج البرامج ويكتبها ويختبرها ويوثقها. وبعد اعتمادها ينبغي فصل أعمال التطوير عن تشغيل بيئة الإنتاج وحيازة بياناتها، وألا يحصل المطور على صلاحيات تعديل غير خاضعة للرقابة. وفي النموذج التقليدي يتولى أمين مكتبة البرامج إتاحة البرامج لمشغلي الحاسوب وفق الصلاحيات. ويمكن في النظم الحديثة تنفيذ هذا الهدف بموافقات مستقلة، وصلاحيات مؤقتة ومقيدة عند الضرورة، وسجلات تدقيق لعمليات النشر والتغيير."
   },
   {
     "unit": 18,
@@ -1697,7 +2329,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A comprehensive computer security plan should be developed\nto safeguard physical facilities and hardware and provide for\nthe privacy and integrity of data. Such a plan assists\nmanagement in ensuring that benefits exceed costs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل أفضل سبب لإعداد خطة لأمن الحاسوب؟",
+    "choicesAr": [
+      "تحديد جميع التهديدات المحتملة المرتبطة بمعدات معالجة البيانات.",
+      "ضمان التعافي من الضرر المرتبط بأي تهديد محدد.",
+      "اختيار مجموعة سياسات وإجراءات رقابية تحقق أفضل توازن بين أمن الحاسوب والتكلفة.",
+      "ضمان أقسام المستخدمين وجود السياسات الرقابية وأمان ملفات بياناتهم."
+    ],
+    "explanationAr": "ينبغي إعداد خطة شاملة لأمن الحاسوب لحماية المنشآت المادية والأجهزة والمحافظة على خصوصية البيانات وسلامتها. وتساعد الخطة الإدارة على موازنة منافع الضوابط وتكاليفها وفق المخاطر، مع مراعاة الالتزامات النظامية والحدود المقبولة للمخاطر، دون ضمان اكتشاف جميع التهديدات أو التعافي من كل ضرر."
   },
   {
     "unit": 18,
@@ -1714,7 +2354,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Arithmetic proof checks (recalculations) are performed by edit\nroutines before data are processed. A simple example is\ncomparing total debits and total credits or the vendor number\nwith the number for an accounts payable payment.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي مثال لفحص التحقق الداخلي من صحة البيانات؟",
+    "choicesAr": [
+      "التأكد من توزيع المخرجات على الأشخاص المناسبين.",
+      "متابعة عمل المبرمجين.",
+      "جمع إحصاءات دقيقة للمعاملات التاريخية أثناء جمع البيانات.",
+      "إعادة حساب مبلغ للتأكد من دقته."
+    ],
+    "explanationAr": "تجري إجراءات التحقق الحسابي إعادة الحساب قبل معالجة البيانات أو اعتمادها. ومن الأمثلة مقارنة مجموع المدين بمجموع الدائن. أما مطابقة رقم المورد برقم المورد المرتبط بمدفوعات الذمم الدائنة فهي مثال للتحقق المرجعي من البيانات، وليست إعادة حساب مبلغ."
   },
   {
     "unit": 18,
@@ -1731,7 +2379,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A check digit, or self-checking number, is an input control to\ndetermine if an error might have been made on an\nidentification number. The digit is an extra number on the end\nof the identification number (creating a new ID number) that is\ncalculated by an algorithm on the original part of the ID\nnumber. If the ID is miskeyed, the algorithm will produce a\nnumber different from the check digit and an error will be\ndetected and reported.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الضوابط الآتية مصمم لاكتشاف الأخطاء عند نقطة إدخال البيانات؟",
+    "choicesAr": [
+      "إجمالي الدفعة.",
+      "عدد السجلات.",
+      "رقم التحقق الذاتي.",
+      "نقاط الاستعادة."
+    ],
+    "explanationAr": "رقم التحقق (Check Digit) ضابط إدخال يساعد على اكتشاف أخطاء كتابة أرقام التعريف. وهو رقم إضافي يحسب بخوارزمية استنادًا إلى الجزء الأصلي من رقم التعريف. وعند الإدخال يعاد حساب الرقم ومقارنته برقم التحقق المقدم؛ فإذا اختلفا يكتشف النظام الخطأ ويبلغ عنه. ولا تكتشف جميع خوارزميات التحقق كل أنواع الأخطاء، ولا يثبت تطابق الرقم أن المعاملة معتمدة."
   },
   {
     "unit": 18,
@@ -1748,7 +2404,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Complete, up-to-date documentation of all programs and\nassociated operating procedures is necessary for efficient\noperation of a computer installation. Maintenance of programs\nis important to provide for continuity and consistency of data\nprocessing services to users. Program documentation (the\nprogram run manual) consists of problem statements, systems\nflowcharts, operating instructions, record lay-outs, program\nflowcharts, program listings, test data, and approval and\nchange sheets.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "توثيق البرامج ضابط يهدف أساسًا إلى ضمان أن:",
+    "choicesAr": [
+      "يتمكن المبرمجون من الوصول إلى مكتبة الأشرطة أو المعلومات في ملفات الأقراص.",
+      "لا ترتكب البرامج أخطاء حسابية.",
+      "تظل البرامج محدثة وتؤدي الوظائف المقصودة منها.",
+      "تكون البيانات قد أُدخلت وعولجت."
+    ],
+    "explanationAr": "يساعد التوثيق الكامل والمحدث للبرامج وإجراءات التشغيل المرتبطة بها على كفاءة تشغيل النظام وصيانته واستمرارية خدمات معالجة البيانات واتساقها. وقد يشمل دليل تشغيل البرنامج وصف المشكلة وخرائط تدفق النظام وتعليمات التشغيل وهياكل السجلات وخرائط تدفق البرامج وقوائم الشيفرة وبيانات الاختبار وسجلات الموافقات والتغييرات. ويدعم التوثيق صحة التشغيل والصيانة، لكنه لا يضمن وحده خلو البرامج من الأخطاء."
   },
   {
     "unit": 18,
@@ -1782,7 +2446,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Segregation of duties is important in any environment in which\ncontrol is a concern. In particular, programmers and computer\noperators should be kept separate because programmers\nhave the ability to modify programs, files, and controls. Thus,\nthey should not be allowed to also operate the computer.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في بيئة نظم المعلومات التي تستخدم الحواسيب المركزية، بين أي الوظيفتين الآتيتين يكون الفصل بين الواجبات أكثر أهمية؟",
+    "choicesAr": [
+      "المبرمجون وقادة المشاريع.",
+      "المبرمجون ومحللو النظم.",
+      "المبرمجون والمستخدمون.",
+      "المبرمجون ومشغلو الحاسوب."
+    ],
+    "explanationAr": "الفصل بين الواجبات مهم في البيئات التي تتطلب رقابة. وفي نموذج الحاسوب المركزي ينبغي فصل المبرمجين عن مشغلي الحاسوب لأن المبرمجين يستطيعون تعديل البرامج والملفات والضوابط. ويحد فصل تطوير البرامج عن تشغيلها في بيئة الإنتاج من التغييرات غير المعتمدة."
   },
   {
     "unit": 18,
@@ -1799,7 +2471,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Logical controls are used to determine whether a code\nnumber is compatible with the use to be made of the\ninformation requested. For example, a user may be authorized\nto enter only certain kinds of transaction data, to gain access\nonly to certain information, to have access to but not update\nfiles, or to use the system only during certain hours.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة نظامًا حاسوبيًا متصلًا بأجهزة طرفية في جميع الأقسام التشغيلية للاستعلام عن البيانات وتحديثها. ويحتاج كثير من الموظفين إلى استخدام هذه الأجهزة. ما الضابط الذي ينبغي تطبيقه لمنع الموظف من إجراء تغيير غير مصرح به في سجلات لا تتعلق بوظيفته؟",
+    "choicesAr": [
+      "تقييد الوصول المادي إلى الأجهزة الطرفية.",
+      "إنشاء رموز مستخدمين وكلمات مرور.",
+      "استخدام اختبارات صلاحية البيانات.",
+      "تطبيق ضوابط الوصول المنطقي على المعاملات أو الاستعلامات التي يدخلها المستخدم."
+    ],
+    "explanationAr": "تحدد ضوابط الوصول المنطقي مدى توافق صلاحيات هوية المستخدم مع الاستخدام المطلوب. فقد يسمح للمستخدم بإدخال أنواع محددة من المعاملات أو الوصول إلى معلومات معينة أو قراءة ملفات دون تحديثها أو استخدام النظام خلال أوقات محددة. وتختلف المصادقة على الهوية عن التفويض بتنفيذ العمليات وفق مبدأ الحد الأدنى من الصلاحيات."
   },
   {
     "unit": 18,
@@ -1816,7 +2496,15 @@
     ],
     "answerIndex": 1,
     "explanation": "In validity tests, values entered into the system are compared\nagainst master files of valid data. In this case, a master file of\nall zip codes recognized in the U.S. is held in memory and\neach time a clerk enters data in the zip code field, the clerk’s\nentry is compared to the list of valid values. If the zip code\nentered does not match any entry in the master file, data entry\nis halted and the clerk is advised to reenter the data.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أدخل موظف رمزًا بريديًا غير موجود عند تسجيل عنوان الفوترة لعميل جديد في قاعدة بيانات الشركة المحوسبة، فأعيدت فاتورة الشهر الأول إلى الشركة. أي الضوابط الآتية يُرجح أن يكشف الخطأ عند الإدخال؟",
+    "choicesAr": [
+      "اختبار الحدود.",
+      "اختبار الصلاحية.",
+      "اختبار التكافؤ.",
+      "اختبار عدد السجلات."
+    ],
+    "explanationAr": "تقارن اختبارات الصلاحية القيم المدخلة بالملفات المرجعية التي تحتوي على القيم المعتمدة. وفي هذه المسألة يقارن النظام الرمز البريدي المدخل بقائمة الرموز البريدية الصحيحة في الولايات المتحدة. وإذا لم يوجد تطابق، يرفض النظام الإدخال ويطلب تصحيحه. ويلزم تحديث القائمة المرجعية، كما أن وجود الرمز في القائمة لا يثبت وحده صحة عنوان العميل."
   },
   {
     "unit": 18,
@@ -1833,7 +2521,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Segregation of duties is a general control that is vital in a\ncomputerized environment. Some segregation of duties\ncommon in noncomputerized environments may not be\nfeasible in a computer environment. However, certain tasks\nshould not be combined. Systems analysts, for example,\nshould be separate from programmers and computer\noperators. Programmers design, write, test, and document\nspecific programs required by the system developed by the\nanalysts. Both programmers and analysts may be able to\nmodify programs, data files, and controls and should therefore\nhave no access to computer equipment and files or to copies\nof programs used in production. Operators should not be\nassigned programming duties or responsibility for systems\ndesign and should have no opportunity to make changes in\nprograms and systems.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند تنظيم وظيفة نظم المعلومات، أي أوجه الفصل بين الواجبات الآتية هو الأهم؟",
+    "choicesAr": [
+      "عدم السماح لأمين مكتبة البيانات بالمساعدة في عمليات معالجة البيانات.",
+      "ضمان عدم وصول المسؤولين عن برمجة النظام إلى عمليات معالجة البيانات في بيئة الإنتاج دون ضوابط مستقلة.",
+      "وجود مسؤول مستقل عن المعلومات على أعلى مستوى تنظيمي خارج الوظيفة المحاسبية.",
+      "تخصيص مبرمجين لصيانة البرامج الخدمية يختلفون عن مبرمجي التطبيقات."
+    ],
+    "explanationAr": "الفصل بين الواجبات ضابط عام مهم في البيئة المحوسبة. وقد يتعذر تطبيق بعض صور الفصل التقليدية، لكن ينبغي فصل المهام غير المتوافقة. وفي النموذج التقليدي يفصل محللو النظم عن المبرمجين والمشغلين؛ ويصمم المبرمجون البرامج ويكتبونها ويختبرونها ويوثقونها. ولأن المطورين والمحللين قد يتمكنون من تعديل البرامج والبيانات والضوابط، ينبغي منع الوصول غير الخاضع للرقابة إلى برامج وبيانات الإنتاج. ولا ينبغي أن يتمكن المشغلون من تغيير البرامج والنظم دون اعتماد. وفي البيئات الحديثة يحقق الهدف بفصل الصلاحيات والمراجعة المستقلة والنشر المعتمد."
   },
   {
     "unit": 18,
@@ -1850,7 +2546,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Check digits, limit checks, field checks, and sign tests are all\nexamples of input controls.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من الضوابط المهمة في نظم المعلومات المحاسبية الآلية أرقام التحقق واختبارات الحدود وفحوص الحقول واختبارات الإشارة. كيف تصنف هذه الضوابط؟",
+    "choicesAr": [
+      "ضوابط التحقق من المجاميع الرقابية.",
+      "جمع أرقام التعريف (Hash Totals).",
+      "ضوابط التحقق من صلاحية الوصول إلى البيانات.",
+      "ضوابط المدخلات."
+    ],
+    "explanationAr": "تعد أرقام التحقق واختبارات الحدود وفحوص الحقول واختبارات الإشارة أمثلة لضوابط المدخلات التي تتحقق من صحة البيانات قبل قبولها للمعالجة."
   },
   {
     "unit": 18,
@@ -1867,7 +2571,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Viruses are computer programs that propagate themselves\nfrom one computer to another without the user’s knowledge.\nTrojan horses are voluntarily installed on a computer by the\nuser because they are masquerading as programs the user\nwants. The Trojan horse contains codes that allow a hacker to\nlater take over the computer or retrieve sensitive data from the\ncomputer.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يختلف الفيروس الحاسوبي عن برنامج حصان طروادة في أن الفيروس يستطيع:",
+    "choicesAr": [
+      "إفساد البيانات.",
+      "تعديل تعليمات البرمجة.",
+      "نسخ نفسه.",
+      "حذف الملفات القابلة للتنفيذ."
+    ],
+    "explanationAr": "الخاصية المميزة للفيروس الحاسوبي هي قدرته على نسخ نفسه بإصابة ملفات أو برامج مضيفة، وقد ينتشر إلى أجهزة أخرى. أما حصان طروادة فيتخفى في هيئة برنامج يبدو مشروعًا أو مرغوبًا وقد ينفذ وظائف ضارة مثل الوصول غير المصرح به إلى البيانات. ولا يشترط أن يثبت المستخدم البرنامج عمدًا، كما قد تجمع البرمجيات الخبيثة بين أكثر من سلوك."
   },
   {
     "unit": 18,
@@ -1884,7 +2596,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The payroll distribution log containing a schedule of when\nchecks and reports are prepared with the names of individuals\nwho are to receive the report is an output control. Receiving\nchecks and reports are outputs, so the schedule of the\nreceipts of the reports is an output control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الإجراءات الآتية يعمل أساسًا كضابط مخرجات في معالجة رواتب الشركة؟",
+    "choicesAr": [
+      "تخصيص رقم فريد لكل دفعة من سجلات الوقت وتسجيله في سجل الدفعات.",
+      "إجراء تطبيق الرواتب اختبار حدود لإخضاع أي معاملة تتضمن أكثر من 80 ساعة عمل للمراجعة قبل المعالجة.",
+      "تخصيص تسميات داخلية وخارجية لملفات الرواتب يفحصها التطبيق قبل المعالجة.",
+      "احتواء سجل توزيع الرواتب على جدول مواعيد إعداد الشيكات والتقارير وأسماء الأشخاص المخولين باستلامها."
+    ],
+    "explanationAr": "يعد سجل توزيع الرواتب الذي يحدد مواعيد إعداد الشيكات والتقارير وأسماء مستلميها ضابط مخرجات، لأن الشيكات والتقارير نواتج للمعالجة، ويساعد السجل على تنظيم تسليمها إلى الأشخاص المخولين والتحقق من التوزيع."
   },
   {
     "unit": 18,
@@ -1901,7 +2621,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Physical controls limit physical access and environmental\ndamage to computer equipment and important documents. In\norder to protect access to hardware, the director should\nconsider limitation of physical access, since hardware is a\ntangible object.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يراجع مدير مركز بيانات الشركة الضوابط المتعلقة بالوصول إلى الأجهزة في مركز البيانات الواقع خارج المقر. أي الضوابط الآتية ينبغي النظر فيه أولًا لحماية الوصول إلى الأجهزة؟",
+    "choicesAr": [
+      "تقييد الوصول المادي.",
+      "ضوابط الوصول المنطقي.",
+      "الضوابط التطبيقية.",
+      "ضوابط المصادقة."
+    ],
+    "explanationAr": "تحد الضوابط المادية من الوصول الفعلي إلى أجهزة الحاسوب والمستندات المهمة ومن الأضرار البيئية. وبما أن الأجهزة أصول ملموسة، فإن تقييد الوصول المادي هو الضابط الأكثر مباشرة ضمن البدائل. ويمكن أن تدعم المصادقة على الهوية تنفيذ ضوابط الدخول المادي."
   },
   {
     "unit": 18,
@@ -1918,7 +2646,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Input controls provide reasonable assurance that data\nsubmitted for processing are (1) authorized, (2) complete, and\n(3) accurate. If the company had an input control that looked\nfor unreasonable amounts, it would have flagged the 400 as\nan unreasonable number before the data were processed into\nthe system. The input control would not have allowed this\namount.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "راجع محاسب الرواتب أحدث سجلات الرواتب واكتشف أن الشركة دفعت لأحد الموظفين عن 400 ساعة بدلًا من 40 ساعة عن طريق الخطأ. ما أفضل ضابط من البدائل لمنع خطأ مماثل؟",
+    "choicesAr": [
+      "ضابط معالجة يبرز المبلغ المرتفع بصورة غير معتادة.",
+      "ضابط معاملات ينشئ تقرير أخطاء.",
+      "ضابط مدخلات يتحقق من القيم غير المعقولة.",
+      "ضابط مخرجات يمنع طباعة شيك يتجاوز مبلغًا معينًا."
+    ],
+    "explanationAr": "توفر ضوابط المدخلات تأكيدًا معقولًا بأن البيانات المقدمة للمعالجة (1) معتمدة، (2) كاملة، (3) دقيقة. ولو استخدمت الشركة ضابط مدخلات يتحقق من القيم غير المعقولة، لأمكن للنظام الإشارة إلى 400 بوصفها قيمة غير معقولة قبل المعالجة ومنع قبولها وفق الحد المقرر، أو إحالتها لاعتماد استثناء مستقل."
   },
   {
     "unit": 18,
@@ -1969,7 +2705,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Physical controls limit physical access and environmental\ndamage to computer equipment and important documents.\nPhysical access can be accomplished through the use of a\nbiometric identification system.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أنهت شركة إنشاء منشأة حاسوبية جديدة. أي الإجراءات الآتية هو الأكثر مباشرة من بين البدائل للحد من الدخول غير المصرح به إلى المنشأة؟",
+    "choicesAr": [
+      "تشفير البيانات.",
+      "برامج التحكم في الوصول المنطقي.",
+      "ضوابط المدخلات.",
+      "نظام التحقق من الهوية بالقياسات الحيوية."
+    ],
+    "explanationAr": "تحد الضوابط المادية من الوصول الفعلي والأضرار البيئية التي قد تلحق بالأجهزة والمستندات المهمة. ويمكن استخدام القياسات الحيوية للتحقق من هوية الداخل ضمن نظام تقييد الدخول المادي. وتظل فعالية هذا النظام مرتبطة بتصميمه وضوابطه المكملة وحماية بيانات القياسات الحيوية."
   },
   {
     "unit": 18,
@@ -2003,7 +2747,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A virus is a computer program that propagates itself from one\ncomputer to another without the user’s knowledge. Many\ntypes of viruses are malicious and can cause great\ninconvenience and even loss of data to the user. A common\nway of spreading a virus is by email attachments or\ndownloads from other networks.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "سعيًا للمحافظة على قدرتها التنافسية والاستجابة للعملاء، ربطت شركة شبكاتها الحاسوبية الداخلية بشبكات خارجية عبر حاسوب مضيف. أي مما يلي يعد خطرًا مهمًا لهذه الممارسة؟",
+    "choicesAr": [
+      "قد لا تخضع الملفات المرفوعة لفحوص التحقق المناسبة.",
+      "قد لا تكون البيانات المحملة إلى الحواسيب الشخصية حديثة بما يكفي.",
+      "قد تتسلل الفيروسات إلى نظام أو أكثر من أنظمة الشركة.",
+      "قد ترتفع تكاليف صيانة البرمجيات على الحواسيب الشخصية."
+    ],
+    "explanationAr": "يمكن أن تتكاثر الفيروسات الحاسوبية بإصابة البرامج أو الملفات المضيفة وتنتقل إلى أجهزة أخرى. وقد تتسبب البرمجيات الخبيثة في تعطيل العمل أو فقد البيانات. ومن مسارات الانتقال المحتملة مرفقات البريد الإلكتروني والملفات المحملة من الشبكات الأخرى. وتساعد الضوابط متعددة الطبقات، مثل تقييد الوصول وفحص الملفات وتحديث الأنظمة، على الحد من المخاطر."
   },
   {
     "unit": 18,
@@ -2020,7 +2772,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The effects of computer viruses range from harmless\nmessages to complete destruction of all data within the\nsystem. A symptom of a virus would be the unexplained loss\nof or change to data.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد مؤشرًا محتملًا على وجود فيروس حاسوبي؟",
+    "choicesAr": [
+      "ارتفاعات متكررة في الجهد الكهربائي تتسبب في تلف الأجهزة.",
+      "فقدان البيانات أو تغيرها دون تفسير.",
+      "عدم كفاية خطط النسخ الاحتياطي والتعافي والطوارئ.",
+      "انتهاكات عديدة لحقوق النشر بسبب الاستخدام غير المصرح به للبرمجيات المشتراة."
+    ],
+    "explanationAr": "تتراوح آثار الفيروسات الحاسوبية بين رسائل غير ضارة وتلف واسع للبيانات. وقد يكون فقد البيانات أو تغيرها دون تفسير مؤشرًا على إصابة محتملة، لكنه لا يثبت وجود فيروس؛ إذ قد تنتج الأعراض نفسها عن أعطال أو أخطاء أو أسباب أخرى تستلزم التحقيق."
   },
   {
     "unit": 18,
@@ -2037,7 +2797,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The internal auditor can examine whether terminated\nemployees continue to access the network by finding\nemployees who are listed on the database access lists but\nhave been removed from current payroll lists.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقيّم المراجعون الداخليون في شركة ضوابط الوصول إلى الشبكة. ما أفضل مصدر للأدلة من بين البدائل للتحقق من عدم استمرار صلاحيات وصول الموظفين الذين انتهت خدماتهم؟",
+    "choicesAr": [
+      "مناقشة إجراءات إزالة كلمات المرور مع مسؤول قاعدة البيانات.",
+      "مراجعة برنامج التحكم في الوصول للتحقق من استخدام أحدث إصدار.",
+      "مراجعة سجلات الحاسوب للتحقق من محاولات الوصول.",
+      "مطابقة قوائم الرواتب الحالية مع قوائم صلاحيات الوصول إلى قاعدة البيانات."
+    ],
+    "explanationAr": "يمكن للمراجع مقارنة قوائم صلاحيات الوصول بقوائم الموظفين الحاليين لتحديد الحسابات التي بقيت مخولة رغم انتهاء خدمة أصحابها. ومن بين البدائل توفر المطابقة دليلًا مباشرًا على الصلاحيات القائمة، وليس مجرد محاولات استخدامها. عمليًا ينبغي الاعتماد أيضًا على سجل الموارد البشرية المعتمد للموظفين والمنتهية خدماتهم، وحصر صلاحيات الشبكة والتطبيقات والحسابات الخارجية، لأن كشف الرواتب وقائمة قاعدة البيانات وحدهما لا يغطيان جميع الحسابات."
   },
   {
     "unit": 18,
@@ -2054,7 +2822,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Preventive controls are designed to prevent errors before they\noccur. Detective and corrective controls attempt to identify and\ncorrect errors. Preventive controls are usually more cost\nbeneficial than detective or corrective controls. Allowing only\nauthorized software from known sources to be used on the\nsystem is a preventive measure. The authorized software from\nknown sources is expected to be free of viruses.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما أفضل إجراء وقائي من بين البدائل للحد من خطر الفيروسات الحاسوبية؟",
+    "choicesAr": [
+      "مقارنة البرمجيات المستخدمة بالإصدارات المعتمدة منها.",
+      "تشغيل برامج إزالة الفيروسات دوريًا على النظام.",
+      "السماح باستخدام البرمجيات المعتمدة من مصادر معروفة فقط.",
+      "إعداد خطة للتعافي من الإصابة بفيروس واختبارها."
+    ],
+    "explanationAr": "تهدف الرقابة الوقائية إلى الحد من وقوع الأخطاء أو الحوادث مسبقًا، بينما تستهدف الضوابط الكاشفة والتصحيحية اكتشافها ومعالجتها. ويعد قصر تشغيل البرمجيات على البرامج المعتمدة من مصادر معروفة تدبيرًا وقائيًا مناسبًا ضمن البدائل. لكن المصدر المعروف لا يضمن خلو البرنامج من البرمجيات الخبيثة، ولذلك ينبغي التحقق من سلامة البرامج وتحديثها وتطبيق ضوابط أمنية مكملة وفق المخاطر والتكلفة."
   },
   {
     "unit": 18,
@@ -2088,7 +2864,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Antivirus software designed to identify and remove known\nviruses is sometimes known as a vaccine. A vaccine works\nonly for known viruses and may not be effective for variants of\nthose viruses or new viruses.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ثبتت منشأة برامج مكافحة الفيروسات على جميع حواسيبها الشخصية. وصممت البرامج لمنع الإصابات الأولية وإيقاف محاولات التكاثر واكتشاف الإصابات بعد حدوثها وتحديد مكونات النظام المتأثرة وإزالة الفيروسات منها. ما الخطر الرئيس للاعتماد على هذه البرامج؟",
+    "choicesAr": [
+      "قد لا تكتشف بعض الفيروسات.",
+      "قد تزيد تعقيد تثبيت البرمجيات بدرجة كبيرة.",
+      "قد تتداخل مع عمليات النظام.",
+      "قد تستهلك قدرًا كبيرًا من موارد النظام."
+    ],
+    "explanationAr": "قد تعتمد بعض وسائل مكافحة الفيروسات على بصمات أو أنماط معروفة للكشف عن البرمجيات الخبيثة وإزالتها، مما يحد من قدرتها على اكتشاف الفيروسات الجديدة أو المتحورة. وتستخدم الحلول الحديثة أيضًا التحليل السلوكي ووسائل كشف أخرى، لكنها لا تضمن اكتشاف كل تهديد. لذلك يلزم تحديث الحماية والجمع بينها وبين ضوابط وقائية وكاشفة أخرى."
   },
   {
     "unit": 18,
@@ -2139,7 +2923,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Ransomware is a type of malware that threatens to publish the\nvictim’s data or prevents users from accessing their system or\npersonal files and demands ransom payment in order to\nregain access.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حدد نوع الهجوم السيبراني الأكثر ارتباطًا بابتزاز فرد أو منشأة.",
+    "choicesAr": [
+      "برمجيات الفدية.",
+      "التصيد الاحتيالي.",
+      "قرصنة البرمجيات.",
+      "الاختراق."
+    ],
+    "explanationAr": "برمجيات الفدية نوع من البرمجيات الخبيثة قد يمنع الوصول إلى النظام أو الملفات أو يصاحبه تهديد بنشر البيانات المسروقة، ويطلب المهاجم فدية مقابل استعادة الوصول أو عدم نشر البيانات. ولا يضمن دفع الفدية استعادة البيانات."
   },
   {
     "unit": 18,
@@ -2156,7 +2948,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Processing controls provide reasonable assurance that (1) all\ndata submitted for processing are processed and (2) only\napproved data are processed. These controls are built into the\napplication code by programmers during the systems\ndevelopment process. A transaction log would keep track of all\ntransactions that occurred and make sure that they were\nproperly processed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يُرجح تصنيفه ضمن ضوابط المعالجة في تطبيق محاسبي للمنشأة؟",
+    "choicesAr": [
+      "اختبار الصلاحية.",
+      "سجل المعاملات.",
+      "التخزين المؤقت في قائمة انتظار المعالجة (Spooling).",
+      "رقم التحقق."
+    ],
+    "explanationAr": "توفر ضوابط المعالجة تأكيدًا معقولًا بأن (1) جميع البيانات المقدمة للمعالجة تعالج، و(2) البيانات المعتمدة فقط تعالج. وتدمج هذه الضوابط في التطبيق خلال تطوير النظام. ويمكن استخدام سجل المعاملات لتتبع عمليات المعالجة والتحقق من اكتمالها وسلامتها. ولا يكفي وجود السجل وحده؛ إذ ينبغي مراجعته أو مطابقته وحمايته من التعديل غير المصرح به."
   },
   {
     "unit": 18,
@@ -2173,7 +2973,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Developing unique account numbers for each user will allow\nmanagement to restrict specific users to specific types of\naccess. Only authorized personnel will be able to view certain\ndata.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الوسائل الآتية هي الأنسب من بين البدائل لقصر الوصول إلى برامج الحاسوب وقواعد البيانات على الأشخاص المخولين؟",
+    "choicesAr": [
+      "إجراء تدريب على منع التسلل.",
+      "توفير بطاقات تعريف ملونة للموظفين.",
+      "استخدام أجهزة كشف إلكترونية.",
+      "تخصيص معرف حساب فريد لكل مستخدم."
+    ],
+    "explanationAr": "تتيح معرفات الحسابات الفريدة للإدارة ربط كل مستخدم بصلاحيات محددة وتمييز عملياته في سجلات التدقيق. لكن المعرف وحده لا يمنع الوصول غير المصرح به؛ بل يجب ربطه بمصادقة مناسبة وتفويض قائم على الدور أو الصلاحيات المطلوبة وإنفاذ تلك القيود فعليًا."
   },
   {
     "unit": 18,
@@ -2190,7 +2998,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A Trojan horse is a computer program that appears friendly,\nfor example, a game, but that actually contains an application\ndestructive to the computer system.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي برنامج حاسوبي يبدو مشروعًا لكنه ينفذ نشاطًا غير مشروع عند تشغيله؟",
+    "choicesAr": [
+      "فيروس خداعي.",
+      "زاحف ويب.",
+      "حصان طروادة.",
+      "تطبيق واسع التأثير."
+    ],
+    "explanationAr": "حصان طروادة برنامج يبدو مألوفًا أو مفيدًا، مثل لعبة، لكنه يخفي وظائف ضارة قد تلحق الضرر بالنظام أو تنتهك سرية البيانات."
   },
   {
     "unit": 18,
@@ -2207,7 +3023,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Firewalls separate an internal network from an external\nnetwork (such as the Internet) and prevent passage of specific\ntypes of traffic.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يستخدم لأمن الإنترنت بخلاف تأمين نقل البيانات عبر خطوط اتصال مخصصة وآمنة؟",
+    "choicesAr": [
+      "جدران الحماية.",
+      "إعداد الخرائط.",
+      "المحاكاة المتوازية.",
+      "ضوابط التزامن."
+    ],
+    "explanationAr": "تفصل جدران الحماية بين الشبكات الداخلية والخارجية، مثل الإنترنت، وتمنع مرور أنواع محددة من حركة البيانات بحسب قواعد معتمدة. وهي لا تغني وحدها عن تشفير الاتصالات أو المصادقة."
   },
   {
     "unit": 18,
@@ -2224,7 +3048,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The most effective preventive measure against unauthorized\ninterception of data is encryption. Encryption technology\nconverts data into a code. Unauthorized users may still be\nable to access the data, but without the encryption key, they\nwill be unable to decode the information. Encryption\ntechnology may be either hardware or software based.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تخشى إدارة شركة التنصت على البيانات الحاسوبية وتريد المحافظة على سرية معلوماتها أثناء نقلها. ما الوسيلة التي ينبغي استخدامها؟",
+    "choicesAr": [
+      "تشفير البيانات.",
+      "أنظمة معاودة الاتصال.",
+      "إجراءات تأكيد استلام الرسائل.",
+      "رموز كلمات المرور."
+    ],
+    "explanationAr": "التشفير وسيلة لحماية سرية البيانات عند اعتراضها؛ إذ يحول البيانات إلى صيغة غير مقروءة دون مفتاح مناسب. وقد يتمكن غير المخولين من اعتراض البيانات المشفرة، لكن التشفير السليم وإدارة المفاتيح بصورة آمنة يحدان من إمكانية قراءتها. ويمكن تطبيق التشفير بواسطة الأجهزة أو البرمجيات."
   },
   {
     "unit": 18,
@@ -2241,7 +3073,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The offsite location where an organization’s computer backup\nfiles are kept must be temperature and humidity controlled and\nguarded against intrusion just as the main processing center\nis. Just as important, it must be geographically remote enough\nfrom the site of the organization’s main operations that it\nwould not be affected by the same natural disaster. It does an\norganization no good to have sound backup procedures if the\nfiles are not accessible or have been destroyed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يضعف بدرجة أكبر فعالية الاحتفاظ بالملفات لحمايتها من فقد الملفات الرئيسية أو تلفها؟",
+    "choicesAr": [
+      "استخدام الأشرطة المغناطيسية.",
+      "عدم كفاية التهوية.",
+      "تخزين جميع الملفات في موقع واحد.",
+      "عدم تشفير البيانات."
+    ],
+    "explanationAr": "ينبغي حماية موقع حفظ النسخ الاحتياطية خارج المقر من الدخول غير المصرح به والظروف البيئية الضارة، بما يتناسب مع وسيط التخزين. ومن المهم أن يكون بعيدًا جغرافيًا بما يكفي لتقليل خطر تأثره بالكوارث نفسها التي تصيب الموقع الرئيسي. فلا تحقق النسخ الاحتياطية هدفها إذا تلفت أو تعذر الوصول إليها. كما ينبغي اختبار الاستعادة دوريًا."
   },
   {
     "unit": 18,
@@ -2275,7 +3115,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Encryption technology converts data into code. Unauthorized\nusers may still be able to access the data but, without the\nencryption key, they will be unable to decode the information.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن نقل البيانات السرية عبر الإنترنت بصورة آمنة باستخدام:",
+    "choicesAr": [
+      "كلمات مرور تستخدم مرة واحدة.",
+      "جدران الحماية.",
+      "التشفير.",
+      "التوقيعات الرقمية."
+    ],
+    "explanationAr": "يحول التشفير البيانات إلى صيغة غير مقروءة دون المفتاح المناسب. وقد يتمكن غير المخولين من اعتراض البيانات، لكن استخدام تشفير موثوق وإدارة سليمة للمفاتيح يحميان سريتها. وتخدم التوقيعات الرقمية أساسًا سلامة البيانات والتحقق من مصدرها، ولا توفر السرية وحدها."
   },
   {
     "unit": 18,
@@ -2292,7 +3140,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Software from recognized sources should be tested in\nquarantine (for example, in a test/development machine or a\nstand-alone personal computer) because even vendor-\nsupplied software may be infected with viruses. The software\nshould be run with a vaccine program and tested for the\nexistence of logic bombs, etc.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "اقتصر مديرو شركة منتجات استهلاكية على شراء برمجيات الحواسيب الشخصية من موردين معروفين، ومنعوا الموظفين من تثبيت برمجيات غير معتمدة. ما الإجراء الإضافي الذي ينبغي تطبيقه للحد من احتمال الإصابة بالفيروسات؟",
+    "choicesAr": [
+      "استعادة الأنظمة المصابة باستخدام إصدارات معتمدة.",
+      "إعادة ترجمة البرامج المصابة من النسخ الاحتياطية للشيفرة المصدرية.",
+      "وضع إجراءات للرقابة على تغييرات البرامج.",
+      "اختبار جميع البرمجيات الجديدة على حاسوب مستقل."
+    ],
+    "explanationAr": "ينبغي فحص البرمجيات الجديدة حتى لو وردت من مصادر معروفة، باستخدام بيئة اختبار معزولة عن الإنتاج وأدوات حماية مناسبة. فقد تتعرض برمجيات الموردين للاختراق أيضًا. ويساعد الاختبار والتحقق من مصدر البرمجيات وسلامتها على الحد من المخاطر دون ضمان اكتشاف جميع التهديدات."
   },
   {
     "unit": 18,
@@ -2326,7 +3182,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Passwords, user account numbers, and other information may\nbe stolen using techniques such as Trojan horses, IP\nspoofing, and packet sniffers. Spoofing is identity\nmisrepresentation in cyberspace, for example, by using a false\nwebsite to obtain information about visitors.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "انتحال الهوية (Spoofing) أحد الأنشطة التي قد تستخدم في الهجمات الإلكترونية. ماذا يعني؟",
+    "choicesAr": [
+      "تجربة عدد كبير من تركيبات الحروف والأرقام للوصول إلى شبكة.",
+      "التنصت على معلومات يرسلها مستخدم إلى الحاسوب المضيف لموقع إلكتروني.",
+      "الوصول إلى حزم البيانات المتدفقة عبر شبكة.",
+      "تمثيل هوية مزيفة في الفضاء الإلكتروني."
+    ],
+    "explanationAr": "يعني انتحال الهوية تقديم هوية أو مصدر مزيف في البيئة الرقمية، مثل موقع يوهم الزائر بأنه تابع لجهة موثوقة. وقد يستهدف ذلك الحصول على بيانات سرية. وتختلف هذه الفكرة عن مجرد اعتراض حركة البيانات، وتساعد المصادقة والتحقق من هوية المصدر على تقليل مخاطرها."
   },
   {
     "unit": 18,
@@ -2343,7 +3207,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A denial-of-service (DoS) attack is an attempt to overload a\nsystem (e.g., a network or web server) with false messages so\nthat it cannot function (a system crash). A distributed DoS\nattack comes from multiple sources, for example, the\nmachines of innocent parties infected by Trojan horses. When\nactivated, these programs send messages to the target and\nleave the connection open. A DoS may establish as many\nnetwork connections as possible to exclude other users,\noverload primary memory, or corrupt file systems.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتخذ الهجمات على شبكات الحاسوب أشكالًا متعددة. أي منها قد يستغل أجهزة أطراف غير مشاركة في الهجوم بعد إصابتها ببرمجيات خبيثة؟",
+    "choicesAr": [
+      "هجوم حجب الخدمة الموزع.",
+      "هجوم الوسيط.",
+      "هجوم التخمين بالقوة الغاشمة.",
+      "هجوم كسر كلمات المرور."
+    ],
+    "explanationAr": "يستهدف هجوم حجب الخدمة (DoS) تعطيل إتاحة النظام للمستخدمين الشرعيين. ويتميز حجب الخدمة الموزع (DDoS) بصدور حركة الهجوم من مصادر متعددة، قد تشمل أجهزة مخترقة. ويتمثل الخطر الرقابي في تعطل الخدمة واستمرارية الأعمال، مما يستلزم ضوابط للرصد والاستجابة والمرونة التشغيلية."
   },
   {
     "unit": 18,
@@ -2394,7 +3266,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The operating system is the “mind” of the computer. It\nmanages the communications between the different hardware\ncomponents making up the system and manages the flow of\ndata into and out of the system. Before any processing can be\ndone, it must be up and running.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند محاولة استعادة مرافق الحوسبة في موقع بديل بعد كارثة، أي مما يلي ينبغي استعادته أولًا ضمن الترتيب التقني المفترض؟",
+    "choicesAr": [
+      "نظام التشغيل المباشر عبر الشبكة.",
+      "نظام معالجة الدفعات.",
+      "نظام التشغيل.",
+      "نظام دعم القرارات."
+    ],
+    "explanationAr": "يدير نظام التشغيل موارد الأجهزة والاتصال بين مكوناتها وتدفق البيانات. وفي البيئة التقليدية المفترضة، يجب أن يكون نظام التشغيل جاهزًا قبل تشغيل التطبيقات التي تعتمد عليه. وفي النظم الحديثة يحدد ترتيب الاستعادة وفق الاعتماديات الفنية، بما فيها البنية التحتية والهوية والشبكة."
   },
   {
     "unit": 18,
@@ -2428,7 +3308,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Encryption technology converts data into a code.\nUnauthorized users may still be able to access the data;\nhowever, without the encryption key, they cannot decode the\ndata. Encryption would thus be the best control in order to\nensure that the company’s data are protected in the event\nthey are intercepted.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "طُلب من مدير تقنية المعلومات في شركة ضمان حماية بياناتها عند اعتراضها أثناء النقل. ما أفضل ضابط من البدائل الآتية؟",
+    "choicesAr": [
+      "ترتيب الرسائل تسلسليًا.",
+      "التشفير.",
+      "خوارزميات التحقق الذاتي.",
+      "خطوط اتصال مخصصة."
+    ],
+    "explanationAr": "يحول التشفير البيانات إلى صيغة لا يمكن قراءتها بصورة مفهومة دون مفتاح مناسب. وإذا اعترض طرف غير مخول البيانات، فإن التشفير القوي والإدارة السليمة للمفاتيح يوفران حماية لسرية البيانات. لذا يعد التشفير أفضل البدائل في هذه المسألة."
   },
   {
     "unit": 18,
@@ -2445,7 +3333,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The theft of confidential information is one of the biggest risks\nthat comes along with using the Internet. Therefore, many\ncontrols have been created to mitigate this risk, such as\npasswords and encryption.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستعد شركة طيران لإنشاء موقع إلكتروني لتلقي حجوزات الرحلات ومدفوعات التذاكر. أي مما يلي يوضح على أفضل وجه أحد المخاطر الملازمة لاستخدام الإنترنت؟",
+    "choicesAr": [
+      "الاعتماد على مقدمي خدمات الإنترنت.",
+      "إمكانية اعتراض المعلومات السرية.",
+      "عدم توحيد صيغ البيانات عادةً.",
+      "محدودية الضوابط المتاحة للحد من المخاطر."
+    ],
+    "explanationAr": "يمثل اعتراض المعلومات السرية خطرًا مهمًا في المعاملات عبر الإنترنت، خصوصًا عندما تتضمن بيانات شخصية ومدفوعات. وقد تخفف ضوابط مثل التشفير والمصادقة وإدارة الوصول هذا الخطر، دون إزالته بالكامل. كما أن الاعتماد على مزودي الخدمة يمثل خطرًا تشغيليًا منفصلًا."
   },
   {
     "unit": 18,
@@ -2479,7 +3375,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Encryption converts data into code so that unauthorized users\ncannot read the data without using an encryption key.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ماذا يسمى تحويل البيانات الإلكترونية باستخدام خوارزمية بحيث لا تكون مقروءة للأشخاص غير المخولين؟",
+    "choicesAr": [
+      "جدار حماية.",
+      "دودة حاسوبية.",
+      "فيروس.",
+      "تشفير."
+    ],
+    "explanationAr": "يحول التشفير البيانات إلى صيغة مشفرة لا يمكن قراءتها بصورة مفهومة دون مفتاح مناسب، عند استخدام خوارزمية سليمة وتنفيذ آمن."
   },
   {
     "unit": 18,
@@ -2496,7 +3400,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Business continuity planning is the continuation of business by\nother means during the period in which computer processing\nis unavailable or less than normal. A company creates a\nbusiness continuity plan to prepare for disasters.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتبع شركة خطة لمواصلة أعمالها إذا تأثر موقع العمل بكارثة. ما الاسم الأكثر احتمالًا لهذه الخطة؟",
+    "choicesAr": [
+      "تخطيط الاتصالات أثناء الأزمات.",
+      "تخطيط الإتاحة المستمرة.",
+      "تخطيط استمرارية الأعمال.",
+      "التخطيط الاستراتيجي."
+    ],
+    "explanationAr": "يهدف تخطيط استمرارية الأعمال إلى استمرار الأنشطة ذات الأولوية بوسائل بديلة أثناء الاضطرابات، بما في ذلك تعطل نظم المعلومات أو انخفاض قدرتها التشغيلية. وتعد خطة التعافي من الكوارث جزءًا تقنيًا داعمًا لاستمرارية الأعمال، التي تشمل أيضًا الأشخاص والعمليات والموردين والمرافق."
   },
   {
     "unit": 18,
@@ -2513,7 +3425,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A firewall is a combination of hardware and software that\nseparates an internal network from an external network, such\nas the Internet, and prevents passage of specific types of\ntraffic. The chief information technology officer set up a control\nto prevent unauthorized external access to its client’s network,\nwhich is indicative of a firewall.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "طبق مسؤول تقنية المعلومات تقنية للحد من الوصول الخارجي غير المصرح به إلى شبكة العميل. ما التقنية الأرجح من بين البدائل؟",
+    "choicesAr": [
+      "تشفير البيانات.",
+      "جدار حماية.",
+      "المفتاح العام.",
+      "المفتاح الخاص."
+    ],
+    "explanationAr": "جدار الحماية ضابط شبكي ينفذ قواعد مرور البيانات بين الشبكات، وقد يكون برمجيًا أو ماديًا أو خدمة سحابية. ويساعد على تقييد الاتصالات الخارجية غير المصرح بها بحسب القواعد، لكنه لا يغني عن المصادقة وضوابط الوصول الأخرى."
   },
   {
     "unit": 18,

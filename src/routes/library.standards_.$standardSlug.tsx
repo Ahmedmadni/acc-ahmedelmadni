@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
+import { lazy, useEffect, useState } from "react";
 import {
   ArrowUpLeft,
   BookOpenText,
@@ -6,6 +7,7 @@ import {
   CircleHelp,
   ClipboardCheck,
   Database,
+  Download,
   ExternalLink,
   FileText,
   GitBranch,
@@ -18,18 +20,29 @@ import {
   TriangleAlert,
   Wrench,
 } from "lucide-react";
-import { IfrsQuestionBank } from "@/components/library/IfrsQuestionBank";
+import { CmaDeferredTool } from "@/components/library/CmaDeferredTool";
+import { StudyLessonNavigation } from "@/components/library/StudyLessonNavigation";
+const IfrsQuestionBank = lazy(() => import("@/components/library/IfrsQuestionBank").then(m => ({ default: m.IfrsQuestionBank })));
 import { IfrsOpenPracticeCases } from "@/components/library/IfrsOpenPracticeCases";
 import { IfrsExternalStudySources } from "@/components/library/IfrsExternalStudySources";
 import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
+import { Ias16InitialCostPractice } from "@/components/library/Ias16InitialCostPractice";
+import { Ias16LifecyclePractice } from "@/components/library/Ias16LifecyclePractice";
+import { IfrsIas23CapitalisationPractice } from "@/components/library/IfrsIas23CapitalisationPractice";
+import { IfrsPpeBorrowingCapstone } from "@/components/library/IfrsPpeBorrowingCapstone";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
-import { getStandardLearningPage } from "@/data/ifrs-standard-pages";
 import { IFRS_NAVIGATOR_URL } from "@/data/ifrs-standards";
+import { DipIfrStandardGlossaryLink, DipIfrStandardLesson } from "@/components/library/DipIfrStandardLesson";
+import { DipIfrStandardCheatSheet } from "@/components/library/DipIfrStandardCheatSheet";
+import { Ias16StudyWorkbook } from "@/components/library/Ias16StudyWorkbook";
+import { Ias23StudyWorkbook } from "@/components/library/Ias23StudyWorkbook";
+import { IfrsTopicWorkbook } from "@/components/library/IfrsTopicWorkbook";
 import { useLibLang } from "@/routes/library";
 
 export const Route = createFileRoute("/library/standards_/$standardSlug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getStandardLearningPage } = await import("@/data/ifrs-standard-pages");
     const page = getStandardLearningPage(params.standardSlug);
     if (!page) throw notFound();
     return { page };
@@ -131,6 +144,7 @@ const SECTION_LINKS = [
   { id: "accounting", ar: "الاعتراف والقياس", en: "Recognition" },
   { id: "presentation", ar: "العرض والإفصاح", en: "Presentation" },
   { id: "workflow", ar: "خطوات التطبيق", en: "Workflow" },
+  { id: "pitfalls", ar: "الأخطاء الشائعة", en: "Common pitfalls" },
   { id: "expanded-study", ar: "شرح تفصيلي", en: "Detailed study" },
   { id: "techniques", ar: "الفنيات", en: "Techniques" },
   { id: "data", ar: "البيانات والعلاقات", en: "Data & relations" },
@@ -182,22 +196,75 @@ function ContentSection({
   );
 }
 
+// Only verified, existing study-note PDFs are listed. Never provide placeholders.
+const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
+  "IAS 16": "https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download",
+  "IAS 21": "https://drive.google.com/uc?id=1i40GG_Ai6OXxyA8hbK3xyaCc3XTbLj4I&export=download",
+  "IAS 23": "https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download",
+  "IAS 36": "https://drive.google.com/uc?id=1kq9IoGpQJJchTWCC4_VlYNexmB9v7d85&export=download",
+  "IAS 37": "https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
+  "IAS 38": "https://drive.google.com/uc?id=1r59Z7e2Z7LkwX8ymnb3B2GCXC3ax0gmy&export=download",
+  "IAS 40": "https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
+};
+
 function StandardLearningPage() {
   const { page } = Route.useLoaderData();
   const lang = useLibLang();
   const { standard, guide, deepDive, referenceNotes } = page;
+  const memoUrl = STANDARD_MEMO_DOWNLOADS[standard.code];
   const practiceCases = getIfrsPracticeCases(standard.code);
-  const sectionLinks = practiceCases.length
-    ? [
-        ...SECTION_LINKS.slice(0, -1),
-        { id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" },
-        SECTION_LINKS[SECTION_LINKS.length - 1],
-      ]
-    : SECTION_LINKS;
+  const lessonCode = standard.code === "IAS 16" || standard.code === "IAS 23" ? standard.code : undefined;
+  const additionalSheetCode = standard.code === "IAS 37" || standard.code === "IAS 40" ? standard.code : undefined;
+  const topicWorkbookCode = standard.code === "IFRS 15" || standard.code === "IFRS 16" || standard.code === "IFRS 3" || standard.code === "IFRS 10" || standard.code === "IFRS 9" || standard.code === "IAS 32" || standard.code === "IAS 12" || standard.code === "IAS 36" || standard.code === "IAS 38" || standard.code === "IAS 2" || standard.code === "IAS 28" || standard.code === "IFRS 11" || standard.code === "IAS 27" || standard.code === "IFRS 12" || standard.code === "IFRS 13" || standard.code === "IAS 37" || standard.code === "IAS 40" || standard.code === "IAS 19" || standard.code === "IFRS 2" || standard.code === "IAS 21" || standard.code === "IAS 20" || standard.code === "IFRS 18" || standard.code === "IAS 8" || standard.code === "IAS 33" || standard.code === "IFRS 5" || standard.code === "IAS 10" || standard.code === "IAS 24" || standard.code === "IFRS 8" || standard.code === "IFRS 19" || standard.code === "IAS 41" || standard.code === "IFRS 6" || standard.code === "IFRS 7" || standard.code === "IAS 7" || standard.code === "IAS 1" || standard.code === "IFRS 1" || standard.code === "IAS 26" || standard.code === "IAS 29" || standard.code === "IFRS 14" || standard.code === "IFRS 17" || standard.code === "IFRS 20" || standard.code === "IAS 34" ? standard.code : undefined;
+  const sectionLinks = SECTION_LINKS.filter(item => (item.id !== "expanded-study" || page.studyExpansion) && (!lessonCode || item.id !== "pitfalls")).flatMap(item =>
+    item.id === "example"
+      ? [
+          item,
+          ...(standard.code === "IAS 16" ? [{ id: "ias16-initial-cost-practice", ar: "تمرين تكلفة الأصل", en: "Initial-cost practice" }] : []),
+          ...(standard.code === "IAS 16" ? [{ id: "ias16-lifecycle-practice", ar: "تمرين الإهلاك والاستبعاد", en: "Depreciation and disposal practice" }] : []),
+          ...(standard.code === "IAS 23" ? [{ id: "ias23-capitalisation-practice", ar: "تمرين رسملة الاقتراض", en: "Borrowing cost practice" }] : []),
+          ...(standard.code === "IAS 23" ? [{ id: "ias16-ias23-capstone", ar: "حالة مشتركة: الأصل والاقتراض", en: "Integrated PPE and borrowing case" }] : []),
+          ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
+        ]
+      : lessonCode && item.id === "summary"
+        ? [...(standard.code === "IAS 16" ? [{ id: "ias16-workbook", ar: "أوراق المراجعة التسع", en: "Nine review worksheets" }] : [{ id: "ias23-workbook", ar: "أوراق المراجعة", en: "Review worksheets" }, { id: "ias23-exam-review", ar: "تدريب الامتحان", en: "Exam practice" }, { id: "ias23-quick-review", ar: "المراجعة السريعة", en: "Quick review" }]), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, { id: "dipifr-lesson-start", ar: "الأهداف وخريطة القرار", en: "Objectives and decision map" }, item]
+        : lessonCode && item.id === "checklist"
+          ? [SECTION_LINKS.find(link => link.id === "pitfalls")!, { id: "dipifr-lesson-review", ar: "الملخص والاستذكار", en: "Quick sheet and recall" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
+          : additionalSheetCode && item.id === "summary"
+            ? [...(topicWorkbookCode ? [{ id: "ifrs-topic-workbook", ar: "أوراق المراجعة", en: "Study worksheets" }, { id: "ifrs-topic-blueprint", ar: "خريطة المذاكرة", en: "Blueprint" }, { id: "ifrs-topic-exam", ar: "كيف تجيب؟", en: "How to answer" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }] : []), { id: "dipifr-standard-cheat-sheet", ar: "ورقة مراجعة المعيار", en: "Standard cheat sheet" }, item]
+            : topicWorkbookCode && item.id === "summary"
+              ? [{ id: "ifrs-topic-workbook", ar: "أوراق المراجعة", en: "Study worksheets" }, { id: "ifrs-topic-blueprint", ar: "خريطة المذاكرة", en: "Blueprint" }, { id: "ifrs-topic-exam", ar: "كيف تجيب؟", en: "How to answer" }, { id: "dipifr-glossary", ar: "فهرس المصطلحات", en: "Terminology Index" }, item]
+              : [item],
+  );
+  const [practiceCode, setPracticeCode] = useState<string | null>(null);
+  const practiceOpen = practiceCode === standard.code;
   const isArabic = lang === "ar";
+  // Let the router finish its navigation/restoration before positioning the guide.
+  // Use the document viewport rather than scrolling an overflow-hidden ancestor.
+  const guideHash = useLocation({ select: location => location.hash });
+  useEffect(() => {
+    if (guideHash.replace(/^#/, "") === "questions") setPracticeCode(standard.code);
+  }, [guideHash, standard.code]);
+  useEffect(() => {
+    if (guideHash.replace(/^#/, "") !== "standard-guide") return;
+    let secondFrame = 0;
+    const frame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        const target = document.getElementById("standard-guide");
+        if (!target) return;
+        const headerBottom = document.querySelector("[data-library-header]")?.getBoundingClientRect().bottom ?? 0;
+        target.focus({ preventScroll: true });
+        window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - Math.max(0, headerBottom) - 12), behavior: "instant" });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [standard.code, guideHash]);
 
   return (
-    <main className="relative overflow-hidden py-8 sm:py-12">
+    <main data-ias16-study-page={standard.code === "IAS 16" ? true : undefined} className="accounting-library-no-underlines relative overflow-clip py-8 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(circle_at_top,rgba(168,135,101,0.17),transparent_64%)]" />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
         <nav
@@ -211,7 +278,7 @@ function StandardLearningPage() {
           <span className="text-[#1C1B19]">{standard.code}</span>
         </nav>
 
-        <header className="rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-6 text-[#FCFBF9] shadow-2xl shadow-black/15 sm:p-9 lg:p-11">
+        <header id="standard-guide" tabIndex={-1} className="scroll-mt-20 rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-5 text-[#FCFBF9] shadow-2xl shadow-black/15 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765] sm:p-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[#c9a986] px-3 py-1.5 text-xs font-black text-[#1C1B19]">
               {standard.code}
@@ -220,7 +287,7 @@ function StandardLearningPage() {
               {isArabic ? "صفحة تعليمية مستقلة" : "Standalone learning guide"}
             </span>
             <span className="rounded-full border border-emerald-500/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
-              {page.questionCount} {isArabic ? "سؤالًا مرتبطًا" : "linked questions"}
+              {page.questionCount} {isArabic ? "سؤالًا في البنك الأساسي" : "questions in the built-in bank"}
             </span>
           </div>
 
@@ -236,15 +303,32 @@ function StandardLearningPage() {
             </p>
           )}
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
+            {memoUrl && (
+              <a
+                data-standard-memo-download={standard.code}
+                data-ias16-study-notes-download={standard.code === "IAS 16" ? true : undefined}
+                data-ias23-study-notes-download={standard.code === "IAS 23" ? true : undefined}
+                data-ias37-study-notes-download={standard.code === "IAS 37" ? true : undefined}
+                data-ias40-study-notes-download={standard.code === "IAS 40" ? true : undefined}
+                href={memoUrl}
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-emerald-200/70 bg-emerald-300 px-5 py-2 text-sm font-black text-[#1C1B19] no-underline transition hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Download aria-hidden="true" className="size-4 shrink-0" />
+                {isArabic ? `تنزيل مذكرة شرح ${standard.code} (PDF)` : `Download ${standard.code} study notes (PDF)`}
+              </a>
+            )}
+            {additionalSheetCode && topicWorkbookCode && <a href="#ifrs-topic-workbook" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets"}</a>}
+            <a href={standard.code === "IAS 16" ? "#ias16-mind-map" : standard.code === "IAS 23" ? "#ias23-mind-map" : additionalSheetCode ? "#dipifr-standard-cheat-sheet" : topicWorkbookCode ? "#ifrs-topic-workbook" : "#summary"} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F1EB] px-5 py-2 text-sm font-black text-[#1C1B19]"><BookOpenText className="size-4" aria-hidden="true" />{lessonCode ? (isArabic ? "ابدأ بالخريطة الذهنية" : "Start with the mind map") : additionalSheetCode ? (isArabic ? "ابدأ بورقة المراجعة" : "Start with the cheat sheet") : topicWorkbookCode ? (isArabic ? "ابدأ بأوراق المراجعة" : "Start with the worksheets") : (isArabic ? "ابدأ قراءة الشرح" : "Start reading the guide")}</a>
             <a
               href="#questions"
+              onClick={() => setPracticeCode(standard.code)}
               className="inline-flex items-center gap-2 rounded-full bg-[#c9a986] px-5 py-3 text-sm font-black text-[#1C1B19] transition hover:bg-[#E1C5A2]"
             >
               <CircleHelp className="size-4" />
               {isArabic
-                ? `ابدأ ${page.questionCount} سؤالًا`
-                : `Start ${page.questionCount} questions`}
+                ? "ابدأ تدريب المعيار"
+                : "Start standard practice"}
             </a>
             <a
               href="#example"
@@ -273,25 +357,16 @@ function StandardLearningPage() {
           </p>
         </header>
 
-        <nav
-          aria-label={isArabic ? "أقسام الصفحة" : "Page sections"}
-          className="sticky top-2 z-20 mt-5 overflow-x-auto rounded-2xl border border-[#A88765]/20 bg-[#F7F3ED]/95 p-2 shadow-lg shadow-black/5 backdrop-blur"
-        >
-          <div className="flex min-w-max gap-1">
-            {sectionLinks.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="rounded-xl px-3 py-2 text-xs font-extrabold text-[#6B6259] transition hover:bg-white hover:text-[#7c6045]"
-              >
-                {item[lang]}
-              </a>
-            ))}
-          </div>
-        </nav>
+        <StudyLessonNavigation lang={lang} sections={sectionLinks} quickIds={lessonCode ? [standard.code === "IAS 16" ? "ias16-workbook" : "ias23-workbook", "example", "dipifr-lesson-review"] : additionalSheetCode ? ["ifrs-topic-workbook", "dipifr-standard-cheat-sheet", "questions"] : topicWorkbookCode ? ["ifrs-topic-workbook", "ifrs-topic-blueprint", "questions"] : ["summary", "example", "questions"]} sticky onJump={id => { if (id === "questions") setPracticeCode(standard.code); }} />
 
-        <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <div className="mt-5">
           <div className="space-y-5">
+            {standard.code === "IAS 16" && <Ias16StudyWorkbook lang={lang} />}
+            {standard.code === "IAS 23" && <Ias23StudyWorkbook lang={lang} />}
+            {topicWorkbookCode && <IfrsTopicWorkbook key={topicWorkbookCode} code={topicWorkbookCode} lang={lang} hasOpenPractice={practiceCases.length > 0} />}
+            {lessonCode && <DipIfrStandardCheatSheet code={lessonCode} lang={lang} />}
+            {additionalSheetCode && <DipIfrStandardCheatSheet key={"partial-cheat-sheet:" + additionalSheetCode} code={additionalSheetCode} lang={lang} />}
+            {lessonCode && <DipIfrStandardLesson code={lessonCode} lang={lang} stage="start" />}
             <ContentSection
               id="summary"
               title={isArabic ? "الملخص التنفيذي" : "Executive summary"}
@@ -323,6 +398,7 @@ function StandardLearningPage() {
               body={guide.workflow[lang]}
               icon={ListChecks}
             />
+            {!lessonCode && (
             <ContentSection
               id="pitfalls"
               title={isArabic ? "أخطاء شائعة" : "Common pitfalls"}
@@ -330,6 +406,7 @@ function StandardLearningPage() {
               items={referenceNotes.pitfalls.map((item) => item[lang])}
               icon={TriangleAlert}
             />
+            )}
 
             {page.studyExpansion && (
               <IfrsStandardStudyExpansion expansion={page.studyExpansion} lang={lang} />
@@ -422,6 +499,8 @@ function StandardLearningPage() {
                       key={related}
                       to="/library/standards/$standardSlug"
                       params={{ standardSlug: related.toLowerCase().replace(/\s+/g, "-") }}
+                      hash="standard-guide"
+                      hashScrollIntoView={false}
                       className="rounded-2xl border border-[#A88765]/15 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#A88765]/40"
                     >
                       <strong className="text-sm text-[#7c6045]">{related}</strong>
@@ -433,7 +512,32 @@ function StandardLearningPage() {
 
             <IfrsStandardCase deepDive={deepDive} lang={lang} />
 
+            {standard.code === "IAS 16" && <Ias16InitialCostPractice key={standard.code} lang={lang} />}
+
+            {standard.code === "IAS 16" && <Ias16LifecyclePractice lang={lang} />}
+            {standard.code === "IAS 16" && (
+              <a className="inline-flex min-h-11 items-center no-underline focus-visible:outline focus-visible:outline-2" href="/library/standards/ias-23#ias16-ias23-capstone">
+                {isArabic ? "طبّق IAS 16 وIAS 23 في حالة مشتركة" : "Apply IAS 16 and IAS 23 in an integrated case"}
+              </a>
+            )}
+            {standard.code === "IAS 23" && <IfrsIas23CapitalisationPractice lang={lang} />}
+            {standard.code === "IAS 23" && <IfrsPpeBorrowingCapstone lang={lang} />}
+
             <IfrsOpenPracticeCases cases={practiceCases} lang={lang} />
+
+            {lessonCode && (
+              <>
+            <ContentSection
+              id="pitfalls"
+              title={isArabic ? "أخطاء شائعة" : "Common pitfalls"}
+              body={guide.pitfalls[lang]}
+              items={referenceNotes.pitfalls.map((item) => item[lang])}
+              icon={TriangleAlert}
+            />
+                <DipIfrStandardLesson code={lessonCode} lang={lang} stage="review" />
+                <DipIfrStandardGlossaryLink lang={lang} code={lessonCode} />
+              </>
+            )}
 
             <IfrsExternalStudySources standardCode={standard.code} lang={lang} />
 
@@ -526,52 +630,39 @@ function StandardLearningPage() {
             </section>
           </div>
 
-          <aside className="rounded-3xl border border-[#A88765]/20 bg-[#FCFBF9] p-5 lg:sticky lg:top-24">
-            <h2 className="text-sm font-black text-[#1C1B19]">
-              {isArabic ? "خريطة الدرس" : "Lesson map"}
-            </h2>
-            <ol className="mt-4 space-y-2">
-              {sectionLinks.map((item, index) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="flex items-center gap-3 rounded-xl px-2 py-2 text-xs font-bold text-[#6B6259] transition hover:bg-[#F3ECE3] hover:text-[#7c6045]"
-                  >
-                    <span className="grid size-6 place-items-center rounded-full bg-[#A88765]/12 text-[10px] font-black text-[#7c6045]">
-                      {index + 1}
-                    </span>
-                    {item[lang]}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <Link
-              to="/library/standards"
-              className="mt-5 inline-flex items-center gap-2 border-t border-[#A88765]/15 pt-5 text-xs font-black text-[#7c6045]"
-            >
-              <ArrowUpLeft className="size-4" />
-              {isArabic ? "العودة إلى كل المعايير" : "Back to all standards"}
-            </Link>
-          </aside>
+          <Link to="/library/standards" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#A88765]/30 bg-[#F5F1EB] px-4 text-xs font-black text-[#7c6045]">
+            <ArrowUpLeft className="size-4" aria-hidden="true"/>
+            {isArabic ? "العودة إلى كل المعايير" : "Back to all standards"}
+          </Link>
+
         </div>
 
         <section id="questions" className="mt-10 scroll-mt-24">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-black text-[#7c6045]">{standard.code}</p>
-              <h2 className="mt-1 font-display text-2xl font-black text-[#1C1B19] sm:text-3xl">
+              <p className="text-xs font-black text-[#d8bd9c]">{standard.code}</p>
+              <h2 data-ifrs-practice-heading className="mt-2 w-fit max-w-full rounded-md bg-[#806246] px-3 py-2 font-display text-2xl font-black leading-[1.45] text-white sm:text-3xl">
                 {isArabic
-                  ? `اختبر فهمك — ${page.questionCount} سؤالًا`
-                  : `Test your understanding — ${page.questionCount} questions`}
+                  ? `اختبر فهمك — ${page.questionCount} سؤالًا أساسيًا`
+                  : `Test your understanding — ${page.questionCount} questions in the built-in bank`}
               </h2>
             </div>
-            <p className="max-w-xl text-xs leading-6 text-[#6B6259]">
+            <p className="max-w-xl text-sm leading-7 text-[#d8c9b8]">
               {isArabic
-                ? "الأسئلة مرتبطة مباشرة بالمعيار نفسه وتشمل الفهم والتطبيق والأخطاء الشائعة."
-                : "Questions are tied directly to this Standard and cover understanding, application and common pitfalls."}
+                ? "الأسئلة مرتبطة بهذا المعيار وتشمل الفهم والتطبيق والأخطاء الشائعة. قد يضم التدريب أسئلة إضافية معتمدة عند الاتصال بالإنترنت."
+                : "Questions cover understanding, application, and common pitfalls for this Standard. Practice may include additional approved questions online."}
             </p>
           </div>
-          <IfrsQuestionBank lang={lang} initialStandardCode={standard.code} />
+          {practiceOpen ? (
+            <div data-ifrs-practice-mounted={standard.code}>
+              <CmaDeferredTool lang={lang}><IfrsQuestionBank key={standard.code} lang={lang} initialStandardCode={standard.code} /></CmaDeferredTool>
+            </div>
+          ) : (
+            <div data-ifrs-practice-idle className="rounded-2xl border border-[#A88765]/25 bg-[#F5F1EB] p-5 text-[#40382F]">
+              <p className="text-sm leading-7">{isArabic ? "افتح التدريب عند الاستعداد. لن يبدأ تحميل أداة الأسئلة أو مزامنة التقدم لمجرد قراءة الشرح." : "Open practice when ready. Reading the lesson does not start the quiz tool or progress synchronisation."}</p>
+              <button type="button" onClick={()=>setPracticeCode(standard.code)} className="mt-3 min-h-11 rounded-xl bg-[#7c6045] px-5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c6045]">{isArabic ? "افتح تدريب المعيار" : "Open standard practice"}</button>
+            </div>
+          )}
         </section>
       </div>
     </main>

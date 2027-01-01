@@ -372,7 +372,7 @@
       "نجاح عمليات الشركة خلال فترة زمنية محددة.",
       "البنود ذات القيمة والديون وصافي الثروة."
     ],
-    "explanationAr": "تعرض الميزانية العمومية 3 عناصر رئيسية للمحاسبة المالية: الأصول (البنود ذات القيمة)، والالتزامات (الديون)، وحقوق الملكية (صافي الثروة). ووفقًا للإطار المفاهيمي لمجلس معايير المحاسبة المالية (FASB)، فإن الأصول هي منافع اقتصادية مستقبلية محتملة ناتجة عن معاملات أو أحداث سابقة. والالتزامات هي تضحيات مستقبلية محتملة بمنافع اقتصادية ناشئة عن التزامات حالية نتيجة معاملات أو أحداث سابقة. وحقوق الملكية هي الحصة المتبقية في الأصول بعد خصم الالتزامات."
+    "explanationAr": "تعرض الميزانية العمومية ثلاثة عناصر رئيسية للمحاسبة المالية: الأصول (البنود ذات القيمة)، والالتزامات (الديون)، وحقوق الملكية (صافي الثروة). ووفقًا للإطار المفاهيمي لمجلس معايير المحاسبة المالية (FASB)، فإن الأصول هي منافع اقتصادية مستقبلية محتملة ناتجة عن معاملات أو أحداث سابقة. والالتزامات هي تضحيات مستقبلية محتملة بمنافع اقتصادية ناشئة عن التزامات حالية نتيجة معاملات أو أحداث سابقة. وحقوق الملكية هي الحصة المتبقية في الأصول بعد خصم الالتزامات."
   },
   {
     "unit": 1,
@@ -692,10 +692,10 @@
     "answerStatus": "source",
     "stemAr": "أي مما يلي لا يُصنف ضمن الالتزامات\nالمتداولة؟",
     "choicesAr": [
-      "ودائع ضمان مستلمة من مستأجرين بموجب عقد إيجار مدته 1 سنة.",
+      "ودائع ضمان مستلمة من مستأجرين بموجب عقد إيجار مدته سنة واحدة.",
       "إيجار السنة الحالية المستلم في 2 يناير من السنة\nالحالية.",
       "توزيعات أرباح في صورة أسهم لم تُوزع بعد.",
-      "سندات مدتها 10 سنوات بيعت قبل 110 شهر."
+      "سندات مدتها عشر سنوات بيعت قبل 110 أشهر."
     ],
     "explanationAr": "الالتزامات المتداولة هي تلك الديون التي يجب سدادها خلال\nالسنة القادمة أو دورة التشغيل الحالية، أيهما\nأطول. وتشمل أمثلتها الحسابات الدائنة، والأجور المستحقة الدفع،\nوالإيجارات المستلمة مقدمًا من المستأجرين، وودائع الضمان المستلمة من\nالمستأجرين، والجزء المتداول من الديون طويلة الأجل.\nلا تُعد توزيعات الأرباح في صورة أسهم التي لم تُوزع بعد التزامات، لأنها\nلن تُدفع نقدًا، بل تُوزع في صورة أسهم.\nإن توزيعات الأرباح في صورة أسهم التي لم تُوزع بعد ليست سوى\nإعادة تصنيف لحسابات حقوق الملكية المختلفة، وليست\nالتزامات."
   },
@@ -897,7 +897,7 @@
       "يستحق سداد كل من مبالغ أصل الدين والفائدة في 31 ديسمبر، السنة 3 والسنة 4.",
       "يستحق سداد أصل الدين في 30 يونيو، السنة 4، وتستحق الفائدة في 30 يونيو، السنة 3 والسنة 4."
     ],
-    "explanationAr": "لا يُتوقع تحويل ورقة القبض غير المتداولة إلى نقدية خلال 1 سنة أو 1 دورة تشغيلية، أيهما أطول. ونظرًا لأن أصل الدين يستحق بعد أكثر من 1 سنة من تاريخ الميزانية العمومية، فيجب اعتباره غير متداول. ومع ذلك، تُعد الفائدة المستحقة أصلًا متداولًا لأنها تستحق خلال 2 شهر."
+    "explanationAr": "لا يُتوقع تحويل ورقة القبض غير المتداولة إلى نقدية خلال 1 سنة أو دورة تشغيل واحدة، أيهما أطول. ونظرًا لأن أصل الدين يستحق بعد أكثر من 1 سنة من تاريخ الميزانية العمومية، فيجب اعتباره غير متداول. ومع ذلك، تُعد الفائدة المستحقة أصلًا متداولًا لأنها تستحق خلال 2 شهر."
   },
   {
     "unit": 1,
@@ -3765,7 +3765,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Cash flows from investing activities for the year include the\n$2,800,000 inflow from the sale of available-for-sale securities\nand the $1,500,000 cash outflow for the purchase of land\n($2,800,000 − $1,500,000 = $1,300,000 net cash inflow).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي معلومات مالية مختارة لشركة كريستينا عن السنة المنتهية:\nصافي الدخل: $2,000,000\nزيادة صافي الذمم المدينة: 300,000\nانخفاض المخزون: 100,000\nزيادة الذمم الدائنة: 200,000\nمصروف الإهلاك: 400,000\nربح بيع الأوراق المالية المتاحة للبيع: 700,000\nنقد مستحق من إصدار أسهم عادية: 800,000\nنقد مدفوع لتوزيعات الأرباح: 80,000\nنقد مدفوع لشراء أرض: 1,500,000\nنقد محصل من بيع الأوراق المالية المتاحة للبيع: 2,800,000\nما صافي التدفقات النقدية من الأنشطة الاستثمارية للسنة؟",
+    "choicesAr": [
+      "$(1,500,000)",
+      "$1,220,000",
+      "$1,300,000",
+      "$2,800,000"
+    ],
+    "explanationAr": "تشمل التدفقات الاستثمارية تدفقًا داخلًا بقيمة $2,800,000 من بيع الأوراق المالية المتاحة للبيع وتدفقًا خارجًا بقيمة $1,500,000 لشراء الأرض. الصافي = $2,800,000 − $1,500,000 = $1,300,000 تدفق نقدي داخل."
   },
   {
     "unit": 1,
@@ -3782,7 +3790,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The following is the net cash flow from operating activities\ncalculated using the indirect method:\nNet income                                  $2,000,000\nAdd: Decrease in inventory                     100,000\nAdd: Increase in accounts payable              200,000\nAdd: Depreciation expense                      400,000\nMinus: Increase in net accounts receivable (300,000)\nMinus: Gain on sale of securities             (700,000)\nNet cash provided by operating activities    $1,700,000\nThe adjustment from cost of goods sold (an accrual\naccounting amount used to calculate net income) to cash paid\nto suppliers requires two steps: (1) from cost of goods sold to\npurchases and (2) from purchases to cash paid to suppliers.\nThe $100,000 decrease in inventory is added to net income. It\nindicates that purchases were $100,000 less than cost of\ngoods sold. The $200,000 increase in accounts payable is\nadded to net income. It indicates that cash paid to suppliers\nwas $200,000 less than purchases. Thus, the net effect of the\nchanges in inventory and accounts payable is that cash paid\nto suppliers was $300,000 ($100,000 + $200,000) less than\nthe accrual basis cost of goods sold. Depreciation expense\n($400,000) is a noncash item included in net income. Hence, it\nis added to net income. The net accounts receivable balance\nincreased by $300,000, implying that cash collections were\nless than sales. If sales, collections, write-offs, and recognition\nof bad debt expense were the only relevant transactions,\n$300,000 should be subtracted from net income. Use of the\nchange in net accounts receivable as a reconciliation\nadjustment is a short-cut method. It yields the same net\nadjustment to net income as separately including the effects of\nthe change in gross accounts receivable, bad debt expense (a\nnoncash item resulting in an addition), and bad debt write-offs\n(a subtraction to reflect that write-offs did not result in\ncollections). The sale of securities is an investing activity. It\nalso is subtracted from net income.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي معلومات مالية مختارة لشركة كريستينا عن السنة المنتهية:\nصافي الدخل: $2,000,000\nزيادة صافي الذمم المدينة: 300,000\nانخفاض المخزون: 100,000\nزيادة الذمم الدائنة: 200,000\nمصروف الإهلاك: 400,000\nربح بيع الأوراق المالية المتاحة للبيع: 700,000\nنقد مستحق من إصدار أسهم عادية: 800,000\nنقد مدفوع لتوزيعات الأرباح: 80,000\nنقد مدفوع لشراء أرض: 1,500,000\nنقد محصل من بيع الأوراق المالية المتاحة للبيع: 2,800,000\nبافتراض استخدام الطريقة غير المباشرة، ما صافي التدفقات النقدية التشغيلية للسنة؟",
+    "choicesAr": [
+      "$1,700,000",
+      "$2,000,000",
+      "$2,400,000",
+      "$3,100,000"
+    ],
+    "explanationAr": "صافي التدفقات التشغيلية بالطريقة غير المباشرة:\nصافي الدخل $2,000,000\nيضاف: انخفاض المخزون 100,000\nيضاف: زيادة الذمم الدائنة 200,000\nيضاف: الإهلاك 400,000\nيطرح: زيادة صافي الذمم المدينة (300,000)\nيطرح: ربح بيع الأوراق المالية (700,000)\nصافي النقد من التشغيل $1,700,000\nيتطلب تحويل تكلفة البضاعة المباعة إلى المدفوع للموردين خطوتين: (1) تحديد المشتريات، و(2) تحديد النقد المدفوع عنها. انخفاض المخزون $100,000 يعني أن المشتريات أقل من تكلفة البضاعة المباعة بمبلغ $100,000. وزيادة الدائنين $200,000 تعني أن المدفوع للموردين أقل من المشتريات بمبلغ $200,000. وبالتالي يكون النقد المدفوع أقل من تكلفة البضاعة المباعة بمبلغ $300,000 ($100,000 + $200,000). ويضاف مصروف الإهلاك ($400,000) لأنه غير نقدي. أما زيادة صافي الذمم المدينة $300,000 فتعني أن التحصيل أقل من المبيعات في حدود الافتراضات المعطاة. إذا اقتصرت المعاملات على المبيعات والتحصيل والشطب ومصروف الديون المعدومة، يطرح $300,000 من صافي الدخل. ويختصر تعديل صافي الذمم أثر تغير إجمالي الذمم ومصروف الديون المعدومة والشطب. بيع الأوراق المالية نشاط استثماري؛ لذا يطرح ربح البيع من صافي الدخل عند حساب التدفق التشغيلي، وليس كامل متحصلات البيع."
   },
   {
     "unit": 1,
@@ -3799,7 +3815,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The following is the net cash flow from operating activities\ncalculated using the indirect method:\nNet income                                  $ 920,000\nAdd: Increase in accounts payable                45,000\nAdd: Increase in deferred tax liability          16,000\nAdd: Depreciation expense                      110,000\nMinus: Increase in net accounts receivable      (73,000)\nNet cash provided by operating activities    $1,018,000\nThe adjustment from cost of goods sold (an accrual\naccounting amount used to calculate net income) to cash paid\nto suppliers requires two steps: (1) from cost of goods sold to\npurchases and (2) from purchases to cash paid to suppliers.\nAn increase in inventory is subtracted from net income. It\nindicates that purchases were greater than cost of goods sold.\nA decrease in inventory is added to net income. It indicates\nthat purchases were less than cost of goods sold. However,\nthe change in inventory is not given, so it is assumed to be\nzero. The increase in accounts payable is added to net\nincome. It indicates that cash paid to suppliers was $45,000\nless than purchases. Thus, the net effect of the changes in\ninventory and accounts payable is that cash paid to suppliers\nwas $45,000 ($0 + $45,000) less than the accrual basis cost\nof goods sold. The increase in a deferred income tax liability\n(debit income tax expense, credit deferred liability) is a\nnoncash item. The adjustment is a $16,000 addition to net\nincome. Depreciation ($110,000) also is a noncash item that is\nadded to net income. The net accounts receivable balance\nincreased by $73,000, implying that cash collections were less\nthan sales. If sales, collections, write-offs, and recognition of\nbad debt expense were the only relevant transactions,\n$73,000 should be subtracted from net income. Use of the\nchange in net accounts receivable as a reconciliation\nadjustment is a short-cut method. It yields the same net\nadjustment to net income as separately including the effects of\nthe change in gross accounts receivable, bad debt expense (a\nnoncash item resulting in an addition), and bad debt write-offs\n(reflecting that write-offs did not result in collections).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حققت منشأة النتائج التالية للسنة المالية المنتهية:\nصافي الدخل $920,000\nمصروف الإهلاك 110,000\nزيادة الذمم الدائنة 45,000\nزيادة صافي الذمم المدينة 73,000\nزيادة التزام ضريبة الدخل المؤجلة 16,000\nما صافي التدفقات النقدية من الأنشطة التشغيلية؟",
+    "choicesAr": [
+      "$928,000",
+      "$986,000",
+      "$1,018,000",
+      "$1,074,000"
+    ],
+    "explanationAr": "صافي النقد من التشغيل بالطريقة غير المباشرة:\nصافي الدخل $920,000\nيضاف: زيادة الذمم الدائنة 45,000\nيضاف: زيادة الالتزام الضريبي المؤجل 16,000\nيضاف: الإهلاك 110,000\nيطرح: زيادة صافي الذمم المدينة (73,000)\nصافي النقد من التشغيل $1,018,000\nيتطلب تحويل تكلفة البضاعة المباعة إلى النقد المدفوع للموردين خطوتين: (1) تحديد المشتريات، و(2) تحديد المدفوع للموردين. زيادة المخزون تطرح من صافي الدخل وانخفاضه يضاف إليه. ولعدم ذكر تغير المخزون يفترض عدم تغيره. زيادة الذمم الدائنة تعني أن المدفوع أقل من المشتريات بمبلغ $45,000، وبذلك يقل النقد المدفوع عن تكلفة البضاعة المباعة بمبلغ $45,000 ($0 + $45,000). وبافتراض أن زيادة الالتزام الضريبي المؤجل ناتجة عن مصروف الضريبة غير النقدي ضمن صافي الدخل، تضاف $16,000. ويضاف الإهلاك ($110,000) لأنه مصروف غير نقدي. زيادة صافي الذمم المدينة $73,000 تشير إلى أن التحصيل أقل من المبيعات. وإذا اقتصرت المعاملات ذات الصلة على المبيعات والتحصيل والشطب ومصروف الديون المعدومة، يطرح $73,000. ويختصر تعديل صافي الذمم آثار تغير الإجمالي ومصروف الديون المعدومة والشطب."
   },
   {
     "unit": 1,
@@ -3816,7 +3840,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The statement of cash flows reports the cash effects of\ntransactions. The accrual-basis gain on the stock is not\nrelevant.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قبل ثلاثة أعوام اشترت شركة أسهمًا بتكلفة $100,000. وبيعت هذه الأسهم بمبلغ $150,000 خلال السنة المالية الحالية. بافتراض تصنيف الاستثمار ضمن الأنشطة الاستثمارية، كيف يظهر أثر المعاملة في هذا القسم من قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "صفر.",
+      "$50,000",
+      "$100,000",
+      "$150,000"
+    ],
+    "explanationAr": "تعرض قائمة التدفقات النقدية الأثر النقدي للمعاملة، أي كامل متحصلات البيع، وليس ربح البيع المحاسبي على أساس الاستحقاق. ويستند التصنيف الاستثماري هنا إلى الافتراض المذكور في السؤال."
   },
   {
     "unit": 1,
@@ -3833,7 +3865,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The net operating cash flow may be determined by reconciling\nit with net income.\nNet income                             $ 82,000\nAdd: Decrease in receivables              6,000\nAdd: Depreciation expense                20,000\nMinus: Increase in inventories          (12,000)\nMinus: Decrease in payables              (3,000)\nMinus: Gain on sale of equipment        (10,000)\nNet cash provided by operating activities $ 83,000\nAn increase in current operating assets and a decrease in\ncurrent operating liabilities must be subtracted from net\nincome. Therefore, the increase in inventories of $12,000 and\nthe decrease in accounts payable of $3,000 must be\nsubtracted from net income.\nA decrease in current operating assets and an increase in\ncurrent operating liabilities must be added to net income.\nTherefore, the decrease in receivables of $6,000 must be\nadded to net income. A gain on sale of equipment is a gain\nwhose cash effect is related to investing activities. Thus, the\ngain on sale of equipment of $10,000 must be subtracted from\nnet income. The depreciation expense for the year of $20,000\n($83,000 ending accumulated depreciation + $7,000\naccumulated depreciation on equipment sold – $70,000\nbeginning accumulated depreciation) is a noncash expense\nincluded in net income. Thus, it must be added to net income\nto determine the net cash flow from operating activities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "جمع مراقب مالي المعلومات التالية لإعداد قائمة التدفقات النقدية. صافي دخل السنة الحالية $82,000. خلال السنة بيعت معدات قديمة تكلفتها $60,000 وصافي قيمتها الدفترية $53,000 نقدًا بربح $10,000. واشتريت معدات جديدة بمبلغ $100,000. وفيما يلي أرصدة مختارة للسنة السابقة والحالية على الترتيب:\nالنقد: $39,000 | $85,000\nصافي الذمم المدينة: 43,000 | 37,000\nالمخزون: 93,000 | 105,000\nالمعدات: 360,000 | 400,000\nمجمع إهلاك المعدات: 70,000 | 83,000\nالذمم الدائنة: 22,000 | 19,000\nأوراق الدفع: 100,000 | 100,000\nالأسهم العادية: 250,000 | 250,000\nالأرباح المبقاة: 93,000 | 175,000\nما صافي التدفقات النقدية التشغيلية للسنة الحالية؟",
+    "choicesAr": [
+      "$63,000",
+      "$73,000",
+      "$83,000",
+      "$93,000"
+    ],
+    "explanationAr": "يحسب صافي النقد التشغيلي بمطابقة صافي الدخل:\nصافي الدخل $82,000\nيضاف: انخفاض الذمم المدينة 6,000\nيضاف: الإهلاك 20,000\nيطرح: زيادة المخزون (12,000)\nيطرح: انخفاض الذمم الدائنة (3,000)\nيطرح: ربح بيع المعدات (10,000)\nصافي التدفق التشغيلي $83,000\nتطرح زيادة الأصول التشغيلية المتداولة وانخفاض الالتزامات التشغيلية المتداولة. لذلك تطرح زيادة المخزون $12,000 وانخفاض الذمم الدائنة $3,000. ويضاف انخفاض الذمم المدينة $6,000. ويطرح ربح بيع المعدات $10,000 لأن المتحصلات تتعلق بالنشاط الاستثماري. أما الإهلاك للسنة فهو $20,000 ($83,000 مجمع الإهلاك في نهاية السنة + $7,000 مجمع إهلاك المعدات المباعة − $70,000 رصيد البداية)، وهو مصروف غير نقدي يضاف إلى صافي الدخل."
   },
   {
     "unit": 1,
@@ -3867,7 +3907,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Cash repayments of an amount borrowed are cash outflows\nfrom financing activities on the statement of cash flows.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "بالنسبة لشركة صناعية، أي مما يلي يدخل ضمن التدفقات النقدية الخارجة من الأنشطة التمويلية في قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "دفع الرواتب والأجور.",
+      "سداد أصل ديون الشركة.",
+      "إصدار أسهم جديدة.",
+      "دفع فوائد ديون الشركة."
+    ],
+    "explanationAr": "يعد سداد أصل المبلغ المقترض تدفقًا نقديًا خارجًا من الأنشطة التمويلية. ويستند تمييزه عن مدفوعات الفائدة في السؤال إلى التصنيف التقليدي وفق US GAAP؛ وقد تختلف قواعد تصنيف الفوائد بحسب إطار التقارير المالية المطبق."
   },
   {
     "unit": 1,
@@ -3901,7 +3949,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The following equation should be solved for the cash outflow:\nEnding = Beginning balance – Depreciation –\nequipment Carrying amount of the asset sold + Cash\nbalance paid for equipment\nThe cash outflow for the purchase of equipment therefore may\nbe determined as follows:\nEquipment at year-end (net)       $304,000\nBeginning balance                 (295,700)\nDepreciation                         22,400\nCarrying amount of asset sold\n($40,000 sale – $21,600 gain) 18,400\nCash outflow – Purchase price     $ 49,100",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعد محاسبة قائمة التدفقات النقدية بالطريقة غير المباشرة. وجدت أن صافي رصيد المعدات في السنة السابقة (بعد طرح مجمع الإهلاك) بلغ $295,700، وفي السنة الحالية بلغ $304,000. وبلغ مصروف الإهلاك خلال السنة $22,400. وباعت الشركة معدات بمبلغ $40,000 محققة ربحًا قدره $21,600. ما التدفق النقدي الخارج لشراء المعدات خلال السنة، بافتراض أن الإضافات نقدية ولا توجد تغيرات أخرى؟",
+    "choicesAr": [
+      "$4,300",
+      "$49,100",
+      "$52,300",
+      "$70,700"
+    ],
+    "explanationAr": "تحسب المدفوعات من معادلة حركة صافي المعدات: رصيد النهاية = رصيد البداية − الإهلاك − القيمة الدفترية للأصل المباع + النقد المدفوع لشراء المعدات.\nصافي المعدات في نهاية السنة $304,000\nيطرح رصيد البداية (295,700)\nيضاف الإهلاك 22,400\nتضاف القيمة الدفترية للأصل المباع ($40,000 متحصلات البيع − $21,600 الربح) 18,400\nالتدفق النقدي الخارج لشراء المعدات $49,100."
   },
   {
     "unit": 1,
@@ -3918,7 +3974,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The amount of total dividends declared during the year can be\ncalculated as follows:\nBeginning retained earnings              $100,000\nNet income for the year                     40,000\nEnding retained earnings                 (125,000)\nDividends declared during the year $ 15,000\nSince $8,000 is the amount of stock dividends declared, the\namount of cash dividends declared this year is $7,000\n($15,000 – $8,000). The amount of cash dividends paid during\nthe year can be calculated as follows:\nDecrease in the cash dividends payable account\nduring the period                                 $ 5,000\nCash dividends declared during the year                7,000\nCash paid for dividends during the year        $12,000\nNOTE: Stock dividends declared does not affect the dividends\npayable account.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "بلغ رصيد الأرباح المحتجزة لشركة $100,000 في بداية السنة و$125,000 في نهايتها. وبلغ صافي الدخل خلال الفترة $40,000. أظهرت قائمة المركز المالي انخفاض حساب توزيعات الأرباح المستحقة الدفع بمقدار $5,000 خلال السنة، رغم إعلان توزيعات نقدية وتوزيعات في صورة أسهم. بلغ مقدار توزيعات الأسهم $8,000. ما المبلغ الذي ينبغي عرضه في قائمة التدفقات النقدية للسنة باعتباره توزيعات أرباح نقدية مدفوعة؟",
+    "choicesAr": [
+      "$20,000",
+      "$15,000",
+      "$12,000",
+      "$5,000"
+    ],
+    "explanationAr": "يُحسب إجمالي التوزيعات المعلنة خلال السنة كما يلي:\nالأرباح المحتجزة أول السنة: $100,000\nصافي دخل السنة: $40,000\nالأرباح المحتجزة آخر السنة: (125,000)\nإجمالي التوزيعات المعلنة: $15,000\nبما أن توزيعات الأسهم المعلنة بلغت $8,000، فإن التوزيعات النقدية المعلنة بلغت $7,000 ($15,000 − $8,000).\nويُحسب المدفوع نقدًا كما يلي:\nانخفاض توزيعات الأرباح النقدية المستحقة الدفع: $5,000\nالتوزيعات النقدية المعلنة: $7,000\nإجمالي التوزيعات المدفوعة نقدًا: $12,000.\nملاحظة: لا تؤثر توزيعات الأسهم في حساب توزيعات الأرباح النقدية المستحقة الدفع."
   },
   {
     "unit": 1,
@@ -3935,7 +3999,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A statement of cash flows provides information about the cash\nreceipts and cash payments of an entity during a period. This\ninformation helps investors, creditors, and other users to\nassess the entity’s ability to generate cash and cash\nequivalents and the needs of the entity to use those cash\nflows. Historical cash flow data indicate the amount, timing,\nand certainty of future cash flows. It is also a means of\nverifying past cash flow assessments and of determining the\nrelationship between profits and net cash flows and the effects\nof changing prices.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تحلل إدارة منشأة القوائم المالية لشركة لأنها تدرس بجدية شراء مجموعة من أسهمها العادية تمنح المنشأة تأثيرًا مهمًا عليها. ما القائمة المالية التي ينبغي الاعتماد عليها أساسًا لتقييم مبالغ التدفقات النقدية المستقبلية للشركة وتوقيتها ومدى التأكد منها؟",
+    "choicesAr": [
+      "قائمة الدخل.",
+      "قائمة التغيرات في حقوق الملكية.",
+      "قائمة التدفقات النقدية.",
+      "قائمة المركز المالي."
+    ],
+    "explanationAr": "توفر قائمة التدفقات النقدية معلومات عن المقبوضات والمدفوعات النقدية خلال فترة معينة. وتساعد المستثمرين والدائنين وغيرهم على تقييم قدرة المنشأة على توليد النقد وما يعادله واحتياجاتها لاستخدامه. كما تساعد البيانات التاريخية في تقدير مبالغ التدفقات المستقبلية وتوقيتها ومدى التأكد منها، والتحقق من التقديرات السابقة، وفهم العلاقة بين الأرباح وصافي التدفقات النقدية وآثار تغير الأسعار."
   },
   {
     "unit": 1,
@@ -3952,7 +4024,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Cash flows from purchases, sales, and maturities of trading\ndebt securities are cash flows from operating activities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي من الأوراق المالية التالية يُرجح تصنيف التدفقات النقدية الناشئة عن معاملاتها ضمن الأنشطة التشغيلية؟",
+    "choicesAr": [
+      "الأوراق المالية المحتفظ بها حتى الاستحقاق.",
+      "أوراق الدين المالية المحتفظ بها للمتاجرة.",
+      "أوراق الدين المالية المتاحة للبيع.",
+      "أوراق الدين المالية غير المتداولة."
+    ],
+    "explanationAr": "تُصنف التدفقات الناتجة عن شراء أوراق الدين المالية المحتفظ بها للمتاجرة وبيعها واستحقاقها ضمن الأنشطة التشغيلية في سياق السؤال وفق المعايير الأمريكية، عندما يكون اقتناؤها خصيصًا لإعادة البيع."
   },
   {
     "unit": 1,
@@ -3969,7 +4049,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Under the indirect method, net income must be adjusted for\nany of the following items:\n1. Noncash revenue and expenses that were included in\nnet income,\n2. Items included in net income whose cash effects\nrelate to investing or financing cash flows,\n3. All deferrals of past operating cash flows, and\n4. All accruals of expected future operating cash flows.\nThus, amortization expense (noncash expense) must be\nadded back, and the gain on the sale of equipment (investing\nactivity) and the increase in inventory over the prior year\n(deferral of past operating cash flows) must be subtracted.\nNet income                    $1,500,000\nAmortization expense               150,000\nGain on sale of equipment          (50,000)\nIncrease in WIP inventory (300,000)\nCash flow from operations $1,300,000",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي بيانات مالية لشركة تُعد قائمة التدفقات النقدية:\nمصروف الإطفاء: $150,000\nتوزيعات نقدية مدفوعة لحملة الأسهم العادية: 75,000\nصافي الدخل: 1,500,000\nزيادة مخزون الإنتاج تحت التشغيل مقارنة بالسنة السابقة: 300,000\nربح بيع معدات: 50,000\nباستخدام الطريقة غير المباشرة، ما التدفق النقدي من الأنشطة التشغيلية؟",
+    "choicesAr": [
+      "$1,225,000",
+      "$1,300,000",
+      "$1,350,000",
+      "$1,375,000"
+    ],
+    "explanationAr": "وفق الطريقة غير المباشرة، يُعدل صافي الدخل لاستبعاد آثار:\n1. الإيرادات والمصروفات غير النقدية الداخلة في صافي الدخل.\n2. البنود الداخلة في صافي الدخل التي ترتبط آثارها النقدية بالاستثمار أو التمويل.\n3. تأجيلات التدفقات التشغيلية السابقة.\n4. استحقاقات التدفقات التشغيلية المستقبلية المتوقعة.\nلذلك يُضاف مصروف الإطفاء غير النقدي، ويُطرح ربح بيع المعدات المرتبط بالاستثمار وزيادة المخزون المرتبطة بالنشاط التشغيلي.\nصافي الدخل: $1,500,000\nمصروف الإطفاء: 150,000\nربح بيع المعدات: (50,000)\nزيادة مخزون الإنتاج تحت التشغيل: (300,000)\nصافي التدفق التشغيلي: $1,300,000."
   },
   {
     "unit": 1,
@@ -3986,7 +4074,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The primary purpose is to provide information about the cash\nreceipts and cash payments of a business entity during a\nperiod. This information helps investors, creditors, and other\nusers to assess the entity’s ability to generate net cash\ninflows, meet its obligations, pay dividends, and secure\nexternal financing. It also helps assess reasons for the\ndifferences between net income and net cash flow and the\neffects of cash and noncash financing and investing activities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما الغرض الأساسي من قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "تقديم معلومات عن الفروق بين صافي الدخل والمقبوضات والمدفوعات النقدية المرتبطة به.",
+      "تقديم معلومات عن قدرة المنشأة على توليد صافي تدفقات نقدية مستقبلية موجبة.",
+      "تقديم معلومات عن المقبوضات والمدفوعات النقدية للمنشأة خلال فترة معينة.",
+      "تقديم معلومات عن قدرة المنشأة على الوفاء باحتياجاتها النقدية التشغيلية."
+    ],
+    "explanationAr": "الغرض الأساسي هو بيان المقبوضات والمدفوعات النقدية للمنشأة خلال الفترة. وتساعد هذه المعلومات المستثمرين والدائنين وغيرهم في تقييم قدرتها على توليد صافي تدفقات نقدية داخلة، والوفاء بالتزاماتها، ودفع التوزيعات، والحصول على تمويل خارجي. كما تساعد على تفسير الفروق بين صافي الدخل وصافي التدفقات النقدية وآثار الأنشطة الاستثمارية والتمويلية النقدية وغير النقدية."
   },
   {
     "unit": 1,
@@ -4003,7 +4099,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Investing activities include making and collecting loans.\nWhether the debtor is a related party affects disclosure\nrequirements, not the classification of the cash inflow.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي من المتحصلات التالية يُعرض ضمن الأنشطة الاستثمارية في قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "متحصلات إصدار ورقة دفع.",
+      "تحصيل ورقة قبض من طرف ذي علاقة.",
+      "تحصيل حساب مدين متأخر من عميل.",
+      "استرداد ضريبي."
+    ],
+    "explanationAr": "تشمل الأنشطة الاستثمارية منح القروض وتحصيل أصلها. وكون المدين طرفًا ذا علاقة يؤثر في متطلبات الإفصاح لا في تصنيف التدفق النقدي، بافتراض أن ورقة القبض تمثل قرضًا وليس ذمة تجارية."
   },
   {
     "unit": 1,
@@ -4020,7 +4124,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Investing activities include (1) making and collecting loans; (2)\nacquiring and disposing of debt or equity instruments; and (3)\nacquiring and disposing of property, plant, and equipment and\nother productive assets (but not materials in inventory) held for\nor used in the production of goods and services.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي من المعاملات التالية ينبغي تصنيفها ضمن الأنشطة الاستثمارية في قائمة التدفقات النقدية للمنشأة؟",
+    "choicesAr": [
+      "زيادة الحسابات المدينة.",
+      "بيع العقارات والآلات والمعدات.",
+      "دفع توزيعات نقدية للمساهمين.",
+      "إصدار أسهم عادية للمساهمين."
+    ],
+    "explanationAr": "تشمل الأنشطة الاستثمارية (1) منح القروض وتحصيلها؛ (2) اقتناء أدوات الدين أو حقوق الملكية والتصرف فيها لأغراض الاستثمار؛ (3) اقتناء العقارات والآلات والمعدات والأصول الإنتاجية الأخرى والتصرف فيها، باستثناء مواد المخزون، والمحتفظ بها أو المستخدمة في إنتاج السلع والخدمات."
   },
   {
     "unit": 1,
@@ -4037,7 +4149,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Investing activities include the lending of money; the collection\nof those loans; and the acquisition, sale, or other disposal of\n(1) loans and other securities that are not cash equivalents\nand that have not been acquired specifically for resale and (2)\nproperty, plant, equipment, and other productive assets. Thus,\nthe purchase of debt and equity securities, sale of debt and\nequity securities, and acquisition of a long-term certificate of\ndeposit (not a cash equivalent) are investing activities\nassuming the debt securities are not trading securities. The\nreceipts of interest and dividends are cash flows from\noperating activities. The net cash used in investing activities\ntherefore equals $41,000 ($26,000 – $35,000 + $50,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أجرت شركة Alp المعاملات التالية خلال السنة الحالية:\n• اشترت 2,000 سهم في شركة Maybel مقابل $26,000.\n• باعت استثمارًا في سندات مصنفة متاحة للبيع مقابل $35,000، وكانت قيمته الدفترية $33,000.\n• اشترت شهادة إيداع بقيمة $50,000 لأجل 4 سنوات من بنك، وصنفتها محتفظًا بها حتى الاستحقاق. (حصلت الشركة خلال السنة على فوائد قدرها $3,750).\n• حصلت على توزيعات أرباح قدرها $1,200 من استثمارات الأسهم.\nما صافي النقد المستخدم في الأنشطة الاستثمارية في قائمة التدفقات النقدية لشركة Alp للسنة الحالية؟",
+    "choicesAr": [
+      "$37,250",
+      "$38,050",
+      "$39,800",
+      "$41,000"
+    ],
+    "explanationAr": "تشمل الأنشطة الاستثمارية منح القروض وتحصيلها واقتناء أو بيع أو التصرف في (1) القروض والأوراق المالية الأخرى التي لا تعد من معادلات النقد ولم تُقتن خصيصًا لإعادة البيع، و(2) العقارات والآلات والمعدات والأصول الإنتاجية الأخرى. لذا فإن شراء وبيع أدوات الدين وحقوق الملكية لأغراض الاستثمار واقتناء شهادة إيداع طويلة الأجل لا تعد من معادلات النقد تدخل ضمن الاستثمار، بافتراض أن أدوات الدين ليست للمتاجرة. وتُصنف الفوائد وتوزيعات الأرباح المقبوضة ضمن التشغيل وفق المعايير الأمريكية في سياق السؤال. وبذلك يبلغ صافي النقد المستخدم في الاستثمار $41,000 ($26,000 − $35,000 + $50,000)."
   },
   {
     "unit": 1,
@@ -4054,7 +4174,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Financing activities include the repayment or settlement of\ndebt obligations. Financing activities do not include the\npayment of interest. Thus, the payment of principal is an\noutflow from financing activities. The payments for interest are\noperating cash flows.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في 1 يوليو من السنة 1، وقعت شركة Dewey عقد إيجار مبنى لمدة 20 سنة وصنفته عقد إيجار تمويليًا. دفعت الشركة الأقساط الشهرية عند استحقاقها. كيف ينبغي عرض أثر مدفوعات الإيجار في قسم الأنشطة التمويلية بقائمة التدفقات النقدية للسنة 1؟",
+    "choicesAr": [
+      "تدفق داخل يعادل القيمة الحالية لمدفوعات الإيجار المستقبلية في 1 يوليو من السنة 1 مطروحًا منها مدفوعات الأصل والفائدة للسنة 1.",
+      "تدفق خارج يعادل مدفوعات أصل الالتزام والفائدة عن الإيجار في السنة 1.",
+      "تدفق خارج يعادل مدفوعات أصل الالتزام فقط في السنة 1.",
+      "لا تُعرض مدفوعات الإيجار ضمن الأنشطة التمويلية."
+    ],
+    "explanationAr": "تشمل الأنشطة التمويلية سداد أصل التزامات الدين أو تسويتها. ووفق المعايير الأمريكية، لا تشمل مدفوعات الفوائد؛ لذا يُصنف سداد أصل التزام الإيجار التمويلي تدفقًا خارجًا تمويليًا، بينما تُصنف الفوائد المدفوعة ضمن التدفقات التشغيلية."
   },
   {
     "unit": 1,
@@ -4071,7 +4199,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The $300,000 dividend should be classified as a financing\ncash outflow. The payment of interest is an operating cash\noutflow, and the payment to acquire the common stock of\nMarks is an investing cash outflow.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تُعد شركة Abbott قائمة التدفقات النقدية للسنة. وشملت مدفوعاتها النقدية خلال السنة ما يلي:\nفوائد مدفوعة على سندات مستحقة الدفع: $500,000\nتوزيعات أرباح مدفوعة للمساهمين: 300,000\nمدفوعات لشراء 1,000 سهم عادي في شركة Marks: 100,000\nما إجمالي التدفقات النقدية الخارجة من الأنشطة التمويلية التي تعرضها الشركة وفق المعايير المحاسبية الأمريكية (U.S. GAAP)؟",
+    "choicesAr": [
+      "$0",
+      "$300,000",
+      "$800,000",
+      "$900,000"
+    ],
+    "explanationAr": "تُصنف توزيعات الأرباح البالغة $300,000 كتدفق نقدي خارج من الأنشطة التمويلية. أما الفوائد المدفوعة فتُصنف تدفقًا خارجًا تشغيليًا، والمدفوعات لاقتناء الأسهم العادية في شركة Marks فتُصنف تدفقًا خارجًا استثماريًا."
   },
   {
     "unit": 1,
@@ -4088,7 +4224,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Operating activities are all transactions and other events that\nare not financing or investing activities. In general, operating\nactivities involve the production and delivery of goods and the\nprovision of services. Their effects normally are reported in\nearnings. Cash inflows from operating activities include receipts\nfrom collection or sale of accounts and notes resulting from\nsales to customers. Cash outflows from operating activities\ninclude cash payments to employees for services and creditors\nfor interest. Thus, the net cash provided by operating activities\nis $14,000 ($25,000 – $8,000 – $3,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حسبت شركة البيانات التالية عن الفترة:\nمقبوضات نقدية من العملاء: $25,000\nمقبوضات نقدية من بيع المعدات: 1,000\nفوائد مدفوعة للبنك عن ورقة دفع: 3,000\nمدفوعات نقدية للموظفين: 8,000\nما صافي النقد الناتج عن الأنشطة التشغيلية الذي ينبغي عرضه في قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "$14,000",
+      "$15,000",
+      "$18,000",
+      "$26,000"
+    ],
+    "explanationAr": "الأنشطة التشغيلية هي المعاملات والأحداث التي لا تُصنف ضمن الأنشطة التمويلية أو الاستثمارية. وتشمل عمومًا إنتاج السلع وتسليمها وتقديم الخدمات، وتنعكس آثارها عادةً في الأرباح. ومن تدفقاتها الداخلة تحصيل أو بيع الحسابات وأوراق القبض الناشئة عن المبيعات للعملاء. ومن تدفقاتها الخارجة مدفوعات الموظفين مقابل خدماتهم والفوائد المدفوعة للدائنين وفق المعايير الأمريكية. لذا فإن صافي النقد الناتج عن التشغيل يبلغ $14,000 ($25,000 − $8,000 − $3,000)."
   },
   {
     "unit": 1,
@@ -4122,7 +4266,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Cash flows from investing activities represent the extent to\nwhich expenditures have been made for resources intended to\ngenerate future income and cash flows. These expenditures\ninclude (1) cash payments for property, plant, and equipment;\n(2) other long-lived assets; (3) equity and debt instruments\nheld for investment purposes; and (4) cash advances and\nloans made to other parties. The cash outflows used by\ninvesting activities is $140,000 ($80,000 purchase of\nequipment + $60,000 purchase of AFS securities).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أجرت شركة Dunbarn المعاملات التالية خلال السنة:\nشراء مخزون: $120,000\nشراء معدات: 80,000\nشراء أوراق مالية متاحة للبيع: 60,000\nشراء أسهم خزينة: 70,000\nإصدار أسهم عادية: 150,000\nما صافي النقد الناتج عن (المستخدم في) الأنشطة الاستثمارية الذي ينبغي عرضه في قائمة التدفقات النقدية للسنة؟",
+    "choicesAr": [
+      "$(120,000)",
+      "$(140,000)",
+      "$(210,000)",
+      "$150,000"
+    ],
+    "explanationAr": "تعكس التدفقات الاستثمارية الإنفاق على الموارد التي يُقصد منها توليد دخل وتدفقات نقدية مستقبلية. وتشمل هذه المدفوعات (1) اقتناء العقارات والآلات والمعدات؛ (2) اقتناء الأصول الأخرى طويلة الأجل؛ (3) اقتناء أدوات حقوق الملكية والدين لأغراض الاستثمار؛ (4) السلف والقروض المقدمة لأطراف أخرى. ويبلغ النقد المستخدم في الاستثمار $140,000 ($80,000 لشراء المعدات + $60,000 لشراء الأوراق المالية المتاحة للبيع)."
   },
   {
     "unit": 1,
@@ -4139,7 +4291,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Cash flows from financing activities generally involve the cash\neffects of transactions and other events that relate to the\nissuance, settlement, or reacquisition of the entity’s debt and\nequity instruments. In addition, payments of cash dividends\nare classified as cash outflows from financing activities.\nTherefore, the items that should be classified as cash flows\nfrom financing activities are the dividends paid ($5,000) and\nthe issuance of the company’s bonds ($10,000). The net cash\nflow should be an inflow of $5,000 ($10,000 – $5,000). Cash\nflows from investing activities include the sale of equipment\n($20,000), the purchase of stock of another company\n($2,000), and the purchase of a U.S. Treasury note ($2,000).\nCash flows from operating activities include income taxes paid\n($2,000) and interest income received ($500).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعرض شركة المعلومات التالية عن السنة 1:\nبيع معدات: $20,000\nإصدار سندات الشركة: 10,000\nتوزيعات أرباح مدفوعة: 5,000\nشراء أسهم شركة أخرى: 2,000\nشراء سند خزانة أمريكي: 2,000\nضرائب دخل مدفوعة: 2,000\nفوائد مقبوضة: 500\nما صافي التدفقات النقدية من الأنشطة التمويلية؟",
+    "choicesAr": [
+      "$(9,000)",
+      "$5,000",
+      "$5,500",
+      "$15,000"
+    ],
+    "explanationAr": "ترتبط التدفقات التمويلية عادةً بإصدار أدوات دين المنشأة وحقوق ملكيتها أو تسويتها أو إعادة شرائها. وتُصنف التوزيعات النقدية المدفوعة تدفقات تمويلية خارجة. لذلك تقتصر البنود التمويلية هنا على التوزيعات المدفوعة ($5,000) وإصدار سندات الشركة ($10,000). ويبلغ صافي التدفق الداخل $5,000 ($10,000 − $5,000). وتشمل التدفقات الاستثمارية بيع المعدات ($20,000) وشراء أسهم شركة أخرى ($2,000) وشراء سند الخزانة الأمريكي ($2,000)، بافتراض أنها استثمارات وليست معادلات نقد أو أوراقًا مقتناة خصيصًا لإعادة البيع. وتشمل التدفقات التشغيلية وفق المعايير الأمريكية ضرائب الدخل المدفوعة ($2,000) والفوائد المقبوضة ($500)."
   },
   {
     "unit": 1,
@@ -4156,7 +4316,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Cash proceeds from issuing shares and other equity\ninstruments (obtaining resources from owners) are cash\ninflows from financing activities in the statement of cash flows.\nThe total cash inflow of $15,000 (1,000 shares × $15 price per\nshare) is thus reported as a cash inflow from financing\nactivities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أصدرت شركة Ace عدد 1,000 سهم عادي بقيمة اسمية $10 للسهم، مقابل $15 نقدًا للسهم. كيف تُعرض المعاملة في قائمة التدفقات النقدية لسنة الإصدار؟",
+    "choicesAr": [
+      "$15,000 تدفق نقدي داخل من الأنشطة التمويلية.",
+      "$10,000 تدفق نقدي داخل من الأنشطة التمويلية و$5,000 تعديل للوصول إلى التدفقات النقدية التشغيلية.",
+      "$15,000 تدفق نقدي من الأنشطة الاستثمارية.",
+      "$10,000 تدفق نقدي من الأنشطة الاستثمارية و$5,000 تعديل للوصول إلى التدفقات النقدية التشغيلية."
+    ],
+    "explanationAr": "تُصنف المتحصلات النقدية من إصدار الأسهم وأدوات حقوق الملكية الأخرى (الحصول على موارد من الملاك) ضمن التدفقات التمويلية الداخلة. لذا يُعرض كامل التدفق النقدي الداخل البالغ $15,000 (عدد 1,000 سهم × سعر إصدار $15 للسهم) ضمن الأنشطة التمويلية."
   },
   {
     "unit": 1,
@@ -4173,7 +4341,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Cash flows from finance activities generally involve the cash\neffects of transactions and other events that relate to the\nissuance, settlement, or reacquisition of an entity’s debt and\nequity instruments. Thus, only the $100,000 proceeds from\nlong-term debt should be reported as net cash provided by\nfinance activities in the statement of cash flows.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أجرت شركة Box المعاملات التالية خلال السنة:\nمتحصلات بيع استثمارات: $80,000\nشراء عقارات وآلات ومعدات: 10,000\nمتحصلات اقتراض طويل الأجل: 100,000\nخسارة بيع استثمار: 5,000\nما صافي النقد الناتج عن الأنشطة التمويلية الذي ينبغي عرضه في قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "$70,000",
+      "$75,000",
+      "$80,000",
+      "$100,000"
+    ],
+    "explanationAr": "ترتبط التدفقات التمويلية عمومًا بالآثار النقدية للمعاملات والأحداث المتعلقة بإصدار أدوات الدين وحقوق الملكية للمنشأة أو تسويتها أو إعادة شرائها. لذا فإن متحصلات الاقتراض طويل الأجل البالغة $100,000 وحدها تمثل صافي النقد الناتج عن الأنشطة التمويلية في هذه القائمة."
   },
   {
     "unit": 1,
@@ -4207,7 +4383,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Cash flows from financing activities generally involve the cash\neffects of transactions and other events that relate to the\nissuance, settlement, or reacquisition of the entity’s debt and\nequity instruments. The principal payments of $48,000 on\nnotes payable are repaid cash borrowed and are cash\noutflows for financing activities. However, cash received or\npaid as interest is included in cash flows from operating\nactivities. In addition, cash payments to acquire equity or debt\ninstruments of other entities are classified as cash outflows for\ninvesting activities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أجرت شركة المعاملات التالية خلال السنة:\nسداد أصل أوراق دفع طويلة الأجل: $48,000\nفوائد مدفوعة عن أوراق الدفع: 8,000\nمدفوعات نقدية لشراء 100 سهم عادي من شركة أخرى: 25,000\nما المبلغ المصنف تدفقًا نقديًا خارجًا ضمن الأنشطة التمويلية في قائمة التدفقات النقدية؟",
+    "choicesAr": [
+      "$48,000",
+      "$56,000",
+      "$73,000",
+      "$81,000"
+    ],
+    "explanationAr": "تشمل التدفقات التمويلية عادةً الآثار النقدية لإصدار أدوات الدين وحقوق الملكية للمنشأة أو تسويتها أو إعادة شرائها. ويمثل سداد أصل أوراق الدفع البالغ $48,000 ردًا للنقد المقترض، ويُصنف تدفقًا تمويليًا خارجًا. أما الفوائد المقبوضة أو المدفوعة فتُصنف ضمن التشغيل وفق المعايير الأمريكية في سياق السؤال. وتُصنف مدفوعات اقتناء أدوات حقوق الملكية أو الدين لمنشآت أخرى لأغراض الاستثمار ضمن التدفقات الاستثمارية الخارجة."
   },
   {
     "unit": 1,
@@ -4224,7 +4408,15 @@
     ],
     "answerIndex": 0,
     "explanation": "In an indirect presentation of net cash flows from operating\nactivities by a business, the statement of cash flows should\nbegin with net income adjusted for certain items, including\nthose recognized in the determination of net income that did\nnot affect cash during the period. The recognition of\ndepreciation expense reduces net income without directly\naffecting cash. Thus, depreciation must be added back to net\nincome in the determination of cash flows from operating\nactivities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند استخدام الطريقة غير المباشرة لعرض قائمة التدفقات النقدية لمنشأة، كيف يُعرض مصروف الإهلاك؟",
+    "choicesAr": [
+      "يُضاف إلى صافي الدخل في قسم الأنشطة التشغيلية.",
+      "يُطرح من صافي الدخل في قسم الأنشطة التشغيلية.",
+      "يُعرض تدفقًا نقديًا خارجًا في قسم الأنشطة الاستثمارية.",
+      "لا يُفصح عنه في القائمة."
+    ],
+    "explanationAr": "عند عرض صافي التدفقات التشغيلية بالطريقة غير المباشرة، يبدأ الحساب بصافي الدخل مع تعديله ببنود منها ما دخل في احتساب صافي الدخل دون أن يؤثر في النقد خلال الفترة. ويخفض إثبات مصروف الإهلاك صافي الدخل دون تأثير نقدي مباشر؛ لذلك يُضاف الإهلاك إلى صافي الدخل للوصول إلى التدفقات التشغيلية."
   },
   {
     "unit": 1,
@@ -4241,7 +4433,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Cash flows from financing activities generally involve the cash\neffects of transactions and other events that relate to the\nissuance, settlement, or reacquisition of the entity’s debt and\nequity instruments. The proceeds from the sale of a building is\nan investing cash flow. All of the other transactions represent\ncash flows from financing activities. Thus, the company’s\nincrease in cash flows provided by financing activities is $250\n[($300) + $250 + $200 + $100].",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تُعد شركة قائمة التدفقات النقدية لنهاية السنة بالطريقة غير المباشرة. وقد أجرت المعاملات التالية خلال السنة:\nتوزيعات أرباح مدفوعة: $300\nمتحصلات إصدار أسهم عادية: 250\nمبالغ مقترضة بموجب تسهيل ائتماني: 200\nمتحصلات إصدار سندات قابلة للتحويل: 100\nمتحصلات بيع مبنى: 150\nما صافي التدفقات النقدية الناتجة عن الأنشطة التمويلية خلال السنة؟",
+    "choicesAr": [
+      "$50",
+      "$150",
+      "$250",
+      "$550"
+    ],
+    "explanationAr": "ترتبط التدفقات التمويلية عمومًا بالآثار النقدية لإصدار أدوات الدين وحقوق الملكية أو تسويتها أو إعادة شرائها. وتمثل متحصلات بيع المبنى تدفقًا استثماريًا. أما بقية المعاملات فتمثل تدفقات تمويلية. لذا يبلغ صافي التدفقات التمويلية الداخلة $250 [($300) + $250 + $200 + $100]."
   },
   {
     "unit": 1,
@@ -4258,7 +4458,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The statement of cash flows may report operating activities in\nthe form of either an indirect or a direct presentation. An\nindirect presentation by a business removes from net income\nthe effects of all non-cash items, all deferrals of past operating\ncash flows, all accruals of expected future operating cash\nflows, and all items whose cash effects are financing or\ninvesting cash flows. The result is net operating cash flow.\nGoodwill impairment is a noncash loss and should be added\nto net income.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستخدم شركة Hellespont الطريقة غير المباشرة لإعداد قائمة التدفقات النقدية. كيف ينبغي عرض إثبات خسارة انخفاض قيمة الشهرة؟",
+    "choicesAr": [
+      "تدفق نقدي من الأنشطة الاستثمارية.",
+      "تدفق نقدي من الأنشطة التمويلية.",
+      "طرح من صافي الدخل.",
+      "إضافة إلى صافي الدخل."
+    ],
+    "explanationAr": "يمكن عرض التدفقات التشغيلية بالطريقة المباشرة أو غير المباشرة. وتستبعد الطريقة غير المباشرة من صافي الدخل آثار البنود غير النقدية وتأجيلات التدفقات التشغيلية السابقة واستحقاقات التدفقات التشغيلية المستقبلية، والبنود التي ترتبط آثارها النقدية بالتمويل أو الاستثمار. وينتج عن ذلك صافي التدفق النقدي التشغيلي. وتمثل خسارة انخفاض قيمة الشهرة خسارة غير نقدية تُضاف إلى صافي الدخل."
   },
   {
     "unit": 1,
@@ -4327,7 +4535,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Cash flows from financing activities generally involve the cash\neffects of transactions and other events that relate to the\nissuance, settlement, or reacquisition of the entity’s debt and\nequity instruments. Cash receipts from the sale of property,\nplant, and equipment; intangible assets; and other long-lived\nassets are investing activities. Under the indirect method, the\ngain on disposal of a building of $20,000 is reported as an\nadjustment to calculate the net cash flows from operating\nactivities. Therefore, the amount that would be included in\nGranite’s financing activities on the statement of cash flows is\n$0.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "خلال السنة، باعت شركة Granite مبنى مقابل $100,000، محققةً ربحًا قدره $20,000. وبلغت صافي القيمة الدفترية للمبنى وقت البيع $80,000. تستخدم الشركة الطريقة غير المباشرة لإعداد قائمة التدفقات النقدية. ما المبلغ الذي يُدرج في قسم الأنشطة التمويلية نتيجة بيع المبنى؟",
+    "choicesAr": [
+      "$0",
+      "$20,000",
+      "$80,000",
+      "$100,000"
+    ],
+    "explanationAr": "ترتبط التدفقات التمويلية عمومًا بالآثار النقدية لإصدار أدوات الدين وحقوق الملكية للمنشأة أو تسويتها أو إعادة شرائها. وتُصنف المقبوضات النقدية من بيع العقارات والآلات والمعدات والأصول غير الملموسة والأصول الأخرى طويلة الأجل ضمن الأنشطة الاستثمارية. وفي الطريقة غير المباشرة يُطرح ربح بيع المبنى البالغ $20,000 عند حساب صافي التدفقات التشغيلية. لذلك فإن المبلغ الذي يُدرج ضمن الأنشطة التمويلية في قائمة التدفقات النقدية هو $0."
   },
   {
     "unit": 1,
@@ -4344,7 +4560,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Under the indirect method, the net cash flow from operating\nactivities is determined by adjusting the net income of a\nbusiness. Noncash losses and expenses included in net\nincome, such as depreciation expense, are added to net\nincome, and gains and revenues whose cash effects are\nrelated to investing or financing cash flows, such as gain on\nsale of equipment, are subtracted from net income. Thus, the\nnet cash provided by operating activities is $31,750 ($20,000\nnet income + $13,000 depreciation expense – $1,250 gain on\nsale of equipment).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أعدت شركة Marble قائمة التدفقات النقدية باستخدام المبالغ التالية:\nصافي انخفاض الأصول الثابتة: $(3,750)\nمصروف الإهلاك: 13,000\nربح بيع معدات (صافي القيمة الدفترية $3,250): 1,250\nالنفقات الرأسمالية: 12,500\nبلغ صافي دخل الشركة في نهاية السنة $20,000. ما صافي النقد الناتج عن الأنشطة التشغيلية الذي ينبغي عرضه؟",
+    "choicesAr": [
+      "$19,500",
+      "$29,250",
+      "$31,750",
+      "$33,000"
+    ],
+    "explanationAr": "وفق الطريقة غير المباشرة، يُحدد صافي التدفقات التشغيلية بتعديل صافي دخل المنشأة. وتُضاف الخسائر والمصروفات غير النقدية الداخلة في صافي الدخل، مثل الإهلاك، وتُطرح الأرباح والإيرادات التي ترتبط آثارها النقدية بالاستثمار أو التمويل، مثل ربح بيع المعدات. وعليه فإن صافي النقد الناتج عن التشغيل يبلغ $31,750 ($20,000 صافي الدخل + $13,000 مصروف الإهلاك − $1,250 ربح بيع المعدات)."
   },
   {
     "unit": 1,
@@ -4361,7 +4585,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Under the indirect method, the net cash flow from operating\nactivities is determined by adjusting the net income for the\neffect of (1) noncash revenue and expenses that were\nincluded in net income, (2) items included in net income\nwhose cash effects relate to investing or financing cash flows,\n(3) all deferrals of past operating cash flows, and (4) all\naccruals of expected future operating cash flows. Noncash\nlosses and expenses included in net income should be added\nto net income. Consequently, the loss of $40,000 from\ndisposal of the land should be added to net income. In\naddition, increase in current operating liabilities and decrease\nin current operating assets are both added to net income,\nresulting in an increase of $30,000 ($20,000 for increase in\naccounts payable + $10,000 for decrease in prepaid\nexpenses). As a result, the net adjustment to net income to\ndetermine net cash from operating activities is $70,000\n($40,000 + $30,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "فيما يلي معلومات من القوائم المالية لشركة Mabel في نهاية السنة الحالية والسابقة:\nالبند | السنة الحالية | السنة السابقة\nمصروفات مدفوعة مقدمًا | $10,000 | $20,000\nحسابات دائنة | 50,000 | 30,000\nأراضٍ | 250,000 | 600,000\nبيعت أرض نقدًا خلال السنة المالية الحالية، مما أدى إلى خسارة قدرها $40,000. ما صافي التعديل على صافي الدخل لتحديد صافي النقد من الأنشطة التشغيلية؟",
+    "choicesAr": [
+      "($70,000)",
+      "$0",
+      "$30,000",
+      "$70,000"
+    ],
+    "explanationAr": "وفق الطريقة غير المباشرة، تُحدد التدفقات التشغيلية بتعديل صافي الدخل لآثار (1) الإيرادات والمصروفات غير النقدية الداخلة في صافي الدخل؛ (2) البنود الداخلة في صافي الدخل التي ترتبط آثارها النقدية بالاستثمار أو التمويل؛ (3) تأجيلات التدفقات التشغيلية السابقة؛ (4) استحقاقات التدفقات التشغيلية المستقبلية المتوقعة. وتُضاف الخسائر والمصروفات التي لا تمثل تدفقًا نقديًا تشغيليًا إلى صافي الدخل. لذا تُضاف خسارة بيع الأرض البالغة $40,000. كما تُضاف زيادة الالتزامات التشغيلية المتداولة وانخفاض الأصول التشغيلية المتداولة، مما يؤدي إلى زيادة بمقدار $30,000 ($20,000 زيادة الحسابات الدائنة + $10,000 انخفاض المصروفات المدفوعة مقدمًا). وبذلك يبلغ صافي التعديل على صافي الدخل $70,000 ($40,000 + $30,000)."
   },
   {
     "unit": 1,
@@ -4378,7 +4610,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Given no prior equity interest and no noncontrolling interest,\ngoodwill is the excess of the fair value of the consideration\ntransferred over the net of the fair values of the identifiable net\nassets acquired. This net fair value equals the sum of cash,\nreceivables, inventory, and PPE, minus liabilities. Hence, the\nnet fair value acquired is $700, and goodwill is $200 ($900 fair\nvalue of the consideration transferred – $700).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت منشأة متعددة الأنشطة على 100% من صافي أصول منشأة مستهدفة مقابل $900 نقدًا. وفيما يلي قائمة المركز المالي للمنشأة المستهدفة قبل الاستحواذ مباشرة:\nالمنشأة المستهدفة (في تاريخ الاستحواذ)\nالبند | القيمة الدفترية | القيمة العادلة\nالنقد | $100 | $100\nالذمم المدينة | 200 | 200\nالمخزون | 150 | 200\nصافي العقارات والآلات والمعدات | 600 | 400\nإجمالي الأصول | $1,050 | $900\nالالتزامات المتداولة | $200 | $200\nرأس المال | 200\nالأرباح المحتجزة | 650\nإجمالي الالتزامات وحقوق الملكية | $1,050\nما مقدار الشهرة التي تثبتها المنشأة المستحوذة نتيجة شراء المنشأة المستهدفة؟",
+    "choicesAr": [
+      "$(200)",
+      "$50",
+      "$200",
+      "لا توجد إجابة صحيحة."
+    ],
+    "explanationAr": "في غياب حصة ملكية سابقة وحقوق غير مسيطرة، تمثل الشهرة زيادة القيمة العادلة للمقابل المحول على صافي القيم العادلة للأصول المحددة المقتناة بعد طرح الالتزامات. ويُحسب هذا الصافي بجمع النقد والذمم المدينة والمخزون والعقارات والآلات والمعدات، ثم طرح الالتزامات. وبالتالي تبلغ القيمة العادلة لصافي الأصول المقتناة $700، وتبلغ الشهرة $200 ($900 القيمة العادلة للمقابل المحول − $700)."
   },
   {
     "unit": 1,
@@ -4395,7 +4635,15 @@
     ],
     "answerIndex": 2,
     "explanation": "According to ASC 350-20-20, goodwill is an asset\nrepresenting the future economic benefits arising from other\nassets acquired in a business combination that are not\nindividually identified and separately recognized. It is the\nexcess of consideration transferred over the fair value of the\nnet identifiable assets acquired.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في عملية تجميع أعمال، كيف تُحتسب قيمة الشهرة؟",
+    "choicesAr": [
+      "لتعويض تكلفة الشراء بسعر منخفض.",
+      "بجمع جميع الأصول غير الملموسة ذات العمر غير المحدد.",
+      "باحتساب المبلغ المتبقي المدفوع فوق القيمة العادلة لصافي الأصول القابلة للتحديد.",
+      "بجمع جميع زيادات القيم السوقية للأصول غير الملموسة المقتناة."
+    ],
+    "explanationAr": "وفقًا للمرجع ASC 350-20-20، تمثل الشهرة أصلًا يعكس المنافع الاقتصادية المستقبلية الناشئة عن الأصول الأخرى المقتناة في تجميع أعمال والتي لا يمكن تحديدها وإثباتها بصورة منفصلة. وفي حالة الاستحواذ الكامل دون حصة سابقة، تمثل زيادة المقابل المحول على القيمة العادلة لصافي الأصول القابلة للتحديد المقتناة."
   },
   {
     "unit": 1,
@@ -4412,7 +4660,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Given no prior equity interest or noncontrolling interest,\ngoodwill equals the excess of the fair value of the\nconsideration transferred over the fair value of the net of the\nidentifiable assets acquired and liabilities assumed.\nConsequently, goodwill is $200,000 ($1,000,000 – $800,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت المنشأة A على جميع الأسهم ذات حق التصويت للمنشأة B مقابل $1,000,000. في تاريخ الاستحواذ بلغت القيمة الدفترية لصافي الأصول القابلة للتحديد المقتناة والالتزامات المتحملة $900,000، وبلغت قيمتها العادلة $800,000. ما مبلغ الشهرة الذي تثبته المنشأة A في تاريخ الاستحواذ؟",
+    "choicesAr": [
+      "$0",
+      "$100,000",
+      "$200,000",
+      "$300,000"
+    ],
+    "explanationAr": "في غياب حصة ملكية سابقة أو حقوق غير مسيطرة، تساوي الشهرة زيادة القيمة العادلة للمقابل المحول على القيمة العادلة لصافي الأصول القابلة للتحديد المقتناة والالتزامات المتحملة. وبالتالي تبلغ الشهرة $200,000 ($1,000,000 − $800,000)."
   },
   {
     "unit": 1,
@@ -4429,7 +4685,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Goodwill is the excess of (1) the sum of the acquisition-date\nfair values of (a) the consideration transferred ($600,000), (b)\nany noncontrolling interest in the acquiree ($0), and (c) the\nacquirer’s previously held equity interest in the acquiree ($0)\nover (2) the net of the acquisition-date fair values of the\nidentifiable assets acquired ($850,000) and liabilities assumed\n($350,000). The amount of goodwill is calculated as follows:\nConsideration transferred                              $600,000\nAcquisition-date fair value of net assets acquired\n($850,000 – $350,000)                                 (500,000)\nGoodwill                                        $100,000",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "اشترت شركة 100% من أسهم الشركة J مقابل $600,000. وفيما يلي بيانات الشركة J:\nالشركة J ($000)\nالبند | القيمة الدفترية | القيمة العادلة\nالنقد | $50 | $50\nالحسابات المدينة | 100 | 100\nالمخزون | 150 | 100\nإجمالي الأصول المتداولة | 300 | 250\nصافي العقارات والآلات والمعدات | 500 | 600\nإجمالي الأصول | $800 | $850\nالالتزامات المتداولة | $150 | $150\nالدين طويل الأجل | 200 | 200\nإجمالي الالتزامات | 350 | 350\nالأسهم العادية | 150 | 150\nرأس المال المدفوع | 80 | 80\nالأرباح المحتجزة | 220\nإجمالي حقوق المساهمين | 450\nإجمالي الالتزامات وحقوق المساهمين | $800\nما مقدار الشهرة الناتجة عن الشراء، إن وجدت؟",
+    "choicesAr": [
+      "$200,000",
+      "$150,000",
+      "$100,000",
+      "$0"
+    ],
+    "explanationAr": "تمثل الشهرة زيادة (1) مجموع القيم العادلة في تاريخ الاستحواذ لكل من: (أ) المقابل المحول ($600,000)، (ب) الحقوق غير المسيطرة في المنشأة المستحوذ عليها ($0)، (ج) حصة الملكية السابقة للمستحوذ فيها ($0)، على (2) صافي القيم العادلة في تاريخ الاستحواذ للأصول القابلة للتحديد المقتناة ($850,000) والالتزامات المتحملة ($350,000). وتحسب الشهرة كما يلي:\nالمقابل المحول: $600,000\nالقيمة العادلة لصافي الأصول المقتناة ($850,000 − $350,000): (500,000)\nالشهرة: $100,000."
   },
   {
     "unit": 1,
@@ -4446,7 +4710,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Goodwill can be recognized only in a business combination.\nGoodwill is an asset representing the future economic benefits\narising from other assets acquired in a business combination\nthat are not individually identified and separately recognized.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في أي من الحالات التالية ينبغي للشركة إثبات الشهرة في قائمة المركز المالي؟",
+    "choicesAr": [
+      "تكبد تكاليف لتطوير الشهرة داخليًا.",
+      "نشوء الشهرة عند شراء نشاط أعمال.",
+      "توقع الشركة منافع مستقبلية من تكوين الشهرة.",
+      "تجاوز القيمة السوقية العادلة لأصول الشركة قيمتها الدفترية."
+    ],
+    "explanationAr": "تُثبت الشهرة المكتسبة في عملية تجميع أعمال، ولا تُثبت الشهرة المتولدة داخليًا. وتمثل الشهرة أصلًا يعكس المنافع الاقتصادية المستقبلية الناشئة عن الأصول الأخرى المقتناة في تجميع أعمال والتي لا يمكن تحديدها وإثباتها بصورة منفصلة."
   },
   {
     "unit": 1,
@@ -4480,7 +4752,15 @@
     ],
     "answerIndex": 2,
     "explanation": "When consolidated entities hold reciprocal equity stakes, the\nportion of dividends paid to each other must be eliminated\nfrom the consolidated financial statements. The portion of the\nparent’s dividends paid to outside parties reduces\nconsolidated retained earnings. The portion of the subsidiary’s\ndividends paid to outside parties reduces any noncontrolling\ninterest.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند إعداد القوائم المالية الموحدة، أي معاملة من معاملات توزيعات الأرباح التالية تخفض الأرباح المحتجزة الموحدة؟",
+    "choicesAr": [
+      "توزيعات الشركة الأم المدفوعة للشركة التابعة.",
+      "توزيعات الشركة التابعة المدفوعة للشركة الأم.",
+      "توزيعات الشركة الأم المدفوعة لأطراف خارج المجموعة.",
+      "توزيعات الشركة التابعة المدفوعة لأطراف خارج المجموعة."
+    ],
+    "explanationAr": "عندما تمتلك المنشآت الموحدة حصصًا متبادلة في حقوق الملكية، تُستبعد التوزيعات المتبادلة بينها من القوائم الموحدة. ويخفض الجزء المدفوع من توزيعات الشركة الأم للأطراف الخارجية الأرباح المحتجزة الموحدة، بينما يخفض الجزء المدفوع من توزيعات الشركة التابعة للأطراف الخارجية الحقوق غير المسيطرة إن وجدت."
   },
   {
     "unit": 1,
@@ -4497,7 +4777,15 @@
     ],
     "answerIndex": 0,
     "explanation": "No investment in the subsidiary account is presented in the\nconsolidated financial statements. Consolidated statements\nreport the assets and liabilities of the subsidiary and the\nparent as if they are a single economic entity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي من العبارات التالية عن القوائم المالية الموحدة صحيحة؟",
+    "choicesAr": [
+      "لا يظهر حساب الاستثمار في الشركة التابعة في القوائم المالية الموحدة.",
+      "تعرض القوائم الموحدة أصول والتزامات التابعة وفق نسبة ملكية الشركة الأم.",
+      "تتكون الأرباح المحتجزة للمنشأة الموحدة في تاريخ الاستحواذ من أرباح الأم المحتجزة مضافًا إليها أرباح التابعة المحتجزة.",
+      "تضاف أصول والتزامات التابعة إلى أصول والتزامات الأم وتعرض بقيمها الدفترية في تاريخ الاستحواذ."
+    ],
+    "explanationAr": "يُستبعد حساب الاستثمار في الشركة التابعة عند إعداد القوائم المالية الموحدة. وتعرض هذه القوائم أصول والتزامات الشركة التابعة والأم كما لو كانتا منشأة اقتصادية واحدة."
   },
   {
     "unit": 1,
@@ -4531,7 +4819,15 @@
     ],
     "answerIndex": 1,
     "explanation": "When preparing consolidated financial statements at the close\nof the fiscal year, all line items of assets, liabilities, revenues,\nexpenses, gains, losses, and other comprehensive income in\nthe subsidiary’s financial statements are added to those of the\nparent.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "اشترت شركة Alpha شركة Beta قبل 6 أشهر. وبعد إقفال السنة المالية التي حدث فيها تجميع الأعمال، يُعد محاسب الشركة الأم أول مجموعة كاملة من القوائم المالية الموحدة. ما الإجراء الذي يجب على المحاسب اتخاذه عند إعداد القوائم؟",
+    "choicesAr": [
+      "عرض الاستثمار في الشركة التابعة.",
+      "جمع بنود الأصول والالتزامات والإيرادات والمصروفات والمكاسب والخسائر للشركة التابعة بندًا بندًا مع بنود الشركة الأم.",
+      "جمع أرصدة حقوق ملكية الأم والتابعة.",
+      "عرض الشهرة الناتجة عن استحواذ التابعة باعتبارها أصلًا متداولًا موحدًا."
+    ],
+    "explanationAr": "عند إعداد القوائم المالية الموحدة في نهاية السنة المالية، تُجمع بنود الأصول والالتزامات والإيرادات والمصروفات والمكاسب والخسائر والدخل الشامل الآخر للشركة التابعة مع بنود الشركة الأم. ويُراعى إدراج نتائج التابعة من تاريخ السيطرة فقط واستبعاد المعاملات والأرصدة داخل المجموعة."
   },
   {
     "unit": 1,
@@ -4548,7 +4844,15 @@
     ],
     "answerIndex": 3,
     "explanation": "In a consolidated balance sheet, reciprocal balances, such as\nreceivables and payables, between a parent and subsidary\nare eliminated in their entirety. The portion of the subsidiary’s\nstock held by the parent is irrelevant.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إذا أظهرت قائمة المركز المالي المنفصلة لشركة أم رصيدًا مدينًا مستحقًا من شركة تابعة قدره $10,000 ورصيدًا دائنًا مستحقًا للتابعة نفسها قدره $5,000، فكيف يُعرض هذان الرصيدان في قائمة المركز المالي الموحدة؟",
+    "choicesAr": [
+      "يُعرض الرصيد المدين دون الدائن.",
+      "يُعرض الرصيد الدائن ويُعامل الرصيد المدين باعتباره خسارة ائتمانية.",
+      "تُجرى مقاصة بين الرصيدين ويُعرض صافي الرصيد.",
+      "يُستبعد الرصيدان المدين والدائن."
+    ],
+    "explanationAr": "عند إعداد قائمة المركز المالي الموحدة، تُستبعد الأرصدة المتبادلة بين الأم والتابعة، مثل الذمم المدينة والدائنة، بالكامل. ولا تؤثر نسبة ملكية الأم لأسهم التابعة في هذا الاستبعاد."
   },
   {
     "unit": 1,
@@ -4565,7 +4869,15 @@
     ],
     "answerIndex": 2,
     "explanation": "In a financial entity combination that results in a parent-\nsubsidiary relationship, the parent and subsidiary(ies) remain\nseparate legal entities, but the combination is one economic\nentity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إذا كانت شركة أم تمتلك بالكامل أربع شركات تابعة، فكم عدد المنشآت من منظور مساهمي الشركة الأم؟",
+    "choicesAr": [
+      "كيان قانوني واحد وكيان اقتصادي واحد.",
+      "خمسة كيانات اقتصادية وكيان قانوني واحد.",
+      "خمسة كيانات قانونية وكيان اقتصادي واحد فقط.",
+      "أربعة كيانات قانونية وكيان موحد واحد."
+    ],
+    "explanationAr": "عندما ينتج عن تجميع المنشآت المالية علاقة بين شركة أم وشركات تابعة، تظل الأم والتابعات كيانات قانونية مستقلة، لكنها تشكل معًا كيانًا اقتصاديًا واحدًا لأغراض التوحيد."
   },
   {
     "unit": 1,
@@ -4599,7 +4911,15 @@
     ],
     "answerIndex": 1,
     "explanation": "All entities in which a parent has a controlling financial interest\nthrough direct or indirect ownership of a majority voting\ninterest ordinarily must be consolidated. However, a\nsubsidiary is not consolidated when control does not rest with\nthe majority owner. Primor has direct control of Sublette and\nindirect control of Minos and should consolidate both.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك شركة Primor الصناعية 75% من حقوق التصويت في شركة Sublette الاستثمارية. وتمتلك Sublette نسبة 60% من حقوق التصويت في شركة Minos للتأمين. هل ينبغي استخدام طريقة التوحيد أم طريقة حقوق الملكية لكل من Sublette وMinos في القوائم المالية الموحدة لشركة Primor؟",
+    "choicesAr": [
+      "التوحيد لشركة Sublette وطريقة حقوق الملكية لشركة Minos.",
+      "التوحيد لكل من Sublette وMinos.",
+      "طريقة حقوق الملكية لشركة Sublette والتوحيد لشركة Minos.",
+      "طريقة حقوق الملكية لكل من Sublette وMinos."
+    ],
+    "explanationAr": "في الظروف العادية، يجب توحيد جميع المنشآت التي تمتلك فيها الأم حصة مالية مسيطرة من خلال امتلاك أغلبية حقوق التصويت مباشرة أو بصورة غير مباشرة. ومع ذلك، لا تُوحَّد المنشأة التابعة إذا لم تكن السيطرة بيد مالك الأغلبية. وبافتراض عدم انطباق استثناء خاص من التوحيد، تسيطر Primor مباشرة على Sublette وغير مباشرة على Minos؛ ولذلك توحد الشركتين."
   },
   {
     "unit": 1,
@@ -4616,7 +4936,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Consolidated financial statements should reflect the economic\nactivities of an entity measured without regard to the\nboundaries of the legal entity. Accounting information pertains\nto an entity, the boundaries of which are not necessarily those\nof the legal entity. For instance, a parent and subsidiary are\nlegally separate but are treated as a single entity in\nconsolidated statements.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند وجود علاقة بين شركة أم وشركة تابعة، تعكس القوائم المالية الموحدة أي مفهوم محاسبي؟",
+    "choicesAr": [
+      "الموثوقية.",
+      "الأهمية النسبية.",
+      "الكيان القانوني.",
+      "الكيان الاقتصادي."
+    ],
+    "explanationAr": "ينبغي أن تعكس القوائم الموحدة الأنشطة الاقتصادية للمنشأة دون التقيد بحدود الكيان القانوني. فقد تختلف حدود المنشأة التي تتعلق بها المعلومات المحاسبية عن الحدود القانونية. فعلى سبيل المثال، تكون الشركة الأم والتابعة منفصلتين قانونيًا، ولكنهما تعاملان ككيان اقتصادي واحد في القوائم الموحدة."
   },
   {
     "unit": 1,
@@ -4633,7 +4961,15 @@
     ],
     "answerIndex": 2,
     "explanation": "When one entity controls another, consolidated financial\nstatements must be issued regardless of the percentage of\nownership. Control is the direct or indirect ability to determine\nthe direction of management and policies of the investee. This\nusually means one entity’s direct or indirect ownership of more\nthan 50% of the outstanding voting interests of another entity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لأغراض توحيد المصالح المالية، ما المقصود بأغلبية حقوق التصويت؟",
+    "choicesAr": [
+      "50% من الأسهم القائمة ذات حق التصويت في منشأة أخرى والمملوكة مباشرة أو غير مباشرة.",
+      "50% من الأسهم القائمة ذات حق التصويت وما لا يقل عن 50% من الأسهم القائمة دون حق تصويت في منشأة أخرى، سواء كانت الملكية مباشرة أو غير مباشرة.",
+      "أكثر من 50% من الأسهم القائمة ذات حق التصويت في منشأة أخرى والمملوكة مباشرة أو غير مباشرة.",
+      "أكثر من 50% من الأسهم القائمة ذات حق التصويت وما لا يقل عن 50% من الأسهم القائمة دون حق تصويت في منشأة أخرى، سواء كانت الملكية مباشرة أو غير مباشرة."
+    ],
+    "explanationAr": "عندما تسيطر منشأة على أخرى، يجب إعداد القوائم المالية الموحدة، بصرف النظر عن نسبة الملكية، مع مراعاة الاستثناءات المحاسبية المنطبقة. وتعني السيطرة القدرة المباشرة أو غير المباشرة على توجيه إدارة المنشأة المستثمر فيها وسياساتها. وفي نموذج حقوق التصويت، يتحقق ذلك عادة بامتلاك أكثر من 50% من حقوق التصويت القائمة في المنشأة الأخرى بصورة مباشرة أو غير مباشرة."
   },
   {
     "unit": 1,
@@ -4650,7 +4986,15 @@
     ],
     "answerIndex": 3,
     "explanation": "When (1) the net of the acquisition-date fair values of the\nidentifiable assets acquired and liabilities assumed exceeds\n(2) the sum of the acquisition-date fair values of (a) the\nconsideration transferred, (b) any noncontrolling interest in the\nacquiree, and (c) the acquirer’s previously held equity interest\nin the acquiree, the acquirer recognizes the excess as a gain\nfrom bargain purchase.\nAcquisition-date fair value of consideration                    $\ntransferred (100,000 shares × $10)                    1,000,000\nAcquisition-date fair value of identifiable net\nassets acquired                                       (1,400,000)\nGain from a bargain purchase                          $ (400,000)",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت شركة Acquirer نقدًا بسعر $10 للسهم على 100,000 سهم من الأسهم العادية القائمة لشركة Acquiree. وبلغ إجمالي القيمة العادلة للأصول القابلة للتحديد المقتناة مطروحًا منها الالتزامات المتحملة $1.4 مليون في تاريخ الاستحواذ، بما في ذلك القيمة العادلة للعقارات والآلات والمعدات (وهي أصولها غير المتداولة الوحيدة) البالغة $250,000. ما الذي يجب أن تعكسه القوائم الموحدة لشركة Acquirer وتابعتها المملوكة بالكامل؟",
+    "choicesAr": [
+      "رصيد دائن مؤجل قدره $150,000.",
+      "شهرة قدرها $150,000.",
+      "مكسب قدره $150,000.",
+      "مكسب قدره $400,000."
+    ],
+    "explanationAr": "عندما يتجاوز (1) صافي القيم العادلة في تاريخ الاستحواذ للأصول القابلة للتحديد المقتناة والالتزامات المتحملة (2) مجموع القيم العادلة في تاريخ الاستحواذ لكل من (أ) المقابل المحول، و(ب) الحقوق غير المسيطرة، و(ج) حصة الملكية السابقة للمستحوذ في المنشأة المستحوذ عليها، يُثبت الفرق مكسبًا من شراء بسعر منخفض بعد إعادة التحقق من القياسات المطلوبة.\nالقيمة العادلة للمقابل المحول في تاريخ الاستحواذ (100,000 سهم × $10): 1,000,000\nالقيمة العادلة لصافي الأصول القابلة للتحديد المقتناة: (1,400,000)\nالفرق في هذا العرض: $ (400,000)، ويُثبت باعتباره مكسبًا موجبًا وليس خسارة."
   },
   {
     "unit": 1,
@@ -4667,7 +5011,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A bargain purchase is recognized in the consolidated financial\nstatements as an ordinary gain at the acquisition date. A\nbargain purchase occurs when the net of the acquisition-date\nfair values of identifiable assets acquired and liabilities\nassumed exceeds the sum of the acquisition-date fair values\nof the consideration transferred, any noncontrolling interest\nrecognized, and any previously held equity interest in the\nacquiree.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كيف ينبغي للمستحوذ إثبات الشراء بسعر منخفض عند الاستحواذ على نشاط أعمال؟",
+    "choicesAr": [
+      "شهرة سالبة في قائمة المركز المالي.",
+      "شهرة في قائمة المركز المالي.",
+      "مكسب ضمن الأرباح في تاريخ الاستحواذ.",
+      "مكسب مؤجل يُطفأ ضمن الأرباح خلال الفترات المستقبلية المتوقع استفادتها."
+    ],
+    "explanationAr": "يُثبت الشراء بسعر منخفض في القوائم الموحدة باعتباره مكسبًا ضمن الأرباح في تاريخ الاستحواذ، بعد إعادة التحقق من تحديد الأصول والالتزامات وقياس عناصر العملية. ويحدث عندما يتجاوز صافي القيم العادلة في تاريخ الاستحواذ للأصول القابلة للتحديد المقتناة والالتزامات المتحملة مجموع القيم العادلة للمقابل المحول والحقوق غير المسيطرة المثبتة وأي حصة ملكية سابقة في المنشأة المستحوذ عليها."
   },
   {
     "unit": 1,
@@ -4701,7 +5053,15 @@
     ],
     "answerIndex": 0,
     "explanation": "On the acquisition date, the retained earnings in the\nconsolidated financial statements are the retained earnings of\nthe parent company (Pardelle Inc). The shareholders’ equity\naccounts of the subsidiary company (Soran Co.) are\neliminated in the consolidation process and not reported in the\nconsolidated financial statements.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت شركة Pardelle على 80% من الأسهم العادية القائمة لشركة Soran في 31 ديسمبر من السنة 1. وبلغت الأرباح المحتجزة لشركة Pardelle مبلغ $600,000، ولشركة Soran مبلغ $400,000 في تاريخ الاستحواذ. ما مقدار الأرباح المحتجزة الموحدة التي ينبغي عرضها في قائمة المركز المالي الموحدة في تاريخ الاستحواذ؟",
+    "choicesAr": [
+      "$600,000",
+      "$680,000",
+      "$920,000",
+      "$1,000,000"
+    ],
+    "explanationAr": "في تاريخ الاستحواذ، تمثل الأرباح المحتجزة في القوائم الموحدة الأرباح المحتجزة للشركة الأم Pardelle، بافتراض عدم وجود تعديلات أخرى تؤثر فيها. وتُستبعد حسابات حقوق ملكية الشركة التابعة Soran في عملية التوحيد ولا تعرض باعتبارها حقوق ملكية مستقلة في القوائم الموحدة."
   },
   {
     "unit": 1,
@@ -4718,7 +5078,15 @@
     ],
     "answerIndex": 3,
     "explanation": "In a consolidated balance sheet, reciprocal balances, such as\nreceivables and payables, between a parent and a\nconsolidated subsidiary are eliminated in their entirety,\nregardless of the portion of the subsidiary’s stock held by the\nparent. Thus, Wright should report $0 as intraentity\nreceivables.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لدى شركة Wright عدة شركات تابعة مدرجة في قوائمها الموحدة. وفي ميزان مراجعتها بتاريخ 31 ديسمبر، ظهرت الأرصدة التالية داخل المجموعة قبل الاستبعاد:\nالبند | مدين | دائن\nذمم مدينة متداولة على Main | $32,000 | —\nذمم مدينة غير متداولة على Main | 114,000 | —\nسلفة نقدية إلى Corn | 6,000 | —\nسلفة نقدية من King | — | $15,000\nذمم دائنة لصالح King | — | 101,000\nما مبلغ الذمم المدينة داخل المجموعة الذي ينبغي عرضه في قائمة المركز المالي الموحدة في 31 ديسمبر؟",
+    "choicesAr": [
+      "$152,000",
+      "$146,000",
+      "$36,000",
+      "$0"
+    ],
+    "explanationAr": "تُستبعد الأرصدة المتبادلة بين الأم والتابعة الموحدة، كالذمم المدينة والدائنة، بالكامل بصرف النظر عن نسبة ملكية الأم. لذا تبلغ الذمم المدينة داخل المجموعة في القائمة الموحدة $0."
   },
   {
     "unit": 1,
@@ -4735,7 +5103,15 @@
     ],
     "answerIndex": 0,
     "explanation": "In a consolidated balance sheet, reciprocal balances, such as\nreceivables and payables, between a parent and a\nconsolidated subsidiary should be eliminated in their entirety\nregardless of the portion of the subsidiary’s stock held by the\nparent. Thus, the entire $70,000 advance should be\neliminated in the preparation of the year-end consolidated\nbalance sheet.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك Par نسبة 60% من رأس المال القائم لشركة Sub. وفي 1 مايو قدمت Par سلفة نقدية إلى Sub بمبلغ $70,000، ظلت قائمة في 31 ديسمبر. ما الجزء المستبعد منها عند إعداد قائمة المركز المالي الموحدة في 31 ديسمبر؟",
+    "choicesAr": [
+      "$70,000",
+      "$42,000",
+      "$28,000",
+      "$0"
+    ],
+    "explanationAr": "تُستبعد الأرصدة المتبادلة بين الأم والتابعة الموحدة، كالذمم المدينة والدائنة، بالكامل بصرف النظر عن نسبة ملكية الأم لأسهم التابعة. لذلك تُستبعد السلفة البالغة $70,000 بالكامل عند إعداد قائمة المركز المالي الموحدة في نهاية السنة."
   },
   {
     "unit": 1,
@@ -4752,7 +5128,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Given that all of the goods were sold, no adjustment is\nnecessary for intraentity profit in ending inventory.\nAccordingly, the parent’s cost should be included in\nconsolidated cost of goods sold, and the price received by the\nsubsidiary should be included in consolidated sales. The\nrequired adjustment is to eliminate the sale recorded by the\nparent and the cost of goods sold recorded by the subsidiary.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك Perez نسبة 80% من شركة Senior. وخلال السنة المنتهية باعت Perez بضائع بهامش ربح إجمالي 40% إلى Senior، التي باعت جميع هذه البضائع خلال السنة. كيف يعدل مجموع بنود قائمتي دخلهما في القوائم الموحدة للسنة؟",
+    "choicesAr": [
+      "تخفض المبيعات وتكلفة البضاعة المباعة بمقدار المبيعات داخل المجموعة.",
+      "تخفض المبيعات وتكلفة البضاعة المباعة بمقدار 80% من المبيعات داخل المجموعة.",
+      "يخفض صافي الدخل بمقدار 80% من إجمالي ربح المبيعات داخل المجموعة.",
+      "لا يلزم تعديل."
+    ],
+    "explanationAr": "بما أن جميع البضائع بيعت خارج المجموعة، فلا يلزم تعديل أرباح داخلية غير محققة في مخزون آخر المدة. وتدرج تكلفة البضاعة لدى الأم ضمن تكلفة البضاعة المباعة الموحدة، وسعر البيع المحصل من خارج المجموعة لدى التابعة ضمن المبيعات الموحدة. ويستبعد البيع المسجل لدى الأم وتكلفة البضاعة المباعة المقابلة المسجلة لدى التابعة."
   },
   {
     "unit": 1,
@@ -4769,7 +5153,15 @@
     ],
     "answerIndex": 2,
     "explanation": "In consolidated financial statements, the effects of intraentity\ntransactions should be eliminated. The original amount\nrecorded for the acquisition by Water Co. of the equipment\nfrom Fire Co. was the carrying amount on Fire’s balance sheet\nplus the gain on the sale. In the consolidated financial\nstatements, the equipment should be reported at the amount\npreviously recorded on Fire’s balance sheet. This amount is\nthe original cost recorded by Water minus the gain recognized\nby Fire when the transaction took place.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك Water نسبة 80% من الأسهم العادية القائمة لشركة Fire. وفي 31 ديسمبر من السنة 3 باعت Fire معدات إلى Water بسعر يزيد على قيمتها الدفترية لديها ولكنه يقل عن تكلفتها الأصلية. بأي قيمة دفترية تعرض المعدات في قائمة المركز المالي الموحدة بتاريخ 31 ديسمبر من السنة 3؟",
+    "choicesAr": [
+      "التكلفة الأصلية المسجلة لدى Water.",
+      "التكلفة الأصلية المسجلة لدى Fire.",
+      "التكلفة الأصلية المسجلة لدى Water مطروحًا منها ربح Fire المسجل.",
+      "التكلفة الأصلية المسجلة لدى Water مطروحًا منها 80% من ربح Fire المسجل."
+    ],
+    "explanationAr": "تستبعد آثار المعاملات داخل المجموعة في القوائم الموحدة. سجلت Water اقتناء المعدات من Fire بالقيمة الدفترية لدى Fire مضافًا إليها ربح البيع. وفي القوائم الموحدة تعرض المعدات بقيمتها الدفترية السابقة لدى Fire، أي تكلفة Water مطروحًا منها ربح Fire المثبت عند المعاملة، بافتراض عدم وجود تعديلات توحيد أخرى على القيمة الدفترية."
   },
   {
     "unit": 1,
@@ -4786,7 +5178,15 @@
     ],
     "answerIndex": 1,
     "explanation": "In a consolidated balance sheet, reciprocal balances, such as\nreceivables and payables, between a parent and a subsidiary\nare eliminated in their entirety, regardless of the portion of the\nsubsidiary’s stock held by the parent. The $100,000 note\npayable by the subsidiary to the parent is not included in total\nconsolidated liabilities. Thus, total liabilities are $550,000\n($450,000 + $200,000 – $100,000).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك King نسبة 70% من الأسهم العادية القائمة لشركة Simmon. يبلغ إجمالي التزامات King مبلغ $450,000 والتزامات Simmon مبلغ $200,000. وتتضمن قوائم Simmon ورقة دفع لصالح King بقيمة $100,000. ما إجمالي الالتزامات الواجب عرضه في القوائم الموحدة؟",
+    "choicesAr": [
+      "$520,000",
+      "$550,000",
+      "$590,000",
+      "$650,000"
+    ],
+    "explanationAr": "تستبعد الأرصدة المتبادلة بين الأم والتابعة، كالذمم المدينة والدائنة، بالكامل بصرف النظر عن نسبة ملكية الأم. ولا تدخل ورقة الدفع البالغة $100,000 المستحقة من التابعة للأم ضمن الالتزامات الموحدة. لذا يبلغ إجمالي الالتزامات $550,000 ($450,000 + $200,000 − $100,000)."
   },
   {
     "unit": 1,
@@ -4803,7 +5203,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A business combination is an acquisition of net assets, and\nthe subsidiary’s equity balances are not included. Thus, in the\nabsence of a bargain purchase and NCIs, total equity of the\nconsolidated entity immediately after acquisition is the same\nas the total equity of the parent. Consequently, equity reported\nin the consolidated balance sheet prepared immediately after\nthe acquisition of Subtle by Pent is $2,600,000 ($2,000,000\ncommon stock + $500,000 retained earnings + $100,000\naccumulated OCI).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت Pent على 100% من رأس المال القائم لشركة Subtle مقابل $890,000 نقدًا. وقبل الاستحواذ مباشرة أظهرت قائمتا المركز المالي ما يلي:\nالبند | Pent | Subtle\nالأصول | $4,000,000 | $1,500,000\nالالتزامات | $1,400,000 | $720,000\nالأسهم العادية | 2,000,000 | 620,000\nالأرباح المحتجزة | 500,000 | 80,000\nالدخل الشامل الآخر المتراكم | 100,000 | 80,000\nالالتزامات وحقوق الملكية | $4,000,000 | $1,500,000\nفي تاريخ الشراء زادت القيمة العادلة لأصول Subtle على مجموع قيمها الدفترية بمبلغ $100,000. ما إجمالي حقوق الملكية في قائمة المركز المالي الموحدة المعدة بعد الشراء مباشرة؟",
+    "choicesAr": [
+      "$3,490,000",
+      "$3,480,000",
+      "$3,380,000",
+      "$2,600,000"
+    ],
+    "explanationAr": "يمثل تجميع الأعمال اقتناء صافي الأصول، وتستبعد أرصدة حقوق ملكية التابعة. وفي غياب الشراء بسعر منخفض والحقوق غير المسيطرة، يساوي إجمالي حقوق الملكية الموحدة بعد الاستحواذ النقدي مباشرة إجمالي حقوق ملكية الأم. وتبلغ حقوق الملكية الموحدة بعد استحواذ Pent على Subtle مبلغ $2,600,000 ($2,000,000 الأسهم العادية + $500,000 الأرباح المحتجزة + $100,000 الدخل الشامل الآخر المتراكم)."
   },
   {
     "unit": 1,
@@ -4820,7 +5228,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A business combination is an acquisition of net assets -- the\nsubsidiary’s equity accounts are not included. Thus, in the\nabsence of a bargain purchase and NCIs, total equity of the\nconsolidated entity immediately after acquisition is the same\nas the total equity of the parent. Consequently, the sum of the\ngiven equity balances of the acquirer ($1,000,000 + $250,000\n= $1,250,000) is the amount of consolidated equity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "استحوذت Beni على 100% من حقوق التصويت القائمة لشركة Carr مقابل $430,000 نقدًا. وقبل الاستحواذ مباشرة أظهرت قائمتا المركز المالي ما يلي:\nالبند | Beni | Carr\nالأصول | $2,000,000 | $750,000\nالالتزامات | $750,000 | $400,000\nالأسهم العادية | 1,000,000 | 310,000\nالأرباح المحتجزة | 250,000 | 40,000\nالالتزامات وحقوق الملكية | $2,000,000 | $750,000\nفي تاريخ الاستحواذ زادت القيمة العادلة لأصول Carr على مجموع قيمها الدفترية بمبلغ $50,000. ما الرصيد الموحد لحسابات حقوق الملكية في قائمة المركز المالي المعدة بعد الاستحواذ مباشرة؟",
+    "choicesAr": [
+      "$1,680,000",
+      "$1,650,000",
+      "$1,600,000",
+      "$1,250,000"
+    ],
+    "explanationAr": "يمثل تجميع الأعمال اقتناء صافي الأصول، وتستبعد حسابات حقوق ملكية التابعة. وفي غياب الشراء بسعر منخفض والحقوق غير المسيطرة، يساوي إجمالي حقوق الملكية بعد الاستحواذ النقدي مباشرة إجمالي حقوق ملكية الأم. لذا فإن مجموع أرصدة حقوق ملكية المستحوذ ($1,000,000 + $250,000 = $1,250,000) هو إجمالي حقوق الملكية الموحدة."
   },
   {
     "unit": 1,
@@ -4837,7 +5253,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Based on fair value, goodwill is the excess of (1) the sum of\n(a) the consideration transferred ($8,000,000), (b) any\nnoncontrolling interest in the acquiree ($0), and (c) the\nacquirer’s previously held equity interest in the acquiree ($0)\nover (2) the net of the identifiable assets acquired and\nliabilities assumed ($5,000,000). Thus, goodwill is $3,000,000,\nand the increase in net assets is $8,000,000. The acquisition-\nrelated cost (the finder’s fee) is expensed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في تجميع أعمال أصدرت Major أسهمًا ممتازة دون حق تصويت وغير قابلة للتحويل بقيمة عادلة $8 ملايين مقابل جميع الأسهم العادية القائمة لشركة Minor. وفي تاريخ الاستحواذ بلغت القيمة الدفترية لصافي أصول Minor القابلة للتحديد $4 ملايين وقيمتها العادلة $5 ملايين. وأصدرت Major أسهمًا ممتازة بقيمة عادلة $800,000 لفرد مقابل أتعاب الوساطة في ترتيب المعاملة. ما الزيادة في صافي الأصول التي ينبغي أن تثبتها Major؟",
+    "choicesAr": [
+      "$4,000,000",
+      "$5,000,000",
+      "$8,000,000",
+      "$8,800,000"
+    ],
+    "explanationAr": "تُقاس الشهرة باعتبارها زيادة (1) مجموع (أ) المقابل المحول ($8,000,000)، و(ب) الحقوق غير المسيطرة ($0)، و(ج) حصة الملكية السابقة للمستحوذ ($0)، على (2) صافي الأصول القابلة للتحديد المقتناة والالتزامات المتحملة ($5,000,000). لذا تبلغ الشهرة $3,000,000، وزيادة صافي الأصول $8,000,000. وتُحمّل أتعاب الوساطة المتعلقة بالاستحواذ على المصروفات، ولأنها سُددت بإصدار أسهم فإن زيادة حقوق الملكية الناتجة عن إصدارها تقابل المصروف دون زيادة صافي الأصول."
   },
   {
     "unit": 1,
@@ -4871,6 +5295,14 @@
     ],
     "answerIndex": 0,
     "explanation": "Because consolidated statements present amounts for the\nparent and subsidiary as if they were one economic entity, the\neffects of intraentity transactions must be eliminated. Thus,\nreciprocal balances, e.g., a receivable and a payable for an\nadvance, between the parent and subsidiary are eliminated in\nfull. This procedure is followed even if a noncontrolling interest\nexists. Accordingly, no amount for the advance is reported in\nthe consolidated statements.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمتلك Rowe نسبة 80% من رأس المال القائم لشركة Cowan. وفي 1 نوفمبر قدمت Rowe سلفة نقدية إلى Cowan بقيمة $100,000. ما المبلغ المعروض بشأن السلفة في قائمة المركز المالي الموحدة لشركة Rowe في 31 ديسمبر؟",
+    "choicesAr": [
+      "$0",
+      "$20,000",
+      "$80,000",
+      "$100,000"
+    ],
+    "explanationAr": "تعرض القوائم الموحدة الأم والتابعة كما لو كانتا كيانًا اقتصاديًا واحدًا، لذا تستبعد آثار المعاملات داخل المجموعة. وتستبعد الأرصدة المتبادلة، مثل الذمم المدينة والدائنة المتعلقة بالسلفة، بالكامل حتى عند وجود حقوق غير مسيطرة. ومن ثم لا يعرض أي مبلغ عن السلفة في القوائم الموحدة."
   }
 ]

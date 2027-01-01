@@ -19,8 +19,10 @@
     "ifrs:check-pages": "node scripts/check-ifrs-page-coverage.mjs",
     "ifrs:check-study": "node scripts/check-ifrs-study-expansions.mjs",
     "ifrs:check-content": "node scripts/check-ifrs-question-coverage.mjs && node scripts/check-ifrs-question-integrity.mjs && node --test scripts/tests/ifrs-answer-index.test.mjs scripts/tests/ifrs-normalize.test.mjs && node scripts/check-ifrs-guide-coverage.mjs && node scripts/check-ifrs-page-coverage.mjs && node scripts/check-ifrs-study-expansions.mjs",
-    "cma:check-content": "node scripts/check-cma-content.mjs",
-    "cv:check": "node --test scripts/tests/cv-download.test.mjs"
+    "cma:check-arabic": "node scripts/check-cma-arabic-translation.mjs",
+    "cma:check-content": "node scripts/check-cma-content.mjs && node scripts/check-cma-mock.mjs && node scripts/check-cma-mock-session.mjs && node scripts/check-cma-weekly-reports.mjs && node --test scripts/tests/cma-general-bank-loading.test.mjs",
+    "cv:check": "node --test scripts/tests/cv-download.test.mjs",
+    "portfolio:check": "node --test scripts/tests/portfolio-operational.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
@@ -92,7 +94,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.27.1",
+    "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@types/node": "^22.16.5",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.0",

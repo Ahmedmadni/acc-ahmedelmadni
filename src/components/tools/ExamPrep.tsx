@@ -22,16 +22,22 @@ import {
 import { SEED_QUESTIONS, TRACKS, type ExamQuestion, type ExamTrack } from "@/lib/exam-bank";
 import { extractExamQuestions } from "@/lib/exam.functions";
 import { IFRS_LOCAL_QUESTIONS } from "@/data/ifrs-question-bank";
-import { CMA_LOCAL_QUESTIONS } from "@/data/cma-question-bank";
 import { CmaTranslatedQuestion } from "@/components/library/CmaTranslatedQuestion";
-import { isCmaScorableQuestion, splitCmaQuizSourceReview } from "@/lib/cma-source-review.shared";
+import { CmaReadableText } from "@/components/library/CmaReadableText";
+import { getCmaUnit14SourceReview } from "@/lib/cma-unit14-source-review";
+import { getCmaUnit15SourceReview } from "@/lib/cma-unit15-source-review";
+import { getCmaUnit16SourceReview } from "@/lib/cma-unit16-source-review";
+import { getCmaUnit17SourceReview } from "@/lib/cma-unit17-source-review";
+import { getCmaUnit18SourceReview } from "@/lib/cma-unit18-source-review";
+import { getCmaUnit19SourceReview } from "@/lib/cma-unit19-source-review";
+import { getCmaUnit20SourceReview } from "@/lib/cma-unit20-source-review";
+import { isCmaScorableQuestion, splitCmaQuizSourceReview, summarizeCmaReview } from "@/lib/cma-source-review.shared";
 import type { CmaStudyUnit } from "@/data/cma-topics";
 
 const BUILT_IN_QUESTIONS: ExamQuestion[] = (() => {
   const m = new Map<string, ExamQuestion>();
   for (const q of SEED_QUESTIONS) m.set(q.id, q);
   for (const q of IFRS_LOCAL_QUESTIONS) m.set(q.id, { ...q, track: "IFRS" });
-  for (const q of CMA_LOCAL_QUESTIONS) m.set(q.id, { ...q, track: "CMA" });
   return [...m.values()];
 })();
 const EMPTY_QUESTIONS: ExamQuestion[] = [];
@@ -45,7 +51,8 @@ import {
 } from "@/lib/exam-questions.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Lang } from "@/lib/i18n";
-import { questionFingerprint, readQuestionImportFile } from "@/features/exams/importPipeline";
+import { readQuestionImportFile } from "@/features/exams/importPipeline";
+import { filterDuplicatePreview } from "@/features/exams/duplicatePreview";
 
 const STORAGE_KEY = "exam-bank-custom";
 
@@ -73,9 +80,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   const [local, setLocal] = useState<ExamQuestion[]>([]);
   const [mode, setMode] = useState<"quiz" | "upload">("quiz");
   const [current, setCurrent] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [revealed, setRevealed] = useState(false);
-  const [score, setScore] = useState({ correct: 0, total: 0 });
+  const [attempts, setAttempts] = useState<Record<string, number>>({});
   const [includeSourceReview, setIncludeSourceReview] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -84,7 +89,6 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   const [uploadText, setUploadText] = useState("");
   const [loading, setLoading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
-  const [savePublic, setSavePublic] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const extract = useServerFn(extractExamQuestions);
   const list = useServerFn(listExamQuestions);
@@ -132,6 +136,19 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     staleTime: 60_000,
   });
 
+  // The general quiz opens on IFRS; do not fetch the CMA bank until it is needed.
+  // Admin extraction also needs the complete bank for duplicate checking.
+  const cmaBankRequired=track==="CMA"||(mode==="upload"&&isAdmin);
+  const cmaBank=useQuery({
+    queryKey:["built-in-cma-bank"],
+    queryFn:async()=> (await import("@/data/cma-question-bank")).CMA_LOCAL_QUESTIONS,
+    enabled:cmaBankRequired,
+    staleTime:Infinity,
+    retry:false,
+  });
+  const cmaReady=cmaBank.data!==undefined;
+  const builtInCount=useMemo(()=>new Set([...BUILT_IN_QUESTIONS,...(cmaBank.data??[])].map(q=>q.id)).size,[cmaBank.data]);
+  const cmaBlocked=cmaBankRequired&&!cmaReady;
   const remote = dbQuery.data?.questions ?? EMPTY_QUESTIONS;
   const adminQuery = useQuery({
     queryKey: ["exam-questions-admin", isAdmin],
@@ -145,10 +162,12 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   const allQuestions = useMemo(() => {
     const map = new Map<string, ExamQuestion>();
     for (const q of BUILT_IN_QUESTIONS) map.set(q.id, q);
-    for (const q of remote) map.set(q.id, q);
-    for (const q of local) map.set(q.id, q);
+    for (const q of cmaBank.data??[]) map.set(q.id, { ...q, track: "CMA" });
+    // Imported or cached records must not override built-in source holds or keys.
+    for (const q of remote) if (!map.has(q.id)) map.set(q.id, q);
+    for (const q of local) if (!map.has(q.id)) map.set(q.id, q);
     return Array.from(map.values());
-  }, [remote, local]);
+  }, [remote, local, cmaBank.data]);
 
   const trackCounts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -161,13 +180,14 @@ export function ExamPrep({ lang }: { lang: Lang }) {
       allQuestions.filter(
         (q) =>
           q.track === track &&
+          (track !== "CMA" || cmaReady) &&
           (track !== "CMA" ||
             cmaUnit === "all" ||
             q.examDomain === (typeof cmaUnit === "string" && cmaUnit.startsWith("p2-")
               ? `Part 2 — Study Unit ${cmaUnit.slice(3)}`
               : `Part 1 — Study Unit ${cmaUnit}`)),
       ),
-    [allQuestions, track, cmaUnit],
+    [allQuestions, track, cmaUnit, cmaReady],
   );
   // Source-layout issues are excluded from graded CMA sessions unless opted into for review.
   const { eligible: pool, excluded: sourceReviewExcluded } = useMemo(
@@ -177,6 +197,10 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     [matchingPool, includeSourceReview, track],
   );
   const q = pool[current];
+  const selected = q ? attempts[q.id] ?? null : null;
+  const revealed = selected !== null;
+  const summary = useMemo(() => summarizeCmaReview(pool, attempts), [pool, attempts]);
+  const score = { correct: summary.correct, total: summary.answered };
 
   // Clamp current when pool changes
   useEffect(() => {
@@ -184,40 +208,43 @@ export function ExamPrep({ lang }: { lang: Lang }) {
   }, [pool.length, current]);
 
   function next() {
-    setSelected(null);
-    setRevealed(false);
     setCurrent((c) => (c + 1) % Math.max(pool.length, 1));
   }
   function prev() {
-    setSelected(null);
-    setRevealed(false);
     setCurrent((c) => (c - 1 + pool.length) % Math.max(pool.length, 1));
   }
   function pick(i: number) {
-    if (revealed || !q) return;
-    setSelected(i);
-    setRevealed(true);
-    const correct = i === q.answerIndex;
-    if (isCmaScorableQuestion(q))
-      setScore((s) => ({ correct: s.correct + (correct ? 1 : 0), total: s.total + 1 }));
+    if (cmaBlocked || revealed || !q || !Number.isInteger(i) || i < 0 || i >= q.choices.en.length) return;
+    setAttempts(previous => Object.hasOwn(previous, q.id) ? previous : { ...previous, [q.id]: i });
   }
   function resetScore() {
-    setScore({ correct: 0, total: 0 });
+    setAttempts({});
     setCurrent(0);
-    setSelected(null);
-    setRevealed(false);
   }
 
   function changeTrack(t: ExamTrack) {
+    if (track === t) return;
     setTrack(t);
-    setCurrent(0);
-    setSelected(null);
-    setRevealed(false);
+    resetScore();
   }
 
   async function handleFile(file: File) {
-    const text = await readQuestionImportFile(file);
-    setUploadText(text.slice(0, 120_000));
+    if (!isAdmin || loading) return;
+    setLoading(true);
+    setUploadMsg(null);
+    try {
+      const text = await readQuestionImportFile(file);
+      setUploadText(text);
+    } catch (error) {
+      setUploadMsg({
+        kind: "err",
+        text: lang === "ar"
+          ? "تعذر قراءة الملف. تأكد من صيغته وحجمه (10 ميجابايت، 200 صفحة PDF أو 50 ورقة Excel، و120 ألف حرف كحد أقصى)، أو قسّمه إلى دفعات."
+          : error instanceof Error ? error.message : "Unable to read the selected file.",
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function runExtract() {
@@ -231,6 +258,10 @@ export function ExamPrep({ lang }: { lang: Lang }) {
       });
       return;
     }
+    if (!cmaReady) {
+      setUploadMsg({kind:"err",text:lang==="ar"?"حمّل بنك CMA الكامل أولًا للتحقق من التكرار.":"Load the complete CMA bank before checking duplicates."});
+      return;
+    }
     if (uploadText.trim().length < 20) {
       setUploadMsg({ kind: "err", text: lang === "ar" ? "النص قصير جداً" : "Text too short" });
       return;
@@ -238,24 +269,18 @@ export function ExamPrep({ lang }: { lang: Lang }) {
     setLoading(true);
     setUploadMsg(null);
     try {
-      const { questions } = await extract({ data: { rawText: uploadText, defaultTrack: track } });
-      const valid = questions.filter(
-        (x) => x && x.question_en && Array.isArray(x.choices_en) && x.choices_en.length >= 2,
-      );
+      const { questions, rejected } = await extract({ data: { rawText: uploadText, defaultTrack: track } });
+      const valid = questions;
 
       if (valid.length === 0) {
         setUploadMsg({
           kind: "err",
-          text: lang === "ar" ? "لم يتم استخراج أي أسئلة" : "No questions extracted",
+          text: lang === "ar" ? `لم يتم استخراج أسئلة صالحة (مرفوضة: ${rejected})` : `No valid questions extracted (${rejected} rejected)`,
         });
         return;
       }
 
-      const existingFingerprints = new Set([
-        ...allQuestions.map((item) => questionFingerprint(item.question.en || item.question.ar)),
-        ...adminQuestions.map((item) => questionFingerprint(item.question.en || item.question.ar)),
-      ]);
-      const payload = valid
+      const candidates = valid
         .map((x) => ({
           track: ((TRACKS as readonly string[]).includes(x.track ?? "")
             ? x.track
@@ -267,15 +292,12 @@ export function ExamPrep({ lang }: { lang: Lang }) {
             ? x.choices_ar
             : x.choices_en) as string[],
           choices_en: x.choices_en as string[],
-          answer_index:
-            typeof x.answerIndex === "number"
-              ? Math.max(0, Math.min(x.choices_en!.length - 1, x.answerIndex))
-              : 0,
+          answer_index: x.answerIndex,
           explanation_ar: x.explanation_ar ?? x.explanation_en ?? "",
           explanation_en: x.explanation_en ?? "",
           reference: x.reference ?? "User upload",
-          is_public: savePublic,
-          status: savePublic ? "approved" : "pending_review",
+          is_public: false,
+          status: "pending_review" as const,
           question_type: ["MCQ", "TRUE_FALSE", "MULTIPLE_RESPONSE", "CASE_STUDY"].includes(
             x.question_type ?? "",
           )
@@ -285,9 +307,15 @@ export function ExamPrep({ lang }: { lang: Lang }) {
             ? x.difficulty
             : "intermediate",
           exam_domain: x.exam_domain ?? x.topic ?? "",
-          duplicate_hash: questionFingerprint(x.question_en ?? x.question_ar ?? ""),
-        }))
-        .filter((item) => !existingFingerprints.has(item.duplicate_hash));
+        }));
+      const existing = [...allQuestions, ...adminQuestions].map((item) => ({
+        track: item.track,
+        question_ar: item.question.ar,
+        question_en: item.question.en,
+        choices_ar: item.choices.ar,
+        choices_en: item.choices.en,
+      }));
+      const { questions: payload, skipped: previewSkipped } = filterDuplicatePreview(candidates, existing);
 
       if (payload.length === 0) {
         setUploadMsg({
@@ -300,15 +328,16 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         return;
       }
 
-      const { inserted, skipped } = await addQs({ data: { questions: payload } });
+      const { inserted, skipped: serverSkipped } = await addQs({ data: { questions: payload } });
+      const skipped = previewSkipped + serverSkipped;
       await dbQuery.refetch();
       await adminQuery.refetch();
       setUploadMsg({
         kind: "ok",
         text:
           lang === "ar"
-            ? `تمت إضافة ${inserted} سؤال إلى بنك الأسئلة${skipped ? ` وتخطي ${skipped} مكرر` : ""}`
-            : `Added ${inserted} question(s) to the question bank${skipped ? ` and skipped ${skipped} duplicate(s)` : ""}`,
+            ? `تم حفظ ${inserted} سؤال للمراجعة${skipped ? ` وتخطي ${skipped} مكرر` : ""}${rejected ? ` ورفض ${rejected} غير صالح` : ""}`
+            : `Saved ${inserted} question(s) for review${skipped ? ` and skipped ${skipped} duplicate(s)` : ""}${rejected ? ` and rejected ${rejected} invalid item(s)` : ""}`,
       });
       setUploadText("");
     } catch (e) {
@@ -379,7 +408,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                   : "text-[#f3d28a] hover:bg-white/5"
               }`}
             >
-              {t} <span className="opacity-70">({trackCounts[t] ?? 0})</span>
+              {t} <span className="opacity-70">({t==="CMA"&&!cmaReady?"…":trackCounts[t] ?? 0})</span>
             </button>
           ))}
         </div>
@@ -468,7 +497,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         </span>
         <span>·</span>
         <span>
-          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{BUILT_IN_QUESTIONS.length}</b>
+          {lang === "ar" ? "مدمج:" : "Built-in:"} <b>{cmaReady?builtInCount:"—"}</b>
         </span>
         {local.length > 0 && (
           <>
@@ -480,7 +509,7 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         )}
         <span>·</span>
         <span>
-          {lang === "ar" ? "الإجمالي:" : "Total:"} <b>{allQuestions.length}</b>
+          {lang === "ar" ? "الإجمالي:" : "Total:"} <b>{cmaReady?allQuestions.length:"—"}</b>
         </span>
         {isAdmin && local.length > 0 && (
           <button
@@ -493,7 +522,11 @@ export function ExamPrep({ lang }: { lang: Lang }) {
         )}
       </div>
 
-      {mode === "quiz" && (
+      {cmaBlocked&&<div data-cma-bank-load role="status" className="rounded-xl border border-[#d7aa52]/30 p-4 text-sm text-[var(--fg-soft)]">
+        {cmaBank.isError?(lang==="ar"?"تعذر تحميل بنك CMA.":"Unable to load the CMA bank."):(lang==="ar"?"جارٍ تحميل بنك CMA…":"Loading the CMA bank…")}
+        {cmaBank.isError&&<button type="button" className="ms-3 rounded-lg border border-[#d7aa52]/40 px-3 py-2 font-bold" onClick={()=>void cmaBank.refetch()}>{lang==="ar"?"إعادة المحاولة":"Retry"}</button>}
+      </div>}
+      {mode === "quiz" && !cmaBlocked && (
         <>
           <div className="grid gap-3 sm:grid-cols-4">
             <StatTile label={lang === "ar" ? "المسار" : "Track"} value={track} />
@@ -545,9 +578,16 @@ export function ExamPrep({ lang }: { lang: Lang }) {
               )}
               {q.sourceLayoutReview && (
                 <div role="alert" className="mb-3 rounded-lg border border-amber-400/45 bg-amber-500/10 p-3 text-xs leading-6 text-[#f3d28a]">
-                  {lang === "ar"
-                    ? "هذا السؤال للتدريب ومراجعة المصدر فقط، ولا يُحتسب ضمن درجتك. لم يُطابق الجدول أو المعادلة بعد مع صفحة PDF الأصلية؛ مفتاح الإجابة الظاهر ليس اعتمادًا نهائيًا لصحة المصدر."
-                    : "Source review required. This practice-only question is not scored. Its table or formula has not been matched to the original PDF; the displayed answer key is not independently certified."}
+                  {getCmaUnit14SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit15SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit16SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit17SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit18SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit19SourceReview(q.id)?.message[lang] ??
+                        getCmaUnit20SourceReview(q.id)?.message[lang] ??
+                    (lang === "ar"
+                      ? "هذا السؤال للتدريب ومراجعة المصدر فقط، ولا يُحتسب ضمن درجتك. لم يُطابق الجدول أو المعادلة بعد مع صفحة PDF الأصلية؛ مفتاح الإجابة الظاهر ليس اعتمادًا نهائيًا لصحة المصدر."
+                      : "Source review required. This practice-only question is not scored. Its table or formula has not been matched to the original PDF; the displayed answer key is not independently certified.")}
                 </div>
               )}
               {q.sourceTextStatus === "reconstructed" && (
@@ -557,21 +597,22 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                     : "The source PDF omits a choice; an independently written practice distractor has been marked for review."}
                 </p>
               )}
-              <h3
-                dir={view.direction}
-                className="mb-4 whitespace-pre-wrap text-base font-extrabold text-[var(--fg)] md:text-lg"
-              >
-                {view.question}
-              </h3>
+              <div role="heading" aria-level={3} className="mb-4 text-base font-extrabold text-[var(--fg)] md:text-lg">
+                <CmaReadableText text={view.question} direction={view.direction}
+                  allowTables={q.sourceArabicStatus === "draft" && view.direction === "rtl" && !q.sourceLayoutReview} />
+              </div>
               <div className="space-y-2">
                 {view.choices.map((c, i) => {
                   const isCorrect = i === q.answerIndex;
                   const isPicked = i === selected;
                   let cls = "border-[#d7aa52]/20 bg-white/[0.03] hover:border-[#d7aa52]/50";
-                  if (revealed && isCorrect)
+                  const scorable = isCmaScorableQuestion(q);
+                  if (revealed && scorable && isCorrect)
                     cls = "border-emerald-400/60 bg-emerald-500/10 text-emerald-100";
-                  else if (revealed && isPicked && !isCorrect)
+                  else if (revealed && scorable && isPicked && !isCorrect)
                     cls = "border-red-400/60 bg-red-500/10 text-red-100";
+                  else if (revealed && !scorable && (isPicked || isCorrect))
+                    cls = "border-amber-400/60 bg-amber-500/10 text-amber-100";
                   return (
                     <button
                       key={i}
@@ -584,14 +625,14 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       </span>
                       <span
                         dir={view.direction}
-                        className="flex-1 whitespace-pre-wrap"
+                        className="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere]"
                       >
                         {c}
                       </span>
-                      {revealed && isCorrect && (
+                      {revealed && scorable && isCorrect && (
                         <CheckCircle2 className="size-4 shrink-0 text-emerald-300" />
                       )}
-                      {revealed && isPicked && !isCorrect && (
+                      {revealed && scorable && isPicked && !isCorrect && (
                         <XCircle className="size-4 shrink-0 text-red-300" />
                       )}
                     </button>
@@ -611,12 +652,9 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#f3d28a]">
                         {lang === "ar" ? "الشرح" : "Explanation"}
                       </div>
-                      <p
-                        dir={view.direction}
-                        className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--fg-soft)]"
-                      >
-                        {view.explanation}
-                      </p>
+                      <CmaReadableText text={view.explanation} direction={view.direction}
+                        allowTables={q.sourceArabicStatus === "draft" && view.direction === "rtl" && !q.sourceLayoutReview}
+                        className="text-sm leading-relaxed text-[var(--fg-soft)]" />
                       {q.sourceLayoutReview && (
                         <p role="status" className="mt-3 text-xs font-bold text-amber-200">
                           {lang === "ar"
@@ -712,12 +750,13 @@ export function ExamPrep({ lang }: { lang: Lang }) {
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
+                e.target.value = "";
                 if (f) void handleFile(f);
               }}
             />
             <button
               onClick={() => fileRef.current?.click()}
-              disabled={!isAdmin}
+              disabled={!isAdmin || loading}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#d7aa52]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#f3d28a] hover:bg-[#d7aa52]/10"
             >
               <Upload className="size-3.5" />
@@ -744,22 +783,16 @@ export function ExamPrep({ lang }: { lang: Lang }) {
           />
 
           {isAdmin && (
-            <label className="inline-flex items-center gap-2 text-xs text-[var(--fg-soft)]">
-              <input
-                type="checkbox"
-                checked={savePublic}
-                onChange={(e) => setSavePublic(e.target.checked)}
-                className="size-3.5 accent-[#d7aa52]"
-              />
+            <p className="text-xs text-[var(--fg-soft)]">
               {lang === "ar"
-                ? "نشر مباشرة بعد الاستيراد (بدلاً من انتظار المراجعة)"
-                : "Publish immediately after import (instead of pending review)"}
-            </label>
+                ? "تُحفظ الأسئلة المستخرجة للمراجعة فقط. تحقق من الاختيارات والإجابة والمصدر قبل الاعتماد."
+                : "Extracted questions are saved for review only. Verify choices, answer and source before approval."}
+            </p>
           )}
 
           <div className="flex flex-wrap items-center gap-3">
             <button
-              disabled={!isAdmin || loading || uploadText.trim().length < 20}
+              disabled={!isAdmin || loading || !cmaReady || uploadText.trim().length < 20}
               onClick={runExtract}
               className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-[#f3d28a] to-[#b8862e] px-4 py-2 text-sm font-bold text-[#04101f] disabled:opacity-50"
             >
@@ -807,22 +840,6 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       await Promise.all(
                         adminQuestions.slice(0, 12).map((item) =>
                           updateStatus({
-                            data: { id: item.id, status: "approved", is_public: true },
-                          }),
-                        ),
-                      );
-                      await adminQuery.refetch();
-                      await dbQuery.refetch();
-                    }}
-                    className="rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-bold text-emerald-200"
-                  >
-                    {lang === "ar" ? "اعتماد الكل" : "Approve visible"}
-                  </button>
-                  <button
-                    onClick={async () => {
-                      await Promise.all(
-                        adminQuestions.slice(0, 12).map((item) =>
-                          updateStatus({
                             data: { id: item.id, status: "rejected", is_public: false },
                           }),
                         ),
@@ -848,6 +865,16 @@ export function ExamPrep({ lang }: { lang: Lang }) {
                       <span>{item.topic}</span>
                     </div>
                     <p className="text-sm font-bold text-[var(--fg)]">{item.question[lang]}</p>
+                    <ol className="mt-2 space-y-1 text-xs text-[var(--fg-soft)]">
+                      {item.choices[lang].map((choice, index) => (
+                        <li key={index} className={index === item.answerIndex ? "font-bold text-[#f3d28a]" : ""}>
+                          {String.fromCharCode(65 + index)}. {choice}
+                          {index === item.answerIndex && (lang === "ar" ? " (الإجابة المقترحة)" : " (proposed answer)")}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="mt-2 text-xs text-[var(--fg-soft)]">{item.explanation[lang]}</p>
+                    <p className="mt-1 text-xs text-[var(--fg-soft)]">{item.reference}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button
                         onClick={async () => {

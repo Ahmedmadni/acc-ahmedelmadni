@@ -3,6 +3,9 @@ import { z } from "zod";
 import { getServerAnonClient } from "@/integrations/supabase/client.server-anon";
 import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 import { TRACKS, type ExamQuestion, type ExamTrack } from "@/lib/exam-bank";
+import { hasValidExamChoices, uniqueExamBatch } from "@/features/exams/batchIntegrity";
+import { IFRS_LOCAL_QUESTION_COUNTS } from "@/data/ifrs-question-metadata";
+import { detectIfrsStandardCode } from "@/lib/ifrs-standard-code";
 
 const TrackEnum = z.enum(TRACKS as [string, ...string[]]);
 
@@ -23,7 +26,7 @@ const QuestionInput = z.object({
   is_public: z.boolean().default(false),
   status: z.enum(["draft", "pending_review", "approved", "rejected"]).default("approved"),
   duplicate_hash: z.string().max(64).optional(),
-});
+}).refine(hasValidExamChoices, { message: "Both languages must have matching nonempty choices and a valid answer index." });
 
 type Row = {
   id: string;
@@ -63,27 +66,46 @@ function rowToExamQuestion(r: Row): ExamQuestion {
   };
 }
 
+/** Keep the existing approved-public source and access policy. */
+async function readPublishedQuestions(track?: ExamTrack) {
+  const supabase = getServerAnonClient();
+  let q = supabase
+    .from("exam_questions")
+    .select("id,track,topic,question_ar,question_en,choices_ar,choices_en,answer_index,question_type,difficulty,exam_domain,explanation_ar,explanation_en,reference,is_public,created_by")
+    .eq("is_public", true)
+    .eq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(2000);
+  if (track) q = q.eq("track", track);
+  const { data: rows, error } = await q;
+  if (error) throw new Error(error.message);
+  return (rows ?? []).map(r => rowToExamQuestion(r as Row));
+}
+
 /** Public read — uses publishable key + RLS public/anon policy. */
 export const listExamQuestions = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ track: TrackEnum.optional() }).parse(d ?? {}))
+  .handler(async ({ data }) => ({ questions: await readPublishedQuestions(data.track as ExamTrack | undefined) }));
+
+/** Online standard-scoped practice. Full source bank stays server-side for this route. */
+export const listIfrsStandardQuestions = createServerFn({ method: "GET" })
+  .inputValidator((d: unknown) => z.object({
+    standardCode: z.string().refine(code => Object.prototype.hasOwnProperty.call(IFRS_LOCAL_QUESTION_COUNTS, code), "Unknown IFRS standard"),
+  }).parse(d))
   .handler(async ({ data }) => {
-    const supabase = getServerAnonClient();
-
-    let q = supabase
-      .from("exam_questions")
-      .select(
-        "id,track,topic,question_ar,question_en,choices_ar,choices_en,answer_index,question_type,difficulty,exam_domain,explanation_ar,explanation_en,reference,is_public,created_by",
-      )
-      .eq("is_public", true)
-      .eq("status", "approved")
-      .order("created_at", { ascending: false })
-      .limit(2000);
-
-    if (data.track) q = q.eq("track", data.track as ExamTrack);
-
-    const { data: rows, error } = await q;
-    if (error) throw new Error(error.message);
-    return { questions: (rows ?? []).map((r) => rowToExamQuestion(r as Row)) };
+    const { getIfrsStandardQuestions } = await import("@/data/ifrs-question-bank");
+    const code = data.standardCode;
+    const byId = new Map(getIfrsStandardQuestions(code).map(question => [question.id, question]));
+    let remoteAvailable = true;
+    try {
+      for (const question of await readPublishedQuestions("IFRS")) {
+        if (detectIfrsStandardCode(question) === code && question.track === "IFRS") byId.set(question.id, question);
+      }
+    } catch {
+      // The built-in audited source remains available without the optional public DB.
+      remoteAvailable = false;
+    }
+    return { standardCode: code, questions: [...byId.values()], remoteAvailable };
   });
 
 /** Admin: list all questions for review and maintenance. */
@@ -116,9 +138,9 @@ export const addExamQuestions = createServerFn({ method: "POST" })
       ...q,
       track: q.track as ExamTrack,
       created_by: context.userId,
-      duplicate_hash: q.duplicate_hash ?? hashQuestion(q.question_en || q.question_ar),
+      duplicate_hash: hashQuestion(q.question_en || q.question_ar),
     }));
-    const hashes = payload.map((q) => q.duplicate_hash).filter(Boolean) as string[];
+    const hashes = [...new Set(payload.map((q) => q.duplicate_hash))];
     const { data: existing, error: existingError } = hashes.length
       ? await context.supabase
           .from("exam_questions")
@@ -131,7 +153,7 @@ export const addExamQuestions = createServerFn({ method: "POST" })
         .map((row) => (row as { duplicate_hash: string | null }).duplicate_hash)
         .filter(Boolean),
     );
-    const uniquePayload = payload.filter((q) => !existingSet.has(q.duplicate_hash ?? ""));
+    const uniquePayload = uniqueExamBatch(payload, existingSet);
     if (uniquePayload.length === 0) return { inserted: 0, skipped: payload.length };
     const { data: rows, error } = await context.supabase
       .from("exam_questions")

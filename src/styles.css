@@ -49,6 +49,16 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-hairline: var(--hairline);
+  --color-window-close: var(--window-close);
+  --color-window-min: var(--window-min);
+  --color-window-max: var(--window-max);
 }
 
 :root {
@@ -107,6 +117,9 @@
   --brand: var(--efl-bronze);
   --brand-strong: var(--efl-brown);
   --hairline: var(--efl-border);
+  --window-close: #e0675b;
+  --window-min: #d9a84f;
+  --window-max: #79a86a;
   --focus: var(--efl-bronze);
 
   /* Typography — families & fluid scale */
@@ -1326,7 +1339,7 @@ img {
  * All styles are scoped; study notes never change the surrounding library layout. */
 .study-notebook-paper textarea::placeholder {
   font-family: system-ui, sans-serif;
-  font-size: .72em;
+  font-size: 0.72em;
   letter-spacing: normal;
 }
 .study-notebook-paper {
@@ -1338,5 +1351,87 @@ img {
   user-select: none;
 }
 @media print {
-  .study-notebook-paper { box-shadow: none !important; }
+  .study-notebook-paper {
+    box-shadow: none !important;
+  }
+}
+
+/* The software stack is an enhancement for desktop motion-safe viewports. */
+.software-motion-only {
+  display: none;
+}
+@media (min-width: 1024px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .software-motion-only {
+    display: block;
+  }
+  .software-static {
+    display: none;
+  }
+}
+
+/* Native, user-controlled project rows on desktop and touch. */
+.works-rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.85rem;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) transparent;
+}
+.works-shimmer {
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--surface) 6%, transparent) 30%,
+    color-mix(in oklab, var(--surface) 14%, transparent) 50%,
+    color-mix(in oklab, var(--surface) 6%, transparent) 70%
+  );
+  background-size: 200% 100%;
+  animation: works-shimmer 1.6s linear infinite;
+}
+.works-card:hover {
+  box-shadow: 0 24px 50px -28px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+@keyframes works-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .works-rail {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .works-shimmer {
+    animation: none;
+  }
+}
+
+/* Homepage rhythm is scoped so other content pages retain their spacing. */
+.homepage-layout {
+  --homepage-section-space: 2.5rem;
+  --homepage-content-gap: 1.5rem;
+}
+.homepage-layout > section:not(#home):not(#software):has(h2) {
+  padding-block: var(--homepage-section-space);
+}
+@media (min-width: 640px) {
+  .homepage-layout {
+    --homepage-section-space: 3rem;
+    --homepage-content-gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .homepage-layout {
+    --homepage-section-space: 4rem;
+  }
+  .homepage-layout > #home {
+    min-height: max(38rem, calc(100svh - 2.75rem));
+  }
 }

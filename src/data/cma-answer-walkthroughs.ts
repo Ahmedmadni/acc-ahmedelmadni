@@ -413,5 +413,260 @@ export const CMA_ANSWER_WALKTHROUGHS: Record<string, CmaAnswerWalkthrough> =  {
       ]
     }
   },
+  "IMA2024-P2-C-033": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "التكاليف المتغيرة ذات الصلة للوحدة = 7 مواد مباشرة + 12 أجور مباشرة + 5 تكاليف صناعية متغيرة = 24 دولارًا.",
+      "من التكاليف الثابتة البالغة 10 دولارات يمكن تجنب 6 دولارات فقط؛ أما 4 دولارات فتستمر في الحالتين، ولذلك تُستبعد من المقارنة.",
+      "التكلفة ذات الصلة للتصنيع = (24 + 6) × 20,000 = 600,000 دولار، وهو الاختيار ج. المطلوب تكلفة التصنيع ذات الصلة لا صافي الفرق عن الشراء."
+    ],
+    "en": [
+      "Relevant variable manufacturing costs per unit are 7 materials + 12 labor + 5 variable overhead = 24 dollars.",
+      "Only 6 of the 10 dollars of fixed overhead can be avoided. The remaining 4 dollars per unit are common to both alternatives and irrelevant.",
+      "Relevant manufacturing cost = (24 + 6) × 20,000 = 600,000 dollars, choice C. The question asks for relevant manufacturing cost, not the net difference versus purchase."
+    ]
+  }
+},
+  "IMA2024-P2-C-034": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "ربح X = (36 − 30 − 3.6) × 10,000 = 24,000 دولار. المصدر يطبع 3 بدلًا من 30 في معادلة X، لكن نتيجته تعتمد على تكلفة التصنيع الصحيحة 30.",
+      "ربح Y = (38 − 30 − 3.8) × 12,000 − 30,000 إعلان = 20,400 دولار بعد عمولة المبيعات.",
+      "ربح Z = (32 − 30) × 14,000 = 28,000 دولار؛ الترتيب من الأعلى إلى الأدنى Z ثم X ثم Y، وهو الاختيار ج كما في المصدر."
+    ],
+    "en": [
+      "Profit X = (36 − 30 − 3.6) × 10,000 = 24,000 dollars. The published X expression prints 3 instead of 30, but its result uses the correct manufacturing cost of 30.",
+      "Profit Y = (38 − 30 − 3.8) × 12,000 − 30,000 advertising = 20,400 dollars after sales commission.",
+      "Profit Z = (32 − 30) × 14,000 = 28,000 dollars. The descending profit ranking is Z, X, Y, matching published choice C."
+    ]
+  }
+},
+  "IMA2024-P2-C-035": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "عند إنتاج 3 وحدات، تبلغ التكلفة الثابتة الإجمالية 2,000 دولار والمتغيرة الإجمالية 550 دولارًا وفق الجدول.",
+      "إجمالي التكلفة عند هذا المستوى = 2,000 + 550 = 2,550 دولارًا لجميع الوحدات الثلاث.",
+      "متوسط التكلفة الكلية = 2,550 ÷ 3 = 850 دولارًا للوحدة، وهو الاختيار ب. لا تخلط المتوسط بإجمالي التكلفة."
+    ],
+    "en": [
+      "At an output of three units, the table gives total fixed cost of 2,000 dollars and total variable cost of 550 dollars.",
+      "Total cost at that production level = 2,000 + 550 = 2,550 dollars for all three units.",
+      "Average total cost = 2,550 / 3 = 850 dollars per unit, choice B. Do not confuse average cost with total cost."
+    ]
+  }
+},
+  "IMA2024-P2-C-037": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "التكلفة الحدية للوحدة السابعة هي الزيادة في إجمالي التكلفة عند الانتقال من إنتاج 6 وحدات إلى 7 وحدات.",
+      "تبقى التكلفة الثابتة عند 2,000 دولار في المستويين، وترتفع التكلفة المتغيرة من 1,040 إلى 1,250 دولارًا.",
+      "التكلفة الحدية = (2,000 + 1,250) − (2,000 + 1,040) = 210 دولارات، وهو الاختيار ب. لا تقسم التكلفة على إجمالي الوحدات."
+    ],
+    "en": [
+      "The marginal cost of the seventh unit is the additional total cost of moving from six to seven units of output.",
+      "Fixed cost remains 2,000 dollars at both levels, while variable cost increases from 1,040 to 1,250 dollars.",
+      "Marginal cost = (2,000 + 1,250) − (2,000 + 1,040) = 210 dollars, choice B. Do not divide total cost by total output."
+    ]
+  }
+},
+  "IMA2024-P2-C-044": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "التكاليف المتغيرة ذات الصلة للوحدة = 40 مواد + 30 أجور + 24 تكاليف صناعية متغيرة + 6 بيع متغير = 100 دولار.",
+      "رغم وجود طاقة فائضة، لها استخدام بديل يولد هامش مساهمة 20,000 دولار؛ تكلفة الفرصة البديلة للوحدة = 20,000 ÷ 1,000 = 20 دولارًا.",
+      "الحد الأدنى للسعر = 100 + 20 = 120 دولارًا، الاختيار أ، بافتراض تحمل تكاليف البيع المتغيرة وعدم زيادة التكاليف الثابتة. التعادل هنا مقارنة بالاستخدام البديل."
+    ],
+    "en": [
+      "Relevant variable cost per unit = 40 materials + 30 labor + 24 variable manufacturing overhead + 6 variable selling = 100 dollars.",
+      "Although capacity is available, it has an alternative use yielding 20,000 dollars of contribution. Opportunity cost per unit = 20,000 / 1,000 = 20 dollars.",
+      "Minimum price = 100 + 20 = 120 dollars, choice A, assuming variable selling costs apply and fixed costs do not rise. Break-even is relative to the alternative use."
+    ]
+  }
+},
+  "IMA2024-P2-C-047": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "تكلفة المواد لكل حاسوب 500 دولار، والأجور = 20 × 12 = 240 دولارًا، والتكاليف الصناعية المتغيرة = 2 × 12 = 24 دولارًا.",
+      "أضف التكاليف الإدارية الإضافية 8 دولارات. استبعد التكاليف الثابتة المحملة 3 × 12 إذا لم تتغير فعليًا بسبب الطلب.",
+      "الحد الأدنى وفق هدف عدم انخفاض الربح = 500 + 240 + 24 + 8 = 772 دولارًا، الاختيار ب. يفترض عدم إزاحة مبيعات أخرى ولا يضمن ربحًا إضافيًا أو الفوز بالعطاء."
+    ],
+    "en": [
+      "Materials cost 500 dollars per computer, direct labor = 20 × 12 = 240 dollars, and variable manufacturing overhead = 2 × 12 = 24 dollars.",
+      "Add 8 dollars of incremental administration. Exclude allocated fixed overhead of 3 × 12 if it does not actually change because of the order.",
+      "The floor for avoiding a decline in income is 500 + 240 + 24 + 8 = 772 dollars, choice B, assuming no displaced sales. It guarantees neither incremental profit nor winning the bid."
+    ]
+  }
+},
+  "IMA2024-P2-C-049": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "الطاقة المتاحة = 7,000 − 5,000 = 2,000 وحدة، وهي تكفي الطلب الخاص دون إزاحة المبيعات الحالية.",
+      "التكلفة الصناعية المتغيرة للوحدة = 50,000 ÷ 5,000 = 10 دولارات. لا يتطلب الطلب جهد بيع إضافيًا، ولا تُحمّل عليه التكاليف الثابتة غير المتغيرة.",
+      "الحد الأدنى = 10 دولارات للوحدة، الاختيار أ، بافتراض عدم وجود تكاليف إضافية أخرى. عند هذا السعر يكون الربح الإضافي قبل وبعد الضريبة صفرًا."
+    ],
+    "en": [
+      "Unused capacity = 7,000 − 5,000 = 2,000 units, enough for the special order without displacing existing sales.",
+      "Variable manufacturing cost per unit = 50,000 / 5,000 = 10 dollars. No additional selling effort is needed and unchanged fixed costs are irrelevant.",
+      "The minimum price is 10 dollars per unit, choice A, assuming no other incremental costs. At this price incremental income is zero both before and after tax."
+    ]
+  }
+},
+  "IMA2024-P2-C-051": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "الطلب الخاص يحتاج 3,000 ساعة، مما يزيح 750 وحدة من المنتج الحالي عند أربع ساعات للوحدة.",
+      "هامش مساهمة الوحدة المزاحة = 105 − 24 − 10 − 5 − 4 = 62 دولارًا؛ تكلفة الفرصة البديلة لكل وحدة من الطلب = 750 × 62 ÷ 1,000 = 46.50.",
+      "التكلفة المتغيرة للوحدة الجديدة = 27 + 12 + 6 + 5 = 50؛ السعر الأدنى 96.50 دولارًا، الاختيار ب. المقام المطبوع 1m000 خطأ مطبعي والمقصود 1,000."
+    ],
+    "en": [
+      "The order uses 3,000 machine hours, displacing 750 units of current output at four hours per unit.",
+      "Lost contribution per displaced unit = 105 − 24 − 10 − 5 − 4 = 62 dollars; opportunity cost per special-order unit = 750 × 62 / 1,000 = 46.50.",
+      "Incremental variable cost = 27 + 12 + 6 + 5 = 50; minimum price is 96.50 dollars, choice B. The printed denominator 1m000 is a typo for 1,000."
+    ]
+  }
+},
+  "IMA2024-P2-C-052": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "ينص السؤال على عمولة 10% على جميع المبيعات؛ عمولة العرض المقابل = 280,000 × 10% = 28,000 دولار.",
+      "بافتراض أن التكاليف الإدارية تتغير مع الطلب، فإن التكاليف الإضافية الأخرى = 66,000 + 120,000 + 48,000 + 12,000 = 246,000 دولار.",
+      "الزيادة في الربح التشغيلي = 280,000 − 246,000 − 28,000 = 6,000، لا 34,000 كما ورد في الحل المنشور. يبقى الاختيار أ صحيحًا وفق هذه الافتراضات، والسؤال معلق للمراجعة."
+    ],
+    "en": [
+      "The stem states a 10% commission on all sales; the commission on the counteroffer is 280,000 × 10% = 28,000 dollars.",
+      "Assuming administrative cost changes with the order, other incremental costs total 66,000 + 120,000 + 48,000 + 12,000 = 246,000 dollars.",
+      "Incremental operating income = 280,000 − 246,000 − 28,000 = 6,000, not the published 34,000. Choice A still holds under these assumptions; the item remains under review."
+    ]
+  }
+},
+  "IMA2024-P2-C-053": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "وفر التصنيع بدل الشراء للوحدة A = 21 − (10 + 5) = 6 دولارات، وللوحدة B = 42 − (24 + 10) = 8 دولارات، بافتراض عدم إمكان تجنب الثابت.",
+      "زمن A = 5 ÷ 2.50 = ساعتان، وزمن B = 10 ÷ 2.50 = أربع ساعات؛ الوفر لكل ساعة 3 دولارات لـ A مقابل دولارين لـ B.",
+      "أنتج 5,000 من A أولًا، ثم 4,500 من B بالـ18,000 ساعة المتبقية. وفر الاختيار ج = 66,000 دولار مقابل 60,000 للاختيار د."
+    ],
+    "en": [
+      "Savings from making rather than buying are 21 − (10 + 5) = 6 dollars for A and 42 − (24 + 10) = 8 dollars for B, assuming fixed costs are unavoidable.",
+      "Machine time is 5 / 2.50 = two hours for A and 10 / 2.50 = four hours for B. Savings per constrained hour are 3 dollars for A versus 2 for B.",
+      "Make 5,000 A first, then 4,500 B with the remaining 18,000 hours. Choice C saves 66,000 dollars versus 60,000 for choice D."
+    ]
+  }
+},
+  "IMA2024-P2-C-054": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "تكلفة التصنيع ذات الصلة = (7 + 12 + 5 + 6) × 20,000 = 600,000 دولار؛ يستمر 4 دولارات من الثابت في الحالتين.",
+      "تكلفة الشراء = 28 × 20,000 = 560,000، ويولد الاستخدام البديل هامش مساهمة 80,000 × (1 − 60%) = 32,000.",
+      "صافي تكلفة الشراء ذات الصلة = 528,000 مقابل 600,000 للتصنيع، الاختيار ج، وبالتالي يوفر الشراء 72,000 دولارًا وفق المعطيات."
+    ],
+    "en": [
+      "Relevant manufacturing cost = (7 + 12 + 5 + 6) × 20,000 = 600,000 dollars; four dollars of fixed overhead persist under either alternative.",
+      "Purchase cost = 28 × 20,000 = 560,000, and the alternative facility use generates contribution of 80,000 × (1 − 60%) = 32,000.",
+      "Net relevant purchase cost is 528,000 versus 600,000 for making, choice C. Buying therefore saves 72,000 dollars under the stated assumptions."
+    ]
+  }
+},
+  "IMA2024-P2-C-057": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "قارن التدفقات النقدية المستقبلية التي تختلف بين شراء المعدة والاستعانة بمورد خارجي.",
+      "بدل الاستبدال 50,000 دولار يخص خيار شراء المعدة ويخفض المبلغ النقدي الإجمالي المدفوع من مليون إلى 950,000 قبل أي أثر ضريبي.",
+      "إذن البدل ذو صلة لأنه يقلل التدفق الخارج عند البداية، الاختيار ب. لا يلزم احتساب صافي القيمة الحالية للإجابة عن تصنيف البدل."
+    ],
+    "en": [
+      "Compare future cash flows that differ between acquiring the machine and outsourcing the work.",
+      "The 50,000 trade-in allowance applies to acquisition and reduces the gross initial cash payment from 1,000,000 to 950,000 before any tax effects.",
+      "The allowance is relevant because it decreases the initial cash outflow, choice B. A full net present value analysis is not needed to classify the allowance."
+    ]
+  }
+},
+  "IMA2024-P2-C-058": {
+  "expectedAnswerIndex": 0,
+  "steps": {
+    "ar": [
+      "التكلفة المتغيرة للوحدة = 17 + 16 + 4.50 = 37.50؛ والثابت القابل للتجنب = 6 × 70% = 4.20 دولار.",
+      "تكلفة التصنيع ذات الصلة = 41.70 × 100,000 = 4,170,000 دولار، أما الثابت المستمر فلا يؤثر في القرار.",
+      "صافي تكلفة الشراء = 45 × 100,000 − 300,000 = 4,200,000؛ لذا ينخفض الربح بمقدار 30,000 دولار عند الشراء، الاختيار أ."
+    ],
+    "en": [
+      "Variable cost per unit = 17 + 16 + 4.50 = 37.50; avoidable fixed cost is 6 × 70% = 4.20 dollars.",
+      "Relevant cost to make = 41.70 × 100,000 = 4,170,000 dollars. Unavoidable fixed cost is common to both alternatives.",
+      "Net relevant purchase cost = 45 × 100,000 − 300,000 = 4,200,000. Buying therefore reduces operating income by 30,000 dollars, choice A."
+    ]
+  }
+},
+  "IMA2024-P2-C-059": {
+  "expectedAnswerIndex": 3,
+  "steps": {
+    "ar": [
+      "التكلفة الصناعية المتغيرة = (8 + 4 + 3) × 30,000 = 450,000 دولار. الثابت المحمل غير إضافي وفق افتراض الحل.",
+      "أضف إيجار الآلة 45,000 والمستودع البديل 54,000؛ يستمر إيجار المستودع الحالي 39,000 في الحالتين. إجمالي التصنيع 549,000 دولار.",
+      "الشراء يكلف 21 × 30,000 = 630,000؛ التصنيع يوفر 81,000 دولار، الاختيار د، بشرط عدم تغير التكاليف الثابتة الأخرى."
+    ],
+    "en": [
+      "Variable manufacturing cost = (8 + 4 + 3) × 30,000 = 450,000 dollars. Allocated fixed overhead is not incremental under the source assumption.",
+      "Add machinery rent of 45,000 and replacement warehouse rent of 54,000. Existing warehouse rent of 39,000 continues either way. Making costs 549,000.",
+      "Buying costs 21 × 30,000 = 630,000 dollars. Making saves 81,000, choice D, assuming other fixed costs do not change."
+    ]
+  }
+},
+  "IMA2024-P2-C-060": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "هامش المساهمة بعد المرحلة الأولى = 10 − 8 = 2 دولار، وبعد التنعيم = 12 − (8 + 1) = 3 دولارات.",
+      "بعد التشكيل يصبح هامش المساهمة = 18 − (8 + 1 + 5) = 4 دولارات، وبعد الطلاء = 20 − (8 + 1 + 5 + 3) = 3 دولارات.",
+      "أعلى هامش يتحقق بعد التشكيل، الاختيار ج. زيادة إيراد الطلاء دولاران فقط مقابل تكلفة إضافية 3 دولارات."
+    ],
+    "en": [
+      "Contribution after processing is 10 − 8 = 2 dollars; after smoothing it is 12 − (8 + 1) = 3 dollars.",
+      "After shaping, contribution is 18 − (8 + 1 + 5) = 4 dollars; after painting it is 20 − (8 + 1 + 5 + 3) = 3 dollars.",
+      "Shaping gives the highest contribution, choice C. Painting adds only 2 dollars of revenue against 3 dollars of incremental cost."
+    ]
+  }
+},
+  "IMA2024-P2-C-062": {
+  "expectedAnswerIndex": 2,
+  "steps": {
+    "ar": [
+      "تكاليف الإنتاج المشتركة البالغة 480,000 دولار لا تتغير بقرار المعالجة الإضافية بعد نقطة الانفصال.",
+      "المنتج B: الإيراد الإضافي 20,000 × (8 − 5.50) = 50,000 مقابل تكلفة 60,000؛ الأثر سالب 10,000.",
+      "المنتج C: الإيراد الإضافي 70,000 × (12.50 − 10.25) = 157,500 مقابل 140,000؛ الربح الإضافي 17,500. عالج C فقط، الاختيار ج."
+    ],
+    "en": [
+      "The 480,000 joint production cost is unaffected by the decision to process further after split-off.",
+      "Product B: incremental revenue 20,000 × (8 − 5.50) = 50,000 versus cost of 60,000, a loss of 10,000.",
+      "Product C: incremental revenue 70,000 × (12.50 − 10.25) = 157,500 versus 140,000, a gain of 17,500. Process only C, choice C."
+    ]
+  }
+},
+  "IMA2024-P2-C-063": {
+  "expectedAnswerIndex": 1,
+  "steps": {
+    "ar": [
+      "لا تدخل التكاليف المشتركة البالغة 250,000 دولار في المقارنة لأنها لا تتغير بعد نقطة الانفصال.",
+      "المنتج الأول: 40,000 × (10 − 7) − 125,000 = خسارة إضافية 5,000 دولار؛ يباع عند الانفصال.",
+      "المنتج الثاني: 60,000 × (18 − 15) − 115,000 = ربح إضافي 65,000 دولار؛ يعالج إضافيًا. الاختيار ب."
+    ],
+    "en": [
+      "Exclude the 250,000 joint cost from the comparison because it is unchanged by the decision after split-off.",
+      "First product: 40,000 × (10 − 7) − 125,000 = incremental loss of 5,000 dollars; sell at split-off.",
+      "Second product: 60,000 × (18 − 15) − 115,000 = incremental gain of 65,000 dollars; process further. Choice B."
+    ]
+  }
+},
   ...CMA_PDF_AUDIT_WALKTHROUGHS,
 };

@@ -14,6 +14,16 @@ export const CMA_TOPIC_GUIDES_13: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "المشاركة وفصل المسؤوليات",
+          "en": "Participation and accountability"
+        },
+        "body": {
+          "ar": "مدير مشروع يقدر 1,000 ساعة عمل بمعدل 80 للساعة، بينما تشير بيانات الإنتاجية إلى 900 ساعة. الفرق 8,000 يستحق المناقشة والتحقق من ظروف الموقع قبل اعتماده؛ لا يعد وحده دليلًا على التراخي المتعمد. يفصل اعتماد الافتراضات عن تقييم الأداء، وتوثق البنود الخارجة عن سيطرة المدير.",
+          "en": "A project manager budgets 1,000 labor hours at 80 per hour while productivity data suggests 900 hours. The 8,000 difference warrants investigation of site conditions before approval; it alone does not establish intentional slack. Separate assumption approval from performance evaluation and document uncontrollable items."
+        }
+      },
+      {
         heading: {
           ar: "من التعليمات إلى الموازنة المعتمدة",
           en: "From guidance to approved departmental plans",
@@ -67,6 +77,16 @@ export const CMA_TOPIC_GUIDES_13: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "بناء معيار عملي للمواد",
+          "en": "Building a practical material standard"
+        },
+        "body": {
+          "ar": "الكمية الصافية المطلوبة للوحدة 9.5 كجم، والفقد الطبيعي 5% من المدخلات. الكمية المعيارية 9.5 ÷ 0.95 = 10 كجم. بسعر 12 لكل كجم تكون التكلفة المعيارية 120 للوحدة، ولإنتاج 800 وحدة تكون 96,000. لا تضف الفقد مرة أخرى بعد احتسابه في المعيار.",
+          "en": "Net material required per unit is 9.5 kg, with normal loss of 5% of input. Standard input is 9.5 / 0.95 = 10 kg. At 12 per kg, standard cost is 120 per unit, or 96,000 for 800 units. Do not add normal loss again after incorporating it in the standard."
+        }
+      },
+      {
         heading: {
           ar: "كمية مسموحة وتكلفة معيارية للفعلي",
           en: "Standard quantity allowed for actual output",
@@ -117,6 +137,16 @@ export const CMA_TOPIC_GUIDES_13: Record<string, CmaTopicGuide> = {
     },
     lessonSections: [
       {
+        "heading": {
+          "ar": "ربط المبيعات والإنتاج والمشتريات",
+          "en": "Linking sales, production and purchases"
+        },
+        "body": {
+          "ar": "مبيعات متوقعة 1,200 وحدة ومخزون تام مستهدف 200 وافتتاحي 150: الإنتاج 1,250 وحدة. إذا احتاجت الوحدة 3 كجم ومخزون المواد المستهدف 400 كجم والافتتاحي 300، فالمشتريات 3,850 كجم. بسعر 8 تكون موازنة المشتريات 30,800، وليست بالضرورة المدفوعات النقدية للفترة.",
+          "en": "Expected sales of 1,200 units, target finished inventory 200 and opening inventory 150 imply production of 1,250 units. At 3 kg per unit, target raw material inventory 400 kg and opening inventory 300 kg, purchases are 3,850 kg. At 8 per kg, purchases budget is 30,800, not necessarily cash paid during the period."
+        }
+      },
+      {
         heading: { ar: "اعتماد متتابع بين الجداول", en: "One schedule feeds the next" },
         body: {
           ar: "إذا كانت مبيعات الشهر 1,000 وحدة ومخزون آخر التام المستهدف 200 ومخزون أوله 150، فالإنتاج المطلوب 1,050. إن احتاجت الوحدة 2 كغ مادة فاحتياج الإنتاج 2,100 كغ، ثم تُضاف مواد آخر المدة المستهدفة ويطرح مخزون أول المواد لإيجاد المشتريات. تُحسب الأجور والصناعية على الإنتاج أو محركاتهما، فيما ترتبط عمولة البيع بالمبيعات. يؤدي إدخال إنتاج 1,000 بدل 1,050 في جميع الجداول إلى خطأ متسلسل، لذلك اربط خلايا المصدر والتحقق من رصيد كل مخزون.",
@@ -163,6 +193,26 @@ export const CMA_TOPIC_GUIDES_13: Record<string, CmaTopicGuide> = {
       en: "An incremental budget adjusts last year's base quickly but may perpetuate waste. Zero-based budgeting justifies decision packages from the ground up and ranks activities rather than automatically funding them, at a higher information and time cost. Activity-based budgeting forecasts driver volumes and pool rates, revealing setup and order demands more clearly than one blanket allocation. A rolling budget adds a new month/quarter as an old one ends to preserve planning horizon. A static budget targets one activity level; a flexible budget resets variable allowances to actual output for fair comparison, without rewriting performance expectations after the fact.",
     },
     lessonSections: [
+      {
+        "heading": {
+          "ar": "الموازنة على أساس الأنشطة",
+          "en": "Activity-based budgeting"
+        },
+        "body": {
+          "ar": "تتوقع المنشأة 300 أمر شراء بتكلفة نشاط 40 للأمر و120 فحصًا بتكلفة 75 للفحص. موازنة النشاطين 12,000 + 9,000 = 21,000، بافتراض صلاحية المعدلات ضمن نطاق النشاط. يجب فحص الطاقة المتاحة والتكاليف الثابتة قبل اعتبار كل انخفاض في النشاط وفرًا نقديًا.",
+          "en": "A company expects 300 purchase orders at an activity rate of 40 per order and 120 inspections at 75 each. Budgeted activity costs are 12,000 + 9,000 = 21,000, assuming rates remain valid within the activity range. Check available capacity and fixed costs before treating lower activity as cash savings."
+        }
+      },
+      {
+        "heading": {
+          "ar": "الموازنة الصفرية والمستمرة",
+          "en": "Zero-based and rolling budgets"
+        },
+        "body": {
+          "ar": "في الموازنة الصفرية تقارن الإدارة حزمة خدمة أساسية بتكلفة 60,000 وحزمة موسعة بتكلفة 85,000؛ التكلفة الإضافية 25,000 وتقيّم المنافع والالتزامات قبل الاختيار. وفي موازنة مستمرة لمدة 12 شهرًا، بعد انتهاء يناير تضاف تقديرات يناير التالي مع تحديث الأشهر المتبقية، دون محو النسخة الأصلية اللازمة للمساءلة.",
+          "en": "In zero-based budgeting, management compares a basic service package costing 60,000 with an enhanced package costing 85,000; incremental cost is 25,000 and benefits and obligations are evaluated before selection. In a 12-month rolling budget, after January closes, add next January and update remaining months while retaining the original accountability baseline."
+        }
+      },
       {
         heading: { ar: "اختر الطريقة حسب نوع القرار", en: "Match the method to the decision" },
         body: {

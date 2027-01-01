@@ -3,6 +3,7 @@ import { generateText } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { TRACKS } from "@/lib/exam-bank";
+import { validateExtractedQuestions } from "@/features/exams/extractedQuestions";
 import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 
 const InputSchema = z.object({
@@ -55,32 +56,17 @@ export const extractExamQuestions = createServerFn({ method: "POST" })
       prompt: `Default track if unclear: ${data.defaultTrack ?? "IFRS"}\n\nRaw text:\n\n${data.rawText}`,
     });
 
-    type ExtractedQ = {
-      track?: string;
-      topic?: string;
-      question_en?: string;
-      question_ar?: string;
-      choices_en?: string[];
-      choices_ar?: string[];
-      answerIndex?: number;
-      question_type?: string;
-      difficulty?: string;
-      exam_domain?: string;
-      explanation_en?: string;
-      explanation_ar?: string;
-      reference?: string;
-    };
     const cleaned = text
       .trim()
       .replace(/^```(?:json)?\s*/i, "")
       .replace(/```\s*$/i, "");
-    let parsed: { questions?: ExtractedQ[] } = {};
+    let parsed: unknown = {};
     try {
-      parsed = JSON.parse(cleaned) as { questions?: ExtractedQ[] };
+      parsed = JSON.parse(cleaned);
     } catch {
       const m = cleaned.match(/\{[\s\S]*\}/);
-      if (m) parsed = JSON.parse(m[0]) as { questions?: ExtractedQ[] };
+      if (m) parsed = JSON.parse(m[0]);
     }
-    const list: ExtractedQ[] = Array.isArray(parsed.questions) ? parsed.questions : [];
-    return { questions: list };
+    const items = parsed && typeof parsed === "object" && "questions" in parsed ? parsed.questions : [];
+    return validateExtractedQuestions(items);
   });

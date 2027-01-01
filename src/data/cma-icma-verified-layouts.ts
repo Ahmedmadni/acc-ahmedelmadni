@@ -214,5 +214,165 @@ export const CMA_VERIFIED_ICMA_LAYOUTS: CmaSourceLayoutAudit[] = [
     "scope": "Two-project NPV profiles and linearly interpolated internal rates",
     "method": "source-PDF-visual-question-choices-answer-key",
     "auditedDate": "2026-11-15"
+  },
+  {
+    "id": "IMA2024-P2-C-033",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "answerPdfPage": 315,
+    "answerIndex": 2,
+    "scope": "Manufacturing cost rows, avoidable overhead, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-034",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "answerPdfPage": 316,
+    "answerIndex": 2,
+    "scope": "Three marketing alternatives and source key; publisher Plan X formula typo preserved and separately disclosed in bilingual teaching note",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-035",
+    "pdfPage": 282,
+    "printedPage": 281,
+    "answerPdfPage": 316,
+    "answerIndex": 1,
+    "scope": "Nine output levels, fixed and variable costs, average total cost, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-037",
+    "pdfPage": 283,
+    "printedPage": 282,
+    "answerPdfPage": 316,
+    "answerIndex": 1,
+    "scope": "Nine output levels, fixed and variable costs, marginal cost of seventh unit, four options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-044",
+    "pdfPage": 286,
+    "printedPage": 285,
+    "answerPdfPage": 317,
+    "answerIndex": 0,
+    "scope": "Special-order cost table and alternative contribution; four choices and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-047",
+    "pdfPage": 287,
+    "printedPage": 286,
+    "answerPdfPage": 317,
+    "answerIndex": 1,
+    "scope": "Bid pricing, twelve labor hours, incremental overhead and administrative costs; options and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-049",
+    "pdfPage": 288,
+    "printedPage": 287,
+    "answerPdfPage": 317,
+    "answerIndex": 0,
+    "scope": "Special order and income-statement cost rows, available capacity, options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-051",
+    "pdfPage": 289,
+    "printedPage": 288,
+    "answerPdfPage": 318,
+    "answerIndex": 1,
+    "scope": "Two-product cost table and constrained hours; printed 1m000 denominator typo preserved, explained independently",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-053",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "answerPdfPage": 318,
+    "answerIndex": 2,
+    "scope": "Three-model cost rows, bottleneck capacity and source key; independently checked savings per machine hour",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-054",
+    "pdfPage": 292,
+    "printedPage": 291,
+    "answerPdfPage": 318,
+    "answerIndex": 2,
+    "scope": "Manufacturing cost rows, avoidable overhead and alternative use contribution; options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-057",
+    "pdfPage": 293,
+    "printedPage": 292,
+    "answerPdfPage": 319,
+    "answerIndex": 1,
+    "scope": "Two alternatives, trade-in allowance and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-058",
+    "pdfPage": 294,
+    "printedPage": 293,
+    "answerPdfPage": 319,
+    "answerIndex": 0,
+    "scope": "Avoidable cost table, 70 percent fixed-cost reduction, alternative use and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-059",
+    "pdfPage": 294,
+    "printedPage": 293,
+    "answerPdfPage": 319,
+    "answerIndex": 3,
+    "scope": "Incremental machinery and warehouse rentals, manufacturing cost rows and key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-060",
+    "pdfPage": 295,
+    "printedPage": 294,
+    "answerPdfPage": 319,
+    "answerIndex": 2,
+    "scope": "Four-stage selling prices and incremental variable costs; cumulative contribution comparison",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-062",
+    "pdfPage": 296,
+    "printedPage": 295,
+    "answerPdfPage": 320,
+    "answerIndex": 2,
+    "scope": "Joint production table, incremental revenue and separable costs for B and C",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
+  },
+  {
+    "id": "IMA2024-P2-C-063",
+    "pdfPage": 296,
+    "printedPage": 295,
+    "answerPdfPage": 320,
+    "answerIndex": 1,
+    "scope": "Joint-product price and separable-cost table, paired options and source key",
+    "method": "source-PDF-visual-question-choices-answer-key",
+    "auditedDate": "2026-12-07"
   }
 ];

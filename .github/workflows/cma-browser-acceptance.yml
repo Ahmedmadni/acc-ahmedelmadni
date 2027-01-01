@@ -1,0 +1,94 @@
+name: CMA browser acceptance
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/browser/cma-acceptance.mjs'
+      - 'scripts/browser/dipifr-mock-exam.mjs'
+      - 'scripts/browser/dipifr-standard-practice.mjs'
+      - 'src/lib/dipifr-standard-practice.ts'
+      - 'src/data/dipifr-kit-*.json'
+      - 'src/data/dipifr-acca-historical-index.json'
+      - 'public/dipifr-transcripts/**'
+      - 'public/dipifr-source-facsimiles/**'
+      - 'scripts/browser/ias23-full-workbook.mjs'
+      - 'scripts/browser/ias16-full-workbook.mjs'
+      - 'scripts/browser/library-certifications.mjs'
+      - 'src/lib/dipifr-mock-*'
+      - 'src/data/dipifr-mock-*'
+      - 'scripts/browser/study-notebook-visibility.mjs'
+      - 'scripts/browser/cma-backup-acceptance.mjs'
+      - 'src/lib/cma-progress-backup*'
+      - '.github/workflows/cma-browser-acceptance.yml'
+      - 'src/routes/library*.tsx'
+      - 'src/routes/index*.tsx'
+      - 'src/components/library/**'
+      - 'src/data/cma-*.ts'
+      - 'src/data/cma-*.json'
+      - 'src/lib/cma-*.ts'
+      - 'src/data/cma-learning-glossary.ts'
+      - 'src/data/cma-domain-revision.ts'
+      - 'src/data/cma-domain-flashcards.ts'
+      - 'src/lib/study-notebook*'
+      - 'src/lib/library-study-language*'
+      - 'src/lib/library-language-context.ts'
+      - 'src/lib/cma-practice-progress.shared.ts'
+      - 'src/lib/use-cma-practice-progress.ts'
+      - 'src/lib/cma-study-priority.shared.ts'
+      - 'src/lib/cma-study-timer.shared.ts'
+permissions:
+  contents: read
+jobs:
+  chromium-smoke:
+    # Keep the runner compatible with the pinned Playwright release.
+    runs-on: ubuntu-24.04
+    # 90 complete paper-width journeys plus inherited CMA tests need more runner time.
+    # No assertion or artifact removed.
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: smoke-test-only
+      CMA_SMOKE_URL: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Install isolated browser test dependency
+        # Do not re-resolve or upgrade the application's npm-ci dependency tree.
+        run: |
+          mkdir -p scripts/browser
+          npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - run: node scripts/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Start local app and run browser acceptance
+        run: |
+          mkdir -p artifacts/cma-browser
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/cma-browser/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 90); do
+            if curl -fsS --max-time 5 "$CMA_SMOKE_URL/library/cma" -o /dev/null; then break; fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat artifacts/cma-browser/server.log; exit 1; fi
+            sleep 2
+          done
+          curl -fsS --max-time 20 "$CMA_SMOKE_URL/library/cma" -o /dev/null
+          node scripts/browser/dipifr-mock-exam.mjs
+          node scripts/browser/dipifr-standard-practice.mjs
+          node scripts/browser/library-certifications.mjs
+          IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias23-full-workbook.mjs
+          IFRS_SMOKE_URL="$CMA_SMOKE_URL" node scripts/browser/ias16-full-workbook.mjs
+          node scripts/browser/study-notebook-visibility.mjs
+          node scripts/browser/cma-acceptance.mjs
+          node scripts/browser/cma-backup-acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cma-browser-acceptance
+          path: |
+            artifacts/cma-browser/
+            artifacts/ias23-parity/
+          retention-days: 7

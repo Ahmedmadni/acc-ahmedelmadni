@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 
 // Encode an arbitrary JSON-safe value to a URL-safe base64 string (UTF-8 friendly).
 function encode(obj: unknown): string {
@@ -53,21 +53,25 @@ export function useShareState<T>(key: string, initial: T): [T, Dispatch<SetState
   // server-rendered HTML (hydration mismatch). The real value (if a shared
   // link carries one) is applied after mount instead.
   const [state, setState] = useState<T>(initial);
+  const current = useRef(initial);
   useEffect(() => {
     const all = readUrlState();
-    if (key in all) setState(all[key] as T);
+    if (key in all) {
+      current.current = all[key] as T;
+      setState(current.current);
+    }
     // Intentionally run once on mount only — re-running on `key` changes
     // would re-apply a stale URL snapshot over live in-memory edits.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const wrapped: Dispatch<SetStateAction<T>> = (val) => {
-    setState((prev) => {
-      const next = typeof val === "function" ? (val as (p: T) => T)(prev) : val;
-      const all = readUrlState();
-      all[key] = next as unknown;
-      writeUrlState(all);
-      return next;
-    });
+    const next = typeof val === "function" ? (val as (p: T) => T)(current.current) : val;
+    current.current = next;
+    setState(next);
+    // The router observes history changes. Keep those writes out of React's render phase.
+    const all = readUrlState();
+    all[key] = next;
+    writeUrlState(all);
   };
   return [state, wrapped];
 }

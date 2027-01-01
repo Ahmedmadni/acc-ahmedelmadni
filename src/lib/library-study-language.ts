@@ -9,11 +9,30 @@ const LANGUAGE_KEYS: Record<StudySection, string> = {
   standards: "accounting-library-ifrs-language-v1",
 };
 
-/** No global website-language preference is consulted: both curricula default to English. */
+/** Study preferences are independent: IFRS/IAS defaults to Arabic, CMA to English. */
 export function studySectionForPath(pathname: string): StudySection | null {
   if (/^\/library\/cma(?:\/|$)/.test(pathname)) return "cma";
-  if (/^\/library\/standards(?:\/|$)/.test(pathname)) return "standards";
+  if (/^\/library\/(?:standards|glossary)(?:\/|$)/.test(pathname)) return "standards";
   return null;
+}
+
+/** The original mock-exam workspace has its own Arabic-first interface. */
+export function isDipIfrExamWorkspace(pathname: string): boolean {
+  return /^\/library\/dipifr-exams(?:\/|$)/.test(pathname);
+}
+
+/**
+ * Exam display language is scoped to its route, without changing saved preferences.
+ * Every other library route retains the existing per-curriculum or site fallback.
+ */
+export function resolveLibraryLanguage(
+  pathname: string,
+  siteLang: Lang,
+  studyLanguages: StudyLanguagePreferences,
+): Lang {
+  if (isDipIfrExamWorkspace(pathname)) return "ar";
+  const studySection = studySectionForPath(pathname);
+  return studySection ? studyLanguages[studySection] : siteLang;
 }
 
 export function studyLanguageStorageKey(section: StudySection): string {
@@ -24,19 +43,21 @@ export function readStudyLanguage(
   section: StudySection,
   getItem: (key: string) => string | null,
 ): Lang {
+  const fallback: Lang = section === "standards" ? "ar" : "en";
   try {
-    return getItem(LANGUAGE_KEYS[section]) === "ar" ? "ar" : "en";
+    const saved = getItem(LANGUAGE_KEYS[section]);
+    return saved === "ar" || saved === "en" ? saved : fallback;
   } catch {
-    return "en";
+    return fallback;
   }
 }
 
-const DEFAULT_PREFERENCES: StudyLanguagePreferences = { cma: "en", standards: "en" };
+const DEFAULT_PREFERENCES: StudyLanguagePreferences = { cma: "en", standards: "ar" };
 
 /**
  * These two study languages are independent of the portfolio's global language.
  * Each standard/CMA choice persists in this browser; no login or database.
- * Initial English state is the same for server rendering and hydration.
+ * Initial curriculum defaults are the same for server rendering and hydration.
  */
 export function useLibraryStudyLanguage(): [
   StudyLanguagePreferences,

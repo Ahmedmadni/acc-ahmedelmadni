@@ -1,0 +1,153 @@
+name: CMA production transfer
+on:
+  pull_request:
+    branches: [main, "feat/ifrs*-study-workbooks-*", "feat/ifrs*-group-workbooks-*", "feat/ifrs*-financial-workbooks-*", "feat/ias*-tax-impairment-workbooks-*", "feat/ias*-asset-workbooks-*", "feat/ias*-investment-workbooks-*", "feat/ifrs*-disclosure-value-workbooks-*", "feat/ias*-provision-property-workbooks-*", "feat/ias*-employee-share-workbooks-*", "feat/ias*-currency-grant-workbooks-*", "feat/ifrs*-presentation-policy-workbooks-*", "feat/ias*-eps-held-sale-workbooks-*", "feat/ias*-events-related-workbooks-*", "feat/ifrs*-segment-subsidiary-workbooks-*", "feat/ias*-agri-exploration-workbooks-*", "feat/dipifr-june-2027-scope-*", "feat/ifrs*-disclosure-cash-workbooks-*", "feat/ias*-legacy-adoption-workbooks-*", "feat/ias*-retirement-inflation-workbooks-*", "feat/ifrs*-regulatory-insurance-workbooks-*", "feat/ifrs*-regulatory-interim-workbooks-*"]
+    paths:
+      - "src/data/cma-*.ts"
+      - "src/data/cma-*.json"
+      - "src/lib/cma-*.ts"
+      - "src/components/library/Cma*.tsx"
+      - "src/routes/library.cma.tsx"
+      - "src/routes/index*.tsx"
+      - "src/routes/request-service*.tsx"
+      - "src/routes/contact.tsx"
+      - "src/routes/services.tsx"
+      - "src/components/home/RequestService.tsx"
+      - "src/lib/service-search.ts"
+      - "src/start.ts"
+      - "src/lib/deferred-supabase-auth.ts"
+      - "src/integrations/supabase/**"
+      - "src/routes/_authenticated/**"
+      - "src/routes/auth.tsx"
+      - "src/routes/knowledge*.tsx"
+      - "src/routes/tools*.tsx"
+      - "src/lib/tools-registry.ts"
+      - "src/routes/library.standards*.tsx"
+      - "src/data/ifrs-*.ts"
+      - "src/components/library/Ifrs*.tsx"
+      - "scripts/browser/cma-production-transfer.mjs"
+      - "src/components/home/SoftwareEcosystem.tsx"
+      - "scripts/browser/software-scroll-acceptance.mjs"
+      - "src/components/home/AboutMe.tsx"
+      - "scripts/browser/cma-notebook-pdf-transfer.mjs"
+      - "src/components/library/StudyNotebook.tsx"
+      - "src/lib/study-notebook-pdf.ts"
+      - "package.json"
+      - "vite.config.ts"
+      - "src/routes/library.tsx"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
+  push:
+    branches: [main, "codex/cma-production-transfer-20261201"]
+    paths:
+      - "src/data/cma-*.ts"
+      - "src/data/cma-*.json"
+      - "src/lib/cma-*.ts"
+      - "src/components/library/Cma*.tsx"
+      - "src/routes/library.cma.tsx"
+      - "src/routes/index*.tsx"
+      - "src/routes/request-service*.tsx"
+      - "src/routes/contact.tsx"
+      - "src/routes/services.tsx"
+      - "src/components/home/RequestService.tsx"
+      - "src/lib/service-search.ts"
+      - "src/start.ts"
+      - "src/lib/deferred-supabase-auth.ts"
+      - "src/integrations/supabase/**"
+      - "src/routes/_authenticated/**"
+      - "src/routes/auth.tsx"
+      - "src/routes/knowledge*.tsx"
+      - "src/routes/tools*.tsx"
+      - "src/lib/tools-registry.ts"
+      - "src/routes/library.standards*.tsx"
+      - "src/data/ifrs-*.ts"
+      - "src/components/library/Ifrs*.tsx"
+      - "scripts/browser/cma-production-transfer.mjs"
+      - "src/components/home/SoftwareEcosystem.tsx"
+      - "scripts/browser/software-scroll-acceptance.mjs"
+      - "src/components/home/AboutMe.tsx"
+      - "scripts/browser/cma-notebook-pdf-transfer.mjs"
+      - "src/components/library/StudyNotebook.tsx"
+      - "src/lib/study-notebook-pdf.ts"
+      - "package.json"
+      - "vite.config.ts"
+      - "src/routes/library.tsx"
+      - "wrangler.jsonc"
+      - ".github/workflows/cma-production-transfer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: cma-production-smoke-key
+      VITE_SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: cma-production-smoke-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build production application
+        env:
+          CMA_BUNDLE_PROFILE: "1"
+        run: npm run build
+      - name: Verify client bundle attribution
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          const { chunks } = JSON.parse(fs.readFileSync("artifacts/cma-production-transfer/client-bundle-profile.json", "utf8"));
+          assert.ok(chunks.length > 0);
+          const entry = chunks.find(chunk => /(?:^|\/)index-[^/]+\.js$/.test(chunk.fileName) && chunk.isEntry) ?? chunks.find(chunk => chunk.isEntry);
+          assert.ok(entry?.modules.length > 0, "Client entry and module attribution must exist");
+          console.log("CMA_CLIENT_ENTRY=" + JSON.stringify({ fileName: entry.fileName, bytes: entry.bytes, topModules: entry.modules.slice(0, 20) }));
+          const largestChunks = chunks.slice(0, 10).map(({ fileName, bytes }) => ({ fileName, bytes }));
+          console.log("CMA_CLIENT_LARGEST_CHUNKS=" + JSON.stringify(largestChunks));
+          JS
+      - name: Install isolated Playwright dependency
+        run: npm install --prefix scripts/browser --no-save --package-lock=false playwright@1.56.1
+      - name: Install Chromium
+        run: scripts/browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start built Cloudflare worker locally
+        run: |
+          test -f .output/server/wrangler.json
+          nohup npx wrangler dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4174 > /tmp/cma-production-preview.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS --max-time 5 http://127.0.0.1:4174/library/cma >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/cma-production-preview.log
+          exit 1
+      - name: Measure production transfer by part
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/cma-production-transfer.mjs
+      - name: Verify on-demand notebook PDF export
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/cma-notebook-pdf-transfer.mjs
+      - name: Verify vertical software showcase
+        env:
+          CMA_SMOKE_URL: http://127.0.0.1:4174
+        run: node scripts/browser/software-scroll-acceptance.mjs
+      - name: Upload production transfer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cma-production-transfer
+          path: |
+            artifacts/cma-production-transfer/
+            /tmp/cma-production-preview.log
+          if-no-files-found: warn

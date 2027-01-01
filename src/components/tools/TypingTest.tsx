@@ -1,8 +1,23 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Timer, RotateCcw, Play, Trophy, Languages, Type } from "lucide-react";
+import {
+  Timer,
+  RotateCcw,
+  Play,
+  Trophy,
+  Languages,
+  Type,
+  BookOpen,
+  ArrowUpRight,
+} from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import { StatTile } from "@/components/StatTile";
+import type {
+  ExplainCollection,
+  ExplainParagraph,
+  ExplainTopic,
+} from "@/data/typing-explain-catalog";
+import { typingMetrics } from "@/lib/typing-metrics";
 
 type TestLang = "ar" | "en" | "fr" | "es";
 type Duration = 30 | 60 | 120;
@@ -37,15 +52,36 @@ const LANG_LABELS: Record<TestLang, { ar: string; en: string }> = {
   es: { ar: "الإسبانية", en: "Spanish" },
 };
 
-function pickSample(lang: TestLang) {
-  const pool = SAMPLES[lang];
-  return pool[Math.floor(Math.random() * pool.length)];
+function pickSample(lang: TestLang, previous?: string) {
+  const pool = SAMPLES[lang].filter((sample) => sample !== previous);
+  return pool[Math.floor(Math.random() * pool.length)] ?? SAMPLES[lang][0];
 }
+type ExplainCatalog = typeof import("@/data/typing-explain-catalog");
+type Mode = "general" | "explain";
+const isExplainLang = (value: TestLang): value is "ar" | "en" => value === "ar" || value === "en";
+const selectClass =
+  "min-h-11 w-full min-w-0 rounded-lg border border-[#d7aa52]/40 bg-[#04101f] px-3 py-2 text-sm text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-[#f3d28a]";
 
 export function TypingTest({ lang }: { lang: Lang }) {
   const [testLang, setTestLang] = useState<TestLang>(lang === "ar" ? "ar" : "en");
   const [duration, setDuration] = useState<Duration>(60);
-  const [text, setText] = useState(() => pickSample(lang === "ar" ? "ar" : "en"));
+  // Deterministic on first render; picking a new text remains available.
+  const [text, setText] = useState(() => SAMPLES[lang === "ar" ? "ar" : "en"][0]);
+  const [mode, setMode] = useState<Mode>("general");
+  const [ready, setReady] = useState(false);
+  const [catalog, setCatalog] = useState<ExplainCatalog | null>(null);
+  const [collection, setCollection] = useState<ExplainCollection>("dipifr");
+  const [topicId, setTopicId] = useState("ias-16");
+  const [paragraphId, setParagraphId] = useState("");
+  const [loadingExplain, setLoadingExplain] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const loadRequest = useRef(0);
+  const selectedTopic = catalog?.EXPLAIN_TOPICS.find((topic) => topic.id === topicId);
+  const selectedParagraph = selectedTopic?.paragraphs.find(
+    (paragraph) => paragraph.id === paragraphId,
+  );
+  const filteredTopics =
+    catalog?.EXPLAIN_TOPICS.filter((topic) => topic.collection === collection) ?? [];
   const [input, setInput] = useState("");
   const [started, setStarted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -53,55 +89,35 @@ export function TypingTest({ lang }: { lang: Lang }) {
   const [best, setBest] = useState<{ wpm: number; acc: number } | null>(null);
   const startRef = useRef<number | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const inputValueRef = useRef("");
+  const finishedRef = useRef(false);
+  const bestRef = useRef<{ wpm: number; acc: number } | null>(null);
+  const testLangRef = useRef(testLang);
+  const l = (ar: string, en: string) => (lang === "ar" ? ar : en);
 
   useEffect(() => {
+    setReady(true);
     try {
       const raw = localStorage.getItem("typing-best");
-      if (raw) setBest(JSON.parse(raw));
+      if (raw) {
+        bestRef.current = JSON.parse(raw);
+        setBest(bestRef.current);
+      }
     } catch {
       /* noop */
     }
   }, []);
 
-  useEffect(() => {
-    if (!started || finished) return;
-    const id = setInterval(() => {
-      const s = startRef.current ?? Date.now();
-      const el = Math.floor((Date.now() - s) / 1000);
-      setElapsed(el);
-      if (el >= duration) finish(el);
-    }, 200);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, finished, duration]);
-
-  const { correctChars, wpm, accuracy } = useMemo(() => {
-    let correct = 0;
-    for (let i = 0; i < input.length; i++) {
-      if (input[i] === text[i]) correct++;
-    }
-    const minutes = Math.max(elapsed, 1) / 60;
-    // Standard: 5 chars = 1 word
-    const wpmVal = Math.round(correct / 5 / minutes);
-    const acc = input.length === 0 ? 100 : Math.round((correct / input.length) * 100);
-    return { correctChars: correct, wpm: wpmVal, accuracy: acc };
-  }, [input, text, elapsed]);
-
-  function startIfNeeded() {
-    if (!started && !finished) {
-      startRef.current = Date.now();
-      setStarted(true);
-    }
-  }
-
-  function finish(elapsedSec: number) {
+  const finish = useCallback((elapsedSec: number, value: string, target: string) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    setElapsed(elapsedSec);
     setFinished(true);
     setStarted(false);
-    const minutes = Math.max(elapsedSec, 1) / 60;
-    const finalWpm = Math.round(correctChars / 5 / minutes);
-    const finalAcc = input.length === 0 ? 0 : Math.round((correctChars / input.length) * 100);
-    const score = { wpm: finalWpm, acc: finalAcc };
-    if (!best || finalWpm > best.wpm) {
+    const metrics = typingMetrics(value, target, elapsedSec, true);
+    const score = { wpm: metrics.wpm, acc: metrics.accuracy };
+    if (!bestRef.current || score.wpm > bestRef.current.wpm) {
+      bestRef.current = score;
       setBest(score);
       try {
         localStorage.setItem("typing-best", JSON.stringify(score));
@@ -109,32 +125,258 @@ export function TypingTest({ lang }: { lang: Lang }) {
         /* noop */
       }
     }
+  }, []);
+
+  useEffect(() => {
+    if (!started || finished) return;
+    const id = setInterval(() => {
+      if (startRef.current === null || finishedRef.current) return;
+      const el = Math.min(duration, Math.floor((Date.now() - startRef.current) / 1000));
+      setElapsed(el);
+      if (el >= duration) finish(el, inputValueRef.current, text);
+    }, 200);
+    return () => clearInterval(id);
+  }, [started, finished, duration, finish, text]);
+
+  const { wpm, accuracy } = useMemo(
+    () => typingMetrics(input, text, elapsed, finished),
+    [input, text, elapsed, finished],
+  );
+
+  function startIfNeeded() {
+    if (startRef.current === null && !finishedRef.current) {
+      startRef.current = Date.now();
+      setStarted(true);
+    }
   }
 
-  function reset(newLang?: TestLang) {
-    const l = newLang ?? testLang;
-    setTestLang(l);
-    setText(pickSample(l));
+  function clearAttempt(nextText: string, focus = true) {
+    setText(nextText);
     setInput("");
+    inputValueRef.current = "";
     setElapsed(0);
     setStarted(false);
     setFinished(false);
+    finishedRef.current = false;
     startRef.current = null;
-    setTimeout(() => inputRef.current?.focus(), 50);
+    if (focus) setTimeout(() => inputRef.current?.focus(), 50);
+  }
+
+  function pickParagraph(topic: ExplainTopic, paragraph: ExplainParagraph, nextLang: "ar" | "en") {
+    setCollection(topic.collection);
+    setTopicId(topic.id);
+    setParagraphId(paragraph.id);
+    setTestLang(nextLang);
+    testLangRef.current = nextLang;
+    clearAttempt(paragraph.text[nextLang], false);
+  }
+
+  async function openExplain() {
+    if (mode === "explain" || loadingExplain) return;
+    const request = ++loadRequest.current;
+    setLoadError(false);
+    setLoadingExplain(true);
+    try {
+      const data = catalog ?? (await import("@/data/typing-explain-catalog"));
+      if (loadRequest.current !== request) return;
+      setCatalog(data);
+      const topic =
+        data.EXPLAIN_TOPICS.find((item) => item.id === topicId) ?? data.EXPLAIN_TOPICS[0];
+      const paragraph =
+        topic.paragraphs.find((item) => item.id === paragraphId) ?? topic.paragraphs[0];
+      const nextLang = testLangRef.current;
+      setMode("explain");
+      pickParagraph(topic, paragraph, isExplainLang(nextLang) ? nextLang : "en");
+    } catch {
+      if (loadRequest.current === request) setLoadError(true);
+    } finally {
+      if (loadRequest.current === request) setLoadingExplain(false);
+    }
+  }
+
+  function general(newLang?: TestLang) {
+    ++loadRequest.current;
+    setLoadingExplain(false);
+    setLoadError(false);
+    const nextLang = newLang ?? testLang;
+    setMode("general");
+    setTestLang(nextLang);
+    testLangRef.current = nextLang;
+    clearAttempt(
+      pickSample(nextLang, mode === "general" && nextLang === testLang ? text : undefined),
+    );
+  }
+
+  function changeLanguage(nextLang: TestLang) {
+    if (mode === "explain" && selectedTopic && selectedParagraph && isExplainLang(nextLang)) {
+      pickParagraph(selectedTopic, selectedParagraph, nextLang);
+    } else {
+      general(nextLang);
+    }
+  }
+
+  function reset(newText = true) {
+    if (mode === "explain" && selectedTopic && selectedParagraph && isExplainLang(testLang)) {
+      const pool = selectedTopic.paragraphs;
+      const index = pool.findIndex((paragraph) => paragraph.id === selectedParagraph.id);
+      const paragraph = newText ? pool[(index + 1) % pool.length] : selectedParagraph;
+      setParagraphId(paragraph.id);
+      clearAttempt(paragraph.text[testLang]);
+    } else {
+      clearAttempt(pickSample(testLang, text));
+    }
+  }
+
+  function changeCollection(value: ExplainCollection) {
+    const topic = catalog?.EXPLAIN_TOPICS.find((item) => item.collection === value);
+    if (topic && isExplainLang(testLang)) pickParagraph(topic, topic.paragraphs[0], testLang);
+  }
+  function changeTopic(id: string) {
+    const topic = filteredTopics.find((item) => item.id === id);
+    if (topic && isExplainLang(testLang)) pickParagraph(topic, topic.paragraphs[0], testLang);
+  }
+  function changeParagraph(id: string) {
+    const paragraph = selectedTopic?.paragraphs.find((item) => item.id === id);
+    if (selectedTopic && paragraph && isExplainLang(testLang))
+      pickParagraph(selectedTopic, paragraph, testLang);
   }
 
   const isRTL = testLang === "ar";
   const remaining = Math.max(0, duration - elapsed);
 
   return (
-    <div className="space-y-5">
+    <div
+      className="min-w-0 space-y-5"
+      data-typing-test
+      data-typing-mode={mode}
+      data-typing-ready={ready}
+    >
+      <section
+        aria-label={l("مجموعة التدريب", "Training collection")}
+        className="min-w-0 space-y-3 rounded-xl border border-[#d7aa52]/25 bg-white/[0.04] p-3 sm:p-4"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          {(["general", "explain"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={mode === item}
+              data-typing-collection={item}
+              onClick={() => (item === "general" ? general() : void openExplain())}
+              disabled={item === "explain" && loadingExplain}
+              className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-[#d7aa52]/30 px-3 py-2 text-sm font-bold focus-visible:ring-2 focus-visible:ring-[#f3d28a] ${mode === item ? "bg-[#f3d28a] text-[#04101f]" : "text-[#f3d28a] hover:bg-white/5"}`}
+            >
+              {item === "explain" && <BookOpen className="size-4 shrink-0" aria-hidden="true" />}
+              {item === "general"
+                ? l("نصوص عامة", "General texts")
+                : l("تدريب EXPLAIN · الشهادات المهنية", "EXPLAIN · Professional certificates")}
+            </button>
+          ))}
+        </div>
+        {loadingExplain && (
+          <p role="status" className="text-sm text-[#f3d28a]">
+            {l("جارٍ تحميل فقرات الشرح…", "Loading explanation paragraphs…")}
+          </p>
+        )}
+        {loadError && (
+          <p role="alert" className="text-sm text-[#f3d28a]">
+            {l(
+              "تعذر تحميل الفقرات. حاول مجددًا؛ النصوص العامة ما زالت متاحة.",
+              "Could not load explanations. Try again; general texts are still available.",
+            )}
+          </p>
+        )}
+        {mode === "explain" && catalog && selectedTopic && selectedParagraph && (
+          <div className="min-w-0 space-y-3" data-typing-explain-ready="true">
+            <p className="text-sm leading-6 text-[var(--fg-soft)]">
+              {l(
+                `${catalog.EXPLAIN_COUNT} فقرة ثنائية اللغة من شروح الموقع الأصلية. اختر المجموعة والموضوع والفقرة؛ العربية والإنجليزية متاحتان. لا تتضمن حلول نماذج الامتحان المخفية أو نصوص امتحانات رسمية، والمكتبة ليست قائمة بالمنهج المقرر.`,
+                `${catalog.EXPLAIN_COUNT} bilingual paragraphs from the site's original explanations. Choose a collection, topic and paragraph in Arabic or English. No hidden mock answers or official past-paper text; the library is not an examinable-syllabus list.`,
+              )}
+            </p>
+            <div className="grid min-w-0 gap-3 md:grid-cols-2">
+              <label className="min-w-0 space-y-1 text-xs font-semibold text-[#f3d28a]">
+                {l("الشهادة / المجموعة", "Certificate / collection")}
+                <select
+                  data-typing-certification
+                  value={collection}
+                  onChange={(e) => changeCollection(e.target.value as ExplainCollection)}
+                  className={selectClass}
+                >
+                  {catalog.EXPLAIN_COLLECTIONS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.title[lang]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-0 space-y-1 text-xs font-semibold text-[#f3d28a]">
+                {l("المعيار / الموضوع", "Standard / topic")}
+                <select
+                  data-typing-topic
+                  value={topicId}
+                  onChange={(e) => changeTopic(e.target.value)}
+                  className={selectClass}
+                >
+                  {filteredTopics.map((topic) => (
+                    <option key={topic.id} value={topic.id}>
+                      {topic.code} · {topic.title[lang]} ({topic.paragraphs.length})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-0 space-y-1 text-xs font-semibold text-[#f3d28a] md:col-span-2">
+                {l("فقرة التدريب", "Practice paragraph")}
+                <select
+                  data-typing-paragraph
+                  value={paragraphId}
+                  onChange={(e) => changeParagraph(e.target.value)}
+                  className={selectClass}
+                >
+                  {selectedTopic.paragraphs.map((paragraph, i) => (
+                    <option key={paragraph.id} value={paragraph.id}>
+                      {i + 1}. {paragraph.title[lang]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div
+              className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-[var(--fg-soft)]"
+              data-typing-source
+            >
+              <span>
+                {l("المصدر: شرح أصلي من مكتبة الموقع", "Source: original site learning material")}
+              </span>
+              {selectedParagraph.reference && (
+                <bdi className="break-words">{selectedParagraph.reference}</bdi>
+              )}
+              <a
+                href={selectedParagraph.href}
+                className="inline-flex min-h-11 items-center gap-1 text-[#f3d28a] no-underline focus-visible:ring-2 focus-visible:ring-[#f3d28a]"
+              >
+                {l("افتح الدرس", "Open lesson")}{" "}
+                <ArrowUpRight className="size-3" aria-hidden="true" />
+              </a>
+            </div>
+            <p className="text-xs text-[var(--fg-soft)]">
+              {l(
+                "اكتب الفقرة كما تظهر؛ تطابق الحروف وعلامات الترقيم يُحتسب ضمن الدقة. الفرنسية والإسبانية تعيدان التدريب للنصوص العامة.",
+                "Type the paragraph as shown; matching characters and punctuation counts toward accuracy. French and Spanish return to general practice.",
+              )}
+            </p>
+          </div>
+        )}
+      </section>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex items-center gap-2 rounded-lg border border-[#d7aa52]/30 bg-white/[0.04] p-1">
+        <div className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-2 rounded-lg border border-[#d7aa52]/30 bg-white/[0.04] p-1">
           <Languages className="ms-2 size-4 text-[#f3d28a]" />
           {(Object.keys(LANG_LABELS) as TestLang[]).map((k) => (
             <button
               key={k}
-              onClick={() => reset(k)}
+              onClick={() => changeLanguage(k)}
+              data-typing-language={k}
+              aria-pressed={testLang === k}
               className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
                 testLang === k
                   ? "bg-gradient-to-br from-[#f3d28a] to-[#b8862e] text-[#04101f]"
@@ -146,14 +388,16 @@ export function TypingTest({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-lg border border-[#d7aa52]/30 bg-white/[0.04] p-1">
+        <div className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-2 rounded-lg border border-[#d7aa52]/30 bg-white/[0.04] p-1">
           <Timer className="ms-2 size-4 text-[#f3d28a]" />
           {([30, 60, 120] as Duration[]).map((d) => (
             <button
               key={d}
+              data-typing-duration={d}
+              aria-pressed={duration === d}
               onClick={() => {
                 setDuration(d);
-                reset();
+                reset(false);
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
                 duration === d
@@ -168,6 +412,7 @@ export function TypingTest({ lang }: { lang: Lang }) {
 
         <button
           onClick={() => reset()}
+          data-typing-new-text
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#d7aa52]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#f3d28a] hover:bg-[#d7aa52]/10"
         >
           <RotateCcw className="size-3.5" />
@@ -196,8 +441,10 @@ export function TypingTest({ lang }: { lang: Lang }) {
       </div>
 
       <div
+        data-typing-target
+        lang={testLang}
         dir={isRTL ? "rtl" : "ltr"}
-        className="rounded-xl border border-[#d7aa52]/25 bg-[#04101f]/60 p-5 text-lg leading-[2.2] tracking-wide"
+        className="min-w-0 break-words rounded-xl border border-[#d7aa52]/25 bg-[#04101f]/60 p-5 text-lg leading-[2.2] tracking-wide"
       >
         {text.split("").map((ch, i) => {
           let cls = "text-[var(--fg-soft)]/60";
@@ -214,14 +461,24 @@ export function TypingTest({ lang }: { lang: Lang }) {
 
       <textarea
         ref={inputRef}
+        data-typing-input
+        aria-label={l("نص الكتابة", "Typing input")}
+        lang={testLang}
         dir={isRTL ? "rtl" : "ltr"}
         value={input}
         disabled={finished}
         onChange={(e) => {
           startIfNeeded();
           const v = e.target.value;
+          inputValueRef.current = v;
           setInput(v);
-          if (v.length >= text.length) finish(elapsed);
+          if (v.length >= text.length) {
+            const seconds = Math.min(
+              duration,
+              Math.floor((Date.now() - (startRef.current ?? Date.now())) / 1000),
+            );
+            finish(seconds, v, text);
+          }
         }}
         placeholder={lang === "ar" ? "ابدأ الكتابة هنا..." : "Start typing here..."}
         className="min-h-[120px] w-full rounded-xl border border-[#d7aa52]/30 bg-white/[0.04] p-4 text-base text-[var(--fg)] outline-none transition focus:border-[#d7aa52]/70 focus:ring-2 focus:ring-[#d7aa52]/20"
@@ -231,6 +488,7 @@ export function TypingTest({ lang }: { lang: Lang }) {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
+          data-typing-result
           className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-5"
         >
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-200">
@@ -241,7 +499,7 @@ export function TypingTest({ lang }: { lang: Lang }) {
             {wpm} WPM · {accuracy}%
           </div>
           <button
-            onClick={() => reset()}
+            onClick={() => reset(false)}
             className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-[#f3d28a] to-[#b8862e] px-3 py-1.5 text-xs font-bold text-[#04101f]"
           >
             <Play className="size-3.5" />

@@ -14,7 +14,15 @@
     ],
     "answerIndex": 2,
     "explanation": "An AIS is a subsystem of a management information system\nthat processes routine financial and transactional data\nrelevant to managerial and financial accounting. The AIS\nsupports operations by collecting and sorting data about\ntransactions. An AIS is concerned not only with external\nparties, but also with the internal activities needed for\nmanagement decision making at all levels. An AIS is best\nsuited to solve problems when reporting requirements are\nwell-defined. A decision support system is a better choice for\nproblems in which decision making is less structured.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات الآتية عن نظام المعلومات المحاسبي (AIS) غير صحيحة؟",
+    "choicesAr": [
+      "يدعم النظام العمليات اليومية بجمع بيانات معاملات المنشأة وتصنيفها.",
+      "تتاح المعلومات الناتجة عن النظام للمستويات الإدارية وفق صلاحياتها لاستخدامها في تخطيط أنشطة المنشأة والرقابة عليها.",
+      "نظام المعلومات المحاسبي هو الأنسب لحل المشكلات التي تتسم بقدر كبير من عدم التأكد ومتطلبات التقارير غير المحددة.",
+      "غالبًا ما يشار إلى نظام المعلومات المحاسبي بوصفه نظامًا لمعالجة المعاملات."
+    ],
+    "explanationAr": "في التصنيف التعليمي التقليدي يعد نظام المعلومات المحاسبي نظامًا فرعيًا ضمن نظام المعلومات الإدارية، يعالج البيانات المالية والمعاملات الروتينية اللازمة للمحاسبة المالية والإدارية. ويدعم العمليات بجمع بيانات المعاملات وتصنيفها، كما يخدم الأطراف الخارجية والقرارات الداخلية. ويناسب بصورة خاصة المتطلبات المحددة بوضوح، بينما تكون نظم دعم القرار أنسب للمشكلات الأقل هيكلة. وقد تتكامل هذه الوظائف في نظام حديث واحد."
   },
   {
     "unit": 19,
@@ -31,7 +39,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A record is a collection of related data items (fields). A field\n(data item) is a group of characters representing one unit of\ninformation.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في نظام مخزون قائم على نظام إدارة قواعد البيانات (DBMS)، يحتوي سجل محفوظ على رقم القطعة واسمها ولونها ووزنها. ماذا تسمى عناصر البيانات الفردية هذه؟",
+    "choicesAr": [
+      "حقول.",
+      "ملفات محفوظة.",
+      "بايتات.",
+      "حالات حدوث."
+    ],
+    "explanationAr": "السجل مجموعة من عناصر البيانات المرتبطة، التي تسمى حقولًا. ويمثل الحقل عنصرًا من المعلومات، مثل رقم الصنف أو اسمه أو وزنه."
   },
   {
     "unit": 19,
@@ -65,7 +81,15 @@
     ],
     "answerIndex": 2,
     "explanation": "An information system transforms raw data into knowledge\nuseful for decision making. A MIS provides information for\nmanagement decisions. An AIS is a subsystem of a MIS and\nprocesses financial and transactional data relevant to\nmanagerial decisions as well as financial accounting.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كيف يتميز نظام المعلومات المحاسبي (AIS) عن نظام المعلومات الإدارية (MIS)؟",
+    "choicesAr": [
+      "يتعامل النظام المحاسبي مع المعلومات المالية ويتعامل النظام الإداري مع جميع المعلومات الأخرى.",
+      "قد يكون النظام المحاسبي يدويًا أو محوسبًا، بينما يكون النظام الإداري محوسبًا.",
+      "نظام المعلومات المحاسبي نظام فرعي ضمن نظام المعلومات الإدارية.",
+      "يركز النظام المحاسبي على الرقابة ويستخدم النظام الإداري للتخطيط حصريًا."
+    ],
+    "explanationAr": "يحول نظام المعلومات البيانات الخام إلى معلومات مفيدة لاتخاذ القرار. ويوفر نظام المعلومات الإدارية المعلومات اللازمة للقرارات الإدارية. وفي التصنيف المفترض في السؤال، يعد نظام المعلومات المحاسبي نظامًا فرعيًا منه يعالج البيانات المالية والمعاملات اللازمة للقرارات الإدارية والمحاسبة المالية، ولا يلزم أن تتبع جميع المنشآت هذا الهيكل حرفيًا."
   },
   {
     "unit": 19,
@@ -82,7 +106,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Information systems that support routine processes in an\norganization include, among others, the transaction\nprocessing system (TPS). A transaction is a single, discrete\nevent that can be captured by an information system. A TPS\ntherefore captures the fundamental data that reflect the\neconomic life of an organization. A payroll system is one of the\nmost routine processes necessary to conduct the\norganization’s business.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي المصطلحات الآتية يصف نظام الرواتب على أفضل وجه؟",
+    "choicesAr": [
+      "نظام إدارة قواعد البيانات (DBMS).",
+      "نظام معالجة المعاملات (TPS).",
+      "نظام دعم القرار (DSS).",
+      "نظام تخطيط موارد المنشأة (ERP)."
+    ],
+    "explanationAr": "تشمل نظم المعلومات التي تدعم العمليات الروتينية نظام معالجة المعاملات. والمعاملة حدث منفصل يمكن تسجيله في نظام المعلومات. ويجمع هذا النظام البيانات الأساسية التي تعكس النشاط الاقتصادي للمنشأة. وتعد معالجة الرواتب مثالًا على العمليات الدورية الروتينية، وقد تكون جزءًا من نظام تخطيط موارد المنشأة دون أن يتغير تصنيف وظيفة المعالجة نفسها."
   },
   {
     "unit": 19,
@@ -133,7 +165,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A management information system (MIS) provides managers\nwith the information they need for analysis, planning, control,\nand decision making. A transaction processing system (TPS)\nsupports the ongoing routine operations of an organization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يميز نظام المعلومات الإدارية عن نظام معالجة المعاملات؟",
+    "choicesAr": [
+      "المحافظة على قاعدة بيانات منظمة.",
+      "إمكانية توفير بيانات تدعم اتخاذ القرار.",
+      "أتمتة معالجة المعاملات الروتينية.",
+      "إنتاج تقارير لدعم العمليات."
+    ],
+    "explanationAr": "يوفر نظام المعلومات الإدارية للمديرين المعلومات اللازمة للتحليل والتخطيط والرقابة واتخاذ القرارات. أما الوظيفة الأساسية لنظام معالجة المعاملات فهي دعم العمليات الروتينية المستمرة. وقد يوفر كلاهما بيانات لاتخاذ القرار، لكن النظام الإداري يركز على تحويلها إلى معلومات وتقارير إدارية نافعة."
   },
   {
     "unit": 19,
@@ -167,7 +207,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A management information system (MIS) provides information\nfor management decisions. The MIS must meet the needs of\nthe organization or the cost will exceed any benefit to a\nbusiness.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تمثل نظم المعلومات الإدارية استثمارًا كبيرًا لدى معظم المنشآت. ومن الاهتمامات الأساسية للإدارة أن يكون النظام:",
+    "choicesAr": [
+      "ملبيًا لاحتياجات أعمال المنشأة.",
+      "مستخدمًا لأحدث التقنيات.",
+      "قد يستهلك وقتًا ومالًا أكثر من اللازم أثناء الاختبار.",
+      "مصممًا باستخدام أدوات هندسة البرمجيات بمساعدة الحاسوب (CASE) بدلًا من الطرق التقليدية."
+    ],
+    "explanationAr": "يوفر نظام المعلومات الإدارية المعلومات اللازمة لاتخاذ القرارات. ويجب أن يلبي احتياجات المنشأة حتى تتحقق منافع تبرر تكاليفه. ولا يعد استخدام أحدث التقنيات أو أدوات تطوير بعينها هدفًا مستقلًا عن القيمة التي يقدمها النظام للأعمال."
   },
   {
     "unit": 19,
@@ -184,7 +232,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A MIS is a system that supports routine processes. It typically\nreceives input from a transaction processing system,\naggregates it, then reports it in a format useful to middle\nmanagement in running the business. A MIS is concerned not\nonly with reporting to external parties, but also with the internal\nactivities needed for management decision making. A MIS is\nbest suited to solve problems when reporting requirements are\nwell defined. A decision support system is a better choice for\nproblems in which decision making is less structured.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العبارات الآتية بشأن نظام المعلومات الإدارية (MIS) غير صحيحة؟",
+    "choicesAr": [
+      "يدعم النظام العمليات اليومية بتجميع بيانات معاملات المنشأة وتنسيقها.",
+      "تتاح معلومات النظام للإدارة الوسطى لاستخدامها في الرقابة على أنشطة المنشأة.",
+      "نظام المعلومات الإدارية هو الأنسب لحل المشكلات التي تتسم بقدر كبير من عدم التأكد ومتطلبات التقارير غير المحددة.",
+      "غالبًا ما يتلقى النظام الإداري مدخلات من نظام معالجة المعاملات."
+    ],
+    "explanationAr": "في التصنيف التعليمي التقليدي يدعم نظام المعلومات الإدارية العمليات المنظمة، ويتلقى عادة بيانات من نظام معالجة المعاملات ويجمعها ويعرضها في تقارير مفيدة للإدارة. ويخدم التقارير والقرارات الداخلية، ويناسب المتطلبات المحددة بوضوح، بينما يكون نظام دعم القرار أنسب للمشكلات الأقل هيكلة. وقد تتكامل هذه القدرات في نظم الإدارة الحديثة."
   },
   {
     "unit": 19,
@@ -201,7 +257,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The use of a database system significantly reduces\nredundancy of stored data in a system. Data in a standardized\nform are ideally entered once into integrated files and then\nused for any and all related applications. The database is\nusually built to serve multiple applications. Consequently, the\ndata are independent of particular applications and greater\nflexibility in meeting unanticipated demands is possible. The\ndatabase approach also allows for better access by users and\nfor more rapid updating of information.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما المقصود بقاعدة البيانات؟",
+    "choicesAr": [
+      "وسيلة لا غنى عنها لتخزين مجموعات البيانات الكبيرة.",
+      "مجموعة من الملفات أو البيانات المترابطة.",
+      "نظام يعمل في الوقت الفعلي.",
+      "شبكة من الأجهزة الطرفية للحاسوب."
+    ],
+    "explanationAr": "يقلل نهج قواعد البيانات تكرار البيانات غير الضروري. وتدخل البيانات المعيارية في بنية متكاملة وتستخدمها التطبيقات المرتبطة بها بحسب الحاجة. وتصمم قاعدة البيانات عادة لخدمة تطبيقات متعددة، بما يعزز استقلال البيانات عن التطبيق ومرونة الوصول والتحديث. وقد يستخدم النظام نسخًا احتياطية أو تكرارًا مقصودًا لتحسين الإتاحة والأداء."
   },
   {
     "unit": 19,
@@ -218,7 +282,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The management reporting system (MRS) is a subsystem of\nthe accounting information system. The MRS provides\ninformation useful to decision making and internal\nmanagement, including the internal activities recorded in the\ncost accounting system and the preparation of related reports\nand analysis. The MRS typically produces production reports,\npro forma financial statements, budgets, cost-volume-profit\nanalysis, and other internal reports. Therefore, the types of\ndecisions to be made have the greatest impact on the design\nof an effective management reporting system.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العوامل الآتية له أكبر أثر في تصميم نظام فعال للتقارير الإدارية؟",
+    "choicesAr": [
+      "عدد المعاملات المطلوب معالجتها.",
+      "أنواع القرارات المطلوب اتخاذها.",
+      "عدد المستخدمين المخولين.",
+      "عدد الجهات الرقابية الواجب تلبية متطلباتها."
+    ],
+    "explanationAr": "يعد نظام التقارير الإدارية في النموذج التعليمي المفترض جزءًا من نظام المعلومات المحاسبي. ويوفر معلومات مفيدة للقرارات والإدارة الداخلية، بما فيها بيانات محاسبة التكاليف والتقارير والتحليلات المرتبطة بها. ومن مخرجاته تقارير الإنتاج والقوائم المالية التقديرية والموازنات وتحليل التكلفة والحجم والربح والتقارير الداخلية الأخرى. ولذلك تعد أنواع القرارات المطلوب اتخاذها العامل الأهم في تصميم التقارير من بين البدائل."
   },
   {
     "unit": 19,
@@ -235,7 +307,15 @@
     ],
     "answerIndex": 3,
     "explanation": "In a database, storage structures are created that render the\napplications programs independent of the physical or logical\narrangement of the data. Each data item has a standard\ndefinition, name, and format, and related items are linked by a\nsystem of pointers. The programs therefore only need to\nspecify data items by name, not by location. A database\nmanagement system handles retrieval and storage. Because\nseparate files for different applications programs are\nunnecessary, data redundancy and inconsistency can be\nsubstantially reduced.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من الأهداف الأساسية لنظام قواعد البيانات:",
+    "choicesAr": [
+      "تقليل التعقيد الكلي لمعالجة البيانات وتخزينها.",
+      "توفير ملفات بيانات منفصلة خاصة بكل برنامج تطبيقي.",
+      "استخدام مفاهيم التنظيم المادي بدلًا من التنظيم المنطقي للبيانات.",
+      "تحسين اتساق البيانات بتقليل تكرارها."
+    ],
+    "explanationAr": "تتيح هياكل قواعد البيانات فصل التطبيقات عن تفاصيل التخزين المادي، وقد توفر درجات من الاستقلال المنطقي. ويكون لعناصر البيانات تعريف وأسماء وصيغ محددة، وتربط العناصر ذات الصلة وفق نموذج البيانات المستخدم. ويختص نظام إدارة قواعد البيانات بالتخزين والاسترجاع، مما يقلل الحاجة إلى ملفات مستقلة متكررة لكل تطبيق ويساعد على تحسين اتساق البيانات. وقد يستخدم التكرار المقصود لأغراض الأداء والإتاحة."
   },
   {
     "unit": 19,
@@ -252,7 +332,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A database is characterized by the independence of\napplications from the physical arrangement of the data.\nApplication programmers define a user view (external schema)\nof the data and write program instructions using a\nprogramming language interface with the DBMS.\nConsequently, programs need not specify the location of a\ndata item. Only the name of the item is necessary. The DBMS\nmediates between user view and the actual physical\narrangement of the data. Hence, different users (applications)\nmay create different views of the data.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "إتاحة طرق عرض مختلفة للبيانات نفسها للمستخدمين وظيفة من وظائف:",
+    "choicesAr": [
+      "نظام التشغيل.",
+      "نظام إدارة مكتبة البرامج.",
+      "نظام إدارة قواعد البيانات.",
+      "برنامج خدمي."
+    ],
+    "explanationAr": "من خصائص قواعد البيانات استقلال التطبيقات عن تفاصيل الترتيب المادي للبيانات. ويمكن تحديد عرض منطقي للمستخدم ضمن المخطط الخارجي للبيانات والتعامل معه عبر واجهة نظام إدارة قواعد البيانات. ويتوسط النظام بين العرض المنطقي والتخزين الفعلي، مما يتيح طرق عرض مختلفة للمستخدمين والتطبيقات بحسب احتياجاتهم وصلاحياتهم."
   },
   {
     "unit": 19,
@@ -269,7 +357,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A file is a group of records. Each record refers to the collection\nof data for a specific vendor in the data base.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الهياكل الآتية يشير إلى مجموعة البيانات المتعلقة بجميع الموردين في قاعدة بيانات علائقية، وفق مصطلحات الخيارات؟",
+    "choicesAr": [
+      "سجل.",
+      "حقل.",
+      "ملف.",
+      "بايت."
+    ],
+    "explanationAr": "الملف في التسلسل التقليدي للبيانات مجموعة من السجلات؛ ويمثل كل سجل بيانات مورد معين. وفي قاعدة البيانات العلائقية يقابل ذلك عادة جدول الموردين الذي يتكون من صفوف وأعمدة، ولا يلزم أن يكون الجدول ملفًا ماديًا مستقلًا."
   },
   {
     "unit": 19,
@@ -286,7 +382,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A character (byte) is composed of a group of bits, a field is a\ngroup of bytes, a record is a group of fields, and a file is a\ngroup of records.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما التسلسل الهرمي التصاعدي الصحيح للبيانات في النظام؟",
+    "choicesAr": [
+      "محرف، سجل، ملف، حقل.",
+      "حقل، محرف، ملف، سجل.",
+      "محرف، حقل، سجل، ملف.",
+      "حقل، سجل، ملف، محرف."
+    ],
+    "explanationAr": "في التسلسل التعليمي المبسط تتجمع المحارف في حقول، والحقول في سجلات، والسجلات في ملفات. ويتكون البايت من بتات. ولا ينبغي مساواة كل محرف ببايت واحد في جميع ترميزات النصوص؛ فقد يتطلب المحرف عدة بايتات."
   },
   {
     "unit": 19,
@@ -303,7 +407,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A record is a collection of related data items (fields). A field\n(data item) is a group of characters representing one unit of\ninformation. The part number, part description, etc., are\nrepresented by fields.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يشاهد موظف المخزون على شاشة جهاز طرفي بيانات صنف معين: رقم القطعة ووصفها والكمية المتاحة والكمية المطلوبة ولم تصل بعد وكمية الطلب ونقطة إعادة الطلب. ماذا تشكل هذه البيانات مجتمعة؟",
+    "choicesAr": [
+      "حقلًا.",
+      "ملفًا.",
+      "قاعدة بيانات.",
+      "سجلًا."
+    ],
+    "explanationAr": "السجل مجموعة من عناصر البيانات المرتبطة، التي تسمى حقولًا. ويمثل كل حقل عنصرًا مستقلًا من المعلومات، مثل رقم الصنف أو وصفه أو كميته المتاحة، بينما تشكل الحقول المرتبطة بالصنف سجلًا."
   },
   {
     "unit": 19,
@@ -320,7 +432,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A data item (or field) is a group of characters. It is used to\nrepresent individual attributes of an entity, such as an\nemployee’s address. A field is an item in a record.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل الوحدة الأساسية للبيانات المستخدمة لتمثيل السمات الفردية لكيان معين؟",
+    "choicesAr": [
+      "قاعدة بيانات.",
+      "حقل بيانات.",
+      "ملف.",
+      "سجل."
+    ],
+    "explanationAr": "يمثل حقل البيانات سمة محددة لكيان معين، مثل عنوان موظف. وهو عنصر ضمن سجل يضم سمات ذلك الكيان. وقد يكون الحقل نصيًا أو رقميًا أو من نوع بيانات آخر."
   },
   {
     "unit": 19,
@@ -337,7 +457,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A data dictionary is an organized and shared collection of\ninformation about the objects and resources used by the IS\norganization to deliver or exchange information internally and\nexternally.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما وظيفة قاموس البيانات؟",
+    "choicesAr": [
+      "تحديد الحد الفاصل بين معاملتين متتاليتين.",
+      "وصف المعلومات المتعلقة بالكائنات والموارد وإتاحتها للمشاركة.",
+      "تحديد مستخدمي النظام.",
+      "تحديد الامتيازات والقواعد الأمنية للكائنات والموارد."
+    ],
+    "explanationAr": "قاموس البيانات مجموعة منظمة ومشتركة من المعلومات الوصفية عن كائنات البيانات والموارد المستخدمة لتقديم المعلومات وتبادلها داخل المنشأة وخارجها. وقد يشمل أسماء الحقول وتعريفاتها وأنواعها وعلاقاتها وقيودها. ولا يعد مجرد توثيق قواعد الصلاحيات بديلًا عن تطبيقها فعليًا."
   },
   {
     "unit": 19,
@@ -354,7 +482,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The individuals with custodial responsibility should send the\nremittance advices or a list of the remittances to those with\nrecordkeeping responsibility to update customer accounts and\naccounts receivable records.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند استلام شيكات العملاء في غرفة البريد، يعد الموظف المختص كشفًا بجميع الشيكات المستلمة ويرسله مع الشيكات إلى قسم المقبوضات النقدية. إلى أي جهة ينبغي بعد ذلك إرسال كشف المقبوضات وإشعارات السداد؟",
+    "choicesAr": [
+      "المراجع الداخلي للتحقيق في المعاملات غير المعتادة بالكشف.",
+      "المدير المالي لمقارنة الكشف بكشف البنك الشهري.",
+      "قسم الذمم المدينة لتحديث حسابات العملاء.",
+      "بنك المنشأة لمقارنة الكشف بقسيمة إيداع أمين الصندوق."
+    ],
+    "explanationAr": "ينبغي للمسؤولين عن حيازة المقبوضات إرسال إشعارات السداد أو كشف بها إلى المسؤولين عن حفظ السجلات لتحديث حسابات العملاء والذمم المدينة. ويساعد الفصل بين حيازة النقد وتسجيله، مع المطابقة المستقلة، على الحد من الأخطاء والغش."
   },
   {
     "unit": 19,
@@ -371,7 +507,15 @@
     ],
     "answerIndex": 1,
     "explanation": "A remittance listing provides a control total for later\nreconciliation. The mail room prepares a remittance listing of\nall checks received during the day and forwards it with the\nchecks to cash receipts.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يصف الضابط الأكثر فعالية من بين البدائل لضمان المعالجة السليمة لمعاملات المقبوضات النقدية؟",
+    "choicesAr": [
+      "إرسال الشيكات المستلمة إلى قسم الذمم المدينة لإيداعها يوميًا.",
+      "تعد غرفة البريد كشفًا بجميع الشيكات المستلمة خلال اليوم وترسله مع الشيكات إلى قسم المقبوضات النقدية.",
+      "تفصل إشعارات السداد عن الشيكات وترسل إلى الأستاذ العام للترحيل إلى حسابات العملاء.",
+      "يتولى الموظفون الذين يستلمون بريد العملاء إعداد الإيداع البنكي اليومي."
+    ],
+    "explanationAr": "يوفر كشف المقبوضات إجماليًا رقابيًا للمطابقة اللاحقة. وتعد غرفة البريد كشفًا بالشيكات المستلمة خلال اليوم وترسله إلى قسم المقبوضات النقدية مع الشيكات. وتزداد فعالية الضابط عند إرسال نسخة مستقلة إلى جهة التسجيل والمطابقة ومقارنة الإجماليات بالإيداعات الفعلية."
   },
   {
     "unit": 19,
@@ -388,7 +532,15 @@
     ],
     "answerIndex": 2,
     "explanation": "An employee who does not have access to other records\nshould open the mail and prepare a remittance listing of\nchecks received. A restrictive endorsement “for deposit only”\nshould be added to each check, which puts transferees on\nnotice to act accordingly (that is, to deposit the check in the\norganization’s account).",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تستلم غرفة البريد بالمنشأة شيكات العملاء يوميًا. ما الضابط المناسب لحماية هذه الشيكات؟",
+    "choicesAr": [
+      "ينقل موظف البريد الشيكات إلى البنك لإيداعها يوميًا.",
+      "ترسل الشيكات دون تغيير إلى المراقب المالي لمعالجتها.",
+      "يضع موظف البريد تظهيرًا مقيدًا على كل شيك ويعد كشفًا بجميع الشيكات المستلمة.",
+      "توفير تغطية تأمينية ضد خيانة الأمانة لموظفي البريد."
+    ],
+    "explanationAr": "ينبغي أن يتولى فتح البريد وإعداد كشف الشيكات موظف غير مسؤول عن حفظ السجلات المحاسبية ذات الصلة. ويضاف تظهير مقيد يفيد بأن الشيك للإيداع فقط في حساب المنشأة، وفق النظام المصرفي والقانوني المعمول به. ويقلل ذلك خطر تحويل الشيكات لغير الغرض المخصص لها، مع ضرورة وجود ضوابط حفظ وإيداع ومطابقة مستقلة."
   },
   {
     "unit": 19,
@@ -405,7 +557,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The mail room and cash receipts perform custodial functions.\nIndividuals with custodial functions should not have access to\nthe accounting records. For example, if the cashier were\nallowed to post the receipts to the accounts receivable\nsubsidiary ledger, an opportunity for embezzlement would\narise that could be concealed by falsifying the books.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في هيكل رقابة داخلية مصمم جيدًا، يتسلم قسم المقبوضات النقدية الشيكات من غرفة البريد. أي المهام الآتية لا ينبغي أن تشملها وظيفة حيازة الشيكات؟",
+    "choicesAr": [
+      "تظهير الشيكات.",
+      "إعداد قسيمة الإيداع البنكي.",
+      "إيداع الشيكات يوميًا لدى بنك محلي.",
+      "ترحيل المقبوضات إلى الأستاذ المساعد للذمم المدينة."
+    ],
+    "explanationAr": "تؤدي غرفة البريد وقسم المقبوضات وظائف حيازة. وينبغي فصل هذه الوظائف عن صلاحيات تسجيل المعاملات وتعديل السجلات المحاسبية. فإذا تولى أمين الصندوق ترحيل المقبوضات إلى الأستاذ المساعد للذمم المدينة فقد تنشأ فرصة لاختلاس المقبوضات وإخفاء المخالفة بتعديل السجلات."
   },
   {
     "unit": 19,
@@ -422,7 +582,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Accounts payable is a recording function. Matching the\nvendors’ invoices against purchase orders and receiving\nreports should be the responsibility of accounts payable.\nThese are the primary supporting documents for the payment\nvoucher (prepared by accounts payable) that will be relied\nupon by the treasurer while making payments.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الملاحظات الآتية خلال المسح الأولي لدورة المدفوعات النقدية في متجر محلي متعدد الأقسام يعكس نقطة قوة رقابية؟",
+    "choicesAr": [
+      "يعد أمين الخزانة شيكات الموردين استنادًا إلى مستندات صرف أعدها قسم الذمم الدائنة.",
+      "يستخدم مديرو الأقسام نماذج مرقمة مسبقًا لطلب البضائع من الموردين.",
+      "يثبت قسم الذمم الدائنة الالتزام بمجرد إرسال أمر الشراء.",
+      "يتولى المراقب المالي مدفوعات النفقات الرأسمالية."
+    ],
+    "explanationAr": "محاسبة الذمم الدائنة وظيفة تسجيل. ويتولى القسم مطابقة فواتير الموردين بأوامر الشراء وتقارير الاستلام، وهي المستندات الرئيسية المؤيدة لمستند الصرف الذي يعتمد عليه أمين الخزانة عند الدفع وفق الصلاحيات. وتساعد المطابقة الثلاثية والفصل بين التسجيل والصرف على تقليل المدفوعات غير المعتمدة، دون أن يعني ذلك تأجيل إثبات الالتزام المستحق حتى الدفع."
   },
   {
     "unit": 19,
@@ -507,7 +675,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Human resources is responsible for authorizing and executing\nemployee transactions, such as hiring, firing, and changing\npay rates and deductions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تخشى الإدارة إجراء تغييرات غير مصرح بها في الرواتب. أي الإجراءات التنظيمية الآتية هو المناسب لمنع هذه التغييرات؟",
+    "choicesAr": [
+      "يطابق قسم الرواتب بطاقات الحضور وسجلات أوقات العمل.",
+      "يوزع قسم الموارد البشرية شيكات الرواتب.",
+      "يعتمد قسم الموارد البشرية تعيين جميع الموظفين ومعدلات أجورهم.",
+      "ينفذ قسم الذمم الدائنة التحويلات البنكية للرواتب والضرائب المتعلقة بها."
+    ],
+    "explanationAr": "في النموذج التنظيمي المفترض تتولى الموارد البشرية اعتماد المعاملات المتعلقة بالموظفين، مثل التعيين وإنهاء الخدمة وتغييرات معدلات الأجور والاستقطاعات، وفق الصلاحيات والسياسات المعتمدة. ويظل تسجيل الرواتب ومعالجتها وصرفها خاضعًا لضوابط مستقلة."
   },
   {
     "unit": 19,
@@ -524,7 +700,15 @@
     ],
     "answerIndex": 0,
     "explanation": "To ensure that employees are paid only for actual hours\nworked, timekeeping reconciles the clock cards and job time\ntickets after they are approved by production supervisors.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تتم مطابقة بطاقات الحضور وسجلات الوقت حسب أوامر العمل قبل إرسال ملخص ساعات العمل حسب الوظيفة والموظف إلى قسم الرواتب. ما الهدف الرقابي المتضمن في هذه المطابقة؟",
+    "choicesAr": [
+      "التحقق من دفع الأجور عن ساعات العمل الفعلية فقط.",
+      "التحقق من دفع المبلغ الصحيح للموظفين.",
+      "التحقق من أن الموظفين لم يعملوا إلا ساعات معتمدة.",
+      "التحقق من أن الموظفين مصرح لهم بالعمل."
+    ],
+    "explanationAr": "تساعد مطابقة سجلات الوقت بعد اعتماد مشرفي الإنتاج لها على التحقق من أن الأجور تحسب عن ساعات العمل الفعلية. لكن المطابقة لا تضمن بمفردها صحة الساعات إذا كانت السجلات غير صحيحة أو متواطأً على إعدادها."
   },
   {
     "unit": 19,
@@ -558,7 +742,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Purchasing locates an authorized vendor in the vendor file,\nprepares a purchase order, and updates the purchase order\nfile.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في نظام رقابة داخلية مصمم جيدًا، يجوز السماح للموظف نفسه بالقيام بأي مما يلي؟",
+    "choicesAr": [
+      "تحديد الموردين المعتمدين وإعداد أوامر الشراء.",
+      "إعداد تقارير الاستلام واعتماد أوامر الشراء.",
+      "اعتماد مستندات الصرف والوصول إلى نماذج أوامر الشراء غير المستخدمة.",
+      "إعداد طلبات الشراء وتحديث الأستاذ العام."
+    ],
+    "explanationAr": "يحدد قسم المشتريات موردًا معتمدًا من سجل الموردين ويعد أمر الشراء ويحدث سجل الأوامر. ويمكن الجمع بين هذه المهام ضمن صلاحيات محددة، بشرط استقلال اعتماد الموردين والمشتريات والاستلام والصرف بحسب تصميم الضوابط."
   },
   {
     "unit": 19,
@@ -575,7 +767,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Segregating the order authorization and receiving functions\nwould help improve internal control. Discrepancies in the\nnumber of parts received will be discovered if a receiving\nreport had been prepared by an employee other than the one\nordering the goods.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في دراسة حالة رقابية، تلقى المراجع الداخلي بلاغًا عن مدفوعات غير مستحقة لمورد تربطه صلة قرابة بمدير خط الإنتاج، الذي يملك صلاحيات طلب قطع الغيار واستلامها. وتبين من السيناريو وجود مستندات استلام غير مؤيدة بتسليم فعلي. أي الضوابط الآتية يُرجح أن يمنع وقوع هذه المخالفة؟",
+    "choicesAr": [
+      "تحديد مستويات إنفاق مسبقة لجميع الموردين أثناء تقديم العروض.",
+      "فصل وظيفة الاستلام عن اعتماد مشتريات قطع الغيار.",
+      "التحقق الداخلي من الكميات والأسعار والدقة الحسابية لفواتير الموردين.",
+      "إرسال تقارير الاستلام إلى المشتريات لمطابقتها بأوامر الشراء ثم إرسالها إلى الذمم الدائنة."
+    ],
+    "explanationAr": "يساعد الفصل بين اعتماد الطلب والاستلام الفعلي على منع اعتماد المدفوعات بناء على مستندات استلام غير صحيحة. ويسهل إعداد تقرير الاستلام بواسطة شخص مستقل عن جهة اعتماد الشراء اكتشاف الفروق في الكميات. وتدعم ذلك رقابة الموردين وتعارض المصالح والمطابقة المستندية."
   },
   {
     "unit": 19,
@@ -609,7 +809,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Warehouse does not need to receive a copy of the purchase\norder; it receives a copy of the receiving report with the goods.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعد نسخ متعددة من أمر الشراء لحفظ السجلات وتوزيعها، وترسل نسخة للمورد وتحتفظ المشتريات بأخرى. وفق الدورة المستندية التقليدية المفترضة، توزع نسخة من الأمر على الجهات الآتية جميعًا ما عدا:",
+    "choicesAr": [
+      "الذمم الدائنة.",
+      "الاستلام.",
+      "رقابة المخزون.",
+      "المستودع."
+    ],
+    "explanationAr": "في النموذج المفترض لا يحتاج المستودع إلى نسخة من أمر الشراء، بل يتلقى نسخة من تقرير الاستلام مع البضاعة. أما توزيع نسخ أوامر الشراء وصلاحيات الاطلاع عليها فيختلف في الأنظمة الحديثة بحسب مسؤوليات الأقسام وضوابط النظام."
   },
   {
     "unit": 19,
@@ -626,7 +834,15 @@
     ],
     "answerIndex": 0,
     "explanation": "A risk exposure typical of the purchasing function is that\npurchases may be made from vendors with respect to whom\nbuyers or other employees have a conflict of interest. The\nresult may be excessive prices or amounts, or poor quality of\ngoods and services acquired. Accordingly, additions to the\nvendor file should be authorized at an appropriate level and\nnot by the buyers. Similarly, bidders’ lists should be approved\nby supervisory personnel.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أظهر المسح الأولي لوظيفة المشتريات أن مديري الأقسام يبدؤون طلبات الشراء التي يعتمدها مدير المصنع، وأن المشتريات تعد أوامر الشراء بنماذج مرقمة مسبقًا وخاضعة للرقابة. ويحدث المشترون سجل الموردين الرسمي عند ظهور مصادر توريد جديدة. ويمكن طلب المشتريات العاجلة هاتفيًا بشرط إصدار أمر شراء مكتوب قبل قبول التسليم. ويرسل قسم الاستلام تقرير الاستلام وقائمة التعبئة إلى رقابة المخزون قبل تحديث سجلات المخزون. أي مما يلي يمثل ضعفًا محتملًا في هذا النظام؟",
+    "choicesAr": [
+      "احتمال الشراء من مورد يسيطر عليه أحد المشترين بأسعار أعلى من المعتاد.",
+      "احتمال إجراء مشتريات غير مصرح بها بواسطة مديري الأقسام.",
+      "احتمال تحديث المخزون قبل الاستلام الفعلي للبضائع.",
+      "احتمال استلام البضائع قبل إعداد أمر الشراء."
+    ],
+    "explanationAr": "من مخاطر المشتريات تعارض مصالح المشترين أو الموظفين مع الموردين، وما قد يترتب عليه من أسعار أو كميات مفرطة أو تدني جودة السلع والخدمات. ولذلك ينبغي اعتماد إضافة الموردين من جهة مخولة مستقلة عن المشترين، واعتماد قوائم مقدمي العروض من مستوى إشرافي مناسب."
   },
   {
     "unit": 19,
@@ -643,7 +859,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Shipping must verify that the packing slip and goods received\nfrom warehouse match the approved sales order before goods\nare shipped.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قبل شحن البضائع، أي الخطوات الآتية ينبغي تنفيذها في دورة المبيعات والذمم المدينة المفترضة؟",
+    "choicesAr": [
+      "يعد قسم الفوترة فاتورة البضائع ويرسلها للعميل.",
+      "يرحل قسم الذمم المدينة المعاملة إلى الأستاذ المساعد للذمم المدينة.",
+      "تحدث رقابة المخزون السجلات بالبضائع المزمع شحنها.",
+      "تطابق نسخة الشحن من أمر البيع مع قائمة التعبئة."
+    ],
+    "explanationAr": "ينبغي لقسم الشحن التحقق من تطابق قائمة التعبئة والبضائع المستلمة من المستودع مع أمر البيع المعتمد قبل شحنها. ويساعد ذلك على التحقق من اعتماد الشحنة وصحة الأصناف والكميات، دون أن يحل محل ضوابط الفوترة والتسجيل اللاحقة."
   },
   {
     "unit": 19,
@@ -660,7 +884,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The auditor should select the sample from all goods that have\nbeen shipped. A packing slip and a bill of lading are created\nfor every good that has been shipped. Thus, the auditor\nshould sample, from shipping, copies of packing slips to trace\nthe existence of associated sales orders.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يريد المراجع التحقق من وجود أمر بيع لكل صنف تم شحنه. من أي مصدر ينبغي اختيار العينة؟",
+    "choicesAr": [
+      "قوائم التعبئة.",
+      "الأستاذ المساعد للذمم المدينة.",
+      "الفواتير.",
+      "أوامر البيع."
+    ],
+    "explanationAr": "ينبغي اختيار العينة من مجتمع البضائع التي شحنت فعليًا. وفي الدورة المفترضة تعد قائمة التعبئة ومستند الشحن لكل شحنة. ولذلك يختار المراجع من نسخ قوائم التعبئة لدى قسم الشحن ويتتبعها إلى أوامر البيع المرتبطة. وينبغي التأكد من أن مجتمع العينة يعكس الشحن الفعلي، لا مجرد بضائع أعدت للشحن."
   },
   {
     "unit": 19,
@@ -694,7 +926,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Allowing a sales employee to approve a credit memo without a\nreceiving report would be unacceptably risky. Sales personnel\ncould overstate sales in one period and then reverse them in\nsubsequent periods. Thus, a copy of the receiving report for\nreturned goods should be sent to billing for the preparation of\na credit memo after approved by a responsible supervisor who\nis independent of sales.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يلزم استقلال الوظائف عند معالجة طلبات العملاء للمحافظة على الرقابة الداخلية. أي الحالات الآتية لا تمثل فصلًا سليمًا بين الواجبات؟",
+    "choicesAr": [
+      "اعتماد الائتمان لأمر بيع أعده قسم المبيعات.",
+      "شحن البضائع بواسطة قسم الشحن بعد سحبها من المخزون بواسطة المستودع.",
+      "اعتماد قسم المبيعات إشعارًا دائنًا بسبب مردودات المنتجات ثم ترحيله بواسطة الذمم المدينة إلى حساب العميل.",
+      "إعداد الفاتورة بواسطة الفوترة وترحيلها إلى حسابات العملاء بواسطة الذمم المدينة."
+    ],
+    "explanationAr": "ينطوي اعتماد موظفي المبيعات للإشعارات الدائنة دون دليل مستقل على استلام المرتجعات على مخاطر رقابية، منها المبالغة في المبيعات في فترة وعكسها في فترة لاحقة. لذلك ينبغي تأييد الإشعار الدائن بتقرير الاستلام واعتماده بواسطة مسؤول مستقل عن المبيعات وفق الصلاحيات قبل تسجيله."
   },
   {
     "unit": 19,
@@ -711,7 +951,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Shipping documents are prepared at the time of shipment.\nThey are prenumbered to facilitate detection of unrecorded\nshipments. A gap in the sequence of the documents may\nindicate an irregularity. An employee outside of shipping\nshould account for these documents. Sales invoices are\ngenerated by the organization’s computer system at the same\ntime as the shipping documents and should have the same\nnumbers. Thus, every shipping document should be matched\nwith a sales invoice to ensure proper billing.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الإجراءات الآتية يساعد على ضمان فوترة جميع شحنات المخزون للعملاء؟",
+    "choicesAr": [
+      "فصل واجبات تسجيل المبيعات عن حفظ أرصدة حسابات العملاء.",
+      "ترقيم فواتير المبيعات مسبقًا وحصرها بصورة مستقلة وتتبعها إلى يومية المبيعات.",
+      "مطابقة إشعار التأكيد بقائمة التعبئة قبل سحب البضاعة من المستودع.",
+      "ترقيم مستندات الشحن مسبقًا وحصرها بصورة مستقلة ومطابقتها بفواتير المبيعات."
+    ],
+    "explanationAr": "تعد مستندات الشحن عند الشحن وترقم بالتسلسل لتيسير اكتشاف الشحنات غير المسجلة. وقد يشير انقطاع التسلسل إلى خلل يستلزم التحقيق. وينبغي أن يحصر طرف مستقل مستندات الشحن ويطابق كل مستند بالفاتورة المرتبطة، حتى عند اختلاف نظام الترقيم بين المستندات والفواتير. ويدعم ذلك اكتمال الفوترة."
   },
   {
     "unit": 19,
@@ -728,7 +976,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Upon the receipt of the packing slip and bill of lading from\nshipping, inventory control matches them with the approved\nsales order and updates the inventory records.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "عند استلام قائمة التعبئة من <القائمة أ>، ينبغي لرقابة المخزون مطابقتها مع أمر البيع المعتمد ثم <القائمة ب>. القائمة أ — القائمة ب",
+    "choicesAr": [
+      "الشحن — تحديث سجلات المخزون.",
+      "المبيعات — إعداد إشعار التأكيد.",
+      "الفوترة — إرسالها إلى قسم الفوترة.",
+      "المستودع — إرسال الفاتورة إلى العميل."
+    ],
+    "explanationAr": "في الدورة المستندية المفترضة تتلقى رقابة المخزون قائمة التعبئة ومستند الشحن من قسم الشحن، وتطابقهما بأمر البيع المعتمد ثم تحدث سجلات المخزون وفق حدث الشحن الفعلي وضوابط النظام."
   },
   {
     "unit": 19,
@@ -745,7 +1001,15 @@
     ],
     "answerIndex": 0,
     "explanation": "The human resources department provides the authorization\nfor payroll-related transactions, e.g., hiring, termination, and\nchanges in pay rates and deductions.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الأقسام الآتية يُرجح أن يعتمد تغييرات معدلات الأجور والاستقطاعات من رواتب الموظفين؟",
+    "choicesAr": [
+      "الموارد البشرية.",
+      "المدير المالي.",
+      "المراقب المالي.",
+      "الرواتب."
+    ],
+    "explanationAr": "تتولى الموارد البشرية في النموذج المفترض اعتماد معاملات الموظفين، مثل التعيين وإنهاء الخدمة وتغييرات معدلات الأجور والاستقطاعات، وفق السياسات ومصفوفة الصلاحيات. وقد يلزم اعتماد جهات إضافية وفق نوع التغيير والمتطلبات النظامية."
   },
   {
     "unit": 19,
@@ -762,7 +1026,15 @@
     ],
     "answerIndex": 0,
     "explanation": "In a database system, storage structures are created that\nrender the applications programs independent of the physical\nor logical arrangement of the data. Because separate files for\ndifferent applications programs are unnecessary, data\nredundancy can be substantially reduced.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "من بين البدائل الآتية، ما أكبر مزايا بنية قاعدة البيانات القائمة على خادم؟",
+    "choicesAr": [
+      "إمكانية تقليل تكرار البيانات.",
+      "التحول إلى قاعدة البيانات منخفض التكلفة ويمكن إنجازه سريعًا.",
+      "تعدد نسخ عناصر البيانات مفيد للتحقق من الاتساق.",
+      "تقليل إجراءات أمن البيانات."
+    ],
+    "explanationAr": "تساعد بنية قاعدة البيانات على استقلال التطبيقات عن تفاصيل تنظيم البيانات المادية، وبدرجات متفاوتة عن تنظيمها المنطقي. ومن خلال مشاركة البيانات بين التطبيقات تقل الحاجة إلى ملفات مستقلة تحتوي البيانات نفسها، مما يقلل التكرار غير الضروري. ولا يعني ذلك أن التحول منخفض التكلفة أو أن الضوابط الأمنية أقل أهمية."
   },
   {
     "unit": 19,
@@ -779,7 +1051,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The use of information technology typically increases the\ntimeliness of information. Transactions are often recorded in\nreal time, and information is available almost instantaneously.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي النتائج الآتية تعد منفعة محتملة لاستخدام تقنية المعلومات في الرقابة الداخلية؟",
+    "choicesAr": [
+      "معالجة المعاملات غير المعتادة أو غير المتكررة.",
+      "تحسين توقيت إتاحة المعلومات.",
+      "احتمال فقد البيانات.",
+      "تسجيل معاملات غير مصرح بها."
+    ],
+    "explanationAr": "يساعد استخدام تقنية المعلومات عادة على تحسين توقيت إتاحة المعلومات. فقد تسجل المعاملات في الوقت الفعلي وتصبح المعلومات متاحة بسرعة، حسب تصميم النظام وتكامله. ولا تضمن السرعة وحدها دقة البيانات أو صحة المعاملات."
   },
   {
     "unit": 19,
@@ -796,7 +1076,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Data maintenance often involves cleansing and enrichment of\nthe data.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يصف صيانة البيانات في دورة حياتها على أفضل وجه؟",
+    "choicesAr": [
+      "تنقية البيانات وإثراؤها.",
+      "معالجة جميع البيانات المقدمة للمعالجة فعليًا.",
+      "حماية البيانات من الوصول غير المصرح به.",
+      "الاحتفاظ بالبيانات القديمة في موقع تخزين."
+    ],
+    "explanationAr": "تشمل صيانة البيانات غالبًا تنقيتها من الأخطاء والتكرار غير الضروري وإثراءها بمعلومات إضافية مناسبة، وفق ضوابط الجودة والحوكمة."
   },
   {
     "unit": 19,
@@ -813,7 +1101,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Data analytics can be defined as the creation of data values\nby using inductive logic. It uses modeling, such as risk\nmodeling, actuarial modeling, and modeling for investment\ndecisions, and typically involves using other data as inputs.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تعد نمذجة المخاطر والنمذجة الاكتوارية ونمذجة قرارات الاستثمار أمثلة على:",
+    "choicesAr": [
+      "استخدام البيانات.",
+      "المحاكاة المتوازية.",
+      "تحليلات البيانات.",
+      "إثراء البيانات."
+    ],
+    "explanationAr": "تستخدم تحليلات البيانات الأساليب الإحصائية والمنطق الاستدلالي والنماذج لاستخلاص معلومات أو تقديرات جديدة من البيانات. ومن أمثلتها نمذجة المخاطر والنمذجة الاكتوارية ونمذجة قرارات الاستثمار. وتعتمد النتائج على جودة المدخلات والافتراضات وصلاحية النموذج."
   },
   {
     "unit": 19,
@@ -830,7 +1126,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Independent verification is an important compensating control\nin the absence of segregation of duties and reduced individual\nauthorization of transactions. A third party performs the\nverification to ensure that the transactions were appropriately\nprocessed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الأنشطة الرقابية الآتية يناسب الحد من مخاطر المعالجة غير الصحيحة في نظام محاسبي محوسب تم تركيبه حديثًا؟",
+    "choicesAr": [
+      "الفصل بين الواجبات.",
+      "ضمان اعتماد المعاملات بصورة سليمة.",
+      "حماية الأصول بصورة كافية.",
+      "التحقق المستقل من المعاملات."
+    ],
+    "explanationAr": "يعد التحقق المستقل ضابطًا مهمًا لاكتشاف المعالجة غير الصحيحة، وقد يكون ضابطًا تعويضيًا عندما يتعذر الفصل الكامل بين الواجبات. ويتحقق طرف مستقل من صحة المعالجة بمقارنة النتائج المتوقعة والفعلية وفحص الاستثناءات. ولا يغني ذلك عن اعتماد المعاملات والفصل الملائم بين الصلاحيات."
   },
   {
     "unit": 19,
@@ -847,7 +1151,15 @@
     ],
     "answerIndex": 1,
     "explanation": "In a manual payroll system, a paper trail of documents is\ncreated to provide audit evidence that controls over each step\nin processing are in place and functioning. One element of a\ncomputer system that differentiates it from a manual system is\nthat a transaction trail useful for auditing purposes might exist\nonly for a brief time or only in computer-readable form.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "انتقلت شركة ماثيوز من تسجيل ساعات العمل على بطاقات حضور ورقية إلى نظام رواتب محوسب يسجل فيه الموظفون الدخول والخروج باستخدام بطاقات مغناطيسية، ويحدث النظام سجلات الرواتب تلقائيًا. ما أثر هذا التغيير؟",
+    "choicesAr": [
+      "يجب استخدام برنامج مراجعة حاسوبي عام.",
+      "يتغير جزء من مسار المراجعة.",
+      "تنخفض بالضرورة إمكانية الغش المتعلق بالرواتب.",
+      "يجب معالجة المعاملات على دفعات."
+    ],
+    "explanationAr": "ينشأ في نظام الرواتب اليدوي مسار مستندي ورقي يدعم أدلة المراجعة المتعلقة بتنفيذ الضوابط. وفي النظام المحوسب قد توجد أدلة المعاملات بصيغة إلكترونية فقط أو تكون متاحة لمدة محدودة وفق إعدادات الاحتفاظ. ولذلك يتغير جزء من مسار المراجعة، وتزداد أهمية سجلات التدقيق الإلكترونية وحمايتها وإمكانية استرجاعها."
   },
   {
     "unit": 19,
@@ -864,7 +1176,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Computer processing permits consistent application of\npredefined business rules and the performance of complex\ncalculations in high volume. Hence, computer processing of\nthe accounting transactions reported in financial statements is\nmore efficient than in a manual system.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد ميزة لنظام معالجة المعاملات المحوسب مقارنة بالنظام اليدوي؟ النظام المحوسب:",
+    "choicesAr": [
+      "لا يتطلب مجموعة ضوابط داخلية بالصرامة نفسها.",
+      "ينتج قوائم مالية أكثر دقة بالضرورة.",
+      "يكون أكثر كفاءة في إعداد القوائم المالية.",
+      "يلغي الحاجة إلى مطابقة حسابات الرقابة بالأستاذ المساعد."
+    ],
+    "explanationAr": "تتيح المعالجة الحاسوبية تطبيق قواعد العمل المحددة مسبقًا بصورة متسقة وإجراء العمليات الحسابية المعقدة لأحجام كبيرة من البيانات. ومن ثم يمكن أن تكون معالجة المعاملات المحاسبية اللازمة للقوائم المالية أكثر كفاءة من المعالجة اليدوية. وتعتمد الدقة على سلامة المدخلات والبرامج والضوابط."
   },
   {
     "unit": 19,
@@ -915,7 +1235,15 @@
     ],
     "answerIndex": 3,
     "explanation": "In a manual system with appropriate internal control, separate\nindividuals are responsible for authorizing transactions,\nrecording transactions, and having custody of assets. These\nchecks and balances prevent fraud and detect inaccurate or\nincomplete transactions. In a computerized environment,\nhowever, this segregation of duties is not always feasible. For\nexample, a computer may print checks, record disbursements,\nand generate information for reconciling the account balance.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حولت منشأة مؤخرًا دورة المشتريات من إجراءات يدوية إلى نظام حاسوبي متصل. أي مما يلي قد ينتج عن الانتقال إلى النظام الآلي؟",
+    "choicesAr": [
+      "زيادة أخطاء المعالجة.",
+      "انخفاض تعرض المنشأة للمخاطر.",
+      "زيادة زمن المعالجة.",
+      "انخفاض الفصل التقليدي بين بعض الواجبات."
+    ],
+    "explanationAr": "في النظام اليدوي المصمم جيدًا تفصل مسؤوليات اعتماد المعاملات وتسجيلها وحيازة الأصول. وقد يجمع النظام المحوسب وظائف تنفيذية كانت منفصلة يدويًا، مثل معالجة المدفوعات وتسجيلها وإنتاج بيانات المطابقة. ولا يعني ذلك جواز الجمع بين الصلاحيات المتعارضة للمستخدمين؛ إذ ينبغي الحفاظ على الفصل المنطقي والاعتمادات المستقلة وضوابط المراجعة."
   },
   {
     "unit": 19,
@@ -932,7 +1260,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The controls in a manual and in a computerized system are\ngeared toward the same control objectives. Only the design\nand implementation are different.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما الاختلاف الرقابي الأساسي عند الانتقال من نظام يدوي إلى نظام محوسب؟",
+    "choicesAr": [
+      "تتغير مبادئ الرقابة الداخلية.",
+      "تختلف أهداف الرقابة الداخلية.",
+      "تصبح أهداف الرقابة أصعب تحقيقًا.",
+      "تتغير أساليب تنفيذ الضوابط."
+    ],
+    "explanationAr": "تستهدف الضوابط في النظام اليدوي والمحوسب أهدافًا رقابية متشابهة، لكن تصميمها وطرق تنفيذها تختلف بحسب طبيعة النظام ومخاطره. فقد تستبدل بعض الإجراءات اليدوية بضوابط تطبيقية وضوابط عامة لتقنية المعلومات."
   },
   {
     "unit": 19,
@@ -949,7 +1285,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Advances in technology bring new capabilities and, along with\nthem, new vulnerabilities. Because information system\nsecurity is continually subject to new threats, that is, to new\nrisks and exposures, risk assessment and management must\nbe a continual process.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "لماذا تزيد الابتكارات في تقنية المعلومات أهمية إدارة المخاطر؟",
+    "choicesAr": [
+      "أصبح هدف الأمان الكامل أكثر قابلية للتحقيق.",
+      "تتعرض نظم المعلومات باستمرار لتهديدات جديدة.",
+      "انتشرت النظم الخاصة المغلقة.",
+      "لا تمثل الخصوصية مصدر قلق إلا لعدد قليل جدًا من المستخدمين."
+    ],
+    "explanationAr": "تقدم التطورات التقنية قدرات جديدة وقد تصاحبها نقاط ضعف ومخاطر جديدة. ونظرًا لتغير تهديدات أمن المعلومات باستمرار، ينبغي أن يكون تقييم المخاطر وإدارتها عملية مستمرة تتكيف مع تغير الأنظمة والتهديدات."
   },
   {
     "unit": 19,
@@ -1018,7 +1362,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The first phase of the data life cycle is to obtain data. It is the\nact of creating information that does not yet exist within the\norganization. Data can be captured by acquiring data from\noutside the organization, through values created within the\norganization, or through the acquisition of data that has\nalready been created by control systems within the\norganization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما المرحلة الأولى من دورة حياة البيانات وفق النموذج المفترض في السؤال؟",
+    "choicesAr": [
+      "نشر البيانات.",
+      "صيانة البيانات.",
+      "التقاط البيانات.",
+      "توليف البيانات."
+    ],
+    "explanationAr": "تبدأ دورة حياة البيانات في النموذج المعروض بالحصول عليها وإدخال معلومات غير موجودة سابقًا لدى المنشأة. وقد تلتقط البيانات من مصادر خارجية أو من قيم تنشأ داخل المنشأة أو من بيانات تولدها أنظمتها الرقابية. وقد تتضمن نماذج أخرى مرحلة تخطيط تسبق الالتقاط."
   },
   {
     "unit": 19,
@@ -1035,7 +1387,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Data capture is defined as the act of creating information that\ndoes not yet exist within the organization. The primary ways in\nwhich data can be captured include utilizing data, data entry,\nand signal reception.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مراحل دورة حياة البيانات الآتية تعني إدخال معلومات لم تكن موجودة سابقًا لدى المنشأة؟",
+    "choicesAr": [
+      "تحليلات البيانات.",
+      "توليف البيانات.",
+      "استخدام البيانات.",
+      "التقاط البيانات."
+    ],
+    "explanationAr": "يعني التقاط البيانات الحصول على معلومات لم تكن موجودة سابقًا لدى المنشأة وتسجيلها. وقد يشمل الحصول على البيانات من مصادر أخرى أو الإدخال المباشر أو استقبال الإشارات. ويختلف ذلك عن تحليل البيانات الموجودة أو توليفها لاستخلاص معلومات جديدة وفق النموذج التعليمي."
   },
   {
     "unit": 19,
@@ -1052,7 +1412,15 @@
     ],
     "answerIndex": 0,
     "explanation": "One of the primary ways data can be captured is by obtaining\nalready existing data from outside the organization; for\nexample, an organization may buy or otherwise acquire data\nfrom an outside entity.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "حصلت شركة على تقارير ضريبة العقارات من مكتب تقييم العقارات بالمقاطعة لإعداد تقارير مسح لصالح مطور عقاري. في أي مرحلة من دورة حياة البيانات يندرج الحصول على البيانات من خارج المنشأة؟",
+    "choicesAr": [
+      "التقاط البيانات.",
+      "مجموعة البيانات.",
+      "نشر البيانات.",
+      "توليف البيانات."
+    ],
+    "explanationAr": "من الطرق الأساسية لالتقاط البيانات الحصول على بيانات موجودة بالفعل من خارج المنشأة، مثل شراء البيانات أو الحصول عليها بوسيلة أخرى من جهة خارجية. وينبغي مراعاة حقوق الاستخدام وجودة البيانات عند الحصول عليها."
   },
   {
     "unit": 19,
@@ -1069,7 +1437,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Data maintenance is the second stage of the data life cycle.\nAfter the data have been captured, data maintenance can be\ndefined as the supplying of data to the points at which data\nsynthesis and data usage occur.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمكن تعريف مرحلة صيانة البيانات في دورة حياتها بأنها:",
+    "choicesAr": [
+      "الإتلاف الدوري للمستندات والسجلات الأخرى.",
+      "إدراج أنشطة خارج دورة حياة البيانات المعتادة.",
+      "إيصال البيانات إلى النقاط التي يجري فيها توليفها واستخدامها.",
+      "تحسين تخصيص الموارد."
+    ],
+    "explanationAr": "تأتي صيانة البيانات بعد التقاطها في النموذج المفترض. وتشمل تجهيز البيانات وإتاحتها للنقاط التي يجري فيها توليفها واستخدامها، مع تطبيق ضوابط الجودة والاتساق المناسبة."
   },
   {
     "unit": 19,
@@ -1086,7 +1462,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Data maintenance involves processing data without yet\nderiving any value from it for the enterprise.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "وفق النموذج التعليمي لدورة حياة البيانات، ما المصطلح الذي يشير إلى معالجة البيانات للمنشأة قبل استخلاص القيمة المباشرة منها؟",
+    "choicesAr": [
+      "تشغيل البيانات.",
+      "التقاط البيانات.",
+      "إدخال البيانات.",
+      "صيانة البيانات."
+    ],
+    "explanationAr": "تشمل صيانة البيانات تجهيزها ومعالجتها قبل استخدامها في استخراج القيمة المباشرة للأعمال. ولا يعني ذلك أن أعمال الصيانة عديمة القيمة؛ فتحسين الجودة والاتساق يدعم الاستخدامات اللاحقة."
   },
   {
     "unit": 19,
@@ -1120,7 +1504,15 @@
     ],
     "answerIndex": 3,
     "explanation": "The data usage phase uses data in support of the enterprise.\nThis stage can be defined as the application of data to tasks\nthe enterprise needs to run and manage itself.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يصف مرحلة استخدام البيانات في دورة حياتها؟",
+    "choicesAr": [
+      "إدراج البيانات في كشوف الحساب الشهرية المرسلة للعملاء.",
+      "معالجة البيانات بترتيب منطقي.",
+      "إيصال البيانات إلى النقاط التي يجري فيها تحليلها.",
+      "تطبيق البيانات على المهام اللازمة لتشغيل المنشأة وإدارتها."
+    ],
+    "explanationAr": "تتمثل مرحلة استخدام البيانات في توظيفها لدعم المنشأة، من خلال تطبيقها على المهام اللازمة لتشغيل الأعمال وإدارتها، مثل متابعة الأداء واتخاذ القرارات."
   },
   {
     "unit": 19,
@@ -1137,7 +1529,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Data usage may have regulatory or contractual constraints on\nhow the data is used. The role of data governance may be\nchallenged to ensure that legalities are observed.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل تحديًا من تحديات حوكمة البيانات؟",
+    "choicesAr": [
+      "القيود النظامية أو التعاقدية.",
+      "الإشراف على نظام الرقابة الداخلية.",
+      "تحقيق أهداف المنشأة المتعلقة بالعمليات والتقارير والامتثال.",
+      "إعداد تقرير متكامل."
+    ],
+    "explanationAr": "قد يخضع استخدام البيانات لقيود نظامية أو تعاقدية تحدد كيفية استخدامها. ومن تحديات حوكمة البيانات وضع السياسات والصلاحيات والضوابط اللازمة لمراعاة هذه القيود، بالتعاون مع الجهات القانونية والإدارية المختصة."
   },
   {
     "unit": 19,
@@ -1154,7 +1554,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The role of data governance is to ensure that legalities are\nobserved; for example, there may be regulatory or contractual\nconstraints on how data may be used.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أبرمت شركة ABC عقدًا جديدًا مع شركة XYZ للبرمجيات، وتضمن العقد عدة قيود على كيفية استخدام البيانات. ما الوظيفة المعنية بوضع ضوابط تضمن مراعاة هذه القيود؟",
+    "choicesAr": [
+      "الإدارة العليا.",
+      "حوكمة البيانات.",
+      "مزودو الخدمات الخارجيون.",
+      "إدارة الموارد."
+    ],
+    "explanationAr": "تشمل حوكمة البيانات وضع السياسات والمسؤوليات والضوابط اللازمة لمراعاة القيود النظامية والتعاقدية على استخدام البيانات. وتبقى الإدارة العليا والجهات القانونية وأصحاب العمليات مسؤولين عن تنفيذ الالتزامات وفق اختصاصاتهم."
   },
   {
     "unit": 19,
@@ -1171,7 +1579,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Data publication refers to the sending of data to a location\noutside the organization. For example, making them available\nto customers through a company website.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد أفضل مثال على نشر البيانات وفق النموذج المفترض لدورة حياتها؟",
+    "choicesAr": [
+      "إتاحة تقرير التكاليف للموظفين.",
+      "إعداد القوائم المالية لاستخدام الإدارة العليا.",
+      "إتاحة بيانات الأبحاث على موقع الشركة الإلكتروني ليستخدمها الآخرون.",
+      "إتاحة البيانات على الشبكة الداخلية للقسم الاكتواري لمعالجتها."
+    ],
+    "explanationAr": "يشير نشر البيانات في هذا النموذج إلى إرسال البيانات أو إتاحتها خارج المنشأة، مثل إتاحتها للعملاء عبر موقع الشركة. ولا يعني النشر بالضرورة إتاحتها للجمهور دون قيود؛ إذ تظل صلاحيات الوصول والخصوصية واجبة المراعاة."
   },
   {
     "unit": 19,
@@ -1188,7 +1604,15 @@
     ],
     "answerIndex": 3,
     "explanation": "Data publication refers to the sending of data to a location\noutside the organization, for example, in monthly statements\nto customers.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يعد إصدار كشوف الحساب الشهرية للعملاء مثالًا على أي مرحلة من دورة حياة البيانات؟",
+    "choicesAr": [
+      "العقد الرسمي.",
+      "نشاط البيانات.",
+      "تقديم القيمة.",
+      "نشر البيانات."
+    ],
+    "explanationAr": "يشير نشر البيانات في النموذج المفترض إلى نقلها إلى جهة خارج المنشأة، مثل إرسال كشوف الحساب الشهرية إلى العملاء المخولين بالاطلاع عليها."
   },
   {
     "unit": 19,
@@ -1222,7 +1646,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Data archival involves copying data to a location where they\nare stored in case they are ever needed again. At the same\ntime, the data are removed from all active environments.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ما اسم مرحلة دورة حياة البيانات التي تنقل فيها نسخة من البيانات إلى موقع تحفظ فيه لاحتمال الحاجة إليها مرة أخرى؟",
+    "choicesAr": [
+      "صيانة البيانات.",
+      "أرشفة البيانات.",
+      "تخزين البيانات.",
+      "الإزالة النهائية للبيانات."
+    ],
+    "explanationAr": "تتمثل الأرشفة في الاحتفاظ بالبيانات في موقع مخصص لإمكانية الرجوع إليها مستقبلًا، مع إخراجها من بيئات الاستخدام النشط وفق النموذج المفترض. وتخضع الأرشفة لسياسات الاحتفاظ والصلاحيات والاسترجاع والالتزامات النظامية."
   },
   {
     "unit": 19,
@@ -1273,7 +1705,15 @@
     ],
     "answerIndex": 0,
     "explanation": "It may be difficult to prove that a full purge of data has actually\noccurred, which poses a challenge in satisfying data\ngovernance requirements.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يمثل التخلص من جميع نسخ البيانات صعوبة وتحديًا لأي مما يلي؟",
+    "choicesAr": [
+      "حوكمة البيانات.",
+      "نشر البيانات.",
+      "أرشفة البيانات.",
+      "صيانة البيانات."
+    ],
+    "explanationAr": "قد يصعب إثبات أن الإزالة النهائية للبيانات قد تمت بالفعل بجميع نسخها، مما يشكل تحديًا لتلبية متطلبات حوكمة البيانات. وتشمل المعالجة تحديد مواقع النسخ والنسخ الاحتياطية وتوثيق إجراءات الإزالة المصرح بها وفق سياسة الاحتفاظ والالتزامات النظامية."
   },
   {
     "unit": 19,
@@ -1290,7 +1730,15 @@
     ],
     "answerIndex": 3,
     "explanation": "It is important for every organization to have a formal record\nretention policy (sometimes referred to as a records\nmanagement policy), which provides for the retention and\nperiodic destruction of documents and other records.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تنظم شركة مرتين سنويًا أيامًا لتنظيم الملفات، يستخدمها الموظفون للتخلص من الملفات القديمة غير اللازمة وأرشفة السجلات وإرسالها للتخزين. تمثل هذه الممارسة تطبيقًا لأي مما يلي؟",
+    "choicesAr": [
+      "صيانة البيانات.",
+      "بيئة الرقابة الداخلية.",
+      "نظام إدارة قواعد البيانات.",
+      "سياسة الاحتفاظ بالسجلات."
+    ],
+    "explanationAr": "تنظم سياسة الاحتفاظ بالسجلات، التي تسمى أيضًا سياسة إدارة السجلات، مدد الاحتفاظ بالمستندات والسجلات والتخلص الدوري المصرح به منها. وينبغي تطبيقها وفق المتطلبات النظامية والتعاقدية، مع مراعاة أي التزام قائم بحفظ الأدلة."
   },
   {
     "unit": 19,
@@ -1307,7 +1755,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Illegal activities, such as noncompliance and fraud, are the\nleast likely explanation for having a formal record retention\npolicy. Once litigation is likely, it is too late to establish a\nrecords retention policy or to begin complying with a policy\nthat was not followed in the past.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي هو الأقل احتمالًا أن يكون هدفًا مشروعًا لوجود سياسة رسمية للاحتفاظ بالسجلات؟",
+    "choicesAr": [
+      "ضبط تكاليف تخزين السجلات.",
+      "الالتزام بالحد الأدنى لمدد الاحتفاظ التي يفرضها النظام.",
+      "إتلاف أدلة عدم الامتثال والغش.",
+      "التخلص الدوري من المستندات."
+    ],
+    "explanationAr": "إخفاء أدلة عدم الامتثال أو الغش ليس هدفًا مشروعًا لسياسة الاحتفاظ. وتهدف السياسة إلى إدارة السجلات والالتزام بمتطلبات حفظها والتخلص المصرح به منها. وعند نشوء التزام بحفظ الأدلة، يجب مراعاته وتعليق الإتلاف المتعارض معه؛ ولا تبرر السياسة إتلاف الأدلة."
   },
   {
     "unit": 19,
@@ -1324,7 +1780,15 @@
     ],
     "answerIndex": 3,
     "explanation": "A policy that provides for the retention and periodic destruction\nof documents and other records is known as a formal record\nretention policy or a records management policy.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "ماذا تسمى سياسة المنشأة المتعلقة بالاحتفاظ بالمستندات والسجلات الأخرى والتخلص الدوري منها؟",
+    "choicesAr": [
+      "امتثال السجلات.",
+      "تنقية السجلات.",
+      "أرشفة السجلات.",
+      "إدارة السجلات."
+    ],
+    "explanationAr": "تسمى السياسة التي تنظم الاحتفاظ بالمستندات والسجلات الأخرى والتخلص الدوري المصرح به منها سياسة الاحتفاظ بالسجلات أو سياسة إدارة السجلات. وتحدد السياسة مدد الاحتفاظ والمسؤوليات وضوابط التصرف والاستثناءات."
   },
   {
     "unit": 19,
@@ -1358,7 +1822,15 @@
     ],
     "answerIndex": 1,
     "explanation": "If a company becomes involved in a legal dispute, the task of\ngoing through a voluminous amount of records to produce\nrelevant material can become an enormous and costly\nchallenge. Additionally, keeping and maintaining too many\nrecords, or storing them longer than needed, can create\nunneeded costs for an organization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "قد يؤدي الاحتفاظ بالسجلات لمدة تتجاوز الحاجة إليها إلى تحدٍ كبير عندما:",
+    "choicesAr": [
+      "يشتبه في تقديم الشركة إقرارًا ضريبيًا احتياليًا.",
+      "تحتاج الشركة إلى العثور على سجلات ذات صلة بنزاع قانوني.",
+      "لا تنتمي الشركة إلى قطاع خاضع للتنظيم.",
+      "تتخلص الشركة دوريًا من المستندات القديمة."
+    ],
+    "explanationAr": "عند وقوع نزاع قانوني، قد يصبح البحث بين كميات كبيرة من السجلات لإنتاج المستندات ذات الصلة مكلفًا ومعقدًا. وقد يؤدي الاحتفاظ بسجلات أكثر من اللازم إلى تكاليف غير ضرورية. لكن تخفيض التكاليف لا يبرر إتلاف السجلات التي يجب الاحتفاظ بها نظاميًا أو تعاقديًا أو لأغراض حفظ الأدلة."
   },
   {
     "unit": 19,
@@ -1375,7 +1847,15 @@
     ],
     "answerIndex": 2,
     "explanation": "A formal record retention policy provides for the retention and\nperiodic destruction of documents and other records. The task\nof going through a voluminous amount of records to produce\nrelevant material can become an enormous and costly\nchallenge. Keeping and maintaining too many records, or\nstoring them longer than needed, can create unneeded costs\nfor an organization. Additionally, the inability to produce\ncertain documents can lead to severe penalties and fines.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "كانت موظفة في أسبوعها الثالث من البحث في سجلات 10 سنوات للعثور على مستندات مؤيدة لمصروفات الوجبات المخصومة في الإقرار الضريبي للسنة الماضية. أي السياسات الآتية كان من الأرجح أن يحد من حدوث هذه المشكلة؟",
+    "choicesAr": [
+      "سياسة إدارة قواعد البيانات.",
+      "سياسة صيانة البيانات.",
+      "سياسة رسمية للاحتفاظ بالسجلات.",
+      "سياسة أمن المعلومات."
+    ],
+    "explanationAr": "تنظم سياسة الاحتفاظ بالسجلات مدد الحفظ والتصرف المصرح به في المستندات. وقد يؤدي تراكم السجلات دون تنظيم إلى ارتفاع تكاليف البحث واسترجاع المستندات، كما قد تترتب عواقب على عدم تقديم مستندات لازمة. وتساعد السياسة، إلى جانب الفهرسة وإمكانية الاسترجاع، على الحد من هذه المشكلة دون الإخلال بمدد الاحتفاظ الملزمة."
   },
   {
     "unit": 19,
@@ -1477,7 +1957,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Collusion is when two or more individuals conspire to commit\nan act that violates a set of standards, usually for the personal\nbenefit of the perpetrators. In this scenario, two assistants\nviolated the existing set of controls by authorizing debt write-\noffs for their own personal benefit. Therefore, the limitation\nbest illustrated by the scenario is collusion.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يقيم مراجع داخلي نظام الرقابة على دورة المقبوضات النقدية. ووفق الضوابط المعمول بها، يتولى مدير الائتمان اعتماد شطب الديون غير القابلة للتحصيل. إلا أن المراجع اكتشف أن اثنين من مساعدي المدير يعتمدان شطب بعض الديون دون علمه لتحقيق منفعة شخصية. أي القيود الملازمة للرقابة الداخلية يوضحه هذا السيناريو على أفضل وجه؟",
+    "choicesAr": [
+      "الخطأ البشري.",
+      "التواطؤ.",
+      "تجاوز الإدارة للضوابط.",
+      "الأحداث الخارجية."
+    ],
+    "explanationAr": "يحدث التواطؤ عندما يتفق شخصان أو أكثر على مخالفة الضوابط أو المعايير، وقد يكون الهدف تحقيق منفعة شخصية. وفي هذه الحالة تجاوز المساعدان إجراءات اعتماد شطب الديون بصورة مشتركة لتحقيق منفعة شخصية، مما يوضح كيف يمكن للتواطؤ إضعاف فعالية الرقابة الداخلية."
   },
   {
     "unit": 19,
@@ -1494,7 +1982,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Even if the controls are effective (accounts payable and cash\npayments appropriately checked and determined the validity\nof the expense), the CEO may override the control by having\nthe ability to manipulate the accounting records.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تلزم منشأة جميع الموظفين بتقديم تقارير المصروفات قبل تعويضهم عنها. ويقدم الرئيس التنفيذي الإيصالات لموظف الذمم الدائنة الذي يعد مستند الصرف والشيك ويستخدم آلة توقيع الرئيس التنفيذي لتوقيعه. ثم يرسل المستند والشيك إلى مكتب المدير المالي. ويمكن للرئيس التنفيذي والمدير المالي ترحيل قيود تسوية إلى يوميات الذمم الدائنة والمدفوعات النقدية واليومية العامة. ما القيد الملازم للرقابة الداخلية الأكثر احتمالًا في هذه الحالة؟",
+    "choicesAr": [
+      "التواطؤ.",
+      "تجاوز الإدارة للضوابط.",
+      "عدم ملاءمة أهداف الرقابة الداخلية.",
+      "الأحداث الخارجية الخارجة عن سيطرة المنشأة."
+    ],
+    "explanationAr": "حتى إذا تحققت الجهات المختصة من صحة المصروفات، فقد تتيح صلاحيات تعديل السجلات للرئيس التنفيذي تجاوز الضوابط. وهذا يوضح خطر تجاوز الإدارة للرقابة، كما أن الجمع بين إعداد مستند الصرف والتوقيع عليه وصلاحيات التعديل غير المقيدة قد يشير إلى ضعف في تصميم الضوابط نفسها. ولا يكفي وجود الصلاحية وحده لإثبات حدوث تجاوز فعلي."
   },
   {
     "unit": 19,
@@ -1511,7 +2007,15 @@
     ],
     "answerIndex": 2,
     "explanation": "The mailroom employee and the accounts receivable clerk\nagreed to circumvent the controls over cash receipts. This\nmay create opportunities to embezzle cash by not recording\nthe receipts. The mailroom should (1) separate checks from\nremittance advices (documents that identify customers,\ninvoice numbers, and amounts), (2) prepare the daily list of\nchecks received, and (3) send the receipts and a copy of the\nlist to the cash receipts function for deposit. The accounts\nreceivable function should receive only the remittance advices\nfor posting.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يفتح جيم البريد في غرفة البريد ويسجل جميع الشيكات المستلمة في كشف المقبوضات اليومي. ثم يسلم الكشف والشيكات إلى سالي، موظفة الذمم المدينة، لتسجيل المدفوعات في الأستاذ المساعد للذمم المدينة. وقد اتفق الموظفان على اتباع هذا الإجراء لتبسيط رقابة المقبوضات. ما القيد الملازم للرقابة الداخلية الأكثر احتمالًا؟",
+    "choicesAr": [
+      "الأحداث الخارجية الخارجة عن سيطرة المنشأة.",
+      "تجاوز الإدارة للضوابط.",
+      "التواطؤ.",
+      "عدم ملاءمة أهداف الرقابة الداخلية."
+    ],
+    "explanationAr": "اتفق الموظفان على تجاوز الفصل القائم بين حيازة المقبوضات وتسجيلها. ويصنف ذلك ضمن التواطؤ في سياق السؤال، حتى وإن لم يثبت وقوع اختلاس. ووفق الدورة المستندية المفترضة، ينبغي لغرفة البريد (1) فصل الشيكات عن إشعارات السداد، و(2) إعداد كشف يومي بالشيكات المستلمة، و(3) إرسال المقبوضات ونسخة من الكشف إلى قسم المقبوضات للإيداع. ويتلقى قسم الذمم المدينة إشعارات السداد للتسجيل دون حيازة الشيكات."
   },
   {
     "unit": 19,
@@ -1545,7 +2049,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The COO’s ability to negotiate an undisclosed agreement\noutside the ordinary course of business with a related party is\nan example of management override.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "تفاوض مدير العمليات على معاملة بيع مهمة خارج النشاط المعتاد للمنشأة مع شركة تعمل في قطاع مختلف، وهو عضو في مجلس إدارة تلك الشركة. واختلفت شروط الاتفاق غير المفصح عنه عن عقود البيع المعتادة للمنشأة. ما القيد الملازم للرقابة الداخلية الأكثر احتمالًا في هذا السيناريو؟",
+    "choicesAr": [
+      "الإخفاقات في تطبيق الضوابط.",
+      "تجاوز الإدارة للضوابط.",
+      "الأحداث الخارجية الخارجة عن سيطرة المنشأة.",
+      "عدم ملاءمة أهداف الرقابة الداخلية."
+    ],
+    "explanationAr": "يشير إبرام مسؤول إداري اتفاقًا غير مفصح عنه خارج المسار المعتاد مع طرف تربطه به علاقة إدارية إلى خطر تجاوز الإدارة للضوابط وتعارض المصالح. ويستلزم ذلك مراجعة صلاحيات الاعتماد والإفصاح والعلاقة بين الطرفين. ولا تثبت الشروط غير المعتادة وحدها وقوع مخالفة دون فحص الإجراءات الفعلية."
   },
   {
     "unit": 19,
@@ -1596,7 +2108,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The board of directors defines expectations about integrity,\nethical values, transparency, and accountability through its\nauthority.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد من مسؤوليات مجلس الإدارة؟",
+    "choicesAr": [
+      "توفير خط الدفاع الأول لإدارة المخاطر بفعالية.",
+      "تحديد التوقعات المتعلقة بالشفافية والمساءلة.",
+      "تقييم كفاية الضوابط وفعاليتها.",
+      "فحص الرقابة الداخلية وإعداد تقارير بشأنها."
+    ],
+    "explanationAr": "يحدد مجلس الإدارة التوقعات المتعلقة بالنزاهة والقيم الأخلاقية والشفافية والمساءلة، ويمارس الإشراف على الإدارة. وتظل الإدارة مسؤولة عن تشغيل الضوابط، بينما تقدم المراجعة الداخلية تقييمًا مستقلًا لكفايتها وفعاليتها. وقد يستند المجلس إلى نتائج هذا التقييم في أداء دوره الإشرافي."
   },
   {
     "unit": 19,
@@ -1613,7 +2133,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Internal auditors are responsible for evaluating the adequacy\nand effectiveness of controls in responding to risks in the\nentity’s oversight, operations, and information systems.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد من مسؤوليات المراجعين الداخليين؟",
+    "choicesAr": [
+      "حماية الأصول مباشرة.",
+      "تصميم إجراءات نظم المعلومات أو صياغتها.",
+      "تقييم تعرض عمليات المنشأة للمخاطر المتعلقة بحماية الأصول.",
+      "تشغيل نظام رقابي يوفر تأكيدًا معقولًا بشأن تحقيق الأهداف."
+    ],
+    "explanationAr": "تقيّم المراجعة الداخلية بصورة مستقلة كفاية الضوابط وفعاليتها في الاستجابة للمخاطر المتعلقة بالإشراف والعمليات ونظم المعلومات، ومنها مخاطر حماية الأصول. أما تصميم الضوابط وتشغيلها وتحمل مسؤولية حماية الأصول فهي مسؤوليات إدارية، ولا تنتقل إلى المراجعة الداخلية بمجرد تقديمها المشورة."
   },
   {
     "unit": 19,
@@ -1630,7 +2158,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Management override of controls occurs when the actions of\nmanagement (e.g., officers) are not consistent with\nestablished control activities. Officers are expected to\ninfluence management and operations. However, when such\ninfluence is significant and concentrated in the hands of few,\nthere is an increased risk of management override of controls.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "في شركة مساهمة عامة صغيرة ذات مستويات إدارية قليلة ونطاقات إشراف واسعة، تساعد جميع الإجراءات الآتية على الحد من خطر تجاوز الإدارة للضوابط باستثناء:",
+    "choicesAr": [
+      "إنشاء برنامج فعال للإبلاغ المجهول عن المخالفات يشعر الموظفون بالأمان عند استخدامه.",
+      "ترسيخ ثقافة مؤسسية تقدر النزاهة والقيم الأخلاقية.",
+      "وجود مسؤولين اثنين لهما تأثير كبير في الإدارة والعمليات.",
+      "وجود وظيفة مراجعة داخلية فعالة."
+    ],
+    "explanationAr": "يحدث تجاوز الإدارة عندما تتعارض تصرفات المسؤولين مع الأنشطة الرقابية المعتمدة. ومن الطبيعي أن تؤثر الإدارة في العمليات، لكن تركز النفوذ الكبير لدى عدد قليل من المسؤولين دون إشراف مستقل قد يزيد خطر تجاوز الضوابط بدلًا من تخفيفه. وتساعد قنوات الإبلاغ والرقابة المستقلة والثقافة الأخلاقية على الحد من هذا الخطر."
   },
   {
     "unit": 19,
@@ -1647,7 +2183,15 @@
     ],
     "answerIndex": 1,
     "explanation": "The COSO model broadly defines internal control as a\n“process, effected by an entity’s board of directors,\nmanagement, and other personnel, designed to provide\nreasonable assurance regarding the achievement of\nobjectives in the following categories: (1) effectiveness and\nefficiency of operations, (2) reliability of financial reporting, and\n(3) compliance with applicable laws and regulations.”",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي الأسباب الآتية لإنشاء نظام للرقابة الداخلية هو الأكثر شمولًا؟",
+    "choicesAr": [
+      "حماية موارد المنشأة.",
+      "توفير تأكيد معقول بشأن تحقيق أهداف المنشأة.",
+      "تشجيع الالتزام بأهداف المنشأة.",
+      "ضمان دقة المعلومات وموثوقيتها وتوقيت إتاحتها."
+    ],
+    "explanationAr": "الرقابة الداخلية عملية يشارك فيها مجلس الإدارة والإدارة والموظفون، وتهدف إلى توفير تأكيد معقول بشأن تحقيق الأهداف. ويعرض الشرح الأصلي الفئات التالية: (1) فعالية العمليات وكفاءتها، (2) موثوقية التقارير المالية، و(3) الالتزام بالقوانين واللوائح المعمول بها. ولأغراض الدراسة، ينبغي عدم حصر أهداف التقارير في التقارير المالية وحدها، كما أن التأكيد المعقول لا يعني ضمان تحقيق جميع الأهداف."
   },
   {
     "unit": 19,
@@ -1664,7 +2208,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Inherent limitations may exist and should be considered by the\nauditor. Human judgment can be faulty, controls can be\ncircumvented by collusion, and management may\ninappropriately override controls. Thus, the CEO’s ability to\nrequest a check with no purchase order is possible because of\nan inherent limitation. It is an override of the internal control by\nmanagement.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل مثالًا على قيد ملازم للرقابة الداخلية؟",
+    "choicesAr": [
+      "عدم إجراء التسويات البنكية في الوقت المناسب.",
+      "قدرة الرئيس التنفيذي على تجاوز ضابط وطلب شيك دون أمر شراء.",
+      "عدم إجراء فحوص الجدارة الائتمانية للعملاء.",
+      "عدم مطابقة مستندات الشحن بفواتير المبيعات."
+    ],
+    "explanationAr": "تشمل القيود الملازمة للرقابة الداخلية احتمال الخطأ في الحكم البشري والتواطؤ وتجاوز الإدارة غير المناسب للضوابط. وتوضح إمكانية تجاوز الرئيس التنفيذي إجراء الاعتماد خطر تجاوز الإدارة. أما عدم تنفيذ التسويات أو الفحوص أو المطابقات اللازمة فيمثل قصورًا في تصميم الضوابط أو تشغيلها. وقد توجد استثناءات معتمدة للشراء لا تعد تجاوزًا غير مشروع بحد ذاتها."
   },
   {
     "unit": 19,
@@ -1681,7 +2233,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Human judgment is faulty, and controls may fail because of\nhuman error.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يعد قيدًا ملازمًا للرقابة الداخلية؟",
+    "choicesAr": [
+      "الجمع بين واجبات متعارضة.",
+      "عدم الفصل بين الواجبات.",
+      "الخطأ في الحكم البشري.",
+      "عدم وجود لجنة مراجعة."
+    ],
+    "explanationAr": "قد يخطئ الإنسان في تقدير المواقف واتخاذ القرارات، وقد تفشل الضوابط بسبب أخطاء بشرية حتى إذا صممت بصورة مناسبة. أما غياب الفصل اللازم بين الواجبات فيمثل قصورًا في تصميم الرقابة، وليس قيدًا ملازمًا لها."
   },
   {
     "unit": 19,
@@ -1698,7 +2258,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Two or more people may collude, or management may\noverride internal control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل قيدًا ملازمًا للرقابة الداخلية؟",
+    "choicesAr": [
+      "المعاينة الحكمية.",
+      "التواطؤ.",
+      "الفصل بين الواجبات.",
+      "مراجعة الموظفين لأعمال زملائهم."
+    ],
+    "explanationAr": "قد يتواطأ شخصان أو أكثر لتجاوز الضوابط، وقد تتجاوز الإدارة الرقابة بصورة غير مناسبة. وهذه من القيود الملازمة التي تحول دون توفير تأكيد مطلق بشأن تحقيق الأهداف."
   },
   {
     "unit": 19,
@@ -1715,7 +2283,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Internal control has inherent limitations. The performance of\nincompatible duties, however, is a failure to assign different\npeople the functions of authorization, recording, and asset\ncustody, not an inherent limitation of internal control.\nSegregation of duties is a category of control activities.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي لا يعد قيدًا ملازمًا للفعالية المحتملة للرقابة الداخلية في المنشأة؟",
+    "choicesAr": [
+      "الجمع بين واجبات متعارضة.",
+      "تجاوز الإدارة للضوابط.",
+      "الخطأ في الحكم.",
+      "التواطؤ بين الموظفين."
+    ],
+    "explanationAr": "للرقابة الداخلية قيود ملازمة، لكن الجمع غير المنضبط بين واجبات الاعتماد والتسجيل وحيازة الأصول يمثل قصورًا في الفصل بين الواجبات، وليس قيدًا ملازمًا بحد ذاته. ويعد الفصل بين الواجبات أحد الأنشطة الرقابية، ويمكن تطبيق ضوابط بديلة عند تعذر الفصل الكامل."
   },
   {
     "unit": 19,
@@ -1732,7 +2308,15 @@
     ],
     "answerIndex": 0,
     "explanation": "One of the inherent limitations of internal control is that it can\nbe circumvented by collusion among persons both within and\noutside the entity. Thus, a control based on segregation of\nduties will be ineffective if a person in a position to commit\nfraud colludes with a person who can conceal it.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يصف على أفضل وجه قيدًا ملازمًا ينبغي للمراجع مراعاته عند تقييم الفعالية المحتملة للرقابة الداخلية؟",
+    "choicesAr": [
+      "يمكن تجاوز الضوابط اليدوية أو الآلية التي تعتمد فعاليتها على الفصل بين الواجبات من خلال التواطؤ.",
+      "توفر كفاءة موظفي العميل ونزاهتهم بيئة مناسبة للرقابة وتؤكد تحقق الرقابة الفعالة.",
+      "تكون الإجراءات المصممة لضمان تنفيذ المعاملات وتسجيلها وفق الاعتمادات المناسبة فعالة ضد الغش الذي ترتكبه الإدارة.",
+      "لا تتجاوز المنافع المتوقعة من الرقابة الداخلية الفعالة عادة تكاليفها."
+    ],
+    "explanationAr": "قد يضعف التواطؤ بين أشخاص من داخل المنشأة أو خارجها فعالية الضوابط القائمة على الفصل بين الواجبات. ولذلك لا يكفي الفصل وحده لتوفير ضمان مطلق ضد الغش، بل ينبغي دعمه بالرقابة المستقلة ومراجعة الاستثناءات وتقييم المخاطر."
   },
   {
     "unit": 19,
@@ -1749,7 +2333,15 @@
     ],
     "answerIndex": 2,
     "explanation": "Management’s philosophy and operating style is one factor\naffecting the control environment as described in the COSO\nmodel for internal control. Such characteristics as\nmanagement’s attitudes and actions toward financial reporting\nand its emphasis on meeting budget, profit, and other goals\nhave a significant influence on the control environment,\nespecially when management is dominated by one or a few\nindividuals. When incentives or pressures are present to\nachieve certain performance goals, the auditor should\nheighten his or her concern about the possibility of fraud.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "متى يرجح أن يؤثر توجه الإدارة العدواني في إعداد التقارير المالية وتركيزها على تحقيق الأرباح المتوقعة تأثيرًا كبيرًا في بيئة الرقابة؟",
+    "choicesAr": [
+      "عندما تؤدي لجنة المراجعة دورًا فعالًا في الإشراف على سياسات التقارير المالية.",
+      "عندما تؤثر سياسات تضعها أطراف خارجية في الممارسات المحاسبية للمنشأة.",
+      "عندما يهيمن على الإدارة شخص واحد يمتلك أيضًا أسهمًا في المنشأة.",
+      "عندما تستطيع المراجعة الداخلية التواصل مباشرة مع مجلس الإدارة والإدارة."
+    ],
+    "explanationAr": "تؤثر فلسفة الإدارة وأسلوب عملها ومواقفها تجاه التقارير المالية والأهداف الربحية في بيئة الرقابة. ويزداد خطر تجاوز الضوابط عندما تتركز السلطة لدى شخص واحد أو عدد قليل من الأشخاص دون إشراف كافٍ. وعند وجود حوافز أو ضغوط لتحقيق أهداف الأداء ينبغي للمراجع زيادة اهتمامه بمخاطر الغش، دون افتراض وقوعه لمجرد وجود هذه الضغوط."
   },
   {
     "unit": 19,
@@ -1766,7 +2358,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Through words and actions, management communicates its\nattitude toward integrity and ethical values. In this way,\nmanagement sets the tone at the top. Demonstrating\nappropriate behavior by example is the most effective method\nto transmit a message of ethical behavior throughout an\norganization.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "وفق إطار COSO، ما الوسيلة الأكثر فعالية من بين البدائل لإيصال رسالة السلوك الأخلاقي إلى جميع أنحاء المنشأة؟",
+    "choicesAr": [
+      "إظهار السلوك السليم من خلال القدوة العملية.",
+      "تعزيز قدرة المراجعة الداخلية على ردع السلوك غير السليم والإبلاغ عنه.",
+      "إزالة الضغوط لتحقيق أهداف غير واقعية، خصوصًا النتائج قصيرة الأجل.",
+      "تحديد مستويات الكفاءة لكل وظيفة وترجمتها إلى المعارف والمهارات المطلوبة."
+    ],
+    "explanationAr": "تنقل الإدارة موقفها تجاه النزاهة والقيم الأخلاقية من خلال أقوالها وأفعالها، وبذلك ترسخ التوجه الأخلاقي من قمة الهرم الإداري. وتمثل القدوة العملية أفضل الخيارات المعروضة لإيصال الرسالة، مع ضرورة دعمها بالحوافز المناسبة والمساءلة وقنوات الإبلاغ."
   },
   {
     "unit": 19,
@@ -1783,7 +2383,15 @@
     ],
     "answerIndex": 0,
     "explanation": "Through words and actions, management communicates its\nattitude toward integrity and ethical values. In this way,\nmanagement sets the tone at the top. By visibly participating\nin a global information security campaign, management’s\ncommitment to the security of company information is evident\nto all team members.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "يرغب مسؤول تنفيذي كبير في منشأة دولية في إظهار أهمية أمن معلومات الشركة لجميع أعضاء فريق العمل. ما الإجراء الأنسب من بين البدائل؟",
+    "choicesAr": [
+      "المشاركة بصورة واضحة وعلنية في حملة عالمية لأمن المعلومات.",
+      "تخصيص موارد إضافية في الموازنة لخدمات المراجعة الخارجية.",
+      "مراجعة تقييمات مخاطر أمن المعلومات وقبولها في اجتماع للموظفين.",
+      "الإشارة في نشرة الشركة إلى سياسات الموارد البشرية الأمريكية بشأن الخصوصية."
+    ],
+    "explanationAr": "توضح الإدارة من خلال أقوالها وأفعالها مدى التزامها بالقيم والمسؤوليات المؤسسية. وتساعد المشاركة الواضحة في حملة لأمن المعلومات على إيصال رسالة الالتزام لجميع الموظفين. ولا تغني المشاركة وحدها عن الموارد والضوابط الفعلية ومتابعة نتائجها."
   },
   {
     "unit": 19,
@@ -1834,7 +2442,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Human judgment is faulty, and controls may fail because of\nsimple error or mistake. For example, design changes for an\nautomated order entry system may be faulty because the\ndesigners did not understand the system or because\nprogrammers did not correctly code the design changes.\nErrors also may arise when automated reports are\nmisinterpreted by users. Furthermore, manual or automated\ncontrols can be circumvented by collusion, and management\nmay inappropriately override internal control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي العوامل الآتية يرجح اعتباره قيدًا ملازمًا للرقابة الداخلية في المنشأة؟",
+    "choicesAr": [
+      "تعقيد نظام معالجة المعلومات.",
+      "الحكم البشري في عملية اتخاذ القرار.",
+      "عدم فعالية مجلس الإدارة.",
+      "عدم وجود حوافز إدارية لتحسين بيئة الرقابة."
+    ],
+    "explanationAr": "قد يخطئ الأشخاص في الحكم أو الفهم أو التنفيذ. ومن الأمثلة تصميم تعديلات غير مناسبة لنظام إدخال الطلبات الآلي أو أخطاء البرمجة أو تفسير التقارير بطريقة خاطئة. وقد تتجاوز الإدارة الضوابط بصورة غير مناسبة أو يضعف التواطؤ الضوابط اليدوية والآلية. أما أوجه القصور في الإشراف أو الحوافز فهي مخاطر أو أوجه ضعف قابلة للمعالجة."
   },
   {
     "unit": 19,
@@ -1851,7 +2467,15 @@
     ],
     "answerIndex": 1,
     "explanation": "Because of its inherent limitations, internal control can be\ndesigned and operated to provide only reasonable assurance\nthat the entity’s objectives are met. Examples of inherent\nlimitations include (1) human judgment is faulty, (2) controls\nmay fail because of human error, (3) manual or automated\ncontrols can be circumvented by collusion, and\n(4) management may inappropriately override internal control.",
-    "answerStatus": "source"
+    "answerStatus": "source",
+    "stemAr": "أي مما يلي يمثل مثالًا على قيد ملازم لنظام الرقابة الداخلية؟",
+    "choicesAr": [
+      "الفصل بين واجبات الموظفين.",
+      "الخطأ البشري في اتخاذ القرارات.",
+      "عدم فعالية مجلس الإدارة.",
+      "عدم كفاية عدد موظفي المراجعة الداخلية."
+    ],
+    "explanationAr": "نظرًا للقيود الملازمة، لا توفر الرقابة الداخلية إلا تأكيدًا معقولًا بشأن تحقيق الأهداف. ومن أمثلة القيود: (1) احتمال الخطأ في الحكم البشري، و(2) فشل الضوابط نتيجة الأخطاء البشرية، و(3) إمكانية تجاوز الضوابط اليدوية أو الآلية بالتواطؤ، و(4) تجاوز الإدارة للضوابط بصورة غير مناسبة. أما ضعف مجلس الإدارة أو نقص موارد المراجعة الداخلية فقد يمثلان قصورًا رقابيًا قابلًا للمعالجة."
   },
   {
     "unit": 19,

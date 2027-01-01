@@ -1,23 +1,23 @@
+import { GlobalBackButton } from "@/components/GlobalBackButton";
 import { useSiteLang } from "@/lib/use-site-lang";
+import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
-import { createContext, useContext, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { createContext, useContext, useCallback, useEffect, useState } from "react";
 import {
-  ArrowLeft,
   Home,
   Languages,
   BookMarked,
   Video,
   FileText,
   FolderOpen,
-  Scale,
   GraduationCap,
   Maximize2,
   Minimize2,
 } from "lucide-react";
 import { type Lang } from "@/lib/i18n";
-import { studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
+import { isDipIfrExamWorkspace, resolveLibraryLanguage, studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
 import { StudyNotebook } from "@/components/library/StudyNotebook";
+import { LibLangCtx } from "@/lib/library-language-context";
 
 export const Route = createFileRoute("/library")({
   head: () => {
@@ -62,10 +62,7 @@ export const Route = createFileRoute("/library")({
   component: LibraryLayout,
 });
 
-const LibLangCtx = createContext<Lang>("en");
-export function useLibLang(): Lang {
-  return useContext(LibLangCtx);
-}
+export { useLibLang } from "@/lib/library-language-context";
 
 const FocusCtx = createContext<boolean>(false);
 export function useLibFocus(): boolean {
@@ -76,12 +73,20 @@ function LibraryLayout() {
   const [siteLang, setSiteLang] = useSiteLang();
   const [studyLanguages, setStudyLanguage] = useLibraryStudyLanguage();
   const [focus, setFocus] = useState(false);
-  const [notebookOpen, setNotebookOpen] = useState(true);
   const [notebookWidth, setNotebookWidth] = useState(370);
   const matches = useChildMatches();
   const path = matches[matches.length - 1]?.pathname ?? "/library";
+  // Visibility is intentionally transient, never restored from saved notes.
+  // A new study page starts closed, including client-side navigation.
+  const [notebook, setNotebook] = useState({ path, open: false });
+  if (notebook.path !== path) setNotebook({ path, open: false });
+  const notebookOpen = notebook.path === path && notebook.open;
+  const setNotebookOpen = useCallback((open: boolean) => {
+    setNotebook({ path, open });
+  }, [path]);
   const studySection = studySectionForPath(path);
-  const lang = studySection ? studyLanguages[studySection] : siteLang;
+  const examWorkspace = isDipIfrExamWorkspace(path);
+  const lang = resolveLibraryLanguage(path, siteLang, studyLanguages);
   const isRTL = lang === "ar";
 
   // Scoped study-language changes also update accessibility metadata, without
@@ -96,51 +101,34 @@ function LibraryLayout() {
   }, [lang, isRTL, siteLang]);
 
   function toggleLibraryLanguage() {
+    // The exam workspace is independently Arabic-first; it has no language toggle.
+    if (examWorkspace) return;
     if (studySection) {
       setStudyLanguage(studySection, lang === "en" ? "ar" : "en");
     } else {
       setSiteLang(lang === "en" ? "ar" : "en");
     }
   }
-  const current: "standards" | "cma" | "courses" | "books" | "articles" | "templates" =
-    path.includes("/library/standards")
-      ? "standards"
-      : path.includes("/library/cma")
-        ? "cma"
-        : path.includes("/library/books")
-          ? "books"
-          : path.includes("/library/templates")
-            ? "templates"
-            : path.includes("/library/articles")
-              ? "articles"
-              : "courses";
+  const inCertifications = /^\/library\/(certifications|standards|glossary|cma|dipifr-exams)(?:\/|$)/.test(path);
+  const current = inCertifications ? "certifications"
+    : path.includes("/library/books") ? "books"
+    : path.includes("/library/templates") ? "templates"
+    : path.includes("/library/articles") ? "articles" : "courses";
+  const ShellHeading = /^\/library\/(certifications|standards|glossary)(?:\/|$)/.test(path) ? "div" : "h1";
 
   const tabs: {
-    id: "standards" | "cma" | "courses" | "books" | "articles" | "templates";
+    id: "certifications" | "courses" | "books" | "articles" | "templates";
     ar: string;
     en: string;
     Icon: typeof Video;
-    to:
-      | "/library/standards"
-      | "/library/cma"
-      | "/library/courses"
-      | "/library/books"
-      | "/library/articles"
-      | "/library/templates";
+    to: "/library/certifications" | "/library/courses" | "/library/books" | "/library/articles" | "/library/templates";
   }[] = [
     {
-      id: "standards",
-      ar: "معايير IFRS / IAS",
-      en: "IFRS / IAS Standards",
-      Icon: Scale,
-      to: "/library/standards",
-    },
-    {
-      id: "cma",
-      ar: "منهج CMA الأمريكي",
-      en: "CMA Curriculum",
+      id: "certifications",
+      ar: "الشهادات المهنية",
+      en: "Professional Certifications",
       Icon: GraduationCap,
-      to: "/library/cma",
+      to: "/library/certifications",
     },
     { id: "articles", ar: "المقالات", en: "Articles", Icon: FileText, to: "/library/articles" },
     { id: "courses", ar: "الكورسات", en: "Courses", Icon: Video, to: "/library/courses" },
@@ -163,29 +151,26 @@ function LibraryLayout() {
   return (
     <LibLangCtx.Provider value={lang}>
       <FocusCtx.Provider value={focus}>
-        <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9]">
-          <AnimatePresence initial={false}>
-            {!focus && (
-              <motion.header
-                key="lib-header"
-                initial={{ y: -80, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -80, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 260, damping: 30 }}
+        <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#151412] text-[#FCFBF9] accounting-library-no-underlines">
+            {(focus && !examWorkspace) && <header className="flex px-3 py-1 print:hidden"><GlobalBackButton library /></header>}
+            {!focus && !examWorkspace && (
+              <header
+                data-library-header
                 className="sticky top-0 z-40 border-b border-[#A88765]/20 bg-[#151412]/85 backdrop-blur-xl"
               >
-                <div className="w-full px-4 sm:px-8 lg:px-16 flex h-16  items-center justify-between">
+                <div className="flex h-16 w-full min-w-0 items-center justify-between gap-2 px-3 sm:px-8 lg:px-16">
+                  <GlobalBackButton library />
                   <Link
+                    aria-label={lang === "ar" ? "الرئيسية" : "Home"}
                     to="/"
                     className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#c9a986] transition-all hover:bg-[#A88765]/15"
                   >
-                    <ArrowLeft className="size-3.5" />
-                    {lang === "ar" ? "الرئيسية" : "Home"}
+                    <span className="hidden sm:inline">{lang === "ar" ? "الرئيسية" : "Home"}</span>
                     <Home className="size-3.5" />
                   </Link>
-                  <h1 className="text-sm font-extrabold tracking-wide text-[#c9a986]">
+                  <ShellHeading className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
                     {lang === "ar" ? "المكتبة المحاسبية" : "Accounting Library"}
-                  </h1>
+                  </ShellHeading>
                   <button
                     onClick={toggleLibraryLanguage}
                     className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#c9a986] transition-all hover:bg-[#A88765]/15"
@@ -196,42 +181,36 @@ function LibraryLayout() {
                     {lang === "ar" ? "English" : "العربية"}
                   </button>
                 </div>
-              </motion.header>
+              </header>
             )}
-          </AnimatePresence>
 
-          <AnimatePresence initial={false}>
-            {!focus && (
-              <motion.div
-                key="lib-tabs"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+            {!focus && !examWorkspace && (
+              <div
+                data-library-tabs
                 className="w-full px-4 sm:px-8 lg:px-16 mt-6 "
               >
-                <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#A88765]/20 bg-[#1C1B19] p-1.5 backdrop-blur-xl sm:w-fit sm:mx-auto">
+                <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#A88765]/20 bg-[#1C1B19] p-1.5 backdrop-blur-xl sm:mx-auto sm:w-fit sm:rounded-full">
                   {tabs.map(({ id, ar, en, Icon, to }) => {
                     const active = current === id;
                     return (
                       <Link
                         key={id}
                         to={to}
-                        className={`inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all ${
+                        aria-current={active ? (id === "certifications" && path !== to ? "location" : "page") : undefined}
+                        className={`inline-flex min-h-10 max-w-full items-center gap-2 rounded-full px-3 sm:px-5 py-2 text-xs font-bold transition-all ${
                           active
                             ? "bg-gradient-to-br from-[#c2a079] to-[#7c6045] text-[#1C1B19] shadow-lg shadow-[#4A3023]/30"
                             : "text-[#D8D1C8] hover:text-[#c9a986]"
                         }`}
                       >
-                        <Icon className="size-3.5" />
+                        <Icon className="size-3.5" aria-hidden="true" />
                         {lang === "ar" ? ar : en}
                       </Link>
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
 
           {/* Study content and notebook share one responsive split view.
               This is a sibling panel inside the lesson, never another route/page. */}
@@ -240,7 +219,7 @@ function LibraryLayout() {
             className={studySection ? "min-[900px]:grid min-[900px]:items-start" : ""}
             style={studySection ? {
               gridTemplateColumns: notebookOpen
-                ? `minmax(0, 1fr) ${notebookWidth}px`
+                ? `minmax(0, 1fr) min(${notebookWidth}px, 42vw)`
                 : "minmax(0, 1fr)",
             } : undefined}
           >
@@ -251,8 +230,8 @@ function LibraryLayout() {
               <StudyNotebook
                 section={studySection}
                 lang={lang}
-                desktopOpen={notebookOpen}
-                onDesktopOpenChange={setNotebookOpen}
+                open={notebookOpen}
+                onOpenChange={setNotebookOpen}
                 dockWidth={notebookWidth}
                 onDockWidthChange={setNotebookWidth}
                 focus={focus}
@@ -272,7 +251,7 @@ function LibraryLayout() {
             </button>
           )}
 
-          <button
+          {!examWorkspace && <button
             type="button"
             onClick={() => setFocus((f) => !f)}
             aria-pressed={focus}
@@ -297,7 +276,7 @@ function LibraryLayout() {
                   ? "Exit Focus"
                   : "Focus Mode"}
             </span>
-          </button>
+          </button>}
         </div>
       </FocusCtx.Provider>
     </LibLangCtx.Provider>

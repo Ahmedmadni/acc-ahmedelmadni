@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { ifrsSegmentSubsidiaryTopicWorkbooks as workbooks } from "../../src/components/library/ifrs-segment-subsidiary-topic-workbooks.ts";
+const expectedTotals={"IFRS 8":[0,0,0,0,0,0,0,0,0,0,0,0],"IFRS 19":[0,0,0,0,0,0,0,0,0,280000,244000,0]};
+const expectedTopics={"IFRS 8":9,"IFRS 19":9};
+test("Original bilingual segments and subsidiary disclosure cases: balanced journals and justified no-entry analyses",()=>{
+ let cases=0,journals=0,noJournal=0;const ids=new Set();
+ for(const [code,topics] of Object.entries(workbooks)){assert.equal(topics.length,expectedTopics[code]);const totals=[];for(const {sheet,review} of topics){assert.ok(!ids.has(sheet.id));ids.add(sheet.id);for(const field of [sheet.title,sheet.summary,review.exam,review.lens.why,review.lens.trap])assert.ok(field.ar&&field.en);assert.equal(review.working.length,sheet.cases.length);sheet.cases.forEach((c,i)=>{cases++;assert.ok(c.prompt.ar&&c.prompt.en);assert.equal(c.calculation.filter(x=>"math" in x).length,review.working[i].steps.length);assert.ok(c.ref.includes(code)||/(IFRS 8|IFRS 19)/.test(c.ref));const dr=c.journals.reduce((n,row)=>n+row.debit,0),cr=c.journals.reduce((n,row)=>n+row.credit,0);assert.equal(dr,cr);totals.push(dr);if(review.entryModes[i]==="reconciliation"){assert.equal(c.journals.length,0);noJournal++;}else{assert.ok(dr>0);journals++;}assert.equal(review.entryUnits[i],"sar");});}assert.deepEqual(totals,expectedTotals[code]);}
+ assert.equal(ids.size,18);assert.equal(cases,24);assert.equal(journals,2);assert.equal(noJournal,22);
+});
+test("Independent IFRS8 threshold and reconciliation arithmetic",()=>{assert.equal(400000+200000+70000+50000+40000,760000);assert.equal(760000*.1,76000);assert.equal(Math.max(80000+10000+5000+5000,50000)*.1,10000);assert.equal(400000+250000+90000+120000+40000,900000);assert.equal(900000*.1,90000);assert.ok(250000/550000<.75);assert.ok(340000/550000<.75);assert.ok(420000/550000>=.75);assert.equal(550000-420000,130000);assert.equal(800000+50000-100000,750000);assert.equal(140000+8000-30000+2000,120000);assert.equal(500000+40000+70000-25000,585000);assert.equal(200000+20000+60000-25000,255000);assert.equal(70000+50000,120000);});
+test("Independent IFRS19 underlying accounting",()=>{assert.equal(80000-50000,30000);assert.equal(240000/6,40000);assert.equal(240000-40000,200000);assert.equal(150000-90000-4000,56000);assert.equal(150000-4000,146000);assert.equal(800000-150000-500000,150000);});
