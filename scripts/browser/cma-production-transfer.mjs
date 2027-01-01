@@ -297,9 +297,31 @@ try {
       await page.goto(new URL("/", base).href, {waitUntil:"domcontentloaded"});
       await page.locator("main.homepage-layout").waitFor({timeout:60000});
       if(profile) await page.waitForFunction(paths=>performance.getEntriesByType("resource").some(entry=>paths.includes(new URL(entry.name).pathname)),homeChunks,{timeout:60000});
+      // During a VAT filing month, the real homepage displays a seasonal reminder
+      // after hydration. Dismiss it through its actual UI before testing services.
+      const vatReminder = page.getByRole("button", {name:"ليس الآن — إغلاق",exact:true});
+      const shouldShowVatReminder = await page.evaluate(() =>
+        [0,3,6,9].includes(new Date().getMonth()) &&
+        sessionStorage.getItem("vat_banner_dismissed") !== "1");
+      if (shouldShowVatReminder) {
+        await vatReminder.waitFor({state:"visible",timeout:60000});
+        await vatReminder.click();
+        await vatReminder.waitFor({state:"detached",timeout:60000});
+        assert.equal(await page.evaluate(() => sessionStorage.getItem("vat_banner_dismissed")), "1",
+          "Dismissing the seasonal reminder must persist for the session");
+        console.log("VAT_SEASONAL_REMINDER_DISMISSED="+width);
+      }
       const solutions=page.locator("#digital-services");
       await solutions.waitFor({state:"visible",timeout:60000});
       await page.locator("#services").waitFor({state:"visible",timeout:60000});
+      // The lazy service sections may briefly render their shells during hydration.
+      // Wait for all required cards and feature lists, then retain the exact assertions below.
+      await page.waitForFunction(() =>
+        document.querySelectorAll("#digital-services [data-digital-service]").length === 3 &&
+        document.querySelectorAll("#services [data-financial-service]").length === 6 &&
+        ["website-design","mobile-app-design","ecommerce-design"].every(id =>
+          document.querySelectorAll('#digital-services [data-digital-service="'+id+'"] li').length === 6),
+        undefined,{timeout:60000});
       assert.equal(await solutions.locator("[data-digital-service]").count(),3);
       assert.equal(await page.locator("#services [data-financial-service]").count(),6);
       assert.equal(await page.locator("#services [data-digital-service]").count(),0,"Digital services must be independent of financial services");
