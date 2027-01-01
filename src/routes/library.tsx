@@ -1,4 +1,5 @@
 import { GlobalBackButton } from "@/components/GlobalBackButton";
+import { Footer } from "@/components/home/SiteChrome";
 import { useSiteLang } from "@/lib/use-site-lang";
 import "@/components/library/accounting-library-link-style.css";
 import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
@@ -13,6 +14,7 @@ import {
   GraduationCap,
   Maximize2,
   Minimize2,
+  Menu,
 } from "lucide-react";
 import { type Lang } from "@/lib/i18n";
 import { isDipIfrExamWorkspace, resolveLibraryLanguage, studySectionForPath, useLibraryStudyLanguage } from "@/lib/library-study-language";
@@ -63,6 +65,14 @@ export const Route = createFileRoute("/library")({
 });
 
 export { useLibLang } from "@/lib/library-language-context";
+
+const SITE_LINKS = [
+  { to: "/about", ar: "من أنا", en: "About" },
+  { to: "/services", ar: "الخدمات", en: "Services" },
+  { to: "/tools", ar: "الأدوات", en: "Tools" },
+  { to: "/contact", ar: "تواصل معي", en: "Contact" },
+  { to: "/request-service", ar: "اطلب خدمة", en: "Request Service" },
+] as const;
 
 const FocusCtx = createContext<boolean>(false);
 export function useLibFocus(): boolean {
@@ -171,6 +181,29 @@ function LibraryLayout() {
                   <ShellHeading className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
                     {lang === "ar" ? "المكتبة المحاسبية" : "Accounting Library"}
                   </ShellHeading>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <details key={path} data-library-site-menu className="relative">
+                      <summary
+                        aria-label={lang === "ar" ? "أقسام الموقع" : "Site sections"}
+                        className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-[#A88765]/40 bg-white/[0.04] text-[#c9a986] [&::-webkit-details-marker]:hidden"
+                      >
+                        <Menu className="size-4" aria-hidden="true" />
+                      </summary>
+                      <nav
+                        aria-label={lang === "ar" ? "أقسام الموقع" : "Site sections"}
+                        className="absolute end-0 top-11 z-50 grid w-52 gap-1 rounded-2xl border border-[#A88765]/30 bg-[#1C1B19] p-2 shadow-xl shadow-black/40"
+                      >
+                        {SITE_LINKS.map((link) => (
+                          <Link
+                            key={link.to}
+                            to={link.to}
+                            className="flex min-h-11 items-center rounded-xl px-3 text-sm font-bold text-[#F5F1EB] hover:bg-[#A88765]/15"
+                          >
+                            {link[lang]}
+                          </Link>
+                        ))}
+                      </nav>
+                    </details>
                   <button
                     onClick={toggleLibraryLanguage}
                     className="inline-flex items-center gap-2 rounded-full border border-[#A88765]/40 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-[#c9a986] transition-all hover:bg-[#A88765]/15"
@@ -180,6 +213,7 @@ function LibraryLayout() {
                     <Languages className="size-3.5" />
                     {lang === "ar" ? "English" : "العربية"}
                   </button>
+                  </div>
                 </div>
               </header>
             )}
@@ -238,6 +272,8 @@ function LibraryLayout() {
               />
             )}
           </div>
+
+          {!focus && !examWorkspace && <Footer lang={lang} />}
 
           {focus && studySection && (
             <button

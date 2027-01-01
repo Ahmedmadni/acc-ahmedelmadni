@@ -384,14 +384,15 @@ export function Footer({ lang }: { lang: Lang }) {
     { to: "/", label: isAr ? "الرئيسية" : "Home" },
     { to: "/about", label: t.nav.about[lang] },
     { to: "/services", label: t.nav.services[lang] },
-    { to: "/#contact", label: t.nav.contact[lang] },
+    { to: "/contact", label: t.nav.contact[lang] },
   ];
 
   const professionalLinks = [
-    { to: "/experience", label: t.nav.experience[lang] },
-    { to: "/skills", label: t.nav.skills[lang] },
+    { to: "/about", hash: "experience", label: t.nav.experience[lang] },
+    { to: "/about", hash: "skills", label: t.nav.skills[lang] },
     {
-      to: "/certifications",
+      to: "/about",
+      hash: "certifications",
       label: isAr ? "الشهادات المهنية" : "Certifications",
     },
     {
@@ -426,7 +427,7 @@ export function Footer({ lang }: { lang: Lang }) {
    */
   const socialLinks = SOCIALS;
 
-  const renderLink = (link: { to: string; label: string }) => {
+  const renderLink = (link: { to: string; label: string; hash?: string }) => {
     const className =
       "group inline-flex items-center gap-2 text-[13px] leading-6 text-white/55 transition-colors duration-300 hover:text-[#E1C5A4]";
 
@@ -440,7 +441,7 @@ export function Footer({ lang }: { lang: Lang }) {
     }
 
     return (
-      <RouterLink to={link.to} className={className}>
+      <RouterLink to={link.to} hash={link.hash} className={className}>
         <span className="h-1 w-1 rounded-full bg-[#A88765]/50 transition-all duration-300 group-hover:w-3 group-hover:bg-[#D8BD9C]" />
         <span>{link.label}</span>
       </RouterLink>
@@ -552,7 +553,7 @@ export function Footer({ lang }: { lang: Lang }) {
 
               <ul className="flex flex-col gap-2.5">
                 {[...mainLinks, ...professionalLinks].map((link) => (
-                  <li key={link.to}>{renderLink(link)}</li>
+                  <li key={link.to + ("hash" in link ? link.hash : "")}>{renderLink(link)}</li>
                 ))}
               </ul>
             </div>
