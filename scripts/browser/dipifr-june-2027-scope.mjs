@@ -101,6 +101,7 @@ try{
        "ias-16":"https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download",
        "ias-21":"https://drive.google.com/uc?id=1i40GG_Ai6OXxyA8hbK3xyaCc3XTbLj4I&export=download",
        "ias-23":"https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download",
+       "ias-36":"https://drive.google.com/uc?id=1kq9IoGpQJJchTWCC4_VlYNexmB9v7d85&export=download",
        "ias-37":"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
        "ias-38":"https://drive.google.com/uc?id=1r59Z7e2Z7LkwX8ymnb3B2GCXC3ax0gmy&export=download",
        "ias-40":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download"
@@ -122,7 +123,7 @@ try{
        }
      };
      await memoHeader("ias-37",memoLinks["ias-37"]);
-     for(const slug of ["ias-16","ias-21","ias-23","ias-38","ias-40"]){
+     for(const slug of ["ias-16","ias-21","ias-23","ias-36","ias-38","ias-40"]){
        await page.goto(new URL("/library/standards/"+slug,origin).href,{waitUntil:"domcontentloaded",timeout:90000});
        await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:15000});
        await memoHeader(slug,memoLinks[slug]);
