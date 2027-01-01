@@ -201,6 +201,7 @@ const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
   "IAS 16": "https://drive.google.com/uc?id=1YmxS-SrxcpRtqCTnGbqD7uaIVMG_hzBP&export=download",
   "IAS 21": "https://drive.google.com/uc?id=1i40GG_Ai6OXxyA8hbK3xyaCc3XTbLj4I&export=download",
   "IAS 23": "https://drive.google.com/uc?id=1r7MAyUc4UhTKeeblrzFbbBnM4Y2ODEGG&export=download",
+  "IAS 36": "https://drive.google.com/uc?id=1kq9IoGpQJJchTWCC4_VlYNexmB9v7d85&export=download",
   "IAS 37": "https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
   "IAS 38": "https://drive.google.com/uc?id=1r59Z7e2Z7LkwX8ymnb3B2GCXC3ax0gmy&export=download",
   "IAS 40": "https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
