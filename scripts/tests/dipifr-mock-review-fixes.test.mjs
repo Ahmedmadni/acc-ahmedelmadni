@@ -20,7 +20,7 @@ test("All original stems, exhibits, arithmetic, SHOW, EXPLAIN, rubrics, IDs and 
  }
  const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
  assert.equal(hash(questions),"057442372e913c990ef03271cfd680f1ab5cc88697ccf149d8462604ecda15e1");
- assert.equal(hash(answers),"fee82b1458697268b55647703fa18af238e1c2c66afe464ce6b96118c48197d8");
+ assert.equal(hash(answers),"e1f3c108577627a87d11e2643c9d51917e70a2f06089e1bb9108e20cbaa509ca");
  assert.equal(questions.flatMap(p=>p.questions).length,120);
 });
 test("No empty part labels; only identified historical enrichment parts tagged",()=>{

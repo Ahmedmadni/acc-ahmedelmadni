@@ -45,11 +45,11 @@ export function Ias16InitialCostPractice({ lang }: { lang: Lang }) {
       <p className="mt-2">{t("قبل البدء: راجع تعريف الأصل الملموس وشروط الاعتراف في قسم النطاق.", "Before you start: review the definition of tangible assets and recognition criteria in Scope.")}</p>
       <p>{t("الهدف: صنّف البنود السبعة، احسب تكلفة الأصل، ووازن القيود دون خصم متحصلات وحدات الاختبار.", "Goal: classify seven items, calculate asset cost and balance entries without deducting test-unit proceeds.")}</p>
       <div aria-hidden="true" className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
-        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("١. تحقق من الاعتراف", "1. Check recognition")}</span>
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("1. تحقق من الاعتراف", "1. Check recognition")}</span>
         <span>{ar ? "←" : "→"}</span>
-        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("٢. كوّن التكلفة", "2. Build up asset cost")}</span>
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("2. كوّن التكلفة", "2. Build up asset cost")}</span>
         <span>{ar ? "←" : "→"}</span>
-        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("٣. توقف عند الجاهزية", "3. Stop at readiness")}</span>
+        <span className="rounded-xl bg-[#e7efeb] px-3 py-1">{t("3. توقف عند الجاهزية", "3. Stop at readiness")}</span>
       </div>
       <details className="my-4 rounded-xl border p-3">
         <summary className="cursor-pointer font-semibold">{t("خريطة القرار: بديل نصي خطوة بخطوة", "Decision flow: step-by-step text")}</summary>
