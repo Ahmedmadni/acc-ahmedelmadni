@@ -116,7 +116,10 @@ try{
        "ias-36":"https://drive.google.com/uc?id=1tex3q0NMjuC3DK1hX8N4qNfF4AQPnnHl&export=download",
        "ias-37":"https://drive.google.com/uc?id=1bp7YnNEIwggoTJoStwCD8kzcwjsJ6k_6&export=download",
        "ias-38":"https://drive.google.com/uc?id=17i70vL2vMIoT-c7tEkutdGtuGWsdr2X8&export=download",
-       "ias-40":"https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download"
+       "ias-40":"https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download",
+       "ias-41":"https://drive.google.com/uc?id=1IdXJ-oaMFNVVy1dtY2GAhvZYl24jBthz&export=download",
+       "ifrs-6":"https://drive.google.com/uc?id=1NhIXuBvbAMwhvC_1cfRW7xycunKM3jK9&export=download",
+       "ias-10":"https://drive.google.com/uc?id=16SsCdD-jtI4lKL4HmFYOsZpbkhL2aCBp&export=download"
      };
      const memoHeader=async(slug,expectedHref)=>{
        const memo=page.locator("[data-standard-memo-download]");
