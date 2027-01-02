@@ -169,6 +169,7 @@ function LibraryLayout() {
                 className="sticky top-0 z-40 border-b border-[#A88765]/20 bg-[#151412]/85 backdrop-blur-xl"
               >
                 <div className="flex h-16 w-full min-w-0 items-center justify-between gap-2 px-3 sm:px-8 lg:px-16">
+                  <div className="flex shrink-0 items-center gap-2">
                   <GlobalBackButton library />
                   <Link
                     aria-label={lang === "ar" ? "الرئيسية" : "Home"}
@@ -178,7 +179,8 @@ function LibraryLayout() {
                     <span className="hidden sm:inline">{lang === "ar" ? "الرئيسية" : "Home"}</span>
                     <Home className="size-3.5" />
                   </Link>
-                  <ShellHeading className="min-w-0 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
+                  </div>
+                  <ShellHeading className="min-w-0 flex-1 text-center text-xs font-extrabold leading-tight text-[#c9a986] sm:text-sm sm:tracking-wide">
                     {lang === "ar" ? "المكتبة المحاسبية" : "Accounting Library"}
                   </ShellHeading>
                   <div className="flex shrink-0 items-center gap-2">

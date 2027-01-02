@@ -96,14 +96,23 @@ try{
               const response=await page.goto(base+route,{waitUntil:"domcontentloaded",timeout:60000});
               assert.ok(response && (response.ok()||route==="/__back-audit-not-found"&&response.status()===404),`HTTP ${response?.status()}`);
               await waitURL(page,expected);
-              const control=await checkButton(page,expected);
-              if(knowledgePaths.includes(route))await page.getByRole("heading",{level:1}).filter({hasText:/مقال اختبار|تصنيف تجريبي/}).waitFor({timeout:30000});
-              if(liveScreens.has(route)) await page.screenshot({path:path.join(out,`route-${width}-${route.replace(/[^a-z0-9]+/gi,"-")||"home"}.png`)});
-              // Button click is mandatory for every concrete path, not only presence.
-              await page.locator("[data-site-back]").click();
-              await waitURL(page,fallback(expected));
-              results.push({route,width,canonical:expected,backTo:fallback(expected),protectedSignedOut:protectedRoutes.includes(route),control,passed:true});
-              console.log("PASS",width,route,"->",fallback(expected));
+              if(expected==="/"){
+                // The homepage shows the full navigation bar and intentionally has no back control.
+                await page.waitForTimeout(600);
+                assert.equal(await page.locator("[data-site-back]").count(),0,"Homepage must not render a back button");
+                if(liveScreens.has(route)) await page.screenshot({path:path.join(out,`route-${width}-home.png`)});
+                results.push({route,width,canonical:expected,home:true,passed:true});
+                console.log("PASS",width,route,"-> no back (home)");
+              }else{
+                const control=await checkButton(page,expected);
+                if(knowledgePaths.includes(route))await page.getByRole("heading",{level:1}).filter({hasText:/مقال اختبار|تصنيف تجريبي/}).waitFor({timeout:30000});
+                if(liveScreens.has(route)) await page.screenshot({path:path.join(out,`route-${width}-${route.replace(/[^a-z0-9]+/gi,"-")||"home"}.png`)});
+                // Button click is mandatory for every concrete path, not only presence.
+                await page.locator("[data-site-back]").click();
+                await waitURL(page,fallback(expected));
+                results.push({route,width,canonical:expected,backTo:fallback(expected),protectedSignedOut:protectedRoutes.includes(route),control,passed:true});
+                console.log("PASS",width,route,"->",fallback(expected));
+              }
             }catch(error){
               results.push({route,width,passed:false,error:String(error)});
               console.error("FAIL",width,route,String(error));
