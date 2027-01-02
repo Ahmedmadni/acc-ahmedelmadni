@@ -110,16 +110,16 @@ try{
        "ias-10":"https://drive.google.com/uc?id=1v_hU3IQCpJWRGN7w1b_yPglqNRUlihbo&export=download"
      };
      const summaryLinks={
-       "ias-16":"https://drive.google.com/uc?id=1Ku3x26uGNG8P-MqDwmBXnztxXKhAkGxR&export=download",
-       "ias-21":"https://drive.google.com/uc?id=12mKNfhJEGLghO5l7A5asVv93be9mLXw_&export=download",
-       "ias-23":"https://drive.google.com/uc?id=1JCf3RwX3ziKu3kNLTVan11fp4jWMjpua&export=download",
-       "ias-36":"https://drive.google.com/uc?id=11gNrERRUtdRLaAhc5d8aoE4avQKeRm-V&export=download",
-       "ias-37":"https://drive.google.com/uc?id=1zv36r15E9mcE9MOF3ssFYrkZZzuzsFqF&export=download",
-       "ias-38":"https://drive.google.com/uc?id=1Yay8S5UqPfUEWvZ5bwHr3-Kmeh1dEsmM&export=download",
-       "ias-40":"https://drive.google.com/uc?id=1JvuZDvuqG2ONBtLFb32Ck8v-WS2jpMZh&export=download",
-       "ias-41":"https://drive.google.com/uc?id=1qnAyMAxOmpD4wQepqTy3Os4hpdKE02rQ&export=download",
-       "ifrs-6":"https://drive.google.com/uc?id=12S4-yzWsuV2yIwzXCTCnSANYWUhHjJz4&export=download",
-       "ias-10":"https://drive.google.com/uc?id=1j6Bros35NRcLdKxOovOh-YD7MO1gEOzK&export=download"
+       "ias-16":"https://drive.google.com/uc?id=1Vlw9YbyE449TcEZcEPqpNcvkvnBV-nHo&export=download",
+       "ias-21":"https://drive.google.com/uc?id=1F9sIwGnx7SbDfjrbrazFCBEhG7i6SMcm&export=download",
+       "ias-23":"https://drive.google.com/uc?id=1B51gCMIoRCyHpIzj16K_jC8XqBwoHq6L&export=download",
+       "ias-36":"https://drive.google.com/uc?id=1tex3q0NMjuC3DK1hX8N4qNfF4AQPnnHl&export=download",
+       "ias-37":"https://drive.google.com/uc?id=1bp7YnNEIwggoTJoStwCD8kzcwjsJ6k_6&export=download",
+       "ias-38":"https://drive.google.com/uc?id=17i70vL2vMIoT-c7tEkutdGtuGWsdr2X8&export=download",
+       "ias-40":"https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download",
+       "ias-41":"https://drive.google.com/uc?id=1IdXJ-oaMFNVVy1dtY2GAhvZYl24jBthz&export=download",
+       "ifrs-6":"https://drive.google.com/uc?id=1NhIXuBvbAMwhvC_1cfRW7xycunKM3jK9&export=download",
+       "ias-10":"https://drive.google.com/uc?id=16SsCdD-jtI4lKL4HmFYOsZpbkhL2aCBp&export=download"
      };
      const memoHeader=async(slug,expectedHref)=>{
        const memo=page.locator("[data-standard-memo-download]");
