@@ -219,6 +219,9 @@ const STANDARD_SUMMARY_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
   "IAS 37": "https://drive.google.com/uc?id=1bp7YnNEIwggoTJoStwCD8kzcwjsJ6k_6&export=download",
   "IAS 38": "https://drive.google.com/uc?id=17i70vL2vMIoT-c7tEkutdGtuGWsdr2X8&export=download",
   "IAS 40": "https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download",
+  "IAS 41": "https://drive.google.com/uc?id=1IdXJ-oaMFNVVy1dtY2GAhvZYl24jBthz&export=download",
+  "IFRS 6": "https://drive.google.com/uc?id=1NhIXuBvbAMwhvC_1cfRW7xycunKM3jK9&export=download",
+  "IAS 10": "https://drive.google.com/uc?id=16SsCdD-jtI4lKL4HmFYOsZpbkhL2aCBp&export=download",
 };
 
 function StandardLearningPage() {
