@@ -126,24 +126,12 @@ try {
     const context = await contextFor(width, lang);
     try {
       const page = await context.newPage();
+      // The homepage shows the full navigation bar, so it intentionally has no back control.
       await page.goto(base + "/", { waitUntil: "domcontentloaded" });
-      await assertBack(page, lang, width);
-      assert.equal(await back(page).getAttribute("data-site-back-action"), "home-top");
-      // The site globally uses smooth scrolling; make the starting offset
-      // immediate and measurable before exercising the home-top action.
-      await page.evaluate(() => window.scrollTo({top:700, left:0, behavior:"instant"}));
-      await page.waitForFunction(() => window.scrollY >= 100);
-      // Use the real control without auto-scrolling the page during the test.
-      await back(page).evaluate(button => button.click());
-      await page.waitForFunction(() => window.scrollY <= 1);
-      assert.equal(pathname(page), "/");
-      await assertBack(page, lang, width);
-      await page.goto(base + "/about", { waitUntil: "domcontentloaded" });
-      await page.goto(base + "/", { waitUntil: "domcontentloaded" });
-      await assertBack(page, lang, width);
-      await back(page).click();
-      await waitForPath(page, "/about");
-      results.push({ scenario: "homepage direct top and real previous page", width, lang, passed: true });
+      await page.locator("nav").first().waitFor();
+      await page.waitForTimeout(600);
+      assert.equal(await back(page).count(), 0, "Homepage must not render a back button");
+      results.push({ scenario: "homepage has no back button", width, lang, passed: true });
     } finally { await context.close(); }
   }
   // A prior different origin must never be visited by the custom button.

@@ -110,6 +110,9 @@ export function GlobalBackButton({ library = false, beforeBack }: { library?: bo
   // During route transitions the old layout may briefly remain mounted.
   // Its Back must not compete with the new page header.
   if (library !== /^\/library(?:\/|$)/.test(location.pathname)) return null;
+  // The homepage shows the full navigation bar, so a back control there is
+  // redundant; it is intentionally omitted.
+  if (!library && (location.pathname.replace(/\/+$/, "") || "/") === "/") return null;
   const Icon = isArabic ? ArrowRight : ArrowLeft;
   const control = (
     <button
