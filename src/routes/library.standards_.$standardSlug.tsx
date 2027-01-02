@@ -212,16 +212,16 @@ const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
 
 // Only supplied summary PDFs are listed; no placeholder links.
 const STANDARD_SUMMARY_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
-  "IAS 16": "https://drive.google.com/uc?id=1Vlw9YbyE449TcEZcEPqpNcvkvnBV-nHo&export=download",
-  "IAS 21": "https://drive.google.com/uc?id=1F9sIwGnx7SbDfjrbrazFCBEhG7i6SMcm&export=download",
-  "IAS 23": "https://drive.google.com/uc?id=1B51gCMIoRCyHpIzj16K_jC8XqBwoHq6L&export=download",
-  "IAS 36": "https://drive.google.com/uc?id=1tex3q0NMjuC3DK1hX8N4qNfF4AQPnnHl&export=download",
-  "IAS 37": "https://drive.google.com/uc?id=1bp7YnNEIwggoTJoStwCD8kzcwjsJ6k_6&export=download",
-  "IAS 38": "https://drive.google.com/uc?id=17i70vL2vMIoT-c7tEkutdGtuGWsdr2X8&export=download",
-  "IAS 40": "https://drive.google.com/uc?id=1I-FiwyEdeG34xa-5zJWC9gUE9PM3IjQm&export=download",
-  "IAS 41": "https://drive.google.com/uc?id=1IdXJ-oaMFNVVy1dtY2GAhvZYl24jBthz&export=download",
-  "IFRS 6": "https://drive.google.com/uc?id=1NhIXuBvbAMwhvC_1cfRW7xycunKM3jK9&export=download",
-  "IAS 10": "https://drive.google.com/uc?id=16SsCdD-jtI4lKL4HmFYOsZpbkhL2aCBp&export=download",
+  "IAS 16": "https://drive.google.com/uc?id=1TEqzdCQebQMIq1R-Defhv0o1Xmos-s23&export=download",
+  "IAS 21": "https://drive.google.com/uc?id=1GyasVbLmqMezKevMTfm1uIQmjtAWj19q&export=download",
+  "IAS 23": "https://drive.google.com/uc?id=1LVq7H-1cJUsdI2yRyuQgmp8oNulO0l_Y&export=download",
+  "IAS 36": "https://drive.google.com/uc?id=1_81TNlU1zYoMxtgO9L4aeF92C0zMaM6o&export=download",
+  "IAS 37": "https://drive.google.com/uc?id=1puLva_MGjwzQkEilRqqBftvfKnnJGUMP&export=download",
+  "IAS 38": "https://drive.google.com/uc?id=1ap0fBrL_j2-bLbeZ1uGjPxlW5K34stI2&export=download",
+  "IAS 40": "https://drive.google.com/uc?id=1FrJ0FxC81DhlajQDP5QEnCbcO7gIn82Z&export=download",
+  "IAS 41": "https://drive.google.com/uc?id=1wDoJW1ezODObpRAJE804ft4nptw89VZ7&export=download",
+  "IFRS 6": "https://drive.google.com/uc?id=1oDA-uRVcbUNQGwGzBKQQuK7t5KzYZ1Fd&export=download",
+  "IAS 10": "https://drive.google.com/uc?id=1jh2p2iC3J2bPh2LyVtp85o57FdzpAjec&export=download",
 };
 
 function StandardLearningPage() {
