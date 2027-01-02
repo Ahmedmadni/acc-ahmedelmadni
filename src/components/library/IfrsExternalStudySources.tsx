@@ -68,7 +68,7 @@ export function IfrsExternalStudySources({ standardCode, lang }: { standardCode:
         <details className="mt-5 rounded-2xl border border-[#A88765]/20 bg-[#FCFBF9] p-4 sm:p-5">
           <summary className="cursor-pointer text-sm font-bold leading-7 text-[#76543F]">
             {isArabic
-              ? "٣ أخطاء تطبيقية شائعة من IFRS Skill — النص الأصلي بالإنجليزية"
+              ? "3 أخطاء تطبيقية شائعة من IFRS Skill — النص الأصلي بالإنجليزية"
               : "Three common application pitfalls from the MIT-licensed IFRS Skill"}
           </summary>
           <ul className="mt-4 list-disc space-y-3 ps-5 text-sm leading-7 text-[#40382F]" dir="ltr" lang="en">

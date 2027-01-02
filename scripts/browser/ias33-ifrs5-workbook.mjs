@@ -24,7 +24,7 @@ const align=el=>{
 const getHashes=async (page,code)=>Object.fromEntries(await Promise.all(ids.map(async id=>{
   const section=page.locator("#"+id);
   assert.equal(await section.count(),1,"Existing section "+id+" retained");
-  return [id,createHash("sha256").update((await section.innerText()).replace(/\s+/g," ").trim()).digest("hex")];
+  return [id,createHash("sha256").update((await section.innerText()).replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16)).replace(/\s+/g," ").trim()).digest("hex")];
 })));
 const toNumber=text=>Number(text.replace(/[٠-٩۰-۹]/g,digit=>String(digit.charCodeAt(0)%16)).replace(/[^\d]/g,""));
 const noOverflow=async page=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Page horizontal overflow");

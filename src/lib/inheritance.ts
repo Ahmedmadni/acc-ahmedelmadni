@@ -438,7 +438,7 @@ export function calculateInheritance(
       labelEn: "Sons",
       count: heirs.sonsCount,
       status: "asaba",
-      fractionLabel: heirs.daughtersCount > 0 ? "عصبة (٢ ذكر : ١ أنثى)" : "عصبة",
+      fractionLabel: heirs.daughtersCount > 0 ? "عصبة (2 ذكر : 1 أنثى)" : "عصبة",
       fraction: 0,
       isSpouse: false,
     });
@@ -449,7 +449,7 @@ export function calculateInheritance(
         labelEn: "Daughters (residuary)",
         count: heirs.daughtersCount,
         status: "asaba",
-        fractionLabel: "عصبة (٢ ذكر : ١ أنثى)",
+        fractionLabel: "عصبة (2 ذكر : 1 أنثى)",
         fraction: 0,
         isSpouse: false,
       });
@@ -479,7 +479,7 @@ export function calculateInheritance(
         labelEn: "Son's sons",
         count: effSonsSons,
         status: "asaba",
-        fractionLabel: effSonsDaughters > 0 ? "عصبة (٢ ذكر : ١ أنثى)" : "عصبة",
+        fractionLabel: effSonsDaughters > 0 ? "عصبة (2 ذكر : 1 أنثى)" : "عصبة",
         fraction: 0,
         isSpouse: false,
       });
@@ -490,7 +490,7 @@ export function calculateInheritance(
           labelEn: "Son's daughters (residuary)",
           count: effSonsDaughters,
           status: "asaba",
-          fractionLabel: "عصبة (٢ ذكر : ١ أنثى)",
+          fractionLabel: "عصبة (2 ذكر : 1 أنثى)",
           fraction: 0,
           isSpouse: false,
         });
@@ -572,7 +572,7 @@ export function calculateInheritance(
         labelEn: "Full brothers",
         count: heirs.fullBrothersCount,
         status: "asaba",
-        fractionLabel: heirs.fullSistersCount > 0 ? "عصبة (٢ ذكر : ١ أنثى)" : "عصبة",
+        fractionLabel: heirs.fullSistersCount > 0 ? "عصبة (2 ذكر : 1 أنثى)" : "عصبة",
         fraction: 0,
         isSpouse: false,
       });
@@ -583,7 +583,7 @@ export function calculateInheritance(
           labelEn: "Full sisters (residuary)",
           count: heirs.fullSistersCount,
           status: "asaba",
-          fractionLabel: "عصبة (٢ ذكر : ١ أنثى)",
+          fractionLabel: "عصبة (2 ذكر : 1 أنثى)",
           fraction: 0,
           isSpouse: false,
         });
@@ -653,7 +653,7 @@ export function calculateInheritance(
         labelEn: "Paternal half-brothers",
         count: heirs.paternalHalfBrothersCount,
         status: "asaba",
-        fractionLabel: heirs.paternalHalfSistersCount > 0 ? "عصبة (٢ ذكر : ١ أنثى)" : "عصبة",
+        fractionLabel: heirs.paternalHalfSistersCount > 0 ? "عصبة (2 ذكر : 1 أنثى)" : "عصبة",
         fraction: 0,
         isSpouse: false,
       });
@@ -664,7 +664,7 @@ export function calculateInheritance(
           labelEn: "Paternal half-sisters (residuary)",
           count: heirs.paternalHalfSistersCount,
           status: "asaba",
-          fractionLabel: "عصبة (٢ ذكر : ١ أنثى)",
+          fractionLabel: "عصبة (2 ذكر : 1 أنثى)",
           fraction: 0,
           isSpouse: false,
         });
