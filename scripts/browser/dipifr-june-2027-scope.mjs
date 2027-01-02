@@ -104,7 +104,10 @@ try{
        "ias-36":"https://drive.google.com/uc?id=1kq9IoGpQJJchTWCC4_VlYNexmB9v7d85&export=download",
        "ias-37":"https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
        "ias-38":"https://drive.google.com/uc?id=1r59Z7e2Z7LkwX8ymnb3B2GCXC3ax0gmy&export=download",
-       "ias-40":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download"
+       "ias-40":"https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
+       "ias-41":"https://drive.google.com/uc?id=16UuTfbt_jNXsXchsYaw-j800IF4VkhyM&export=download",
+       "ifrs-6":"https://drive.google.com/uc?id=1PZQAErwfvuSuNcwoFkb9VcF1ESzTax37&export=download",
+       "ias-10":"https://drive.google.com/uc?id=1v_hU3IQCpJWRGN7w1b_yPglqNRUlihbo&export=download"
      };
      const summaryLinks={
        "ias-16":"https://drive.google.com/uc?id=1Vlw9YbyE449TcEZcEPqpNcvkvnBV-nHo&export=download",
@@ -126,15 +129,19 @@ try{
        assert.equal((await memo.innerText()).trim(),lang==="ar"?`تنزيل مذكرة شرح ${code} (PDF)`:`Download ${code} study notes (PDF)`);
        assert.ok(await memo.evaluate(el=>!getComputedStyle(el).textDecorationLine.includes("underline")));
        const summary=page.locator("[data-standard-summary-download]");
-       await summary.waitFor();
-       assert.equal(await summary.count(),1);
-       assert.equal(await page.locator("#standard-guide [data-standard-summary-download]").count(),1);
-       assert.equal(await summary.getAttribute("href"),summaryLinks[slug]);
-       assert.equal(await summary.getAttribute("data-standard-summary-download"),code);
-       assert.equal((await summary.innerText()).trim(),lang==="ar"?`تنزيل مختصر ${code} (PDF)`:`Download ${code} summary (PDF)`);
-       assert.equal(await summary.getAttribute("class"),await memo.getAttribute("class"));
-       assert.ok(await summary.evaluate(el=>el.previousElementSibling?.hasAttribute("data-standard-memo-download")&&!getComputedStyle(el).textDecorationLine.includes("underline")));
-       assert.ok(await summary.isVisible());
+       if(summaryLinks[slug]){
+         await summary.waitFor();
+         assert.equal(await summary.count(),1);
+         assert.equal(await page.locator("#standard-guide [data-standard-summary-download]").count(),1);
+         assert.equal(await summary.getAttribute("href"),summaryLinks[slug]);
+         assert.equal(await summary.getAttribute("data-standard-summary-download"),code);
+         assert.equal((await summary.innerText()).trim(),lang==="ar"?`تنزيل مختصر ${code} (PDF)`:`Download ${code} summary (PDF)`);
+         assert.equal(await summary.getAttribute("class"),await memo.getAttribute("class"));
+         assert.ok(await summary.evaluate(el=>el.previousElementSibling?.hasAttribute("data-standard-memo-download")&&!getComputedStyle(el).textDecorationLine.includes("underline")));
+         assert.ok(await summary.isVisible());
+       }else{
+         assert.equal(await summary.count(),0,"No summary download without a supplied summary PDF");
+       }
        await checkOverflow(page);
        if(lang==="ar") {
          await page.locator("#standard-guide").scrollIntoViewIfNeeded();
@@ -142,7 +149,7 @@ try{
        }
      };
      await memoHeader("ias-37",memoLinks["ias-37"]);
-     for(const slug of ["ias-16","ias-21","ias-23","ias-36","ias-38","ias-40"]){
+     for(const slug of ["ias-16","ias-21","ias-23","ias-36","ias-38","ias-40","ias-41","ifrs-6","ias-10"]){
        await page.goto(new URL("/library/standards/"+slug,origin).href,{waitUntil:"domcontentloaded",timeout:90000});
        await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:15000});
        await memoHeader(slug,memoLinks[slug]);
