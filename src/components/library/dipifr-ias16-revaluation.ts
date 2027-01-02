@@ -15,9 +15,9 @@ const journal = (
   debit,
   credit,
 });
-const depreciation = b("١. الإهلاك", "1. Depreciation");
-const elimination = b("٢. إلغاء المجمع", "2. Eliminate accumulated depreciation");
-const revaluation = b("٣. إعادة التقييم", "3. Revaluation");
+const depreciation = b("1. الإهلاك", "1. Depreciation");
+const elimination = b("2. إلغاء المجمع", "2. Eliminate accumulated depreciation");
+const revaluation = b("3. إعادة التقييم", "3. Revaluation");
 const ppe = b("الآلة", "Equipment");
 const accumulated = b("مجمع الإهلاك", "Accumulated depreciation");
 const expense = b("مصروف الإهلاك", "Depreciation expense");

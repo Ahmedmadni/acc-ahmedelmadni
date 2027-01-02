@@ -114,7 +114,7 @@ export function Ias23ExamReview({ lang }: { lang: Lang }) {
           rows={content.mistakes.map(row => [row.mistake, row.effect, row.correction])} />
       </StudyPanel>
     </div>
-    <StudyPanel title={ar ? "١٠ أسئلة اختيار من متعدد" : "10 multiple-choice questions"} Icon={ClipboardList}>
+    <StudyPanel title={ar ? "10 أسئلة اختيار من متعدد" : "10 multiple-choice questions"} Icon={ClipboardList}>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
         {content.questions.map((question, index) => <Question key={`${lang}-${index}`} question={question} index={index} lang={lang} />)}
       </div>
