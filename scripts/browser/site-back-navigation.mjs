@@ -53,6 +53,8 @@ async function contextFor(width, lang, withoutNavigationApi = false) {
       localStorage.setItem("global-lang", lang);
       localStorage.setItem("accounting-library-ifrs-language-v1", lang);
       localStorage.setItem("accounting-library-cma-language-v1", lang);
+      // The seasonal VAT popup (Jan/Apr/Jul/Oct) is modal and would cover the home page.
+      sessionStorage.setItem("vat_banner_dismissed", "1");
     } catch {}
     if (withoutNavigationApi) Object.defineProperty(window, "navigation", { value: undefined, configurable: true });
   }, { lang, withoutNavigationApi });

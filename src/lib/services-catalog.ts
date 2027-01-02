@@ -98,7 +98,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     titleEn: "Financial Claims",
     descAr: "إعداد مطالبات المشاريع مع الاستشاريين.",
     descEn: "Contractor claims with consultants.",
-    accent: "#a78bfa",
+    accent: "#c9a986",
     category: "reconciliation",
   },
   {
@@ -167,7 +167,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     titleEn: "Financial Analysis",
     descAr: "نسب السيولة والربحية والملاءة.",
     descEn: "Liquidity, profitability, solvency ratios.",
-    accent: "#8b5cf6",
+    accent: "#a88765",
     category: "reporting",
   },
   {
@@ -266,7 +266,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     titleEn: "Inventory & Assets",
     descAr: "جرد ومتابعة المخزون والأصول الثابتة.",
     descEn: "Inventory & fixed assets tracking.",
-    accent: "#c084fc",
+    accent: "#d8bd9c",
     category: "operations",
   },
   {
@@ -310,7 +310,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     titleEn: "Accounting Training",
     descAr: "تدريب فرق الحسابات على أفضل الممارسات.",
     descEn: "Team training on best practices.",
-    accent: "#f472b6",
+    accent: "#b99a78",
     category: "consulting",
   },
   {

@@ -75,7 +75,7 @@ export function ClientDetail({ client, onClose, onEdit }: Props) {
             {client.vat_registered ? "✓ مسجل VAT" : "غير مسجل VAT"}
           </div>
           <div
-            className={`rounded-lg p-2 text-center border ${client.zakat_registered ? "border-violet-500/40 bg-violet-500/10 text-violet-700" : "border-[#A88765]/15 text-[#8a8078]"}`}
+            className={`rounded-lg p-2 text-center border ${client.zakat_registered ? "border-[#A88765]/45 bg-[#A88765]/10 text-[#60462f]" : "border-[#A88765]/15 text-[#8a8078]"}`}
           >
             {client.zakat_registered ? "✓ مسجل زكاة" : "غير مسجل زكاة"}
           </div>

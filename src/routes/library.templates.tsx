@@ -61,7 +61,7 @@ function TemplateCard({ t, lang }: { t: AccountingTemplateRow; lang: Lang }) {
           </span>
         )}
         {t.is_new && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 text-[10px] font-bold text-fuchsia-700">
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
             ✦ {isAR ? "جديد" : "New"}
           </span>
         )}

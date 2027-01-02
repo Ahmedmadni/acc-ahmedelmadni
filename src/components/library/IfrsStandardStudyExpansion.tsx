@@ -17,7 +17,7 @@ export function IfrsStandardStudyExpansion({
       className="scroll-mt-28 rounded-3xl border border-[#A88765]/20 bg-[#FCFBF9] p-5 sm:p-7"
     >
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-2xl bg-violet-50 text-violet-800">
+        <span className="grid size-10 place-items-center rounded-2xl bg-[#F3ECE3] text-[#60462f]">
           <Layers3 className="size-5" />
         </span>
         <div>
@@ -36,11 +36,11 @@ export function IfrsStandardStudyExpansion({
         {expansion.sections.map((section) => (
           <article
             key={section.title.en}
-            className="rounded-2xl border border-violet-900/10 bg-white p-5"
+            className="rounded-2xl border border-[#A88765]/25 bg-white p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <h3 className="font-black text-[#1C1B19]">{section.title[lang]}</h3>
-              <span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-black text-violet-800">
+              <span className="rounded-full bg-[#F3ECE3] px-3 py-1 text-[11px] font-black text-[#60462f]">
                 {section.reference}
               </span>
             </div>
@@ -51,7 +51,7 @@ export function IfrsStandardStudyExpansion({
                   key={point.en}
                   className="flex items-start gap-2 rounded-xl bg-[#F7F3ED] p-3 text-sm leading-7 text-[#625950]"
                 >
-                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-violet-700" />
+                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#7c6045]" />
                   <span>{point[lang]}</span>
                 </li>
               ))}

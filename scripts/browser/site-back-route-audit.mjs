@@ -85,7 +85,7 @@ try{
       let cursor=0;
       await Promise.all(Array.from({length:4},async()=>{
         const context=await browser.newContext({viewport:{width,height:840},deviceScaleFactor:1});
-        await context.addInitScript(()=>{localStorage.setItem("global-lang","ar");localStorage.setItem("accounting-library-ifrs-language-v1","ar");localStorage.setItem("accounting-library-cma-language-v1","ar");});
+        await context.addInitScript(()=>{localStorage.setItem("global-lang","ar");localStorage.setItem("accounting-library-ifrs-language-v1","ar");localStorage.setItem("accounting-library-cma-language-v1","ar");sessionStorage.setItem("vat_banner_dismissed","1");});
         // Isolated acceptance must never call remote production services.
         await context.route("**/*",r=>{const origin=new URL(r.request().url()).origin;return origin===new URL(base).origin||origin==="http://127.0.0.1:54321"?r.continue():r.abort();});
         try{

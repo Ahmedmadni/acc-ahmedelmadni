@@ -17,7 +17,7 @@ export function IfrsOpenPracticeCases({
       className="scroll-mt-28 rounded-3xl border border-[#A88765]/25 bg-[#FCFBF9] p-5 sm:p-7"
     >
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-2xl bg-violet-50 text-violet-800">
+        <span className="grid size-10 place-items-center rounded-2xl bg-[#F3ECE3] text-[#60462f]">
           <BookOpenCheck className="size-5" />
         </span>
         <div>
@@ -36,11 +36,11 @@ export function IfrsOpenPracticeCases({
         {cases.map((practiceCase) => (
           <article
             key={practiceCase.id}
-            className="rounded-2xl border border-violet-900/10 bg-white p-5"
+            className="rounded-2xl border border-[#A88765]/25 bg-white p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <h3 className="font-black text-[#1C1B19]">{practiceCase.title[lang]}</h3>
-              <span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-black text-violet-800">
+              <span className="rounded-full bg-[#F3ECE3] px-3 py-1 text-[11px] font-black text-[#60462f]">
                 {practiceCase.reference}
               </span>
             </div>

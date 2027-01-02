@@ -52,7 +52,7 @@ export const Route = createFileRoute("/library/standards_/$standardSlug")({
     if (!page) return { meta: [{ title: "معيار IFRS / IAS — أحمد المدني" }] };
     const { standard } = page;
     const url = `https://ahmedelmadni.com${page.href}`;
-    const title = `${standard.code}: ${standard.titleEn} | IFRS Study Guide — Ahmed Elmadani`;
+    const title = `${standard.code}: ${standard.titleAr} | ${standard.titleEn} — أحمد المدني`;
 
     return {
       meta: [
@@ -287,7 +287,7 @@ function StandardLearningPage() {
             {isArabic ? "معايير IFRS وIAS" : "IFRS & IAS Standards"}
           </Link>
           <span>/</span>
-          <span className="text-[#1C1B19]">{standard.code}</span>
+          <span className="text-[#F5F1EB]">{standard.code}</span>
         </nav>
 
         <header id="standard-guide" tabIndex={-1} className="scroll-mt-20 rounded-[2rem] border border-[#A88765]/25 bg-[#1C1B19] p-5 text-[#FCFBF9] shadow-2xl shadow-black/15 outline-none focus-visible:ring-2 focus-visible:ring-[#A88765] sm:p-7">
@@ -306,9 +306,6 @@ function StandardLearningPage() {
           <h1 className="mt-5 max-w-4xl font-display text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
             {isArabic ? standard.titleAr : standard.titleEn}
           </h1>
-          <p className="mt-5 max-w-3xl text-sm leading-8 text-[#BFB6AC] sm:text-base">
-            {page.executiveSummary[lang]}
-          </p>
           {(isArabic ? standard.statusAr : standard.statusEn) && (
             <p className="mt-4 max-w-3xl rounded-2xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-xs leading-6 text-amber-100">
               {isArabic ? standard.statusAr : standard.statusEn}
@@ -538,9 +535,9 @@ function StandardLearningPage() {
 
             {standard.code === "IAS 16" && <Ias16LifecyclePractice lang={lang} />}
             {standard.code === "IAS 16" && (
-              <a className="inline-flex min-h-11 items-center no-underline focus-visible:outline focus-visible:outline-2" href="/library/standards/ias-23#ias16-ias23-capstone">
+              <Link className="inline-flex min-h-11 items-center no-underline focus-visible:outline focus-visible:outline-2" to="/library/standards/$standardSlug" params={{ standardSlug: "ias-23" }} hash="ias16-ias23-capstone">
                 {isArabic ? "طبّق IAS 16 وIAS 23 في حالة مشتركة" : "Apply IAS 16 and IAS 23 in an integrated case"}
-              </a>
+              </Link>
             )}
             {standard.code === "IAS 23" && <IfrsIas23CapitalisationPractice lang={lang} />}
             {standard.code === "IAS 23" && <IfrsPpeBorrowingCapstone lang={lang} />}

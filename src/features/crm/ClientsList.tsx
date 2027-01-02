@@ -55,7 +55,7 @@ export function ClientsList() {
           { label: "إجمالي العملاء", value: stats.total, icon: "👥", valueColor: "text-white" },
           { label: "نشطون", value: stats.active, icon: "✅", valueColor: "text-emerald-400" },
           { label: "مسجلون VAT", value: stats.vat, icon: "🧾", valueColor: "text-amber-400" },
-          { label: "مسجلون زكاة", value: stats.zakat, icon: "🕌", valueColor: "text-violet-400" },
+          { label: "مسجلون زكاة", value: stats.zakat, icon: "🕌", valueColor: "text-[#d8bd9c]" },
         ].map((s) => (
           <EmojiStatTile
             key={s.label}
