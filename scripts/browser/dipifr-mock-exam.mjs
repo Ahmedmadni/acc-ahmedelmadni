@@ -51,7 +51,7 @@ try {
     try {
       // Discoverable under Professional Certifications, not a hidden direct URL.
       await page.goto(url("/library/certifications"), { waitUntil: "networkidle" });
-      await page.locator('[data-dipifr-library-link="mock-exams"]').click();
+      await page.locator('[data-dipifr-library-link="exams"]').click();
       await page.waitForURL("**/library/dipifr-exams");
       await page.locator("[data-dipifr-catalog]").waitFor();
       await waitHydrated(page);

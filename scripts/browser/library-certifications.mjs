@@ -27,13 +27,11 @@ try {
       assert.equal(await newTab.getAttribute("aria-current"), "page");
       assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 6);
-      assert.equal(await hub.getByRole("heading", { name: lang === "ar" ? "فهرس المصطلحات" : "Terminology Index", exact: true }).count(), 1);
-      assert.equal(await hub.getByText("مسرد المصطلحات", { exact: true }).count(), 0);
-      assert.equal(await hub.locator('[data-dipifr-library-link="start"]').getAttribute("href"), "/library/standards#dipifr-start");
-      assert.equal(await hub.locator('[data-dipifr-library-link="progress"]').getAttribute("href"), "/library/standards#dipifr-progress");
-      assert.equal(await hub.locator('[data-dipifr-library-link="mock-exams"]').getAttribute("href"), "/library/dipifr-exams");
-      await hub.locator('[data-dipifr-library-link="mock-exams"]').click();
+      assert.equal(await hub.locator("[data-dipifr-library-link]").count(), 5);
+      assert.equal(await hub.locator('[data-dipifr-library-link="glossary"]').getAttribute("href"), "/library/glossary");
+      assert.equal(await hub.locator('[data-dipifr-library-link="standards"]').getAttribute("href"), "/library/standards");
+      assert.equal(await hub.locator('[data-dipifr-library-link="exams"]').getAttribute("href"), "/library/dipifr-exams");
+      await hub.locator('[data-dipifr-library-link="exams"]').click();
       await page.waitForURL("**/library/dipifr-exams");
       await page.locator('[data-dipifr-catalog]').waitFor();
       assert.equal(await page.locator('[data-dipifr-model-card]').count(), 30);

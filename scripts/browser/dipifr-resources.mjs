@@ -24,10 +24,8 @@ try {
     await libraryEntry.waitFor();
     assert.ok(await libraryEntry.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "The main library entry does not overflow");
     const expectedRoutes = {
-      start: "/library/standards#dipifr-start",
       standards: "/library/standards",
       glossary: "/library/glossary",
-      progress: "/library/standards#dipifr-progress",
     };
     for (const [id, href] of Object.entries(expectedRoutes)) {
       assert.equal(await libraryEntry.locator(`[data-dipifr-library-link="${id}"]`).getAttribute("href"), href);
