@@ -205,6 +205,9 @@ const STANDARD_MEMO_DOWNLOADS: Readonly<Partial<Record<string, string>>> = {
   "IAS 37": "https://drive.google.com/uc?id=1EvCHwNKFpYP2J3--3wkUpIUl4AfRyaTe&export=download",
   "IAS 38": "https://drive.google.com/uc?id=1r59Z7e2Z7LkwX8ymnb3B2GCXC3ax0gmy&export=download",
   "IAS 40": "https://drive.google.com/uc?id=1UMJsKmlUMmkIjq6jgwo37iCHmDp0FR_z&export=download",
+  "IAS 41": "https://drive.google.com/uc?id=16UuTfbt_jNXsXchsYaw-j800IF4VkhyM&export=download",
+  "IFRS 6": "https://drive.google.com/uc?id=1PZQAErwfvuSuNcwoFkb9VcF1ESzTax37&export=download",
+  "IAS 10": "https://drive.google.com/uc?id=1v_hU3IQCpJWRGN7w1b_yPglqNRUlihbo&export=download",
 };
 
 // Only supplied summary PDFs are listed; no placeholder links.
