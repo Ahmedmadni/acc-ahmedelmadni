@@ -29,6 +29,7 @@ import { IfrsStandardCase } from "@/components/library/IfrsStandardCase";
 import { Ias16InitialCostPractice } from "@/components/library/Ias16InitialCostPractice";
 import { Ias16LifecyclePractice } from "@/components/library/Ias16LifecyclePractice";
 import { IfrsIas23CapitalisationPractice } from "@/components/library/IfrsIas23CapitalisationPractice";
+import { Ifrs15FiveStepPractice } from "@/components/library/Ifrs15FiveStepPractice";
 import { IfrsPpeBorrowingCapstone } from "@/components/library/IfrsPpeBorrowingCapstone";
 import { IfrsStandardStudyExpansion } from "@/components/library/IfrsStandardStudyExpansion";
 import { getIfrsPracticeCases } from "@/data/ifrs-book2-practice-cases";
@@ -242,6 +243,7 @@ function StandardLearningPage() {
           ...(standard.code === "IAS 16" ? [{ id: "ias16-lifecycle-practice", ar: "تمرين الإهلاك والاستبعاد", en: "Depreciation and disposal practice" }] : []),
           ...(standard.code === "IAS 23" ? [{ id: "ias23-capitalisation-practice", ar: "تمرين رسملة الاقتراض", en: "Borrowing cost practice" }] : []),
           ...(standard.code === "IAS 23" ? [{ id: "ias16-ias23-capstone", ar: "حالة مشتركة: الأصل والاقتراض", en: "Integrated PPE and borrowing case" }] : []),
+          ...(standard.code === "IFRS 15" ? [{ id: "ifrs15-five-step-practice", ar: "تمرين الخطوات الخمس", en: "Five-step practice" }] : []),
           ...(practiceCases.length ? [{ id: "practice-cases", ar: "حالات تدريبية", en: "Practice cases" }] : []),
         ]
       : lessonCode && item.id === "summary"
@@ -545,6 +547,7 @@ function StandardLearningPage() {
                 {isArabic ? "طبّق IAS 16 وIAS 23 في حالة مشتركة" : "Apply IAS 16 and IAS 23 in an integrated case"}
               </Link>
             )}
+            {standard.code === "IFRS 15" && <Ifrs15FiveStepPractice lang={lang} />}
             {standard.code === "IAS 23" && <IfrsIas23CapitalisationPractice lang={lang} />}
             {standard.code === "IAS 23" && <IfrsPpeBorrowingCapstone lang={lang} />}
 
